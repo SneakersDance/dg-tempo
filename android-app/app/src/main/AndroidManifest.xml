@@ -24,7 +24,15 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- voice announcements in languages without a bundled clip -->
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+
     <application
+        android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
+        tools:targetApi="33"
         android:label="DG Tempo"
         android:icon="@drawable/ic_launcher"
         android:theme="@style/Theme.DGTempo"

@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">ta</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">சாதனம் இல்லை</string>
+    <string name="state_armed">அவுட்புட் ஆன்</string>
+    <string name="state_stopped">நிறுத்தப்பட்டது</string>
+    <string name="state_mic_off">ஆடியோ ஆஃப்</string>
+    <string name="bar_unknown">பார் ?</string>
+    <string name="bar_n">பார் %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  பல்ஸ் %4$d</string>
+    <string name="btn_arm">அவுட்புட் ஆன்\nபல்ஸ் தொடங்கு</string>
+    <string name="btn_stop">நிறுத்து</string>
+    <string name="btn_test">சோதனை\nபல்ஸ்</string>
+
+    <string name="step1">படி 1 · இசை எங்கே இருக்கிறது?</string>
+    <string name="src_phone_btn">ஃபோன் ஆடியோ\nஇந்த ஃபோனில் பிளே ஆகும் வீடியோக்கள் &amp; இசை</string>
+    <string name="src_mic_btn">மைக்ரோஃபோன்\nஅறை, ஸ்பீக்கர்கள், டான்ஸ் ஃப்ளோர்</string>
+    <string name="src_now_mic">கேட்பது: மைக்ரோஃபோன் வழியாக</string>
+    <string name="src_now_phone">கேட்பது: ஃபோன் ஆடியோ (ஃபோனில் பிளே ஆவது)</string>
+    <string name="src_now_none">கேட்கவில்லை</string>
+    <string name="src_hint">நீங்கள் வீடியோ ஆப்புக்கு மாறினாலும் ஃபோன் ஆடியோ தொடர்ந்து வேலை செய்யும்; திரை/ஆடியோ பதிவை அனுமதிக்கும்படி Android கேட்கும். ஃபோனின் சொந்த ஸ்பீக்கரிலிருந்து வரும் பேஸ் மைக்ரோஃபோனுக்குக் கேட்காது.</string>
+
+    <string name="step2">படி 2 · உங்கள் சாதனங்களை இணையுங்கள்</string>
+    <string name="btn_scan">சாதனங்களை ஸ்கேன் செய்</string>
+    <string name="no_devices">இன்னும் சாதனங்கள் இல்லை — “ஸ்கேன்” தட்டுங்கள்</string>
+    <string name="scanning">ஸ்கேன் செய்கிறது…</string>
+    <string name="dev_coyote">Coyote (இ-ஸ்டிம்)</string>
+    <string name="dev_opossum">Opossum (அதிர்வு)</string>
+    <string name="connected">இணைந்தது</string>
+    <string name="connecting">இணைகிறது…</string>
+    <string name="btn_connect">இணை</string>
+    <string name="btn_disconnect">துண்டி</string>
+    <string name="help_coyote">Coyote கிடைக்கவில்லையா, இணைய மறுக்கிறதா? DG-Lab ஆப்பை மூடிவிட்டு, சாதனத்தை மறுதொடக்கம் செய்யுங்கள்: ஆஃப் செய்யுங்கள், ஆன் செய்யுங்கள், பிறகு ஓநாய்க் கண் விளக்கு 5 முறை சிமிட்டும் வரை A, B சக்கரங்களை ஒன்றுக்கொன்று எதிர்த் திசைகளில் திருப்புங்கள் — அதுதான் இணைத்தல் பயன்முறை. பிறகு “ஸ்கேன்” தட்டுங்கள்.</string>
+    <string name="help_opossum">Opossum கிடைக்கவில்லையா? Bluetooth ஐகான் மஞ்சளாக மாறும் வரை அதன் பவர் பட்டனை 5 முறை அழுத்தி, பிறகு “ஸ்கேன்” தட்டுங்கள்.</string>
+
+    <string name="step3">படி 3 · எவ்வளவு வலிமை?</string>
+    <string name="sec_estim">Coyote இ-ஸ்டிம்</string>
+    <string name="coy_max">MAX வலிமை (மீற முடியாத வரம்பு)</string>
+    <string name="coy_base">பேஸ் வலிமை (மெதுவான டெம்போ)</string>
+    <string name="coy_auto">இசை வேகமானால் = வலிமை கூடும்</string>
+    <string name="coy_intensity">பல்ஸ் தீவிரம்</string>
+    <string name="coy_freq">பல்ஸ் அதிர்வெண்</string>
+    <string name="coy_channel_b">சேனல் B-ஐயும் இயக்கு</string>
+    <string name="sec_vib">Opossum அதிர்வு</string>
+    <string name="vib_follow">இசை வேகமானால் = அதிர்வு வலிமை கூடும்</string>
+    <string name="vib_manual">அதிர்வு வலிமை (நிலையானது)</string>
+    <string name="vib_min">மெதுவான டெம்போவில் அதிர்வு</string>
+    <string name="vib_max">வேகமான டெம்போவில் அதிர்வு (வரம்பு)</string>
+
+    <string name="step4">படி 4 · பீட்டிலேயே உணருங்கள் (மேம்பட்டது)</string>
+    <string name="btn_advanced_show">டைமிங் அமைப்புகளைக் காட்டு</string>
+    <string name="btn_advanced_hide">டைமிங் அமைப்புகளை மறை</string>
+    <string name="timing_latency">பல்ஸ் டைமிங்</string>
+    <string name="timing_burst">பல்ஸ் நீளம்</string>
+    <string name="timing_every">ஒவ்வொரு பீட்டிலும் பல்ஸ் (ஆஃப் = ஒவ்வொரு பாரின் முதல் பீட்டில் மட்டும்)</string>
+    <string name="btn_rotate">பீட் தவறா? டவுன்பீட்டை ஒன்று நகர்த்து</string>
+    <string name="timing_sens">கிக் உணர்திறன் (குறைவு = அதிகம் கண்டறியும்)</string>
+    <string name="timing_bpm_lo">மெதுவான டெம்போ = இந்த BPM</string>
+    <string name="timing_bpm_hi">வேகமான டெம்போ = இந்த BPM</string>
+
+    <string name="sec_background">பின்னணியில் தொடர்ந்து இயங்கட்டும்</string>
+    <string name="btn_battery">பின்னணி இயக்கத்தை அனுமதி (பேட்டரி அமைப்பு)</string>
+    <string name="battery_ok">பின்னணி இயக்கம் ஏற்கனவே அனுமதிக்கப்பட்டுள்ளது</string>
+    <string name="btn_quit">வெளியேறு — துண்டித்து நிறுத்து</string>
+    <string name="sec_log">பதிவு</string>
+    <string name="perm_mic_needed">மைக்ரோஃபோன் அனுமதி தேவை. அமைப்புகளில் அனுமதி கொடுத்துவிட்டு ஆப்பை மீண்டும் திறங்கள்.</string>
+
+    <string name="notif_title">DG Tempo கேட்டுக்கொண்டிருக்கிறது</string>
+    <string name="notif_stop">பல்ஸை நிறுத்து</string>
+    <string name="notif_stopped">நிறுத்தப்பட்டது — அவுட்புட் இல்லை</string>
+    <string name="dev_pulse_on">பல்ஸ் ஆன்</string>
+    <string name="dev_pulse_off">பல்ஸ் ஆஃப் (இணைப்பு நீடிக்கும்)</string>
+    <string name="phone_audio_denied">ஃபோன் ஆடியோ பதிவுக்கு அனுமதி கிடைக்கவில்லை — இன்னும் மைக்ரோஃபோனையே பயன்படுத்துகிறது.</string>
+    <string name="wave_pick">வேவ்ஃபார்ம்</string>
+    <string name="wave_mode_beat">ஒவ்வொரு பீட்டிலும் வேவ்ஃபார்ம் மீண்டும் தொடங்கும் (ஆஃப் = அதிகாரப்பூர்வ ஆப்பைப் போல இடைவிடாத சுழற்சி)</string>
+    <string name="sens_level">பீட் உணர்திறன்</string>
+    <string name="sens_hint" formatted="false">ஒவ்வொரு சாதனத்துக்கும் தனி உணர்திறன் உண்டு. இடது = கண்டிப்பு: உறுதியாக லாக் ஆன, சீரான பீட்டுக்கு மட்டுமே ஃபயர் ஆகும் (Coyote-க்கு இதைப் பயன்படுத்துங்கள்). வலது = ஆர்வம்: சீக்கிரமாகவும், அவ்வளவு சீராக இல்லாத பீட்டுக்கும் ஃபயர் ஆகும் (Opossum-க்கு இது போதும்). மேல் பட்டியில், ♪ கண்டறிந்த கிக்குகளின் எண்ணிக்கையையும், லாக் % அவை எவ்வளவு சீராக வருகின்றன என்பதையும் காட்டும்; C: / O: வரி ஒவ்வொரு சாதனமும் ஃபயர் ஆகும் டெம்போ வரம்பையும், அது இப்போது ஃபயர் ஆகிறதா என்பதையும் காட்டும் (▶ ஃபயர் ஆகிறது, ✗bpm அதன் வரம்புக்கு வெளியே, ✗lock அதற்குப் போதுமான அளவு பீட் உறுதியாக இல்லை, · பீட் இல்லை).</string>
+    <string name="pulse_rate">எவ்வளவு அடிக்கடி பல்ஸ்</string>
+    <string name="pulse_rate_downbeat">பாருக்கு ஒருமுறை (முதல் பீட் மட்டும்)</string>
+    <string name="pulse_rate_beat">ஒவ்வொரு பீட்டிலும்</string>
+    <string name="pulse_rate_2">பீட்டுக்கு இருமுறை</string>
+    <string name="pulse_rate_4">பீட்டுக்கு நான்குமுறை</string>
+    <string name="vib_burst">அதிர்வு நீளம்</string>
+    <string name="vib_intensity">அதிர்வு தீவிரம்</string>
+    <string name="bpm_min">இந்த டெம்போவிலிருந்து மட்டும் ஃபயர்</string>
+    <string name="bpm_max">…இந்த டெம்போ வரை</string>
+    <string name="bpm_any">எதுவும்</string>
+    <string name="vib_any_music">எந்த இசைக்கும் அதிரட்டும்</string>
+    <string name="any_sound">எந்த ஒலியும்</string>
+    <string name="vib_both_motors">இரண்டு வைப்ரேட்டர்களையும் இயக்கு (A, B)</string>
+    <string name="pip_switch">ஆப்பை விட்டு வெளியேறும்போது மினி விண்டோ</string>
+    <string name="btn_pip_now">மினி\nவிண்டோ</string>
+    <string name="mic_fallback">ஃபோன் ஆடியோ நின்றால் மைக்ரோஃபோனுக்கு மாறு</string>
+    <string name="coy_max_wait">நேரச் சாளரத்தின் நீளம்</string>
+    <string name="off">ஆஃப்</string>
+    <string name="coy_timer">Coyote டைமர்</string>
+    <string name="timer_off">டைமர் ஆஃப்</string>
+    <string name="timer_peak">ஒவ்வொரு நேரச் சாளரத்திலும், டெம்போ உச்சத்தில்</string>
+    <string name="timer_random">ரேண்டம் இடைவெளிகள்</string>
+    <string name="timer_rand_min">ரேண்டம் இடைவெளி: குறைந்தபட்சம்</string>
+    <string name="timer_rand_max">ரேண்டம் இடைவெளி: அதிகபட்சம்</string>
+    <string name="motion_switch">திரையில் தெரியும் அசைவையும் கண்டறி (மினி விண்டோ தெரியும்போது மட்டும்)</string>
+    <string name="motion_sens">அசைவு உணர்திறன்</string>
+    <string name="motion_coyote">திரை அசைவுக்கு Coyote ஃபயர் ஆகும்</string>
+    <string name="motion_opossum">திரை அசைவுக்கு Opossum ஃபயர் ஆகும்</string>
+    <string name="coy_random_level">ஒவ்வொரு பல்ஸுக்கும் ரேண்டம் லெவல்</string>
+    <string name="btn_mute">மைக்\nமியூட்</string>
+    <string name="btn_unmute">அன்மியூட்</string>
+    <string name="state_muted">மியூட் ஆனது</string>
+    <string name="end_strict">◀ கண்டிப்பு · குறைவு</string>
+    <string name="end_eager">அதிகம் · ஆர்வம் ▶</string>
+    <string name="end_soft">◀ மென்மை</string>
+    <string name="end_strong">வலிமை ▶</string>
+    <string name="end_throb">◀ மெதுவான துடிப்பு</string>
+    <string name="end_buzz">வேகமான ரீங்காரம் ▶</string>
+    <string name="end_earlier">◀ முன்னதாக</string>
+    <string name="end_later">தாமதமாக ▶</string>
+    <string name="end_short">◀ சிறு தட்டல்</string>
+    <string name="end_long">நீண்ட பிடி ▶</string>
+    <string name="end_slow">◀ மெதுவான இசை</string>
+    <string name="end_fast">வேகமான இசை ▶</string>
+    <string name="end_gentle">◀ இதமாக</string>
+    <string name="end_hard">அழுத்தமாக ▶</string>
+    <string name="end_sooner">◀ சீக்கிரம்</string>
+    <string name="end_rarer">அரிதாக ▶</string>
+    <string name="x_sens">இந்தச் சாதனம் ஃபயர் ஆகும் முன் பீட் எவ்வளவு உறுதியாக இருக்க வேண்டும். கண்டிப்பு: தெளிவாக லாக் ஆன, சீரான பீட்டுக்கு மட்டும் (இ-ஸ்டிம்முக்கு இதுவே கூடுதல் பாதுகாப்பு; பீட் தளர்வான பாடல்களில் சிலவற்றைத் தவறவிடலாம்). ஆர்வம்: தளர்வான அல்லது மென்மையான பீட்டுக்கும் ஃபயர் ஆகும் (அதிர்வுக்கு இது போதும்; சத்தமான அறைகளில் தவறான தூண்டல்கள் அதிகமாகும்).</string>
+    <string name="x_intensity" formatted="false">ஒவ்வொரு பல்ஸின் வேவ்ஃபார்மில் எவ்வளவு வழங்கப்படுகிறது. 100 % என்றால் வேவ்ஃபார்ம் வடிவமைத்தபடியே; வலிமை வரம்புகளை மாற்றாமல் ஒவ்வொரு பல்ஸையும் மென்மையாக்க இதைக் குறையுங்கள். MAX சரியாக இருந்தும் ஒவ்வொரு அடியும் மிகக் கூர்மையாகத் தோன்றினால் பயன்படுத்துங்கள்.</string>
+    <string name="x_freq">எளிய பல்ஸுக்கான பல்ஸ் அதிர்வெண் (லைப்ரரி வேவ்ஃபார்ம் தேர்ந்தெடுத்திருந்தால் இது கணக்கில் வராது). குறைந்த மதிப்புகள் மெதுவான துடிப்பு அல்லது குத்து போலவும், அதிக மதிப்புகள் வேகமான ரீங்காரம் அல்லது சிலிர்ப்பு போலவும் இருக்கும். டிரம் அடி போன்ற உணர்வுக்கு 20–40, ரீங்காரத்துக்கு 100+ முயன்று பாருங்கள்.</string>
+    <string name="x_max">மீற முடியாத உச்ச வரம்பு. இது Coyote-க்குள்ளேயே எழுதப்படுகிறது, அதனால் இந்த ஆப்பில் உள்ள எதுவும் இதைத் தாண்ட முடியாது. நீங்கள் அசையாமல் இருக்கும்போது, உங்களால் நிச்சயமாகத் தாங்கக்கூடிய லெவலில் அமைத்து, பிறகு அப்படியே விட்டுவிடுங்கள்.</string>
+    <string name="x_base">பேஸ் வலிமை (மெதுவான டெம்போ); ரேண்டம் லெவலின் கீழ் எல்லையும் இதுவே. அமைதியான அல்லது மெதுவான பாடல்களில் எதுவும் உணரவில்லை என்றால் இதைக் கூட்டுங்கள்.</string>
+    <string name="x_auto">ஆன்: இசை வேகமானால் = வலிமை கூடும்; “டைமிங்” பகுதியில் உள்ள இரண்டு BPM புள்ளிகளுக்கு இடையே, மெதுவான டெம்போ மதிப்பிலிருந்து MAX வரை உயரும். ஆஃப்: எப்போதும் மெதுவான டெம்போ மதிப்பே.</string>
+    <string name="x_random">ஒவ்வொரு 0.5–3 விநாடிக்கும் பேஸுக்கும் MAX-க்கும் இடையே ஒரு புதிய லெவல் தேர்வாகும்; பெரும்பாலும் குறைவாக, சில நேரம் MAX-க்கு அருகில். இது டெம்போவுக்கு ஏற்ப வலிமை மாறுவதை ஓரங்கட்டிவிடும். டெம்போ மாறவே மாறாதபோது, உங்களுக்கு ஆச்சரியம் வேண்டுமென்றால் நல்லது.</string>
+    <string name="x_latency">Bluetooth-உம் சாதனமும் தாமதத்தைக் கூட்டுவதால், பல்ஸ் முன்கூட்டியே அனுப்பப்படுகிறது. பல்ஸ் தாமதமாகத் தோன்றினால் இடதுபுறம் (முன்னதாக) நகர்த்துங்கள்; பீட்டுக்கு முன்பே விழுந்தால் வலதுபுறம் நகர்த்துங்கள். சீரான பாடலுடன் ஒருமுறை சரிசெய்தால் போதும்.</string>
+    <string name="x_burst">ஒரு பல்ஸ் எவ்வளவு நேரம் நீடிக்கும். குறுகியது = பீட்டில் ஒரு தட்டல்; நீளமானது = அடுத்த பீட்டுக்குள்ளும் தொடரக்கூடிய பிடி. லைப்ரரி வேவ்ஃபார்ம்கள் ஒவ்வொரு பல்ஸிலும் முதலிலிருந்து மீண்டும் தொடங்கி இவ்வளவு நேரம் இயங்கும்.</string>
+    <string name="x_wave">ஒவ்வொரு பல்ஸின் பேட்டர்ன், DG-Lab-இன் அதிகாரப்பூர்வ லைப்ரரியிலிருந்து. எளிய பல்ஸ் ஒரே சீரான தொனி; லைப்ரரி பேட்டர்ன்களுக்குத் தனித் தாளமும் தனி உணர்வும் உண்டு.</string>
+    <string name="x_wave_mode">பீட்டில்: பேட்டர்ன் ஒவ்வொரு பீட்டிலும் மீண்டும் தொடங்கி, பல்ஸ் நீளம் வரை நீடிக்கும். தொடர்ச்சி: பேட்டர்ன் அதிகாரப்பூர்வ ஆப்பைப் போலச் சுழலும்; வலிமை மட்டுமே இசையைப் பின்தொடரும்.</string>
+    <string name="x_rate">பாருக்கு ஒருமுறை = ஒவ்வொரு 4 பீட்டிலும் முதலாவது மட்டும் (பார் கண்டறியப்பட்டிருக்க வேண்டும்). ஒவ்வொரு பீட்டிலும், அல்லது இரட்டை, நான்மடங்கு வேகத்துக்கு பீட்டுக்கு 2× / 4×.</string>
+    <string name="x_bpm_range">லாக் ஆன டெம்போ இந்த வரம்புக்குள் இருக்கும்போது மட்டுமே இந்தச் சாதனம் ஃபயர் ஆகும். மெதுவான பாடல்களில் Coyote-ஐ அமைதியாக வைக்க, அல்லது Opossum-ஐ வேகமான பாடல்களில் மட்டும் இயக்க இதைப் பயன்படுத்துங்கள். இரு முனைகளும் கடைசி எல்லையில் இருந்தால் = எந்த டெம்போவும்.</string>
+    <string name="x_timer">ஒவ்வொரு பீட்டுக்கும் பதிலாக: உச்சப் பயன்முறையில், ஒவ்வொரு நேரச் சாளரத்துக்கும் ஒரு பல்ஸ் பாக்கி சேரும்; டெம்போ உச்சத்தைத் தொடும்போது அது வெளிவரும் (அதிகபட்சம் 3 பாக்கி; 3 = MAX-இல் ஃபயர்). ரேண்டம் பயன்முறை, நீங்கள் அமைத்த வரம்புக்குள் கணிக்க முடியாத இடைவெளிகளில் ஃபயர் ஆகும். டைமர் பயன்முறை ஆனில் இருக்கும்போது அது மட்டுமே தூண்டும். இரண்டு டைமர் பயன்முறைகளும் ஒலி பிளே ஆகும்போது மட்டுமே இயங்கும் (ஃபோன் ஆடியோ: ஒரு மீடியா ஆப் பிளே ஆகும்போது). பீட் லாக் தேவையில்லை: சத்தமான அறையில் மைக்ரோஃபோனுடன், டெம்போ எதுவும் கிடைக்காவிட்டாலும் டைமர் குறித்த நேரத்தில் ஃபயர் ஆகும்.</string>
+    <string name="x_vib_burst">ஒவ்வொரு அதிர்வும் எவ்வளவு நேரம் நீடிக்கும். மோட்டார்கள் வேகமெடுக்க ~150 ms தேவை, அதனால் மிகச் சிறிய மதிப்புகள் உணரவே படாது; 250–400 ms என்றால் ஒவ்வொரு பீட்டிலும் தெளிவான அதிர்வு.</string>
+    <string name="x_vib_any">ஆன்: கண்டறிந்த ஒவ்வொரு கிக்குக்கும் உடனே அதிரும், பீட் லாக் தேவையில்லை, அதனால் இசை தொடங்கிய சற்று நேரத்திலேயே எதிர்வினை காட்டும். ஆஃப்: டெம்போ லாக் ஆகும் வரை காத்திருந்து, கீழே உள்ள உணர்திறன் / வீதம் / வரம்பைப் பயன்படுத்தும். ஃபோன் ஆடியோவுடன் “எந்த இசைக்கும்” என்றால் பிளே ஆகும் எந்த மீடியா ஆப்புக்கும் என்று பொருள், அமைதியான பகுதிகள் உட்பட: மீடியா நிற்கும் வரை Opossum அதிர்ந்துகொண்டே இருக்கும்.</string>
+    <string name="x_motion">பகிர்ந்த திரையை 80×80 அளவில் படித்து, ஃப்ரேமுக்கு ஃப்ரேம் மாறுவதை அசைவாக எடுத்துக்கொள்ளும். வேகமான நடனத்துக்கு BPM அளவீடு பின்தங்கினாலும், நடன அசைவுகளும் வீடியோ வெட்டுகளும் தேர்ந்தெடுத்த சாதனங்களை ஃபயர் செய்யும். இந்த ஆப்பின் சொந்த விண்டோ கணக்கில் வராது.</string>
+    <string name="x_mic_fallback">திரைப் பதிவை சிஸ்டம் நிறுத்தினால், மைக்ரோஃபோனுக்கு மாறும். ஆஃப் = அதற்குப் பதிலாகக் கேட்பதையே நிறுத்தும்; நீங்களே “மைக்ரோஃபோன்” தட்டினால் தவிர, அறைச் சத்தம் சாதனங்களை ஒருபோதும் ஃபயர் செய்யாது.</string>
+    <string name="x_tempo_points">இந்த இரண்டு டெம்போக்களுக்கு இடையே வலிமை மாறும்: மெதுவான BPM-இல் பேஸ் / குறைந்தபட்ச மதிப்பு, வேகமான BPM-இல் அதிகபட்சம். நீங்கள் பிளே செய்யும் இசையின் டெம்போ வரம்புக்கு ஏற்ப இவற்றை அமையுங்கள்.</string>
+    <string name="x_both">இரண்டாவது அவுட்புட்டையும் (Coyote: சேனல் B எலக்ட்ரோடுகள்; Opossum: மோட்டார் B) அதே பேட்டர்ன், அதே லெவலுடன் இயக்கும்.</string>
+    <string name="x_vib_follow">ஆன்: டெம்போவுக்கு ஏற்ப அதிர்வு வலிமை குறைந்தபட்சத்துக்கும் அதிகபட்சத்துக்கும் இடையே மாறும். ஆஃப்: நிலையான வலிமை.</string>
+    <string name="x_pip">நீங்கள் ஆப்பை விட்டு வெளியேறும்போது, ஒரு சிறிய விண்டோ BPM, ஒலி, அடுத்த லெவல், அடுத்த பல்ஸை நோக்கி நிரம்பும் ஒரு பட்டை ஆகியவற்றைக் காட்டும்.</string>
+    <string name="src_share_note">எதைப் பகிர வேண்டும் என்று Android கேட்கும்போது “முழுத் திரை” என்பதைத் தேர்ந்தெடுங்கள் — ஒரே ஒரு ஆப்பைப் பகிர்வது பெரும்பாலும் வேலை செய்யாது. உங்கள் திரையிலிருந்து எதுவும் ஃபோனை விட்டு வெளியேறாது: படம் நினைவகத்தில் ஃப்ரேமுக்கு ஃப்ரேம் ஒப்பிடப்படுகிறது, அவ்வளவுதான்; ஒருபோதும் சேமிக்கப்படுவதோ அனுப்பப்படுவதோ இல்லை. சோர்ஸ் கோட் திறந்தது; ஆப்பை நீங்களே உருவாக்கிக்கொள்ளலாம்.</string>
+    <string name="phone_audio_reoffer">ஃபோன் ஆடியோவை Android நிறுத்திவிட்டது (ஃபோன் பூட்டப்படும்போது அது முடிந்துவிடும்). திரையைப் பகிர மீண்டும் கேட்கிறது…</string>
+    <string name="arm_no_device_title">எந்தச் சாதனமும் இணைக்கப்படவில்லை</string>
+    <string name="arm_no_device_msg">முதலில் Coyote, Opossum அல்லது YokoNex-ஐ இணையுங்கள் (படி 2). அதிகாரப்பூர்வ ஆப்பை மூடிவிட்டு, ஸ்கேன் செய்து, ஒவ்வொரு சாதனத்திலும் “இணை” தட்டுங்கள்.</string>
+    <string name="link_ab">A, B-ஐ இணைத்து வை (இரண்டுக்கும் ஒரே டயல்கள்)</string>
+    <string name="x_link">ஆன்: சேனல் A-இன் எல்லா டயல்களையும் சேனல் B அப்படியே பின்பற்றும். ஆஃப்: A, B இரண்டுக்கும் தனித்தனி வலிமை, வேவ்ஃபார்ம், தீவிரம், பல்ஸ் நீளம்; எ.கா. வலிமையான A-க்குக் கீழ் இதமான B, அல்லது ஒவ்வொரு பக்கமும் வேறு பேட்டர்ன்.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">சேனல் A</string>
+    <string name="chan_b">சேனல் B</string>
+    <string name="tab_music">♪ இசை</string>
+    <string name="tab_motion">⟲ கைரோ</string>
+    <string name="sec_motion">கைரோஸ்கோப் · சாய்வும் அசைவும்</string>
+    <string name="motion_hint">ஃபோனை எப்படிப் பிடித்திருக்கிறீர்கள் என்பதைப் பொறுத்து அவுட்புட் மாறும். சாய்வு = தட்டையாகக் கிடக்கும் நிலையிலிருந்து எவ்வளவு விலகியுள்ளது (0° தட்டை, 90° நிமிர்ந்தது). அசைவு = ஃபோனின் முடுக்கம் அல்லது சுழற்சி. சாய்வும் அசைவும் தன்னை எப்படி இயக்க வேண்டும் என்பது ஒவ்வொரு சாதனத்துக்கும் தனி; இரண்டும் ஒன்றோடொன்று பெருக்கப்படும், அதனால் ஏதேனும் ஒன்று “அவுட்புட் இல்லை” நிலையில் இருந்தாலும் சாதனம் அடங்கிவிடும்.</string>
+    <string name="rel_tilt">சாய்வு →</string>
+    <string name="rel_move">அசைவு →</string>
+    <string name="rel_ignore">புறக்கணி</string>
+    <string name="rel_more_tilt">சாய்வு கூடினால் = வலிமை கூடும் (தட்டை = ஆஃப்)</string>
+    <string name="rel_less_tilt">சாய்வு கூடினால் = வலிமை குறையும் (தட்டை = அதிகபட்சம்)</string>
+    <string name="rel_more_move">அசைவு கூடினால் = வலிமை கூடும் (அசையாமை = ஆஃப்)</string>
+    <string name="rel_less_move">அசைவு கூடினால் = வலிமை குறையும் (அசையாமை = அதிகபட்சம்)</string>
+    <string name="tilt_dead">தட்டைப் பகுதி (இதைவிடக் குறைந்த சாய்வு தட்டையாகக் கருதப்படும்)</string>
+    <string name="tilt_full" formatted="false">முழுச் சாய்வு (இந்தக் கோணம் அல்லது அதற்கு மேல் = 100 %)</string>
+    <string name="move_full">முழு அசைவு: முடுக்கம்</string>
+    <string name="gyro_full">முழு அசைவு: சுழற்சி</string>
+    <string name="end_flat">◀ தட்டை</string>
+    <string name="end_upright">நிமிர்ந்தது ▶</string>
+    <string name="end_still">◀ சிறு அசைவும் கணக்கு</string>
+    <string name="end_vigorous">வேகமான அசைவு மட்டும் ▶</string>
+    <string name="motion_now">இப்போதைய அவுட்புட்</string>
+    <string name="x_motion_mode">கைரோ பயன்முறை இசையை முழுவதும் புறக்கணிக்கும். கீழே உள்ள தொடர்புகள் மூலம் சாய்வு, அசைவு ஆகியவற்றிலிருந்து வலிமை வரும்; மேலே உள்ள அவுட்புட் டயல்களில் ஒவ்வொரு சேனலுக்கும் அமைத்த பேஸுக்கும் அதிகபட்சத்துக்கும் இடையே அது இருக்கும். சாதனம் இயங்கும் வரை பேட்டர்ன்கள் இடைவிடாமல் சுழலும்.</string>
+    <string name="gyro_wave">கைரோ பயன்முறையில் வேவ்ஃபார்ம்</string>
+    <string name="wave_same">இசை டேபில் உள்ளதே</string>
+    <string name="vib_gyro_const">கைரோ பயன்முறையில் Opossum</string>
+    <string name="vib_gyro_follow">சாய்வையும் அசைவையும் பின்தொடரும்</string>
+    <string name="vib_gyro_on">எப்போதும் ஆன் (அதிகபட்சத்தில்)</string>
+    <string name="vib_gyro_off">எப்போதும் ஆஃப்</string>
+    <string name="btn_reset">எல்லா அமைப்புகளையும் இயல்புநிலைக்கு மீட்டமை</string>
+    <string name="reset_title">எல்லாவற்றையும் மீட்டமைக்கவா?</string>
+    <string name="reset_msg">எல்லா டயல்கள், வேவ்ஃபார்ம்கள், தொடர்புகள், வரம்புகள், பயன்முறை ஆகியவை ஆப்பின் இயல்புநிலைக்குத் திரும்பும். அவுட்புட் நின்றுவிடும். இணைந்த சாதனங்கள் இணைந்தே இருக்கும். இதைத் திரும்பப்பெற முடியாது.</string>
+    <string name="reset_confirm">மீட்டமை</string>
+    <string name="move_delay_title">இசைப் பயன்முறையில் கைரோ</string>
+    <string name="move_delay">அசைவு ஷாக்கைத் தள்ளிப்போடும்</string>
+    <string name="x_move_delay">இசைப் பயன்முறையில் ஃபோனின் அசைவு சென்சார்களைப் பயன்படுத்தும். விளையாட்டு இப்படி நடக்கும்: விளையாடுபவர் அசைந்துகொண்டே (குதித்து, நடனமாடி) இருக்கும் வரை Coyote-இன் ஷாக் தள்ளிப்போடப்படும், கண்ணுக்குத் தெரியாத ஒரு கடிகாரம் ஓடும். ஒரு விநாடிக்கு மேல் நின்றால் கடிகாரம் பூஜ்ஜியத்துக்குத் திரும்பும், அடுத்த ஷாக் வழக்கம்போல இசையிலிருந்து வரும். கடிகாரம் வரம்பைத் தொடும் வரை அசைந்துகொண்டே இருந்தால், கீழே உள்ள வரம்பு ஷாக் கொடுக்கப்படும். அதாவது, குதித்துக்கொண்டே இருந்து வரம்புக்குச் சற்று முன் நிற்பவர் தாம் விரும்பும் வரை ஷாக்கைத் தவிர்க்கலாம்; நிற்கவே நிற்காதவருக்கு MAX ஷாக் கிடைக்கும். கட்டுப்படுத்துபவர் வரம்பை ரகசியமாக வைத்து, குதிப்பவரே கண்டுபிடிக்கும்படி விடலாம், அல்லது சொல்லிவிடலாம். அசைவு உணர்திறன் “கைரோ” டேபில் உள்ள “முழு அசைவு” ஸ்லைடர்களைப் பின்பற்றும். இசை பிளே ஆகும்போது மட்டுமே விளையாட்டு இயங்கும்: இசை இல்லையென்றால் தள்ளிப்போடலும் இல்லை, வரம்பு ஷாக்கும் இல்லை.</string>
+    <string name="move_delay_max">அதிகபட்சம் இவ்வளவு நேரம் தள்ளிப்போடு</string>
+    <string name="move_delay_need">கணக்கில் வரத் தேவையான அசைவு</string>
+    <string name="move_delay_final">வரம்பைத் தொட்டதும்: MAX ஷாக்</string>
+    <string name="x_move_delay_final">ஆன்: வரம்பு முழுவதும் நீங்கள் அசைந்துகொண்டே இருந்தால், கீழே அமைத்த நேர அளவுக்கு MAX வலிமையில் ஒரு ஷாக் கொடுக்கப்படும், பிறகு தள்ளிப்போடல் மீண்டும் தொடங்கும். ஆஃப்: வரம்பைத் தொட்டால், நீங்கள் அசைந்துகொண்டிருக்கும்போதே வழக்கமான ஷாக்குகள் மீண்டும் வரத் தொடங்கும், அவ்வளவுதான்.</string>
+    <string name="move_delay_shock">MAX ஷாக் நீளம்</string>
+    <string name="dip_mode">ஃபோன் கீழே இறங்குதல் = டவுன்பீட்</string>
+    <string name="x_dip">இறக்கத்தைக் கண்டறியும்: ஃபோன் பாக்கெட்டிலோ கையிலோ இருக்க, பீட்டுக்கு உங்கள் உடல் கீழே இறங்கும்போது ஃபோன் கீழ்நோக்கி வேகமெடுப்பது. “வாக்கு” பயன்முறையில், எந்த பீட் “1” என்பதற்கு ஒவ்வொரு இறக்கமும் சான்றாக எடுத்துக்கொள்ளப்படும், அதனால் பாருக்கு ஒருமுறை வரும் ஷாக்குகள் உங்கள் இறக்கங்களிலேயே விழும். “ஃபயர்” பயன்முறையில், ஆடியோ பீட்டுடன் தொடர்பின்றி, ஒவ்வொரு இறக்கத்திலும் தேர்ந்தெடுத்த சாதனங்கள் நேரடியாக ஷாக் கொடுக்கும்.</string>
+    <string name="dip_off">ஆஃப்</string>
+    <string name="dip_vote">இறக்கங்கள் டவுன்பீட்டுக்கு வாக்களிக்கும்</string>
+    <string name="dip_fire">ஒவ்வொரு இறக்கத்திலும் ஃபயர்</string>
+    <string name="dip_thr">இறக்கமாகக் கணக்கிடத் தேவையான அளவு</string>
+    <string name="dip_coyote">இறக்கங்களில் Coyote ஃபயர் ஆகும்</string>
+    <string name="dip_opossum">இறக்கங்களில் Opossum ஃபயர் ஆகும்</string>
+    <string name="tab_cage">▣ சாக் கூண்டு</string>
+    <string name="sec_cage">சாக் கூண்டு · கட்டத்துக்குள்ளேயே இருங்கள்</string>
+    <string name="cage_hint">ஃபோனை விளையாடுபவரை நோக்கி டிரைபாடில் வைத்து, முன்னோட்டத்தில் அவரைச் சுற்றி ஒரு கட்டம் வரைந்து, அதைப் பூட்டுங்கள். நின்றாலும், மண்டியிட்டாலும், படுத்தாலும் வேலை செய்யும்; ஆப் உடலை மட்டுமே தேடும், முகத்தை ஒருபோதும் தேடாது. கட்டத்துக்கு வெளியே கால் வைத்தால் கவுண்ட்டவுன் எச்சரிக்கும்; வெளியிலேயே இருந்தால் Coyote ஷாக் கொடுக்கும். கேமராவிலிருந்து எதுவும் சேமிக்கப்படாது, அனுப்பப்படாது.</string>
+    <string name="cage_lock">கட்டத்தைப் பூட்டு</string>
+    <string name="cage_unlock">கட்டத்தைத் திருத்து</string>
+    <string name="cage_pause">எல்லாம் இடைநிறுத்து</string>
+    <string name="cage_resume">தொடர்</string>
+    <string name="cage_flip">கேமராவை மாற்று</string>
+    <string name="cage_st_draw">கட்டம் வரைந்து, “கட்டத்தைப் பூட்டு” தட்டுங்கள்</string>
+    <string name="cage_st_paused">இடைநிறுத்தப்பட்டது — ஷாக் இல்லை, அதிர்வு இல்லை</string>
+    <string name="cage_st_nocam">கேமரா ஆஃப் (அனுமதி உள்ளதா?)</string>
+    <string name="cage_st_none">கண்டறியப்படவில்லை</string>
+    <string name="cage_st_inside">கண்டறியப்பட்டது · உள்ளே</string>
+    <string name="cage_st_outside">கண்டறியப்பட்டது · வெளியே</string>
+    <string name="cage_st_warn">⚠ வெளியே — %1$.0f வி-இல் ஷாக்</string>
+    <string name="cage_st_shock">⚡ ஷாக் — இன்னும் %1$.0f வி</string>
+    <string name="cage_level">ஷாக் லெவல் (0 = Coyote MAX)</string>
+    <string name="cage_shock_s">ஷாக் நீளம்</string>
+    <string name="cage_warn_s">ஷாக்குக்கு முன் எச்சரிக்கை</string>
+    <string name="cage_shock_mode">ஷாக்கின்போது விளையாடுபவர் திரும்பி வந்தால்</string>
+    <string name="cage_mode_full">ஒவ்வொரு முறையும் முழுத் தண்டனை (நிலையான நீளம்)</string>
+    <string name="cage_mode_early">உள்ளே வந்ததும் ஷாக்கை நிறுத்து</string>
+    <string name="cage_mode_until">உள்ளே வரும் வரை ஷாக் கொடுத்துக்கொண்டே இரு</string>
+    <string name="cage_vib">Opossum அதிர்வது</string>
+    <string name="cage_vib_off">ஆஃப்</string>
+    <string name="cage_vib_always">எல்லா நேரமும்</string>
+    <string name="cage_vib_inside">உள்ளே இருக்கும்போது மட்டும் (வெளியே நின்றுவிடும்)</string>
+    <string name="cage_vib_outside">வெளியே இருக்கும்போது மட்டும்</string>
+    <string name="cage_outside_pct">உடலின் எவ்வளவு பங்கு வெளியே இருந்தால் “வெளியே” எனக் கணக்கு</string>
+    <string name="cage_min_area">கண்டறிந்ததாகக் கணக்கிட குறைந்தபட்ச உடல் அளவு</string>
+    <string name="cage_notdet">கண்டறியப்படாவிட்டால் = வெளியே (கட்டம் பூட்டப்பட்ட பிறகு)</string>
+    <string name="cage_voice">குரல் அறிவிப்புகள்</string>
+    <string name="say_outside">நீங்கள் எல்லைக்கு வெளியே இருக்கிறீர்கள்</string>
+    <string name="say_returned">மீண்டும் உள்ளே வந்துவிட்டீர்கள்</string>
+    <string name="end_hand">◀ ஒரு கை வெளியே போதும்</string>
+    <string name="end_body">உடலின் பெரும்பகுதி வெளியே ▶</string>
+    <string name="end_small">◀ சிறியது / தொலைவில்</string>
+    <string name="end_big">பெரியது / அருகில் ▶</string>
+    <string name="cage_howto">கட்டத்தைச் சரிசெய்ய: அளவை மாற்ற ஒரு விளிம்பை அல்லது மூலைப் பிடியை இழுங்கள், நகர்த்தக் கட்டத்துக்குள் இழுங்கள், புதிய கட்டம் வரையப் படத்தின் காலியான பகுதியில் இழுங்கள். விளையாடுபவரைச் சுற்றிச் சற்று இடம் விடுங்கள். சரியாக இருக்கும்போது “கட்டத்தைப் பூட்டு” தட்டுங்கள்; “கட்டத்தைத் திருத்து” அதை மீண்டும் திறக்கும். பூட்டியிருக்கும்போது கட்டம் நகராது, அதனால் பக்கத்தை ஸ்க்ரோல் செய்தாலும் அது மாறாது.</string>
+    <string name="cage_zoom">கேமரா ஜூம்</string>
+    <string name="end_wide">◀ அகலம் (அதிக இடம்)</string>
+    <string name="end_tele">நெருக்கம் ▶</string>
+    <string name="cage_debug">பிழைத்திருத்தம்: கண்டறிந்த உடலைக் காட்டு</string>
+    <string name="x_cage_debug">கண்டறியும் கருவி ஒரு நபர் என்று கருதும் பகுதியை முன்னோட்டத்தில் ஒளி ஊடுருவும் பச்சை நிறத்தில் காட்டும்; ஒவ்வொரு நிலையிலும் அது விளையாடுபவரைப் பார்க்கிறதா, மரச்சாமான்களையோ நிழல்களையோ உடல் என்று தவறாக எடுக்காமல் இருக்கிறதா என்று நீங்கள் சரிபார்க்கலாம்.</string>
+    <string name="cage_st_back">✓ திரும்பினார், தண்டனை தொடர்கிறது</string>
+    <string name="cage_dance_title">நடனப் பயன்முறை</string>
+    <string name="cage_dance">நடனமாடாவிட்டால் (அசையாமல் நின்றால்) ஷாக்</string>
+    <string name="x_cage_dance">அசைவு கேமராவிலிருந்து அளக்கப்படுகிறது: ஃப்ரேம்களுக்கு இடையே விளையாடுபவரின் உருவ வடிவம் எவ்வளவு மாறுகிறது என்பது. அனுமதி நேரத்தைவிட அதிக நேரம் அசையாமல் இருந்தால், நீங்கள் மீண்டும் அசையும் வரை Coyote ஷாக் கொடுக்கும். எந்த உடல் நிலையிலும் வேலை செய்யும்; கட்ட விதியும் அதே நேரத்தில் பொருந்தும்.</string>
+    <string name="cage_dance_grace">ஷாக்குக்கு முன் இவ்வளவு நேரம் அசையாமல் இருக்கலாம்</string>
+    <string name="cage_dance_move">நடனமாகக் கணக்கிடத் தேவையான அசைவு</string>
+    <string name="cage_dance_level">நடன ஷாக் லெவல்</string>
+    <string name="cage_same_level">மேலே உள்ளதே</string>
+    <string name="cage_st_dance_shock">⚡ நடனமாடவில்லை — அசையுங்கள்!</string>
+    <string name="cage_st_still">💃 அசையாமல் %1$.0f / %2$d வி</string>
+    <string name="move_delay_random">ரேண்டம் வரம்பு (1 வி முதல் மேலே உள்ள மதிப்பு வரை)</string>
+    <string name="x_move_delay_random">ஒவ்வொரு முறை புதிய தள்ளிப்போடல் தொடங்கும்போதும், வரம்பு 1 விநாடிக்கும் மேலே உள்ள மதிப்புக்கும் இடையே ரேண்டமாகத் தேர்வாகும், அது காட்டப்படாது: குதிப்பவருக்குத் தாம் எவ்வளவு நேரமாக அசைகிறோம் என்பது மட்டுமே தெரியும், இன்னும் எவ்வளவு மீதமுள்ளது என்பது ஒருபோதும் தெரியாது. ஆஃப்: வரம்பு எப்போதும் சரியாக மேலே உள்ள மதிப்பே, கவுண்ட்டவுன் அதைக் காட்டும்.</string>
+    <string name="move_delay_show">தேர்வான வரம்பைக் காட்டு</string>
+    <string name="x_move_delay_show">ஆன்: நிலைப் பட்டியும் மினி விண்டோவும் கடந்த நேரத்துக்கு அருகில் தற்போதைய ரேண்டம் வரம்பைக் காட்டும், எ.கா. ⏳ 12/23s, அதனால் குதிப்பவர் அதற்கேற்ப விளையாடலாம். ஆஃப்: கடந்த நேரம் மட்டுமே காட்டப்படும், வரம்பு கட்டுப்படுத்துபவரின் ரகசியமாகவே இருக்கும்.</string>
+    <string name="cage_full">முழுத்திரை கேமரா</string>
+    <string name="cage_exit_full">முழுத்திரையை விடு</string>
+    <string name="cage_tap_hint">கன்ட்ரோல்களுக்குத் திரையைத் தட்டுங்கள் · பூட்டாதபோது கட்டத்தை மீண்டும் வரைய இழுங்கள்</string>
+    <string name="btn_arm_short">அவுட்புட் ஆன்</string>
+    <string name="ov_dancing">நடனமாடுகிறார்</string>
+    <string name="ov_keep_dancing">⚠ ஆடிக்கொண்டே இருங்கள்  %1$.0f/%2$.0fவி</string>
+    <string name="ov_not_dancing">⚡ நடனமில்லை — அசையுங்கள்!</string>
+    <string name="ov_returned">✓ திரும்பினார் · ஷாக் இன்னும் %1$.0fவி</string>
+    <string name="ov_moving">● அசைகிறார் %1$.0f%%</string>
+    <string name="ov_still">○ அசைவில்லை %1$.0f%%</string>
+    <string name="timer_pause_move">அசைவு டைமரை இடைநிறுத்தும்</string>
+    <string name="x_timer_pause_move">ஆன்: “அசைவு ஷாக்கைத் தள்ளிப்போடும்” Coyote-ஐத் தடுத்து வைத்திருக்கும் வரை டைமரும் நின்றிருக்கும், அதனால் குதிப்பது டைமரிடமிருந்தும் நேரம் வாங்கித் தரும். ஆஃப்: தள்ளிப்போடலின்போதும் டைமர் தொடர்ந்து எண்ணும்; தள்ளிப்போடல் முடிந்தவுடனே அதன் பல்ஸ் வரும்.</string>
+    <string name="remembered">நினைவில் உள்ளது</string>
+    <string name="waiting_dev">அது ஆன் ஆகும் வரை காத்திருக்கிறது…</string>
+    <string name="paired">ஜோடியானது</string>
+    <string name="btn_forget">மறந்துவிடு</string>
+    <string name="ble_bond">சாதனங்களுடன் ஜோடி சேர் (இந்த ஃபோனை நினைவில் வைக்கும்)</string>
+    <string name="x_ble_bond">ஆன்: இணைந்த பிறகு, ஆப் Android வழியாக Coyote / Opossum உடன் ஜோடி சேரும். ஜோடி சேர்ந்த சாதனத்தை ஆஃப் செய்து ஆன் செய்தாலும் அது இந்த ஃபோனைத் தொடர்ந்து அடையாளம் காணும், அடுத்த முறை தொடங்கும்போது ஆப் தானாகவே அதனுடன் மீண்டும் இணையும். ஆஃப்: Android-இன் Bluetooth முகவரி சில நிமிடங்களுக்கு ஒருமுறை மாறும், ஆனால் DG-Lab சாதனம் தான் கடைசியாகப் பார்த்த முகவரியை மட்டுமே ஏற்கும்; அதனால் ஒவ்வொரு புதிய அமர்வுக்கும் முன் அதன் Bluetooth-ஐ மீட்டமைக்க வேண்டும் (Coyote: இரண்டு டயல்களையும் 6 வி கீழே அழுத்திப் பிடியுங்கள்; Opossum: பவர் பட்டனை 5 முறை அழுத்துங்கள்).</string>
+    <string name="cage_follow_title">வீடியோவைப் பின்பற்று</string>
+    <string name="cage_follow">உடல் நிலை வீடியோவுடன் பொருந்தாவிட்டால் ஷாக்</string>
+    <string name="x_cage_follow">இந்த ஃபோனிலிருந்து ஒரு நடன வீடியோவைத் தேர்ந்தெடுங்கள். அது கேமராவுக்கு அருகில் பிளே ஆகும்; ஆப் உங்கள் உடல் நிலையை அதே கணத்தில் நடனமாடுபவரின் நிலையுடன் ஒப்பிடும் (எட்டு கை, கால் கோணங்கள், அதனால் உடல் அளவும் தொலைவும் பொருட்டல்ல). அனுமதி நேரத்தைவிட அதிக நேரம் நிலை பொருந்தாவிட்டால், நீங்கள் மீண்டும் பொருந்தும் வரை Coyote ஷாக் கொடுக்கும். வீடியோ ஃபோனிலேயே ஒருமுறை பகுப்பாய்வு செய்து சேமித்து வைக்கப்படும்; எதுவும் பதிவேற்றப்படாது. ஸ்ட்ரீமிங் ஆப்களையும் DRM வீடியோக்களையும் தேர்ந்தெடுக்க முடியாது, ஃபோனில் உள்ள கோப்புகளை மட்டுமே முடியும்.</string>
+    <string name="cage_pick_video">வீடியோவைத் தேர்ந்தெடு</string>
+    <string name="cage_video_tap">இடைநிறுத்த / தொடர வீடியோவைத் தட்டுங்கள். அவுட்புட் ஆனில் இருக்கும்போது அது பிளே ஆகும், முடிந்ததும் மீண்டும் தொடங்கும்.</string>
+    <string name="cage_follow_strict">உடல் நிலையில் அனுமதிக்கும் வேறுபாடு</string>
+    <string name="x_cage_follow_strict">பொருந்துவதாகவே கணக்கிடப்படும் கை, கால் கோணங்களின் சராசரி வேறுபாடு (டிகிரி). நேரத்தில் முன்னும் பின்னும் அரை விநாடி வரை சலுகை உண்டு. நேரலைப் பொருத்த % பார்த்துக்கொண்டே, தளர்வாகத் தொடங்குங்கள்.</string>
+    <string name="end_loose">தளர்வு</string>
+    <string name="cage_follow_grace">ஷாக்குக்கு முன் இவ்வளவு நேரம் நிலை பொருந்தாமல் இருக்கலாம்</string>
+    <string name="cage_follow_mirror">வீடியோவைக் கண்ணாடி போலத் திருப்பு (நடனமாடுபவரின் வலது = உங்கள் இடது)</string>
+    <string name="x_cage_follow_mirror">திரையைக் கண்ணாடி போலப் பார்த்துப் பின்பற்றும்போது ஆன். பின்னாலிருந்து படம்பிடித்த நடனமாடுபவரைப் பின்பற்றும்போது ஆஃப்.</string>
+    <string name="cage_follow_none">வீடியோ தேர்ந்தெடுக்கவில்லை</string>
+    <string name="cage_follow_analysing">வீடியோவைப் பகுப்பாய்வு செய்கிறது… %d%%</string>
+    <string name="cage_follow_ready">தயார்: %2$d விநாடிகளில் %1$d உடல் நிலைகள்</string>
+    <string name="cage_follow_failed">வீடியோவைப் படிக்க முடியவில்லை: %s</string>
+    <string name="cage_follow_match">பொருத்தம் %d%%</string>
+    <string name="cage_follow_nojudge">ஒப்பிட உடல் நிலை இல்லை (வீடியோ இடைநிறுத்தத்தில் உள்ளது அல்லது உடல் தெரியவில்லை)</string>
+    <string name="cage_st_follow_shock">⚡ வீடியோவைப் பின்பற்றுங்கள்!</string>
+    <string name="cage_video_show">▶ தட்டு: காட்டு / மறை\nபின்ச்: அளவு மாற்று · இழு: நகர்த்து</string>
+    <string name="cage_video_preview">இதுதான் அந்த வீடியோவா? இடைநிறுத்தத் தட்டுங்கள்.</string>
+    <string name="cage_video_use">இந்த வீடியோவைப் பயன்படுத்து</string>
+    <string name="cage_video_another">வேறொன்றைத் தேர்ந்தெடு</string>
+    <string name="dev_yokonex">YokoNex (இ-ஸ்டிம்)</string>
+    <string name="sec_yokonex">YokoNex இ-ஸ்டிம்</string>
+    <string name="help_yokonex">YokoNex: அதன் அதிகாரப்பூர்வ ஆப்பை மூடி, சாதனத்தை ஆன் செய்து, பிறகு “ஸ்கேன்” தட்டுங்கள்.</string>
+    <string name="yk_hint">Coyote உடன் சேர்ந்தே ஃபயர் ஆகும்: Coyote-இன் ஒவ்வொரு தூண்டலும் (பீட், டைமர், அசைவு, இறக்கங்கள், கூண்டு) YokoNex-ஐயும் இயக்கும், Coyote இணைந்திருந்தாலும் இல்லாவிட்டாலும். இங்குள்ள லெவல்கள் இதற்கே உரியவை. Coyote-இல் 50 தரும் உணர்வும் YokoNex-இல் 50 தரும் உணர்வும் ஒன்றல்ல, அதனால் மிகக் கீழிருந்து தொடங்குங்கள்.</string>
+    <string name="yk_x_max">மீற முடியாத உச்ச வரம்பு; ஒவ்வொரு கட்டளையிலும் இந்த ஆப் இதை அமல்படுத்துகிறது. Coyote-ஐப் போலன்றி, YokoNex சாதனத்துக்குள் எந்த வரம்பும் சேமிக்கப்படுவதில்லை. நீங்கள் அசையாமல் இருக்கும்போது, உங்களால் நிச்சயமாகத் தாங்கக்கூடிய லெவலில் அமைத்து, பிறகு அப்படியே விட்டுவிடுங்கள்.</string>
+    <string name="yk_x_freq">சாதனம் ஃபயர் ஆகும்போது விநாடிக்கு எத்தனை பல்ஸ். குறைந்த மதிப்புகள் மெதுவான துடிப்பு போலவும், அதிக மதிப்புகள் வேகமான ரீங்காரம் போலவும் இருக்கும்.</string>
+    <string name="yk_width">பல்ஸ் அகலம்</string>
+    <string name="yk_x_width">ஒவ்வொரு மின் பல்ஸும் எவ்வளவு நேரம் நீடிக்கும். அதே லெவலில் அகலம் கூடினால் இன்னும் வலிமையாக உணரப்படும், அதனால் இதைக் கூட்டும் முன் லெவலைக் குறையுங்கள்.</string>
+    <string name="yk_x_burst">ஒரு அடி எவ்வளவு நேரம் நீடிக்கும். YokoNex ஒவ்வொரு 100 ms-க்கும் அதிகபட்சம் ஒரு கட்டளையை மட்டுமே ஏற்கும், அதனால் 100 ms தான் மிகக் குறுகியது.</string>
+    <string name="yk_cage_level">YokoNex ஷாக் லெவல் (0 = YokoNex MAX)</string>
+    <string name="yk_dance_level">YokoNex நடன ஷாக் லெவல்</string>
+    <string name="say_move">அசைந்துகொண்டே இருங்கள்</string>
+    <string name="ov_draw">கூண்டை வரையுங்கள்</string>
+    <string name="ov_shock">⚡ ஷாக் %1$.0fவி</string>
+    <string name="ov_inside">உள்ளே</string>
+    <string name="ov_outside">வெளியே</string>
+    <string name="md_sensors_off">சென்சார்கள் ஆஃப்</string>
+    <string name="md_wait">சென்சார்கள் ஆன் · அசைவு %1$.0f%% · இசைக்காகக் காத்திருக்கிறது (இசை பிளே ஆகும்போது மட்டுமே விளையாட்டு இயங்கும்)</string>
+    <string name="md_run">சென்சார்கள் ஆன் · அசைவு %1$.0f%% (தேவை %2$d%%) · %3$s · தள்ளிப்போடல் %4$s வி</string>
+    <string name="md_moving">அசைகிறார்</string>
+    <string name="md_still">அசைவில்லை</string>
+    <string name="md_held">Coyote தள்ளிப்போடப்பட்டுள்ளது</string>
+    <string name="md_arm">தொடங்க அவுட்புட்டை ஆன் செய்யுங்கள்</string>
+    <string name="hud_shock">ஷாக் %1$s · %2$d வி</string>
+    <string name="hud_warn">எச்சரிக்கை %1$d வி</string>
+    <string name="hud_vib">அதிர்வு: %1$s</string>
+    <string name="hud_vib_always">எப்போதும்</string>
+    <string name="hud_vib_inside">உள்ளே</string>
+    <string name="hud_vib_outside">வெளியே</string>
+    <string name="hud_dance">நடனம் ≥%1$d%% / %2$d வி</string>
+    <string name="hud_paused">இடைநிறுத்தப்பட்டது</string>
+    <string name="hud_locked">பூட்டியது</string>
+    <string name="hud_editing">திருத்தத்தில்</string>
+    <string name="hud_armed">அவுட்புட் ஆன்</string>
+    <string name="hud_not_armed">அவுட்புட் ஆஃப்</string>
+    <string name="hud_zoom">ஜூம் %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">எளிய பல்ஸ்</string>
+    <string name="wf_extrustion">பிழிவு</string>
+    <string name="wf_bubble">குமிழி</string>
+    <string name="wf_rhythm">தாளம்</string>
+    <string name="wf_air_waves">வானொலி அலை</string>
+    <string name="wf_dance">நடனம்</string>
+    <string name="wf_climb">ஏற்றம்</string>
+    <string name="wf_shade">மரநிழல்</string>
+    <string name="wf_pulse">பல்ஸ்</string>
+    <string name="wf_breathing">சுவாசம்</string>
+    <string name="wf_tide">கடல் ஓதம்</string>
+    <string name="wf_pulsating">தொடர் அடி</string>
+    <string name="wf_quick_rub">வேகப் பிசைவு</string>
+    <string name="wf_gradualrub">வளரும் பிசைவு</string>
+    <string name="wf_heartbeat">இதயத் துடிப்பு</string>
+    <string name="wf_compress">அமுக்கம்</string>
+    <string name="wf_rhythmic">தாள நடை</string>
+    <string name="wf_grainy">சொரசொரப்பு</string>
+    <string name="wf_bouncy">துள்ளல்</string>
+    <string name="wf_ripple">சிற்றலை</string>
+    <string name="wf_rainfall">மழைப்பொழிவு</string>
+    <string name="wf_tempo_tap">மாறும் தட்டல்</string>
+    <string name="wf_signal">சிக்னல் விளக்கு</string>
+    <string name="wf_tease_1">சீண்டல் 1</string>
+    <string name="wf_tease_2">சீண்டல் 2</string>
+    <string name="wf_alarm">அலாரம்</string>
+    <string name="wf_pinpoint">துல்லிய அடி</string>
+    <string name="wf_undertow">அடியோட்டம்</string>
+    <string name="wf_soothe">இதமளிப்பு</string>
+    <string name="wf_trapezoid">சரிவகம்</string>
+    <string name="wf_engine_wave">இன்ஜின் உறுமல்</string>
+    <string name="wf_aftershock">பின்னதிர்வு</string>
+    <string name="wf_steady_hit">இடைவிடா மோதல்</string>
+    <string name="wf_curve_press">வளைவு அழுத்தம்</string>
+    <string name="wf_beat">நாடி</string>
+    <string name="wf_loop_spread">விரியும் வளையம்</string>
+    <string name="wf_intermittent">விட்டுவிட்டு</string>
+    <string name="wf_surf_wave">அலைச்சறுக்கு</string>
+    <string name="wf_loop_push">உந்தும் சுழற்சி</string>
+    <string name="wf_canopy">மரக்கவிகை</string>
+    <string name="wf_joy_climb">இன்ப ஏற்றம்</string>
+    <string name="wf_decel">வேகத் தணிவு</string>
+    <string name="wf_random">ரேண்டம்</string>
+    <string name="wf_pop_candy">பாப் கேண்டி</string>
+    <string name="wf_phase_shift">கட்டப் பெயர்ச்சி</string>
+</resources>

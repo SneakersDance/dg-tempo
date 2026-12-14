@@ -1,0 +1,6 @@
+<resources>
+    <!-- letter spacing; 0 for scripts whose letters join up (values-ldrtl, hi, mr, bn, pa) -->
+    <item name="track_title" format="float" type="dimen">0.14</item>
+    <item name="track_sub" format="float" type="dimen">0.12</item>
+    <item name="track_btn" format="float" type="dimen">0.06</item>
+</resources>

@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">fr</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">AUCUN APPAREIL</string>
+    <string name="state_armed">ARMÉ</string>
+    <string name="state_stopped">ARRÊTÉ</string>
+    <string name="state_mic_off">SON COUPÉ</string>
+    <string name="bar_unknown">mesure ?</string>
+    <string name="bar_n">mesure %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  impulsions %4$d</string>
+    <string name="btn_arm">ARMER\nimpulsions</string>
+    <string name="btn_stop">STOP</string>
+    <string name="btn_test">IMPULSION\nTEST</string>
+
+    <string name="step1">Étape 1 · D’où vient la musique ?</string>
+    <string name="src_phone_btn">SON DU TÉLÉPHONE\nvidéos et musique lues sur ce téléphone</string>
+    <string name="src_mic_btn">MICRO\npièce, enceintes, piste de danse</string>
+    <string name="src_now_mic">Écoute via : micro</string>
+    <string name="src_now_phone">Écoute via : son du téléphone (ce que le téléphone lit)</string>
+    <string name="src_now_none">Aucune écoute</string>
+    <string name="src_hint">Le son du téléphone continue de fonctionner quand tu passes à une appli vidéo ; Android te demandera d’autoriser la capture de l’écran et du son. Le micro ne peut pas entendre les basses du haut-parleur du téléphone lui-même.</string>
+
+    <string name="step2">Étape 2 · Connecte tes appareils</string>
+    <string name="btn_scan">RECHERCHER DES APPAREILS</string>
+    <string name="no_devices">Aucun appareil pour l’instant : touche RECHERCHER DES APPAREILS</string>
+    <string name="scanning">Recherche…</string>
+    <string name="dev_coyote">Coyote (électrostimulation)</string>
+    <string name="dev_opossum">Opossum (vibration)</string>
+    <string name="connected">connecté</string>
+    <string name="connecting">connexion…</string>
+    <string name="btn_connect">CONNECTER</string>
+    <string name="btn_disconnect">DÉCONNECTER</string>
+    <string name="help_coyote">Coyote introuvable ou connexion impossible ? Ferme l’appli DG-Lab, puis redémarre le boîtier : ÉTEINS-le, RALLUME-le et tourne les molettes A et B en sens opposés jusqu’à ce que l’œil de loup (le voyant du Coyote) clignote 5 fois : c’est le mode d’association. Touche ensuite RECHERCHER DES APPAREILS.</string>
+    <string name="help_opossum">Opossum introuvable ? Appuie 5 fois sur son bouton d’alimentation jusqu’à ce que l’icône Bluetooth devienne jaune, puis touche RECHERCHER DES APPAREILS.</string>
+
+    <string name="step3">Étape 3 · Quelle puissance ?</string>
+    <string name="sec_estim">Électrostimulation Coyote</string>
+    <string name="coy_max">Puissance MAX (limite infranchissable)</string>
+    <string name="coy_base">Puissance de base (tempo lent)</string>
+    <string name="coy_auto">Musique plus rapide = plus fort</string>
+    <string name="coy_intensity">Intensité de l’impulsion</string>
+    <string name="coy_freq">Fréquence de l’impulsion</string>
+    <string name="coy_channel_b">Utiliser aussi le canal B</string>
+    <string name="sec_vib">Vibration Opossum</string>
+    <string name="vib_follow">Musique plus rapide = vibration plus forte</string>
+    <string name="vib_manual">Puissance de vibration (fixe)</string>
+    <string name="vib_min">Vibration à tempo lent</string>
+    <string name="vib_max">Vibration à tempo rapide (limite)</string>
+
+    <string name="step4">Étape 4 · Pile sur le beat (avancé)</string>
+    <string name="btn_advanced_show">AFFICHER LES RÉGLAGES DE TIMING</string>
+    <string name="btn_advanced_hide">MASQUER LES RÉGLAGES DE TIMING</string>
+    <string name="timing_latency">Calage de l’impulsion</string>
+    <string name="timing_burst">Durée de l’impulsion</string>
+    <string name="timing_every">Impulsion à chaque beat (non = seulement au premier temps de chaque mesure)</string>
+    <string name="btn_rotate">MAUVAIS BEAT ? DÉCALER LE PREMIER TEMPS D’UN BEAT</string>
+    <string name="timing_sens">Sensibilité au kick (plus bas = détecte plus)</string>
+    <string name="timing_bpm_lo">Tempo lent = ce BPM</string>
+    <string name="timing_bpm_hi">Tempo rapide = ce BPM</string>
+
+    <string name="sec_background">Continuer en arrière-plan</string>
+    <string name="btn_battery">AUTORISER L’ARRIÈRE-PLAN (RÉGLAGE BATTERIE)</string>
+    <string name="battery_ok">Arrière-plan déjà autorisé</string>
+    <string name="btn_quit">QUITTER : déconnecter et arrêter</string>
+    <string name="sec_log">Journal</string>
+    <string name="perm_mic_needed">L’autorisation du micro est nécessaire. Accorde-la dans les Paramètres, puis rouvre l’appli.</string>
+
+    <string name="notif_title">DG Tempo écoute</string>
+    <string name="notif_stop">STOPPER LES IMPULSIONS</string>
+    <string name="notif_stopped">Arrêté : aucune sortie</string>
+    <string name="dev_pulse_on">Impulsions ACTIVÉES</string>
+    <string name="dev_pulse_off">Impulsions DÉSACTIVÉES (reste connecté)</string>
+    <string name="phone_audio_denied">La capture du son du téléphone n’a pas été autorisée : le micro reste utilisé.</string>
+    <string name="wave_pick">Forme d’onde</string>
+    <string name="wave_mode_beat">La forme d’onde redémarre à chaque beat (non = boucle continue, comme l’appli officielle)</string>
+    <string name="sens_level">Sensibilité au beat</string>
+    <string name="sens_hint" formatted="false">Chaque appareil a sa propre sensibilité. Gauche = strict : ne se déclenche que sur un beat régulier et calé avec certitude (à utiliser pour le Coyote). Droite = réactif : se déclenche plus tôt et sur des beats moins nets (convient à l’Opossum). Dans l’en-tête, ♪ compte les kicks détectés, lock % indique leur régularité, et la ligne C: / O: montre la plage de tempo qui déclenche chaque appareil et s’il se déclenche en ce moment (▶ actif, ✗bpm hors de sa plage, ✗lock beat pas assez solide pour lui, · pas de beat).</string>
+    <string name="pulse_rate">Fréquence des déclenchements</string>
+    <string name="pulse_rate_downbeat">Une fois par mesure (premier temps seulement)</string>
+    <string name="pulse_rate_beat">À chaque beat</string>
+    <string name="pulse_rate_2">Deux fois par beat</string>
+    <string name="pulse_rate_4">Quatre fois par beat</string>
+    <string name="vib_burst">Durée de la vibration</string>
+    <string name="vib_intensity">Intensité de la vibration</string>
+    <string name="bpm_min">Déclencher seulement à partir de ce tempo</string>
+    <string name="bpm_max">…jusqu’à ce tempo</string>
+    <string name="bpm_any">tous</string>
+    <string name="vib_any_music">Vibrer sur n’importe quelle musique</string>
+    <string name="any_sound">tout son</string>
+    <string name="vib_both_motors">Utiliser les deux vibreurs (A et B)</string>
+    <string name="pip_switch">Mini-fenêtre en quittant l’appli</string>
+    <string name="btn_pip_now">MINI-\nFENÊTRE</string>
+    <string name="mic_fallback">Passer au micro si le son du téléphone s’arrête</string>
+    <string name="coy_max_wait">Durée de la fenêtre de temps</string>
+    <string name="off">non</string>
+    <string name="coy_timer">Minuteur du Coyote</string>
+    <string name="timer_off">Minuteur désactivé</string>
+    <string name="timer_peak">À chaque fenêtre, au pic du tempo</string>
+    <string name="timer_random">Intervalles aléatoires</string>
+    <string name="timer_rand_min">Intervalle aléatoire : au moins</string>
+    <string name="timer_rand_max">Intervalle aléatoire : au plus</string>
+    <string name="motion_switch">Détecter aussi les mouvements à l’écran (seulement quand la mini-fenêtre est affichée)</string>
+    <string name="motion_sens">Sensibilité au mouvement</string>
+    <string name="motion_coyote">Le Coyote se déclenche sur les mouvements à l’écran</string>
+    <string name="motion_opossum">L’Opossum se déclenche sur les mouvements à l’écran</string>
+    <string name="coy_random_level">Niveau aléatoire à chaque impulsion</string>
+    <string name="btn_mute">COUPER\nMICRO</string>
+    <string name="btn_unmute">RÉACTIVER</string>
+    <string name="state_muted">MICRO COUPÉ</string>
+    <string name="end_strict">◀ strict · moins</string>
+    <string name="end_eager">plus · réactif ▶</string>
+    <string name="end_soft">◀ plus doux</string>
+    <string name="end_strong">plus fort ▶</string>
+    <string name="end_throb">◀ battement lent</string>
+    <string name="end_buzz">bourdonnement rapide ▶</string>
+    <string name="end_earlier">◀ plus tôt</string>
+    <string name="end_later">plus tard ▶</string>
+    <string name="end_short">◀ tape brève</string>
+    <string name="end_long">longue tenue ▶</string>
+    <string name="end_slow">◀ musique lente</string>
+    <string name="end_fast">musique rapide ▶</string>
+    <string name="end_gentle">◀ doux</string>
+    <string name="end_hard">fort ▶</string>
+    <string name="end_sooner">◀ plus souvent</string>
+    <string name="end_rarer">plus rare ▶</string>
+    <string name="x_sens">À quel point le beat doit être solide avant que cet appareil se déclenche. Strict : seulement sur un beat régulier et clairement calé (plus sûr pour l’électrostimulation, peut manquer des morceaux irréguliers). Réactif : se déclenche sur des beats moins nets ou plus faibles (convient à la vibration, plus de faux déclenchements dans les lieux bruyants).</string>
+    <string name="x_intensity" formatted="false">Quelle part de la forme d’onde de chaque impulsion est délivrée. 100 % correspond à la forme d’onde telle qu’elle a été conçue ; baisse la valeur pour adoucir toutes les impulsions sans toucher aux limites de puissance. À utiliser quand le maximum te convient mais que chaque coup est trop sec.</string>
+    <string name="x_freq">Fréquence de l’impulsion simple (ignorée si une forme d’onde de la bibliothèque est sélectionnée). Les valeurs basses donnent un battement lent ou un coup sourd, les valeurs hautes un bourdonnement ou un picotement rapide. Essaie 20–40 pour un coup de tambour, 100+ pour un bourdonnement.</string>
+    <string name="x_max">Limite infranchissable. Elle est inscrite dans le Coyote lui-même : rien dans cette appli ne peut la dépasser. Règle-la sans bouger, à un niveau que tu supportes à coup sûr, puis n’y touche plus.</string>
+    <string name="x_base">Puissance de base (tempo lent) et plancher du niveau aléatoire. Augmente-la si tu ne sens rien sur les morceaux calmes ou lents.</string>
+    <string name="x_auto">Oui : musique plus rapide = plus fort, de la valeur à tempo lent jusqu’à MAX, entre les deux BPM définis dans les réglages de timing. Non : toujours la valeur à tempo lent.</string>
+    <string name="x_random">Toutes les 0,5–3 s, un nouveau niveau est tiré entre la base et MAX, le plus souvent bas, parfois proche de MAX. Remplace le réglage selon le tempo. Utile quand le tempo ne change jamais et que tu veux de la surprise.</string>
+    <string name="x_latency">Le Bluetooth et le boîtier ajoutent du retard, les impulsions sont donc envoyées en avance. Si tu les sens en retard, va vers la gauche (plus tôt) ; si elles tombent avant le beat, va vers la droite. À régler une seule fois avec un morceau régulier.</string>
+    <string name="x_burst">Durée d’une impulsion. Courte = une tape sur le beat ; longue = une tenue qui peut déborder sur le beat suivant. Les formes d’onde de la bibliothèque reprennent du début à chaque impulsion et sont jouées pendant cette durée.</string>
+    <string name="x_wave">Motif de chaque impulsion, issu de la bibliothèque officielle DG-Lab. L’impulsion simple est un signal uniforme ; les motifs de la bibliothèque ont leur propre rythme et leur propre texture.</string>
+    <string name="x_wave_mode">Sur le beat : le motif redémarre à chaque beat et dure le temps de l’impulsion. Continu : le motif tourne en boucle comme dans l’appli officielle ; seule la puissance suit la musique.</string>
+    <string name="x_rate">Une fois par mesure = seulement le premier beat sur 4 (la mesure doit avoir été trouvée). À chaque beat, ou 2× / 4× par beat pour doubler ou quadrupler la cadence.</string>
+    <string name="x_bpm_range">Cet appareil ne se déclenche que si le tempo calé est dans la plage. Sers-t’en pour que le Coyote se taise sur les morceaux lents, ou pour réserver l’Opossum aux rapides. Les deux bouts aux extrêmes = tous les tempos.</string>
+    <string name="x_timer">Au lieu de chaque beat : le mode pic doit une impulsion par fenêtre et la libère au point haut du tempo (jusqu’à 3 en attente ; 3 = délivrée à MAX). Le mode aléatoire se déclenche à intervalles imprévisibles dans ta plage. Quand un mode minuteur est activé, il est le seul déclencheur. Les deux modes ne tournent que s’il y a du son (son du téléphone : tant qu’une appli multimédia est en lecture). Aucun calage sur le beat n’est nécessaire : avec un micro dans une pièce bruyante, le minuteur se déclenche à l’heure prévue même si aucun tempo n’est trouvé.</string>
+    <string name="x_vib_burst">Durée de chaque vibration. Les moteurs mettent ~150 ms à se lancer : les valeurs très courtes se sentent donc à peine ; 250–400 ms donne une vibration nette à chaque beat.</string>
+    <string name="x_vib_any">Oui : chaque kick détecté fait vibrer immédiatement, sans calage sur le beat, donc la réaction arrive dès que la musique démarre. Non : attend un tempo calé et utilise la sensibilité / fréquence / plage ci-dessous. Avec le son du téléphone, « n’importe quelle musique » désigne toute appli multimédia en lecture, passages silencieux compris : l’Opossum continue de vibrer jusqu’à l’arrêt de la lecture.</string>
+    <string name="x_motion">Lit l’écran partagé en 80×80 et considère tout changement d’une image à l’autre comme un mouvement. Les mouvements de danse marqués et les coupes déclenchent les appareils choisis même quand la mesure du BPM est en retard sur une danse rapide. La fenêtre de cette appli est ignorée.</string>
+    <string name="x_mic_fallback">Si le système arrête la capture d’écran, passe au micro. Non = arrête l’écoute, pour que le bruit de la pièce ne déclenche jamais les appareils, sauf si tu touches MICRO toi-même.</string>
+    <string name="x_tempo_points">Les deux tempos entre lesquels la puissance varie : au BPM lent, tu obtiens la valeur de base / min ; au BPM rapide, le max. Règle-les sur la plage de tempo de la musique que tu écoutes.</string>
+    <string name="x_both">Utilise aussi la deuxième sortie (Coyote : électrodes du canal B ; Opossum : moteur B) avec le même motif et le même niveau.</string>
+    <string name="x_vib_follow">Oui : la puissance de vibration varie entre min et max avec le tempo. Non : puissance fixe.</string>
+    <string name="x_pip">Quand tu quittes l’appli, une petite fenêtre affiche le BPM, le son, le prochain niveau et une barre qui se remplit jusqu’à la prochaine impulsion.</string>
+    <string name="src_share_note">Quand Android demande quoi partager, choisis « Écran entier » : le partage d’une seule appli échoue souvent. Rien de ton écran ne quitte le téléphone : l’image est seulement comparée d’une trame à l’autre en mémoire, jamais enregistrée ni envoyée. Le code source est ouvert ; tu peux compiler l’appli toi-même.</string>
+    <string name="phone_audio_reoffer">Android a arrêté le son du téléphone (il se coupe quand le téléphone se verrouille). Nouvelle demande de partage de l’écran…</string>
+    <string name="arm_no_device_title">Aucun appareil connecté</string>
+    <string name="arm_no_device_msg">Connecte d’abord un Coyote, un Opossum ou un YokoNex (étape 2). Ferme l’appli officielle, lance la recherche, puis touche CONNECTER sur chaque appareil.</string>
+    <string name="link_ab">Lier A et B (mêmes réglages pour les deux)</string>
+    <string name="x_link">Oui : le canal B reprend tous les réglages du canal A. Non : A et B ont chacun leur puissance, leur forme d’onde, leur intensité et leur durée d’impulsion, p. ex. un B doux sous un A plus fort, ou un motif différent de chaque côté.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Canal A</string>
+    <string name="chan_b">Canal B</string>
+    <string name="tab_music">♪ MUSIQUE</string>
+    <string name="tab_motion">⟲ GYRO</string>
+    <string name="sec_motion">Gyroscope · inclinaison et mouvement</string>
+    <string name="motion_hint">La sortie suit la façon dont le téléphone est tenu. Inclinaison = écart par rapport à la position à plat (0° à plat, 90° à la verticale). Mouvement = accélération ou rotation du téléphone. Pour chaque appareil, tu choisis comment l’inclinaison et le mouvement le pilotent ; les deux se multiplient, donc un facteur réglé sur « aucune sortie » rend l’appareil muet.</string>
+    <string name="rel_tilt">Inclinaison →</string>
+    <string name="rel_move">Mouvement →</string>
+    <string name="rel_ignore">ignorer</string>
+    <string name="rel_more_tilt">plus incliné = plus fort (à plat = aucune sortie)</string>
+    <string name="rel_less_tilt">plus incliné = plus faible (à plat = max)</string>
+    <string name="rel_more_move">plus de mouvement = plus fort (immobile = aucune sortie)</string>
+    <string name="rel_less_move">plus de mouvement = plus faible (immobile = max)</string>
+    <string name="tilt_dead">Zone à plat (une inclinaison inférieure compte comme à plat)</string>
+    <string name="tilt_full" formatted="false">Inclinaison maximale (cet angle ou plus = 100 %)</string>
+    <string name="move_full">Mouvement maximal : accélération</string>
+    <string name="gyro_full">Mouvement maximal : rotation</string>
+    <string name="end_flat">◀ à plat</string>
+    <string name="end_upright">vertical ▶</string>
+    <string name="end_still">◀ petits gestes comptés</string>
+    <string name="end_vigorous">seulement les grands ▶</string>
+    <string name="motion_now">Sortie actuelle</string>
+    <string name="x_motion_mode">Le mode gyro ignore complètement la musique. La puissance dépend de l’inclinaison et du mouvement selon les relations ci-dessous, entre la base et le max de chaque canal définis dans les réglages de sortie ci-dessus. Les motifs tournent en boucle tant qu’un appareil est piloté.</string>
+    <string name="gyro_wave">Forme d’onde en mode gyro</string>
+    <string name="wave_same">Comme dans l’onglet musique</string>
+    <string name="vib_gyro_const">Opossum en mode gyro</string>
+    <string name="vib_gyro_follow">Suit l’inclinaison et le mouvement</string>
+    <string name="vib_gyro_on">Toujours ACTIVÉ (au max)</string>
+    <string name="vib_gyro_off">Toujours DÉSACTIVÉ</string>
+    <string name="btn_reset">RÉINITIALISER TOUS LES RÉGLAGES</string>
+    <string name="reset_title">Tout réinitialiser ?</string>
+    <string name="reset_msg">Tous les réglages, formes d’onde, relations, limites et le mode reviennent aux valeurs par défaut de l’appli. La sortie s’arrête. Les appareils connectés restent connectés. Cette action est irréversible.</string>
+    <string name="reset_confirm">RÉINITIALISER</string>
+    <string name="move_delay_title">Gyro en mode musique</string>
+    <string name="move_delay">Le mouvement retarde la décharge</string>
+    <string name="x_move_delay">Utilise les capteurs de mouvement du téléphone en mode musique. Principe du jeu : tant que la personne qui joue continue de bouger (sauter, danser), le Coyote est retenu et un chronomètre caché tourne. Si elle s’arrête plus d’une seconde, le chronomètre revient à zéro et la prochaine décharge vient de la musique, comme d’habitude. Si elle continue de bouger jusqu’à ce que le chronomètre atteigne la limite, la décharge de limite réglée ci-dessous est délivrée. Une personne qui saute sans arrêt et s’arrête juste avant la limite peut donc éviter les décharges aussi longtemps qu’elle le veut, et une personne qui ne s’arrête jamais reçoit la décharge MAX. La personne aux commandes peut garder la limite secrète et laisser celle qui saute la deviner, ou la lui dire. La sensibilité au mouvement suit les curseurs « mouvement maximal » de l’onglet GYRO. Le jeu ne tourne que pendant que la musique joue : sans musique, pas d’attente, pas de décharge de limite.</string>
+    <string name="move_delay_max">Retarder au maximum de</string>
+    <string name="move_delay_need">Mouvement nécessaire pour compter</string>
+    <string name="move_delay_final">Quand la limite est atteinte : décharge MAX</string>
+    <string name="x_move_delay_final">Oui : quand tu as bougé pendant toute la durée limite, une décharge à la puissance MAX est délivrée pendant la durée ci-dessous, puis l’attente recommence. Non : une fois la limite atteinte, les décharges normales reprennent simplement pendant que tu bouges.</string>
+    <string name="move_delay_shock">Durée de la décharge MAX</string>
+    <string name="dip_mode">Téléphone qui descend = premier temps</string>
+    <string name="x_dip">Détecte une descente : le téléphone accélère vers le bas, comme quand ton corps descend sur le beat avec le téléphone en poche ou en main. « Votent » utilise chaque descente comme indice pour savoir quel beat est le « 1 », afin que les décharges une fois par mesure tombent sur tes descentes. « Déclencher » envoie directement une décharge avec les appareils sélectionnés à chaque descente, indépendamment du beat audio.</string>
+    <string name="dip_off">Non</string>
+    <string name="dip_vote">Les descentes votent pour le premier temps</string>
+    <string name="dip_fire">Déclencher à chaque descente</string>
+    <string name="dip_thr">Chute nécessaire pour compter comme descente</string>
+    <string name="dip_coyote">Le Coyote se déclenche sur les descentes</string>
+    <string name="dip_opossum">L’Opossum se déclenche sur les descentes</string>
+    <string name="tab_cage">▣ CAGE</string>
+    <string name="sec_cage">Cage de craie · reste dans le cadre</string>
+    <string name="cage_hint">Pose le téléphone sur un trépied face à la personne qui joue, puis trace un cadre autour d’elle sur l’aperçu et fixe-le. Debout, à genoux ou au sol, tout fonctionne ; l’appli cherche un corps, jamais un visage. Si tu sors du cadre, un compte à rebours t’avertit ; si tu restes dehors, le Coyote envoie une décharge. Rien de ce que voit la caméra n’est enregistré ni envoyé.</string>
+    <string name="cage_lock">FIXER LE CADRE</string>
+    <string name="cage_unlock">MODIFIER LE CADRE</string>
+    <string name="cage_pause">PAUSE TOTALE</string>
+    <string name="cage_resume">REPRENDRE</string>
+    <string name="cage_flip">CHANGER DE CAMÉRA</string>
+    <string name="cage_st_draw">trace le cadre, puis touche FIXER LE CADRE</string>
+    <string name="cage_st_paused">EN PAUSE : ni décharge, ni vibration</string>
+    <string name="cage_st_nocam">caméra éteinte (autorisation ?)</string>
+    <string name="cage_st_none">NON DÉTECTÉ</string>
+    <string name="cage_st_inside">DÉTECTÉ · DEDANS</string>
+    <string name="cage_st_outside">DÉTECTÉ · DEHORS</string>
+    <string name="cage_st_warn">⚠ DEHORS : décharge dans %1$.0f s</string>
+    <string name="cage_st_shock">⚡ DÉCHARGE : encore %1$.0f s</string>
+    <string name="cage_level">Niveau de décharge (0 = MAX du Coyote)</string>
+    <string name="cage_shock_s">Durée de la décharge</string>
+    <string name="cage_warn_s">Avertissement avant la décharge</string>
+    <string name="cage_shock_mode">Si la personne qui joue revient pendant une décharge</string>
+    <string name="cage_mode_full">Punition complète à chaque fois (durée fixe)</string>
+    <string name="cage_mode_early">Arrêter la décharge au retour dans le cadre</string>
+    <string name="cage_mode_until">Continuer la décharge jusqu’au retour dans le cadre</string>
+    <string name="cage_vib">L’Opossum vibre</string>
+    <string name="cage_vib_off">Non</string>
+    <string name="cage_vib_always">Tout le temps</string>
+    <string name="cage_vib_inside">Seulement dedans (pause dehors)</string>
+    <string name="cage_vib_outside">Seulement dehors</string>
+    <string name="cage_outside_pct">Part du corps à l’extérieur qui compte comme « dehors »</string>
+    <string name="cage_min_area">Taille minimale du corps pour être détecté</string>
+    <string name="cage_notdet">Non détecté = dehors (une fois le cadre fixé)</string>
+    <string name="cage_voice">Annonces vocales</string>
+    <string name="say_outside">Tu es hors de la zone</string>
+    <string name="say_returned">De retour en position</string>
+    <string name="end_hand">◀ une main dehors suffit</string>
+    <string name="end_body">presque tout le corps ▶</string>
+    <string name="end_small">◀ petit / loin</string>
+    <string name="end_big">grand / proche ▶</string>
+    <string name="cage_howto">Régler le cadre : fais glisser un bord ou un coin pour le redimensionner, fais glisser l’intérieur du cadre pour le déplacer, ou fais glisser le doigt sur une partie vide de l’image pour tracer un nouveau cadre. Laisse un peu de marge autour de la personne qui joue. Touche FIXER LE CADRE quand il te convient ; MODIFIER LE CADRE le déverrouille. Le cadre ne bouge pas tant qu’il est fixé : faire défiler la page ne peut pas le changer.</string>
+    <string name="cage_zoom">Zoom de la caméra</string>
+    <string name="end_wide">◀ plus large (plus de place)</string>
+    <string name="end_tele">plus près ▶</string>
+    <string name="cage_debug">Débogage : afficher le corps détecté</string>
+    <string name="x_cage_debug">Colore en vert translucide sur l’aperçu ce que le détecteur prend pour une personne, pour que tu puisses vérifier qu’il voit la personne qui joue dans chaque posture et ne confond pas des meubles ou des ombres avec un corps.</string>
+    <string name="cage_st_back">✓ de retour, la punition continue</string>
+    <string name="cage_dance_title">Mode danse</string>
+    <string name="cage_dance">Décharge si on ne danse pas (immobile)</string>
+    <string name="x_cage_dance">Le mouvement est mesuré par la caméra : de combien la silhouette de la personne qui joue change d’une image à l’autre. Si tu restes immobile plus longtemps que le délai accordé, le Coyote envoie des décharges jusqu’à ce que tu bouges de nouveau. Fonctionne dans toutes les postures ; la règle du cadre s’applique toujours en même temps.</string>
+    <string name="cage_dance_grace">Délai d’immobilité avant la décharge</string>
+    <string name="cage_dance_move">Mouvement nécessaire pour compter comme danse</string>
+    <string name="cage_dance_level">Niveau de décharge du mode danse</string>
+    <string name="cage_same_level">comme ci-dessus</string>
+    <string name="cage_st_dance_shock">⚡ TU NE DANSES PAS : bouge !</string>
+    <string name="cage_st_still">💃 immobile %1$.0f / %2$d s</string>
+    <string name="move_delay_random">Limite aléatoire (de 1 s à la valeur ci-dessus)</string>
+    <string name="x_move_delay_random">À chaque nouvelle attente, la limite est tirée au hasard entre 1 seconde et la valeur ci-dessus, et elle n’est pas affichée : la personne qui saute voit seulement depuis combien de temps elle bouge, jamais combien de temps il reste. Non : la limite est toujours exactement la valeur ci-dessus et le compte à rebours l’affiche.</string>
+    <string name="move_delay_show">Afficher la limite tirée</string>
+    <string name="x_move_delay_show">Oui : l’état et la mini-fenêtre affichent la limite aléatoire en cours à côté du temps écoulé, p. ex. ⏳ 12/23s, pour que la personne qui saute puisse jouer avec. Non : seul le temps écoulé est affiché et la limite reste le secret de la personne aux commandes.</string>
+    <string name="cage_full">CAMÉRA EN PLEIN ÉCRAN</string>
+    <string name="cage_exit_full">QUITTER LE PLEIN ÉCRAN</string>
+    <string name="cage_tap_hint">Touche l’écran pour les commandes · fais glisser pour retracer le cadre s’il n’est pas fixé</string>
+    <string name="btn_arm_short">ARMER</string>
+    <string name="ov_dancing">ÇA DANSE</string>
+    <string name="ov_keep_dancing">⚠ CONTINUE DE DANSER  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ TU NE DANSES PAS : BOUGE !</string>
+    <string name="ov_returned">✓ DE RETOUR · la décharge continue %1$.0fs</string>
+    <string name="ov_moving">● EN MOUVEMENT %1$.0f%%</string>
+    <string name="ov_still">○ IMMOBILE %1$.0f%%</string>
+    <string name="timer_pause_move">Le mouvement met le minuteur en pause</string>
+    <string name="x_timer_pause_move">Oui : tant que « Le mouvement retarde la décharge » retient le Coyote, le minuteur s’arrête aussi, donc sauter fait également gagner du temps sur le minuteur. Non : le minuteur continue de compter pendant l’attente et son impulsion arrive dès que l’attente se termine.</string>
+    <string name="remembered">mémorisé</string>
+    <string name="waiting_dev">en attente de son allumage…</string>
+    <string name="paired">associé</string>
+    <string name="btn_forget">OUBLIER</string>
+    <string name="ble_bond">Associer les appareils (mémoriser ce téléphone)</string>
+    <string name="x_ble_bond">Oui : après la connexion, l’appli s’associe au Coyote / à l’Opossum via Android. Un boîtier associé continue de reconnaître ce téléphone après avoir été éteint et rallumé, et l’appli s’y reconnecte d’elle-même au prochain démarrage. Non : l’adresse Bluetooth d’Android change toutes les quelques minutes, et un boîtier DG-Lab n’accepte que la dernière adresse qu’il a vue ; il faut donc réinitialiser son Bluetooth (Coyote : les deux molettes vers le bas pendant 6 s ; Opossum : bouton d’alimentation 5 fois) avant chaque nouvelle session.</string>
+    <string name="cage_follow_title">Suivre une vidéo</string>
+    <string name="cage_follow">Décharge si la pose ne correspond pas à la vidéo</string>
+    <string name="x_cage_follow">Choisis une vidéo de danse sur ce téléphone. Elle est lue à côté de la caméra ; l’appli compare la pose de ton corps à celle de la personne qui danse au même moment (huit angles de bras et de jambes, donc la taille du corps et la distance ne comptent pas). Si ta pose ne correspond pas plus longtemps que le délai accordé, le Coyote envoie des décharges jusqu’à ce qu’elle corresponde de nouveau. La vidéo est analysée une seule fois sur le téléphone et le résultat est mis en cache ; rien n’est envoyé en ligne. Les applis de streaming et les vidéos avec DRM ne peuvent pas être choisies, seulement les fichiers du téléphone.</string>
+    <string name="cage_pick_video">CHOISIR UNE VIDÉO</string>
+    <string name="cage_video_tap">Touche la vidéo pour mettre en pause / reprendre. Elle tourne en boucle tant que la sortie est armée.</string>
+    <string name="cage_follow_strict">Tolérance de pose</string>
+    <string name="x_cage_follow_strict">Écart moyen des angles de bras et de jambes (en degrés) encore compté comme une correspondance. Une demi-seconde d’avance ou de retard est tolérée. Regarde le % de correspondance en direct et commence avec un réglage souple.</string>
+    <string name="end_loose">souple</string>
+    <string name="cage_follow_grace">Délai hors pose avant la décharge</string>
+    <string name="cage_follow_mirror">Vidéo en miroir (droite de la personne qui danse = ta gauche)</string>
+    <string name="x_cage_follow_mirror">Oui si tu copies l’écran comme un miroir. Non si tu suis une personne qui danse filmée de dos.</string>
+    <string name="cage_follow_none">Aucune vidéo choisie</string>
+    <string name="cage_follow_analysing">Analyse de la vidéo… %d %%</string>
+    <string name="cage_follow_ready">Prêt : %1$d poses sur %2$d s</string>
+    <string name="cage_follow_failed">Impossible de lire la vidéo : %s</string>
+    <string name="cage_follow_match">correspondance %d %%</string>
+    <string name="cage_follow_nojudge">aucune pose à comparer (vidéo en pause ou corps non visible)</string>
+    <string name="cage_st_follow_shock">⚡ SUIS LA VIDÉO !</string>
+    <string name="cage_video_show">▶ toucher : afficher / masquer\npincer : taille · glisser : déplacer</string>
+    <string name="cage_video_preview">C’est bien cette vidéo ? Touche pour mettre en pause.</string>
+    <string name="cage_video_use">UTILISER CETTE VIDÉO</string>
+    <string name="cage_video_another">EN CHOISIR UNE AUTRE</string>
+    <string name="dev_yokonex">YokoNex (électrostimulation)</string>
+    <string name="sec_yokonex">Électrostimulation YokoNex</string>
+    <string name="help_yokonex">YokoNex : ferme son appli officielle, allume le boîtier, puis touche RECHERCHER DES APPAREILS.</string>
+    <string name="yk_hint">Se déclenche en même temps que le Coyote : tout ce qui déclenche le Coyote (beat, minuteur, mouvement, descentes, cage) pilote aussi le YokoNex, avec ou sans Coyote connecté. Les niveaux réglés ici lui sont propres. 50 sur un Coyote ne se ressent pas comme 50 sur un YokoNex : commence donc tout en bas.</string>
+    <string name="yk_x_max">Limite infranchissable, appliquée par cette appli à chaque commande. Contrairement au Coyote, le YokoNex n’a aucune limite enregistrée dans le boîtier. Règle-la sans bouger, à un niveau que tu supportes à coup sûr, puis n’y touche plus.</string>
+    <string name="yk_x_freq">Impulsions par seconde pendant que le boîtier est actif. Les valeurs basses donnent un battement lent, les valeurs hautes un bourdonnement rapide.</string>
+    <string name="yk_width">Largeur d’impulsion</string>
+    <string name="yk_x_width">Durée de chaque impulsion électrique. Plus elle est large, plus elle est ressentie fortement au même niveau : baisse donc le niveau avant d’augmenter ce réglage.</string>
+    <string name="yk_x_burst">Durée d’un coup. Le YokoNex accepte au plus une commande toutes les 100 ms, donc 100 ms est la durée la plus courte.</string>
+    <string name="yk_cage_level">Niveau de décharge YokoNex (0 = MAX du YokoNex)</string>
+    <string name="yk_dance_level">Niveau de décharge YokoNex du mode danse</string>
+    <string name="say_move">Continue de bouger</string>
+    <string name="ov_draw">TRACE LA CAGE</string>
+    <string name="ov_shock">⚡ DÉCHARGE %1$.0fs</string>
+    <string name="ov_inside">DEDANS</string>
+    <string name="ov_outside">DEHORS</string>
+    <string name="md_sensors_off">capteurs DÉSACTIVÉS</string>
+    <string name="md_wait">capteurs actifs · mouvement %1$.0f %% · en attente de musique (le jeu ne tourne que pendant que la musique joue)</string>
+    <string name="md_run">capteurs actifs · mouvement %1$.0f %% (il faut %2$d %%) · %3$s · attente %4$s s</string>
+    <string name="md_moving">EN MOUVEMENT</string>
+    <string name="md_still">immobile</string>
+    <string name="md_held">Coyote RETENU</string>
+    <string name="md_arm">touche ARMER pour commencer</string>
+    <string name="hud_shock">décharge %1$s · %2$d s</string>
+    <string name="hud_warn">alerte %1$d s</string>
+    <string name="hud_vib">vibration : %1$s</string>
+    <string name="hud_vib_always">toujours</string>
+    <string name="hud_vib_inside">dedans</string>
+    <string name="hud_vib_outside">dehors</string>
+    <string name="hud_dance">danse ≥%1$d %% / %2$d s</string>
+    <string name="hud_paused">EN PAUSE</string>
+    <string name="hud_locked">cadre fixé</string>
+    <string name="hud_editing">modification</string>
+    <string name="hud_armed">armé</string>
+    <string name="hud_not_armed">non armé</string>
+    <string name="hud_zoom">zoom %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Impulsion simple</string>
+    <string name="wf_extrustion">Étreinte</string>
+    <string name="wf_bubble">Bulle</string>
+    <string name="wf_rhythm">Rythme</string>
+    <string name="wf_air_waves">Ondes électriques</string>
+    <string name="wf_dance">Pas de danse</string>
+    <string name="wf_climb">Escalade</string>
+    <string name="wf_shade">Ombrage</string>
+    <string name="wf_pulse">Impulsion</string>
+    <string name="wf_breathing">Respiration</string>
+    <string name="wf_tide">Marée</string>
+    <string name="wf_pulsating">Coups en rafale</string>
+    <string name="wf_quick_rub">Pétrissage rapide</string>
+    <string name="wf_gradualrub">Pétrissage croissant</string>
+    <string name="wf_heartbeat">Battement de cœur</string>
+    <string name="wf_compress">Compression</string>
+    <string name="wf_rhythmic">Pas cadencé</string>
+    <string name="wf_grainy">Friction granuleuse</string>
+    <string name="wf_bouncy">Rebond</string>
+    <string name="wf_ripple">Ondulation</string>
+    <string name="wf_rainfall">Averse</string>
+    <string name="wf_tempo_tap">Tapes variables</string>
+    <string name="wf_signal">Feu tricolore</string>
+    <string name="wf_tease_1">Taquinerie 1</string>
+    <string name="wf_tease_2">Taquinerie 2</string>
+    <string name="wf_alarm">Réveil</string>
+    <string name="wf_pinpoint">Frappe précise</string>
+    <string name="wf_undertow">Lame de fond</string>
+    <string name="wf_soothe">Apaisement</string>
+    <string name="wf_trapezoid">Trapèze</string>
+    <string name="wf_engine_wave">Vrombissement</string>
+    <string name="wf_aftershock">Réplique</string>
+    <string name="wf_steady_hit">Impact continu</string>
+    <string name="wf_curve_press">Pression courbe</string>
+    <string name="wf_beat">Pouls</string>
+    <string name="wf_loop_spread">Cercles diffus</string>
+    <string name="wf_intermittent">Intermittent</string>
+    <string name="wf_surf_wave">Surf</string>
+    <string name="wf_loop_push">Poussée en boucle</string>
+    <string name="wf_canopy">Canopée</string>
+    <string name="wf_joy_climb">Montée du plaisir</string>
+    <string name="wf_decel">Décélération</string>
+    <string name="wf_random">Aléatoire</string>
+    <string name="wf_pop_candy">Bonbon pétillant</string>
+    <string name="wf_phase_shift">Déphasage</string>
+</resources>

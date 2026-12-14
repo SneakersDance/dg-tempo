@@ -107,7 +107,7 @@ public final class Protocol {
 
     public static String hex(byte[] d) {
         StringBuilder sb = new StringBuilder();
-        for (byte b : d) sb.append(String.format("%02X", b & 0xFF));
+        for (byte b : d) sb.append(String.format(java.util.Locale.ROOT, "%02X", b & 0xFF));
         return sb.toString();
     }
 }

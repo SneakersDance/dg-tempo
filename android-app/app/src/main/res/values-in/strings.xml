@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">id</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">TIDAK ADA PERANGKAT</string>
+    <string name="state_armed">AKTIF</string>
+    <string name="state_stopped">BERHENTI</string>
+    <string name="state_mic_off">AUDIO MATI</string>
+    <string name="bar_unknown">bar ?</string>
+    <string name="bar_n">bar %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  pulsa %4$d</string>
+    <string name="btn_arm">AKTIFKAN\nmulai pulsa</string>
+    <string name="btn_stop">STOP</string>
+    <string name="btn_test">TES\nPULSA</string>
+
+    <string name="step1">Langkah 1 · Musiknya dari mana?</string>
+    <string name="src_phone_btn">AUDIO PONSEL\nvideo &amp; musik yang diputar di ponsel ini</string>
+    <string name="src_mic_btn">MIKROFON\nruangan, speaker, lantai dansa</string>
+    <string name="src_now_mic">Mendengarkan lewat: mikrofon</string>
+    <string name="src_now_phone">Mendengarkan lewat: audio ponsel (yang diputar ponsel)</string>
+    <string name="src_now_none">Tidak mendengarkan</string>
+    <string name="src_hint">Audio ponsel tetap bekerja saat kamu pindah ke aplikasi video; Android akan meminta izin merekam layar/audio. Mikrofon tidak bisa mendengar bass dari speaker ponsel itu sendiri.</string>
+
+    <string name="step2">Langkah 2 · Hubungkan perangkatmu</string>
+    <string name="btn_scan">PINDAI PERANGKAT</string>
+    <string name="no_devices">Belum ada perangkat — ketuk PINDAI</string>
+    <string name="scanning">Memindai…</string>
+    <string name="dev_coyote">Coyote (e-stim)</string>
+    <string name="dev_opossum">Opossum (getaran)</string>
+    <string name="connected">terhubung</string>
+    <string name="connecting">menghubungkan…</string>
+    <string name="btn_connect">HUBUNGKAN</string>
+    <string name="btn_disconnect">PUTUSKAN</string>
+    <string name="help_coyote">Coyote tidak ditemukan atau tidak mau terhubung? Tutup aplikasi DG-Lab, lalu nyalakan ulang kotaknya: MATIKAN, NYALAKAN, dan putar roda A dan B ke arah yang berlawanan sampai lampu mata serigala berkedip 5 kali — itulah mode pemasangan. Lalu ketuk PINDAI.</string>
+    <string name="help_opossum">Opossum tidak ditemukan? Tekan tombol dayanya 5 kali sampai ikon Bluetooth berubah kuning, lalu ketuk PINDAI.</string>
+
+    <string name="step3">Langkah 3 · Sekuat apa?</string>
+    <string name="sec_estim">E-stim Coyote</string>
+    <string name="coy_max">Kekuatan MAX (batas mutlak, tidak bisa dilampaui)</string>
+    <string name="coy_base">Kekuatan dasar (tempo lambat)</string>
+    <string name="coy_auto">Musik lebih cepat = lebih kuat</string>
+    <string name="coy_intensity">Intensitas pulsa</string>
+    <string name="coy_freq">Frekuensi pulsa</string>
+    <string name="coy_channel_b">Jalankan juga kanal B</string>
+    <string name="sec_vib">Getaran Opossum</string>
+    <string name="vib_follow">Musik lebih cepat = getaran lebih kuat</string>
+    <string name="vib_manual">Kekuatan getaran (tetap)</string>
+    <string name="vib_min">Getaran pada tempo lambat</string>
+    <string name="vib_max">Getaran pada tempo cepat (batas)</string>
+
+    <string name="step4">Langkah 4 · Rasakan tepat di beat (lanjutan)</string>
+    <string name="btn_advanced_show">TAMPILKAN PENGATURAN WAKTU</string>
+    <string name="btn_advanced_hide">SEMBUNYIKAN PENGATURAN WAKTU</string>
+    <string name="timing_latency">Ketepatan waktu pulsa</string>
+    <string name="timing_burst">Durasi pulsa</string>
+    <string name="timing_every">Pulsa di setiap beat (mati = hanya ketukan pertama tiap bar)</string>
+    <string name="btn_rotate">BEAT SALAH? GESER KETUKAN PERTAMA SATU BEAT</string>
+    <string name="timing_sens">Sensitivitas kick (lebih rendah = lebih banyak terdeteksi)</string>
+    <string name="timing_bpm_lo">Tempo lambat = BPM ini</string>
+    <string name="timing_bpm_hi">Tempo cepat = BPM ini</string>
+
+    <string name="sec_background">Tetap berjalan di latar belakang</string>
+    <string name="btn_battery">IZINKAN LATAR BELAKANG (SETELAN BATERAI)</string>
+    <string name="battery_ok">Latar belakang sudah diizinkan</string>
+    <string name="btn_quit">KELUAR — putuskan dan hentikan</string>
+    <string name="sec_log">Log</string>
+    <string name="perm_mic_needed">Izin mikrofon diperlukan. Berikan di Setelan, lalu buka lagi aplikasinya.</string>
+
+    <string name="notif_title">DG Tempo sedang mendengarkan</string>
+    <string name="notif_stop">STOP PULSA</string>
+    <string name="notif_stopped">Berhenti — tidak ada output</string>
+    <string name="dev_pulse_on">Pulsa NYALA</string>
+    <string name="dev_pulse_off">Pulsa MATI (tetap terhubung)</string>
+    <string name="phone_audio_denied">Perekaman audio ponsel tidak diizinkan — masih memakai mikrofon.</string>
+    <string name="wave_pick">Bentuk gelombang</string>
+    <string name="wave_mode_beat">Gelombang mulai ulang di setiap beat (mati = berulang terus, seperti aplikasi resmi)</string>
+    <string name="sens_level">Sensitivitas beat</string>
+    <string name="sens_hint" formatted="false">Setiap perangkat punya sensitivitasnya sendiri. Kiri = ketat: hanya menembak pada beat stabil yang terkunci dengan yakin (pakai untuk Coyote). Kanan = peka: menembak lebih cepat dan pada beat yang lebih longgar (cocok untuk Opossum). Di bagian atas, ♪ menghitung kick yang terdeteksi, lock % menunjukkan seberapa teratur kick itu, dan baris C: / O: menampilkan rentang tempo pemicu tiap perangkat dan apakah sekarang menembak (▶ menembak, ✗bpm di luar rentangnya, ✗lock beat belum cukup mantap untuk perangkat itu, · tidak ada beat).</string>
+    <string name="pulse_rate">Seberapa sering pulsa dikirim</string>
+    <string name="pulse_rate_downbeat">Sekali per bar (hanya ketukan pertama)</string>
+    <string name="pulse_rate_beat">Setiap beat</string>
+    <string name="pulse_rate_2">Dua kali per beat</string>
+    <string name="pulse_rate_4">Empat kali per beat</string>
+    <string name="vib_burst">Durasi getaran</string>
+    <string name="vib_intensity">Intensitas getaran</string>
+    <string name="bpm_min">Hanya menembak mulai tempo ini</string>
+    <string name="bpm_max">…sampai tempo ini</string>
+    <string name="bpm_any">bebas</string>
+    <string name="vib_any_music">Bergetar pada suara musik apa pun</string>
+    <string name="any_sound">suara apa pun</string>
+    <string name="vib_both_motors">Jalankan kedua vibrator (A dan B)</string>
+    <string name="pip_switch">Jendela mini saat keluar dari aplikasi</string>
+    <string name="btn_pip_now">JENDELA\nMINI</string>
+    <string name="mic_fallback">Beralih ke mikrofon jika audio ponsel berhenti</string>
+    <string name="coy_max_wait">Panjang jendela waktu</string>
+    <string name="off">mati</string>
+    <string name="coy_timer">Timer Coyote</string>
+    <string name="timer_off">Timer mati</string>
+    <string name="timer_peak">Setiap jendela waktu, di puncak tempo</string>
+    <string name="timer_random">Jeda acak</string>
+    <string name="timer_rand_min">Jeda acak: minimal</string>
+    <string name="timer_rand_max">Jeda acak: maksimal</string>
+    <string name="motion_switch">Deteksi juga gerakan di layar (hanya saat jendela mini tampil)</string>
+    <string name="motion_sens">Sensitivitas gerakan</string>
+    <string name="motion_coyote">Coyote menembak saat ada gerakan di layar</string>
+    <string name="motion_opossum">Opossum bergetar saat ada gerakan di layar</string>
+    <string name="coy_random_level">Level acak per pulsa</string>
+    <string name="btn_mute">BISUKAN\nMIK</string>
+    <string name="btn_unmute">BUNYIKAN</string>
+    <string name="state_muted">MIK BISU</string>
+    <string name="end_strict">◀ ketat · lebih jarang</string>
+    <string name="end_eager">lebih sering · peka ▶</string>
+    <string name="end_soft">◀ lebih lembut</string>
+    <string name="end_strong">lebih kuat ▶</string>
+    <string name="end_throb">◀ denyut lambat</string>
+    <string name="end_buzz">dengung cepat ▶</string>
+    <string name="end_earlier">◀ lebih awal</string>
+    <string name="end_later">lebih telat ▶</string>
+    <string name="end_short">◀ ketuk singkat</string>
+    <string name="end_long">tahan lama ▶</string>
+    <string name="end_slow">◀ musik lambat</string>
+    <string name="end_fast">musik cepat ▶</string>
+    <string name="end_gentle">◀ lembut</string>
+    <string name="end_hard">keras ▶</string>
+    <string name="end_sooner">◀ lebih sering</string>
+    <string name="end_rarer">lebih jarang ▶</string>
+    <string name="x_sens">Seberapa mantap beat harus terbaca sebelum perangkat ini menembak. Ketat: hanya beat stabil yang jelas terkunci (lebih aman untuk e-stim, bisa melewatkan lagu yang longgar). Peka: menembak pada beat yang lebih longgar atau lebih pelan (cocok untuk getaran, lebih sering salah picu di ruangan bising).</string>
+    <string name="x_intensity" formatted="false">Seberapa banyak bentuk gelombang tiap pulsa yang dikirim. 100 % adalah gelombang sesuai rancangannya; turunkan untuk melembutkan setiap pulsa tanpa menyentuh batas kekuatan. Pakai saat maksimumnya sudah pas tetapi tiap hentakan terlalu tajam.</string>
+    <string name="x_freq">Frekuensi pulsa untuk pulsa sederhana (diabaikan saat gelombang dari pustaka dipilih). Nilai rendah terasa seperti denyut atau dentuman lambat, nilai tinggi seperti dengung atau kesemutan cepat. Coba 20–40 untuk hentakan seperti drum, 100+ untuk dengung.</string>
+    <string name="x_max">Batas mutlak yang tidak bisa dilampaui. Ditulis ke dalam Coyote itu sendiri, jadi tidak ada apa pun di aplikasi ini yang bisa melewatinya. Atur saat kamu diam di tempat, pada level yang pasti sanggup kamu terima, lalu jangan diubah lagi.</string>
+    <string name="x_base">Kekuatan dasar (tempo lambat) sekaligus batas bawah level acak. Naikkan jika lagu yang pelan atau lambat tidak terasa apa-apa.</string>
+    <string name="x_auto">Nyala: musik lebih cepat = lebih kuat, dari nilai tempo lambat sampai MAX di antara dua titik BPM di pengaturan waktu. Mati: selalu nilai tempo lambat.</string>
+    <string name="x_random">Setiap 0.5–3 s level baru diundi antara kekuatan dasar dan MAX, kebanyakan rendah, kadang mendekati MAX. Menggantikan pengaturan kekuatan menurut tempo. Cocok saat temponya tidak pernah berubah dan kamu ingin kejutan.</string>
+    <string name="x_latency">Bluetooth dan kotaknya menambah jeda, jadi pulsa dikirim lebih awal. Jika pulsa terasa terlambat, geser ke kiri (lebih awal); jika datang sebelum beat, geser ke kanan. Cukup atur sekali dengan lagu yang stabil.</string>
+    <string name="x_burst">Berapa lama satu pulsa berlangsung. Singkat = ketukan di beat; lama = tahanan yang bisa menyambung ke beat berikutnya. Gelombang dari pustaka mulai lagi dari awal di setiap pulsa dan diputar selama ini.</string>
+    <string name="x_wave">Pola tiap pulsa, dari pustaka resmi DG-Lab. Pulsa sederhana berupa satu nada datar; pola pustaka punya ritme dan teksturnya sendiri.</string>
+    <string name="x_wave_mode">Di beat: pola mulai ulang di setiap beat dan berlangsung selama durasi pulsa. Berulang terus: pola berputar seperti di aplikasi resmi; hanya kekuatannya yang mengikuti musik.</string>
+    <string name="x_rate">Sekali per bar = hanya beat pertama dari setiap 4 (bar harus ditemukan dulu). Setiap beat, atau 2× / 4× per beat untuk tempo ganda dan empat kali lipat.</string>
+    <string name="x_bpm_range">Perangkat ini hanya menembak saat tempo yang terkunci ada di dalam rentang. Pakai untuk membuat Coyote diam pada lagu lambat, atau Opossum hanya jalan pada lagu cepat. Kedua ujung di posisi paling luar = tempo apa pun.</string>
+    <string name="x_timer">Sebagai ganti setiap beat: mode Puncak menyimpan utang satu pulsa per jendela waktu dan melepasnya di titik tertinggi tempo (utang maksimal 3; 3 = ditembakkan pada MAX). Mode Acak menembak dengan jeda yang tak terduga di dalam rentangmu. Selama menyala, mode timer adalah satu-satunya pemicu. Kedua mode timer hanya berjalan saat ada suara yang diputar (audio ponsel: saat aplikasi media sedang memutar). Kunci beat tidak diperlukan: dengan mikrofon di ruangan bising, timer tetap menembak sesuai jadwal meskipun tempo tidak ditemukan.</string>
+    <string name="x_vib_burst">Berapa lama setiap getaran berlangsung. Motor butuh ~150 ms untuk mencapai putarannya, jadi nilai yang sangat singkat hampir tidak terasa; 250–400 ms menghasilkan getaran yang jelas di tiap beat.</string>
+    <string name="x_vib_any">Nyala: setiap kick yang terdeteksi langsung membuatnya bergetar, tanpa perlu kunci beat, jadi ia bereaksi sesaat setelah musik mulai. Mati: menunggu tempo terkunci dan memakai sensitivitas / frekuensi pengiriman / rentang di bawah. Dengan audio ponsel, “musik apa pun” berarti aplikasi media apa pun yang sedang memutar, termasuk bagian yang hening: Opossum terus bergetar sampai medianya berhenti.</string>
+    <string name="x_motion">Membaca layar yang dibagikan pada 80×80 dan menganggap perubahan antar-frame sebagai gerakan. Hentakan tari dan potongan adegan memicu perangkat yang dipilih bahkan saat pembacaan BPM tertinggal dari tarian cepat. Jendela aplikasi ini sendiri diabaikan.</string>
+    <string name="x_mic_fallback">Jika perekaman layar dihentikan oleh sistem, beralih ke mikrofon. Mati = berhenti mendengarkan, jadi kebisingan ruangan tidak pernah memicu perangkat kecuali kamu sendiri mengetuk MIKROFON.</string>
+    <string name="x_tempo_points">Dua tempo yang menjadi rentang skala kekuatan: pada BPM lambat kamu mendapat nilai dasar / minimum, pada BPM cepat nilai maksimum. Sesuaikan dengan rentang tempo musik yang kamu putar.</string>
+    <string name="x_both">Jalankan juga output kedua (Coyote: elektroda kanal B; Opossum: motor B) dengan pola dan level yang sama.</string>
+    <string name="x_vib_follow">Nyala: kekuatan getaran naik turun antara minimum dan maksimum mengikuti tempo. Mati: kekuatan tetap.</string>
+    <string name="x_pip">Saat kamu keluar dari aplikasi, jendela kecil menampilkan BPM, suara, level berikutnya, dan bar yang terisi menuju pulsa berikutnya.</string>
+    <string name="src_share_note">Saat Android bertanya apa yang mau dibagikan, pilih “Seluruh layar” — membagikan satu aplikasi saja sering tidak berhasil. Tidak ada apa pun dari layarmu yang keluar dari ponsel: gambarnya hanya dibandingkan frame demi frame di memori, tidak pernah disimpan atau dikirim. Kode sumbernya terbuka; kamu bisa membangun sendiri aplikasinya.</string>
+    <string name="phone_audio_reoffer">Audio ponsel dihentikan oleh Android (berakhir saat ponsel terkunci). Meminta izin berbagi layar lagi…</string>
+    <string name="arm_no_device_title">Tidak ada perangkat terhubung</string>
+    <string name="arm_no_device_msg">Hubungkan Coyote, Opossum, atau YokoNex dulu (Langkah 2). Tutup aplikasi resminya, lalu pindai dan ketuk HUBUNGKAN di tiap perangkat.</string>
+    <string name="link_ab">Tautkan A dan B (pengaturan sama untuk keduanya)</string>
+    <string name="x_link">Nyala: kanal B meniru setiap pengaturan kanal A. Mati: A dan B punya kekuatan, gelombang, intensitas, dan durasi pulsa sendiri, misalnya B yang lembut menemani A yang lebih kuat, atau pola berbeda di tiap sisi.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Kanal A</string>
+    <string name="chan_b">Kanal B</string>
+    <string name="tab_music">♪ MUSIK</string>
+    <string name="tab_motion">⟲ GIRO</string>
+    <string name="sec_motion">Giroskop · kemiringan dan gerakan</string>
+    <string name="motion_hint">Output mengikuti cara ponsel dipegang. Kemiringan = seberapa jauh dari posisi rebah datar (0° datar, 90° tegak). Gerakan = percepatan atau putaran ponsel. Tiap perangkat menentukan bagaimana kemiringan dan gerakan menjalankannya; keduanya dikalikan, jadi satu faktor yang diatur ke “tidak ada output” membuat perangkat diam.</string>
+    <string name="rel_tilt">Kemiringan →</string>
+    <string name="rel_move">Gerakan →</string>
+    <string name="rel_ignore">abaikan</string>
+    <string name="rel_more_tilt">makin miring = makin kuat (datar = mati)</string>
+    <string name="rel_less_tilt">makin miring = makin lemah (datar = maks)</string>
+    <string name="rel_more_move">makin bergerak = makin kuat (diam = mati)</string>
+    <string name="rel_less_move">makin bergerak = makin lemah (diam = maks)</string>
+    <string name="tilt_dead">Zona datar (kemiringan di bawah ini dianggap datar)</string>
+    <string name="tilt_full" formatted="false">Kemiringan penuh (sudut ini atau lebih = 100 %)</string>
+    <string name="move_full">Gerakan penuh: percepatan</string>
+    <string name="gyro_full">Gerakan penuh: putaran</string>
+    <string name="end_flat">◀ datar</string>
+    <string name="end_upright">tegak ▶</string>
+    <string name="end_still">◀ gerak pelan dihitung</string>
+    <string name="end_vigorous">hanya gerak kuat ▶</string>
+    <string name="motion_now">Output sekarang</string>
+    <string name="x_motion_mode">Mode giro sepenuhnya mengabaikan musik. Kekuatan berasal dari kemiringan dan gerakan lewat hubungan di bawah, antara nilai dasar dan maksimum tiap kanal dari pengaturan output di atas. Pola berulang terus selama perangkat dijalankan.</string>
+    <string name="gyro_wave">Gelombang di mode giro</string>
+    <string name="wave_same">Sama dengan tab musik</string>
+    <string name="vib_gyro_const">Opossum di mode giro</string>
+    <string name="vib_gyro_follow">Mengikuti kemiringan dan gerakan</string>
+    <string name="vib_gyro_on">Selalu NYALA (pada maks)</string>
+    <string name="vib_gyro_off">Selalu MATI</string>
+    <string name="btn_reset">KEMBALIKAN SEMUA PENGATURAN KE BAWAAN</string>
+    <string name="reset_title">Atur ulang semuanya?</string>
+    <string name="reset_msg">Semua pengaturan, gelombang, hubungan, batas, dan mode kembali ke nilai bawaan. Output berhenti. Perangkat yang terhubung tetap terhubung. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="reset_confirm">ATUR ULANG</string>
+    <string name="move_delay_title">Giro di mode musik</string>
+    <string name="move_delay">Gerakan menunda setruman</string>
+    <string name="x_move_delay">Memakai sensor gerak ponsel saat di mode musik. Cara mainnya: selama pemain terus bergerak (melompat, menari), Coyote ditahan dan sebuah jam tersembunyi berjalan. Jika pemain berhenti lebih dari satu detik, jam kembali ke nol dan setruman berikutnya datang dari musik seperti biasa. Jika pemain terus bergerak sampai jam mencapai batas, setruman batas di bawah dikirim. Jadi, pemain yang terus melompat lalu berhenti tepat sebelum batas bisa menghindari setruman selama yang ia mau, dan yang tidak pernah berhenti mendapat setruman MAX. Pengendali boleh merahasiakan batasnya dan membiarkan pelompat menebaknya sendiri, atau memberitahunya. Sensitivitas gerakan mengikuti penggeser “gerakan penuh” di tab GIRO. Permainan hanya berjalan saat musik diputar: tanpa musik, tidak ada penahanan dan tidak ada setruman batas.</string>
+    <string name="move_delay_max">Tahan paling lama</string>
+    <string name="move_delay_need">Gerakan yang diperlukan agar dihitung</string>
+    <string name="move_delay_final">Saat batas tercapai: setruman MAX</string>
+    <string name="x_move_delay_final">Nyala: setelah kamu terus bergerak sampai batas penuh, setruman dengan kekuatan MAX dikirim selama durasi di bawah, lalu penahanan dimulai lagi. Mati: saat batas tercapai, tidak ada setruman MAX; setruman biasa berjalan lagi meskipun kamu masih bergerak.</string>
+    <string name="move_delay_shock">Durasi setruman MAX</string>
+    <string name="dip_mode">Ponsel bergerak turun = ketukan pertama</string>
+    <string name="x_dip">Mendeteksi gerakan merendah: ponsel dipercepat ke bawah, seperti saat tubuhmu turun mengikuti beat dengan ponsel di saku atau di tangan. “Memberi suara” memakai tiap gerakan merendah sebagai petunjuk beat mana yang menjadi “1”, sehingga setruman sekali per bar jatuh tepat saat kamu merendah. “Menembak” langsung menyetrum lewat perangkat yang dipilih setiap kali kamu merendah, terlepas dari beat audionya.</string>
+    <string name="dip_off">Mati</string>
+    <string name="dip_vote">Gerakan merendah memberi suara untuk ketukan pertama</string>
+    <string name="dip_fire">Menembak setiap kali merendah</string>
+    <string name="dip_thr">Turunan yang diperlukan agar dihitung merendah</string>
+    <string name="dip_coyote">Coyote menembak saat merendah</string>
+    <string name="dip_opossum">Opossum bergetar saat merendah</string>
+    <string name="tab_cage">▣ KOTAK KAPUR</string>
+    <string name="sec_cage">Kotak Kapur · tetap di dalam kotak</string>
+    <string name="cage_hint">Pasang ponsel di tripod menghadap pemain, lalu gambar kotak mengelilingi pemain di pratinjau dan kunci kotaknya. Berdiri, berlutut, atau berbaring semuanya bisa; aplikasi mencari tubuh, tidak pernah wajah. Keluar dari kotak dan hitung mundur akan memperingatkanmu; tetap di luar dan Coyote menyetrum. Tidak ada apa pun dari kamera yang disimpan atau dikirim.</string>
+    <string name="cage_lock">KUNCI KOTAK</string>
+    <string name="cage_unlock">UBAH KOTAK</string>
+    <string name="cage_pause">JEDA SEMUA</string>
+    <string name="cage_resume">LANJUTKAN</string>
+    <string name="cage_flip">BALIK KAMERA</string>
+    <string name="cage_st_draw">gambar kotaknya, lalu KUNCI KOTAK</string>
+    <string name="cage_st_paused">DIJEDA — tanpa setruman, tanpa getaran</string>
+    <string name="cage_st_nocam">kamera mati (izin?)</string>
+    <string name="cage_st_none">TIDAK TERDETEKSI</string>
+    <string name="cage_st_inside">TERDETEKSI · DI DALAM</string>
+    <string name="cage_st_outside">TERDETEKSI · DI LUAR</string>
+    <string name="cage_st_warn">⚠ DI LUAR — setruman dalam %1$.0f dtk</string>
+    <string name="cage_st_shock">⚡ SETRUMAN — sisa %1$.0f dtk</string>
+    <string name="cage_level">Level setruman (0 = MAX Coyote)</string>
+    <string name="cage_shock_s">Durasi setruman</string>
+    <string name="cage_warn_s">Peringatan sebelum setruman</string>
+    <string name="cage_shock_mode">Saat pemain kembali di tengah setruman</string>
+    <string name="cage_mode_full">Selalu hukuman penuh (durasi tetap)</string>
+    <string name="cage_mode_early">Hentikan setruman saat kembali di dalam</string>
+    <string name="cage_mode_until">Terus menyetrum sampai kembali di dalam</string>
+    <string name="cage_vib">Opossum bergetar</string>
+    <string name="cage_vib_off">Mati</string>
+    <string name="cage_vib_always">Sepanjang waktu</string>
+    <string name="cage_vib_inside">Hanya saat di dalam (jeda saat di luar)</string>
+    <string name="cage_vib_outside">Hanya saat di luar</string>
+    <string name="cage_outside_pct">Bagian tubuh di luar yang dihitung sebagai “di luar”</string>
+    <string name="cage_min_area">Ukuran tubuh minimum agar dianggap terdeteksi</string>
+    <string name="cage_notdet">Tidak terdeteksi = di luar (setelah kotak dikunci)</string>
+    <string name="cage_voice">Pengumuman suara</string>
+    <string name="say_outside">Di luar area yang ditentukan</string>
+    <string name="say_returned">Sudah kembali ke posisi</string>
+    <string name="end_hand">◀ satu tangan keluar cukup</string>
+    <string name="end_body">hampir seluruh tubuh ▶</string>
+    <string name="end_small">◀ kecil / jauh</string>
+    <string name="end_big">besar / dekat ▶</string>
+    <string name="cage_howto">Menyesuaikan kotak: seret tepi atau pegangan sudut untuk mengubah ukurannya, seret di dalam kotak untuk memindahkannya, atau seret di bagian gambar yang kosong untuk menggambar kotak baru. Sisakan sedikit ruang di sekeliling pemain. Ketuk KUNCI KOTAK saat sudah pas; UBAH KOTAK membukanya lagi. Kotak tetap di tempat selama terkunci, jadi menggulir halaman tidak bisa mengubahnya.</string>
+    <string name="cage_zoom">Zoom kamera</string>
+    <string name="end_wide">◀ lebih lebar (lebih luas)</string>
+    <string name="end_tele">lebih dekat ▶</string>
+    <string name="cage_debug">Debug: tampilkan tubuh yang terdeteksi</string>
+    <string name="x_cage_debug">Mewarnai apa yang dianggap detektor sebagai orang dengan hijau tembus pandang di pratinjau, supaya kamu bisa memeriksa bahwa ia melihat pemain di setiap postur dan tidak mengira perabot atau bayangan sebagai tubuh.</string>
+    <string name="cage_st_back">✓ sudah kembali, hukuman berlanjut</string>
+    <string name="cage_dance_title">Mode menari</string>
+    <string name="cage_dance">Setrum saat tidak menari (diam)</string>
+    <string name="x_cage_dance">Gerakan diukur dari kamera: seberapa banyak siluet pemain berubah antar-frame. Diam lebih lama dari waktu toleransi dan Coyote menyetrum sampai kamu bergerak lagi. Bisa dalam postur apa pun; aturan kotak tetap berlaku pada saat yang sama.</string>
+    <string name="cage_dance_grace">Diam selama ini sebelum setruman</string>
+    <string name="cage_dance_move">Gerakan yang diperlukan agar dihitung menari</string>
+    <string name="cage_dance_level">Level setruman mode menari</string>
+    <string name="cage_same_level">sama seperti di atas</string>
+    <string name="cage_st_dance_shock">⚡ TIDAK MENARI — bergerak!</string>
+    <string name="cage_st_still">💃 diam %1$.0f / %2$d dtk</string>
+    <string name="move_delay_random">Batas acak (1 dtk sampai nilai di atas)</string>
+    <string name="x_move_delay_random">Setiap kali penahanan baru dimulai, batasnya diundi secara acak antara 1 detik dan nilai di atas, dan tidak ditampilkan: pelompat hanya melihat sudah berapa lama ia bergerak, tidak pernah berapa lama lagi sisanya. Mati: batas selalu tepat sama dengan nilai di atas dan hitung mundur menampilkannya.</string>
+    <string name="move_delay_show">Tampilkan batas hasil undian</string>
+    <string name="x_move_delay_show">Nyala: status dan jendela mini menampilkan batas acak saat ini di samping waktu yang sudah berjalan, misalnya ⏳ 12/23s, jadi pelompat bisa menyesuaikan permainannya. Mati: hanya waktu yang sudah berjalan yang ditampilkan dan batasnya tetap menjadi rahasia pengendali.</string>
+    <string name="cage_full">KAMERA LAYAR PENUH</string>
+    <string name="cage_exit_full">KELUAR LAYAR PENUH</string>
+    <string name="cage_tap_hint">Ketuk layar untuk kontrol · seret untuk menggambar ulang kotak selama tidak terkunci</string>
+    <string name="btn_arm_short">AKTIFKAN</string>
+    <string name="ov_dancing">MENARI</string>
+    <string name="ov_keep_dancing">⚠ TERUS MENARI  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ TIDAK MENARI — BERGERAK!</string>
+    <string name="ov_returned">✓ KEMBALI · setruman berlanjut %1$.0fs</string>
+    <string name="ov_moving">● BERGERAK %1$.0f%%</string>
+    <string name="ov_still">○ DIAM %1$.0f%%</string>
+    <string name="timer_pause_move">Gerakan menjeda timer</string>
+    <string name="x_timer_pause_move">Nyala: selama “Gerakan menunda setruman” menahan Coyote, timer juga ikut berhenti, jadi melompat mengulur waktu terhadap timer juga. Mati: timer terus menghitung selama penahanan dan pulsanya datang begitu penahanan berakhir.</string>
+    <string name="remembered">diingat</string>
+    <string name="waiting_dev">menunggu perangkat menyala…</string>
+    <string name="paired">dipasangkan</string>
+    <string name="btn_forget">LUPAKAN</string>
+    <string name="ble_bond">Pasangkan dengan perangkat (agar mengingat ponsel ini)</string>
+    <string name="x_ble_bond">Nyala: setelah terhubung, aplikasi memasangkan diri dengan Coyote / Opossum lewat Android. Kotak yang sudah dipasangkan tetap mengenali ponsel ini setelah dimatikan dan dinyalakan lagi, dan aplikasi menghubungkannya kembali sendiri saat dibuka berikutnya. Mati: alamat Bluetooth Android berubah setiap beberapa menit, dan kotak DG-Lab hanya menerima alamat terakhir yang dilihatnya, jadi Bluetooth-nya perlu direset (Coyote: tekan kedua roda selama 6 dtk; Opossum: tombol daya 5 kali) sebelum setiap sesi baru.</string>
+    <string name="cage_follow_title">Ikuti video</string>
+    <string name="cage_follow">Setrum saat pose tidak cocok dengan video</string>
+    <string name="x_cage_follow">Pilih video tari dari ponsel ini. Video diputar di samping kamera; aplikasi membandingkan pose tubuhmu dengan pose penari pada saat yang sama (delapan sudut anggota badan, jadi ukuran tubuh dan jarak tidak berpengaruh). Pose meleset lebih lama dari waktu toleransi dan Coyote menyetrum sampai kamu cocok lagi. Video dianalisis sekali di ponsel dan disimpan di cache; tidak ada yang diunggah. Aplikasi streaming dan video ber-DRM tidak bisa dipilih, hanya file di ponsel.</string>
+    <string name="cage_pick_video">PILIH VIDEO</string>
+    <string name="cage_video_tap">Ketuk video untuk menjeda / melanjutkan. Video diputar selama output aktif dan berulang.</string>
+    <string name="cage_follow_strict">Toleransi pose</string>
+    <string name="x_cage_follow_strict">Selisih rata-rata sudut anggota badan (derajat) yang masih dianggap cocok. Waktunya boleh meleset setengah detik ke kedua arah. Perhatikan % kecocokan langsung dan mulai dari yang longgar.</string>
+    <string name="end_loose">longgar</string>
+    <string name="cage_follow_grace">Pose meleset selama ini sebelum setruman</string>
+    <string name="cage_follow_mirror">Cerminkan video (kanan penari = kirimu)</string>
+    <string name="x_cage_follow_mirror">Nyalakan saat kamu meniru layar seperti cermin. Matikan saat kamu mengikuti penari yang direkam dari belakang.</string>
+    <string name="cage_follow_none">Belum ada video yang dipilih</string>
+    <string name="cage_follow_analysing">Menganalisis video… %d%%</string>
+    <string name="cage_follow_ready">Siap: %1$d pose dalam %2$d dtk</string>
+    <string name="cage_follow_failed">Tidak bisa membaca video: %s</string>
+    <string name="cage_follow_match">cocok %d%%</string>
+    <string name="cage_follow_nojudge">tidak ada pose untuk dibandingkan (video dijeda atau tubuh tidak terlihat)</string>
+    <string name="cage_st_follow_shock">⚡ IKUTI VIDEONYA!</string>
+    <string name="cage_video_show">▶ ketuk: tampilkan / sembunyikan\ncubit: ubah ukuran · seret: pindahkan</string>
+    <string name="cage_video_preview">Ini videonya? Ketuk untuk menjeda.</string>
+    <string name="cage_video_use">PAKAI VIDEO INI</string>
+    <string name="cage_video_another">PILIH YANG LAIN</string>
+    <string name="dev_yokonex">YokoNex (e-stim)</string>
+    <string name="sec_yokonex">E-stim YokoNex</string>
+    <string name="help_yokonex">YokoNex: tutup aplikasi resminya, nyalakan kotaknya, lalu ketuk PINDAI.</string>
+    <string name="yk_hint">Menembak bersama Coyote: setiap pemicu Coyote (beat, timer, gerakan, gerakan merendah, Kotak Kapur) juga menjalankan YokoNex, baik Coyote terhubung maupun tidak. Level di sini khusus untuk YokoNex. 50 di Coyote tidak terasa seperti 50 di YokoNex, jadi mulailah dari yang paling bawah.</string>
+    <string name="yk_x_max">Batas mutlak yang tidak bisa dilampaui, diterapkan aplikasi ini pada setiap perintah. Berbeda dengan Coyote, YokoNex tidak menyimpan batas di dalam kotaknya. Atur saat kamu diam di tempat, pada level yang pasti sanggup kamu terima, lalu jangan diubah lagi.</string>
+    <string name="yk_x_freq">Jumlah pulsa per detik selama kotak menembak. Nilai rendah terasa seperti denyut lambat, nilai tinggi seperti dengung cepat.</string>
+    <string name="yk_width">Lebar pulsa</string>
+    <string name="yk_x_width">Berapa lama setiap pulsa listrik berlangsung. Pulsa yang lebih lebar terasa lebih kuat pada level yang sama, jadi turunkan levelnya dulu sebelum menaikkan ini.</string>
+    <string name="yk_x_burst">Berapa lama satu hentakan berlangsung. YokoNex menerima paling banyak satu perintah setiap 100 ms, jadi 100 ms adalah yang tersingkat.</string>
+    <string name="yk_cage_level">Level setruman YokoNex (0 = MAX YokoNex)</string>
+    <string name="yk_dance_level">Level setruman YokoNex mode menari</string>
+    <string name="say_move">Terus bergerak</string>
+    <string name="ov_draw">GAMBAR KOTAKNYA</string>
+    <string name="ov_shock">⚡ SETRUMAN %1$.0fs</string>
+    <string name="ov_inside">DI DALAM</string>
+    <string name="ov_outside">DI LUAR</string>
+    <string name="md_sensors_off">sensor MATI</string>
+    <string name="md_wait">sensor nyala · gerakan %1$.0f%% · menunggu musik (permainan hanya berjalan saat musik diputar)</string>
+    <string name="md_run">sensor nyala · gerakan %1$.0f%% (perlu %2$d%%) · %3$s · tahan %4$s dtk</string>
+    <string name="md_moving">BERGERAK</string>
+    <string name="md_still">diam</string>
+    <string name="md_held">Coyote DITAHAN</string>
+    <string name="md_arm">aktifkan untuk mulai</string>
+    <string name="hud_shock">setruman %1$s · %2$d dtk</string>
+    <string name="hud_warn">peringatan %1$d dtk</string>
+    <string name="hud_vib">getaran: %1$s</string>
+    <string name="hud_vib_always">selalu</string>
+    <string name="hud_vib_inside">di dalam</string>
+    <string name="hud_vib_outside">di luar</string>
+    <string name="hud_dance">menari ≥%1$d%% / %2$d dtk</string>
+    <string name="hud_paused">DIJEDA</string>
+    <string name="hud_locked">terkunci</string>
+    <string name="hud_editing">mengubah</string>
+    <string name="hud_armed">aktif</string>
+    <string name="hud_not_armed">tidak aktif</string>
+    <string name="hud_zoom">zoom %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Pulsa sederhana</string>
+    <string name="wf_extrustion">Remasan</string>
+    <string name="wf_bubble">Gelembung</string>
+    <string name="wf_rhythm">Irama</string>
+    <string name="wf_air_waves">Gelombang Listrik</string>
+    <string name="wf_dance">Langkah Tari</string>
+    <string name="wf_climb">Pendakian</string>
+    <string name="wf_shade">Teduh Pohon</string>
+    <string name="wf_pulse">Pulsa</string>
+    <string name="wf_breathing">Napas</string>
+    <string name="wf_tide">Pasang Surut</string>
+    <string name="wf_pulsating">Beruntun</string>
+    <string name="wf_quick_rub">Pijat Cepat</string>
+    <string name="wf_gradualrub">Pijat Menguat</string>
+    <string name="wf_heartbeat">Detak Jantung</string>
+    <string name="wf_compress">Kompresi</string>
+    <string name="wf_rhythmic">Langkah Berirama</string>
+    <string name="wf_grainy">Butiran</string>
+    <string name="wf_bouncy">Pantulan</string>
+    <string name="wf_ripple">Riak</string>
+    <string name="wf_rainfall">Guyuran Hujan</string>
+    <string name="wf_tempo_tap">Ketukan Tempo</string>
+    <string name="wf_signal">Lampu Sinyal</string>
+    <string name="wf_tease_1">Godaan 1</string>
+    <string name="wf_tease_2">Godaan 2</string>
+    <string name="wf_alarm">Alarm</string>
+    <string name="wf_pinpoint">Tepat Sasaran</string>
+    <string name="wf_undertow">Arus Bawah</string>
+    <string name="wf_soothe">Menenangkan</string>
+    <string name="wf_trapezoid">Trapesium</string>
+    <string name="wf_engine_wave">Deru Mesin</string>
+    <string name="wf_aftershock">Gempa Susulan</string>
+    <string name="wf_steady_hit">Hantaman Beruntun</string>
+    <string name="wf_curve_press">Tekanan Lengkung</string>
+    <string name="wf_beat">Denyut Nadi</string>
+    <string name="wf_loop_spread">Putaran Menyebar</string>
+    <string name="wf_intermittent">Putus-putus</string>
+    <string name="wf_surf_wave">Selancar Ombak</string>
+    <string name="wf_loop_push">Dorongan Berulang</string>
+    <string name="wf_canopy">Tajuk Pohon</string>
+    <string name="wf_joy_climb">Daki Nikmat</string>
+    <string name="wf_decel">Melambat</string>
+    <string name="wf_random">Acak</string>
+    <string name="wf_pop_candy">Permen Letup</string>
+    <string name="wf_phase_shift">Geser Fase</string>
+</resources>

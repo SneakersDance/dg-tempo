@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">th</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">ไม่มีอุปกรณ์</string>
+    <string name="state_armed">เอาต์พุตเปิด</string>
+    <string name="state_stopped">หยุดแล้ว</string>
+    <string name="state_mic_off">ปิดเสียงเข้า</string>
+    <string name="bar_unknown">ห้อง ?</string>
+    <string name="bar_n">ห้อง %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  พัลส์ %4$d</string>
+    <string name="btn_arm">เปิดเอาต์พุต\nเริ่มปล่อยพัลส์</string>
+    <string name="btn_stop">หยุด</string>
+    <string name="btn_test">ทดสอบ\nพัลส์</string>
+
+    <string name="step1">ขั้นที่ 1 · เพลงมาจากไหน?</string>
+    <string name="src_phone_btn">เสียงจากมือถือ\nวิดีโอและเพลงที่เล่นบนมือถือเครื่องนี้</string>
+    <string name="src_mic_btn">ไมโครโฟน\nเสียงในห้อง ลำโพง ฟลอร์เต้นรำ</string>
+    <string name="src_now_mic">กำลังฟังจาก: ไมโครโฟน</string>
+    <string name="src_now_phone">กำลังฟังจาก: เสียงจากมือถือ (เสียงที่มือถือเล่นอยู่)</string>
+    <string name="src_now_none">ไม่ได้ฟังอยู่</string>
+    <string name="src_hint">เสียงจากมือถือยังทำงานต่อเมื่อคุณสลับไปแอปวิดีโอ โดย Android จะขออนุญาตบันทึกหน้าจอ/เสียง ส่วนไมโครโฟนไม่ได้ยินเสียงเบสจากลำโพงของมือถือเอง</string>
+
+    <string name="step2">ขั้นที่ 2 · เชื่อมต่ออุปกรณ์</string>
+    <string name="btn_scan">สแกนหาอุปกรณ์</string>
+    <string name="no_devices">ยังไม่มีอุปกรณ์ แตะ “สแกนหาอุปกรณ์”</string>
+    <string name="scanning">กำลังสแกน…</string>
+    <string name="dev_coyote">Coyote (กระตุ้นไฟฟ้า)</string>
+    <string name="dev_opossum">Opossum (สั่น)</string>
+    <string name="connected">เชื่อมต่อแล้ว</string>
+    <string name="connecting">กำลังเชื่อมต่อ…</string>
+    <string name="btn_connect">เชื่อมต่อ</string>
+    <string name="btn_disconnect">ตัดการเชื่อมต่อ</string>
+    <string name="help_coyote">หา Coyote ไม่เจอหรือเชื่อมต่อไม่ได้? ปิดแอป DG-Lab แล้วปิดเปิดกล่องใหม่: ปิดเครื่อง เปิดเครื่อง จากนั้นหมุนวงล้อ A และ B ไปคนละทิศทางจนไฟรูปตาหมาป่ากะพริบ 5 ครั้ง นั่นคือโหมดจับคู่ แล้วแตะ “สแกนหาอุปกรณ์”</string>
+    <string name="help_opossum">หา Opossum ไม่เจอ? กดปุ่มเปิดปิดของเครื่อง 5 ครั้งจนไอคอน Bluetooth เปลี่ยนเป็นสีเหลือง แล้วแตะ “สแกนหาอุปกรณ์”</string>
+
+    <string name="step3">ขั้นที่ 3 · แรงแค่ไหน?</string>
+    <string name="sec_estim">การกระตุ้นไฟฟ้าของ Coyote</string>
+    <string name="coy_max">ความแรง MAX (เพดานตายตัว เกินไม่ได้)</string>
+    <string name="coy_base">ความแรงพื้นฐาน (เทมโปช้า)</string>
+    <string name="coy_auto">เพลงยิ่งเร็ว = ยิ่งแรง</string>
+    <string name="coy_intensity">ความเข้มของพัลส์</string>
+    <string name="coy_freq">ความถี่ของพัลส์</string>
+    <string name="coy_channel_b">ขับช่อง B ด้วย</string>
+    <string name="sec_vib">การสั่นของ Opossum</string>
+    <string name="vib_follow">เพลงยิ่งเร็ว = ยิ่งสั่นแรง</string>
+    <string name="vib_manual">ความแรงการสั่น (คงที่)</string>
+    <string name="vib_min">การสั่นที่เทมโปช้า</string>
+    <string name="vib_max">การสั่นที่เทมโปเร็ว (ขีดจำกัด)</string>
+
+    <string name="step4">ขั้นที่ 4 · ให้ตรงบีต (ขั้นสูง)</string>
+    <string name="btn_advanced_show">แสดงการตั้งค่าจังหวะเวลา</string>
+    <string name="btn_advanced_hide">ซ่อนการตั้งค่าจังหวะเวลา</string>
+    <string name="timing_latency">จังหวะเวลาของพัลส์</string>
+    <string name="timing_burst">ความยาวพัลส์</string>
+    <string name="timing_every">ปล่อยพัลส์ทุกบีต (ปิด = เฉพาะบีตแรกของแต่ละห้อง)</string>
+    <string name="btn_rotate">ผิดบีต? เลื่อนจังหวะแรกไปหนึ่งบีต</string>
+    <string name="timing_sens">ความไวต่อเสียงคิก (ต่ำ = จับได้มากขึ้น)</string>
+    <string name="timing_bpm_lo">เทมโปช้า = BPM นี้</string>
+    <string name="timing_bpm_hi">เทมโปเร็ว = BPM นี้</string>
+
+    <string name="sec_background">ทำงานต่อในเบื้องหลัง</string>
+    <string name="btn_battery">อนุญาตให้ทำงานเบื้องหลัง (ตั้งค่าแบตเตอรี่)</string>
+    <string name="battery_ok">อนุญาตให้ทำงานเบื้องหลังแล้ว</string>
+    <string name="btn_quit">ออก: ตัดการเชื่อมต่อและหยุด</string>
+    <string name="sec_log">บันทึกการทำงาน</string>
+    <string name="perm_mic_needed">ต้องได้รับสิทธิ์ใช้ไมโครโฟน ให้สิทธิ์ในการตั้งค่าแล้วเปิดแอปใหม่</string>
+
+    <string name="notif_title">DG Tempo กำลังฟังอยู่</string>
+    <string name="notif_stop">หยุดพัลส์</string>
+    <string name="notif_stopped">หยุดแล้ว: ไม่มีเอาต์พุต</string>
+    <string name="dev_pulse_on">พัลส์: เปิด</string>
+    <string name="dev_pulse_off">พัลส์: ปิด (ยังเชื่อมต่ออยู่)</string>
+    <string name="phone_audio_denied">ไม่ได้รับอนุญาตให้จับเสียงจากมือถือ ยังคงใช้ไมโครโฟนอยู่</string>
+    <string name="wave_pick">รูปคลื่น</string>
+    <string name="wave_mode_beat">รูปคลื่นเริ่มใหม่ทุกบีต (ปิด = วนต่อเนื่องเหมือนแอปทางการ)</string>
+    <string name="sens_level">ความไวต่อบีต</string>
+    <string name="sens_hint" formatted="false">อุปกรณ์แต่ละชิ้นมีความไวของตัวเอง ซ้าย = เข้มงวด: ปล่อยเฉพาะเมื่อล็อกบีตที่นิ่งได้อย่างมั่นใจ (เหมาะกับ Coyote) ขวา = ไว: ปล่อยเร็วขึ้นและยอมรับบีตที่หลวมกว่า (ใช้กับ Opossum ได้) ในแถบด้านบน ♪ คือจำนวนเสียงคิกที่จับได้, lock % คือความสม่ำเสมอของเสียงคิก และบรรทัด C: / O: แสดงช่วงเทมโปที่ทำให้แต่ละอุปกรณ์ทำงานและบอกว่าตอนนี้กำลังปล่อยอยู่หรือไม่ (▶ กำลังปล่อย, ✗bpm อยู่นอกช่วงเทมโป, ✗lock บีตยังไม่แน่นพอสำหรับอุปกรณ์นี้, · ไม่มีบีต)</string>
+    <string name="pulse_rate">ปล่อยพัลส์บ่อยแค่ไหน</string>
+    <string name="pulse_rate_downbeat">ห้องละครั้ง (เฉพาะบีตแรก)</string>
+    <string name="pulse_rate_beat">ทุกบีต</string>
+    <string name="pulse_rate_2">บีตละสองครั้ง</string>
+    <string name="pulse_rate_4">บีตละสี่ครั้ง</string>
+    <string name="vib_burst">ระยะเวลาการสั่น</string>
+    <string name="vib_intensity">ความเข้มของการสั่น</string>
+    <string name="bpm_min">ปล่อยเฉพาะตั้งแต่เทมโปนี้</string>
+    <string name="bpm_max">…จนถึงเทมโปนี้</string>
+    <string name="bpm_any">ใดก็ได้</string>
+    <string name="vib_any_music">สั่นเมื่อมีเสียงเพลงใดๆ</string>
+    <string name="any_sound">เสียงใดก็ได้</string>
+    <string name="vib_both_motors">ขับตัวสั่นทั้งสองตัว (A และ B)</string>
+    <string name="pip_switch">หน้าต่างเล็กเมื่อออกจากแอป</string>
+    <string name="btn_pip_now">หน้าต่าง\nเล็ก</string>
+    <string name="mic_fallback">สลับไปใช้ไมโครโฟนถ้าเสียงจากมือถือหยุด</string>
+    <string name="coy_max_wait">ความยาวช่วงเวลา</string>
+    <string name="off">ปิด</string>
+    <string name="coy_timer">ตัวตั้งเวลา Coyote</string>
+    <string name="timer_off">ปิดตัวตั้งเวลา</string>
+    <string name="timer_peak">ทุกช่วงเวลา ตรงจุดที่เทมโปสูงสุด</string>
+    <string name="timer_random">เว้นระยะแบบสุ่ม</string>
+    <string name="timer_rand_min">ระยะสุ่ม: อย่างน้อย</string>
+    <string name="timer_rand_max">ระยะสุ่ม: ไม่เกิน</string>
+    <string name="motion_switch">ตรวจจับการเคลื่อนไหวบนหน้าจอด้วย (เฉพาะขณะแสดงหน้าต่างเล็ก)</string>
+    <string name="motion_sens">ความไวต่อการเคลื่อนไหว</string>
+    <string name="motion_coyote">Coyote ปล่อยเมื่อหน้าจอมีการเคลื่อนไหว</string>
+    <string name="motion_opossum">Opossum สั่นเมื่อหน้าจอมีการเคลื่อนไหว</string>
+    <string name="coy_random_level">สุ่มระดับของแต่ละพัลส์</string>
+    <string name="btn_mute">ปิด\nไมค์</string>
+    <string name="btn_unmute">เปิดไมค์</string>
+    <string name="state_muted">ปิดไมค์อยู่</string>
+    <string name="end_strict">◀ เข้มงวด · น้อยลง</string>
+    <string name="end_eager">มากขึ้น · ไว ▶</string>
+    <string name="end_soft">◀ เบาลง</string>
+    <string name="end_strong">แรงขึ้น ▶</string>
+    <string name="end_throb">◀ ตุบช้าๆ</string>
+    <string name="end_buzz">ซ่าถี่ๆ ▶</string>
+    <string name="end_earlier">◀ มาเร็วขึ้น</string>
+    <string name="end_later">มาช้าลง ▶</string>
+    <string name="end_short">◀ แตะสั้นๆ</string>
+    <string name="end_long">ค้างยาว ▶</string>
+    <string name="end_slow">◀ เพลงช้า</string>
+    <string name="end_fast">เพลงเร็ว ▶</string>
+    <string name="end_gentle">◀ นุ่มนวล</string>
+    <string name="end_hard">หนัก ▶</string>
+    <string name="end_sooner">◀ ถี่ขึ้น</string>
+    <string name="end_rarer">ห่างขึ้น ▶</string>
+    <string name="x_sens">บีตต้องแน่นแค่ไหนอุปกรณ์นี้จึงจะปล่อย เข้มงวด: เฉพาะบีตที่นิ่งและล็อกได้ชัดเจน (ปลอดภัยกว่าสำหรับการกระตุ้นไฟฟ้า แต่อาจพลาดเพลงที่จังหวะหลวม) ไว: ปล่อยแม้บีตจะหลวมหรือเบากว่า (ใช้กับการสั่นได้ แต่จะทำงานผิดพลาดบ่อยขึ้นในห้องที่เสียงดัง)</string>
+    <string name="x_intensity" formatted="false">ปล่อยรูปคลื่นของแต่ละพัลส์ออกมามากแค่ไหน 100 % คือรูปคลื่นตามที่ออกแบบไว้ ลดค่าลงเพื่อให้ทุกพัลส์นุ่มลงโดยไม่แตะขีดจำกัดความแรง ใช้เมื่อค่าสูงสุดพอดีแล้ว แต่แต่ละครั้งยังแหลมเกินไป</string>
+    <string name="x_freq">ความถี่ของพัลส์สำหรับพัลส์เรียบง่าย (ไม่มีผลเมื่อเลือกรูปคลื่นจากคลัง) ค่าต่ำรู้สึกเหมือนตุบช้าๆ ค่าสูงเหมือนสั่นซ่าถี่ๆ ลอง 20–40 ให้ความรู้สึกเหมือนตีกลอง หรือ 100+ ให้รู้สึกซ่า</string>
+    <string name="x_max">เพดานตายตัวที่เกินไม่ได้ เขียนลงในตัว Coyote เอง จึงไม่มีอะไรในแอปนี้ทำให้แรงเกินค่านี้ได้ ให้ตั้งขณะอยู่นิ่งๆ ในระดับที่คุณมั่นใจว่ารับไหวแน่นอน แล้วอย่าเปลี่ยนอีก</string>
+    <string name="x_base">ความแรงพื้นฐาน (เทมโปช้า) และเป็นค่าต่ำสุดของการสุ่มระดับ เพิ่มค่านี้ถ้าเพลงเบาหรือเพลงช้าแทบไม่รู้สึกอะไร</string>
+    <string name="x_auto">เปิด: เพลงยิ่งเร็ว = ยิ่งแรง ไล่จากค่าเทมโปช้าขึ้นไปถึง MAX ระหว่างจุด BPM สองจุดในการตั้งค่าจังหวะเวลา ปิด: ใช้ค่าเทมโปช้าเสมอ</string>
+    <string name="x_random">ทุก 0.5–3 วินาที จะสุ่มระดับใหม่ระหว่างค่าพื้นฐานกับ MAX ส่วนใหญ่ต่ำ บางครั้งใกล้ MAX ค่านี้ใช้แทนการปรับความแรงตามเทมโป เหมาะเมื่อเทมโปไม่เปลี่ยนเลยและคุณอยากให้คาดเดาไม่ได้</string>
+    <string name="x_latency">Bluetooth และตัวกล่องทำให้เกิดความหน่วง จึงต้องส่งพัลส์ล่วงหน้า ถ้ารู้สึกว่าพัลส์มาช้า ให้เลื่อนไปทางซ้าย (เร็วขึ้น) ถ้ามาก่อนบีต ให้เลื่อนไปทางขวา ปรับครั้งเดียวด้วยเพลงที่จังหวะนิ่ง</string>
+    <string name="x_burst">หนึ่งพัลส์ยาวแค่ไหน สั้น = แตะลงบนบีต ยาว = ค้างไว้และอาจเลยไปถึงบีตถัดไป รูปคลื่นจากคลังจะเริ่มใหม่ตั้งแต่ต้นทุกพัลส์และเล่นนานเท่าค่านี้</string>
+    <string name="x_wave">รูปแบบของแต่ละพัลส์จากคลังทางการของ DG-Lab พัลส์เรียบง่ายเป็นโทนเดียวราบๆ ส่วนรูปแบบจากคลังมีจังหวะและผิวสัมผัสของตัวเอง</string>
+    <string name="x_wave_mode">ตามบีต: รูปแบบเริ่มใหม่ทุกบีตและยาวเท่าความยาวพัลส์ ต่อเนื่อง: รูปแบบวนซ้ำเหมือนในแอปทางการ มีเพียงความแรงที่เปลี่ยนตามเพลง</string>
+    <string name="x_rate">ห้องละครั้ง = เฉพาะบีตแรกของทุก 4 บีต (ต้องหาห้องเพลงให้เจอก่อน) หรือทุกบีต หรือ 2× / 4× ต่อบีตสำหรับจังหวะเร็วสองเท่าและสี่เท่า</string>
+    <string name="x_bpm_range">อุปกรณ์นี้จะปล่อยเฉพาะเมื่อเทมโปที่ล็อกได้อยู่ในช่วงนี้ ใช้เพื่อให้ Coyote เงียบในเพลงช้า หรือให้ Opossum ทำงานเฉพาะเพลงเร็ว ถ้าตั้งทั้งสองปลายไว้สุด = เทมโปใดก็ได้</string>
+    <string name="x_timer">ใช้แทนการปล่อยทุกบีต: โหมดจุดสูงสุดจะค้างพัลส์ไว้ช่วงเวลาละหนึ่งครั้ง แล้วปล่อยตรงจุดที่เทมโปสูงสุด (ค้างสะสมได้ไม่เกิน 3 ครั้ง; ครบ 3 = ปล่อยที่ MAX) โหมดสุ่มจะปล่อยโดยเว้นระยะที่คาดเดาไม่ได้ภายในช่วงที่คุณตั้ง ขณะเปิดใช้ โหมดตั้งเวลาจะเป็นตัวสั่งปล่อยเพียงอย่างเดียว โหมดตั้งเวลาทั้งสองทำงานเฉพาะขณะมีเสียงเล่นอยู่ (เสียงจากมือถือ: ขณะแอปสื่อกำลังเล่น) ไม่จำเป็นต้องล็อกบีต: เมื่อใช้ไมโครโฟนในห้องที่เสียงดัง ตัวตั้งเวลาจะปล่อยตามกำหนดแม้หาเทมโปไม่เจอ</string>
+    <string name="x_vib_burst">การสั่นแต่ละครั้งนานแค่ไหน มอเตอร์ใช้เวลาราว 150 ms กว่าจะหมุนเต็มที่ ค่าที่สั้นมากจึงแทบไม่รู้สึก ส่วน 250–400 ms จะสั่นชัดเจนทุกบีต</string>
+    <string name="x_vib_any">เปิด: สั่นทันทีทุกครั้งที่จับเสียงคิกได้ ไม่ต้องล็อกบีต จึงตอบสนองแทบจะทันทีที่เพลงเริ่ม ปิด: รอจนล็อกเทมโปได้ แล้วใช้ความไว / ความถี่การปล่อย / ช่วงเทมโปด้านล่าง เมื่อใช้เสียงจากมือถือ “เสียงเพลงใดๆ” หมายถึงแอปสื่อใดก็ตามที่กำลังเล่นอยู่ รวมถึงช่วงที่เงียบด้วย: Opossum จะสั่นต่อไปจนกว่าสื่อจะหยุดเล่น</string>
+    <string name="x_motion">อ่านภาพหน้าจอที่แชร์ที่ความละเอียด 80×80 และถือว่าความเปลี่ยนแปลงระหว่างเฟรมคือการเคลื่อนไหว ท่าเต้นที่กระแทกและการตัดภาพจะทำให้อุปกรณ์ที่เลือกปล่อย แม้ค่า BPM จะตามท่าเต้นเร็วๆ ไม่ทัน ไม่นับหน้าต่างของแอปนี้เอง</string>
+    <string name="x_mic_fallback">ถ้าระบบหยุดการจับภาพหน้าจอ ให้สลับไปใช้ไมโครโฟน ปิด = หยุดฟังแทน เสียงรบกวนในห้องจึงไม่มีทางทำให้อุปกรณ์ปล่อย เว้นแต่คุณจะแตะ “ไมโครโฟน” เอง</string>
+    <string name="x_tempo_points">เทมโปสองจุดที่ความแรงจะไล่ระดับระหว่างกัน: ที่ BPM ช้าจะได้ค่าพื้นฐาน / ค่าต่ำสุด ที่ BPM เร็วจะได้ค่าสูงสุด ตั้งให้ตรงกับช่วงเทมโปของเพลงที่คุณเปิด</string>
+    <string name="x_both">ขับเอาต์พุตที่สองด้วย (Coyote: ขั้วไฟฟ้าช่อง B; Opossum: มอเตอร์ B) ด้วยรูปแบบและระดับเดียวกัน</string>
+    <string name="x_vib_follow">เปิด: ความแรงการสั่นไล่ระหว่างค่าต่ำสุดกับค่าสูงสุดตามเทมโป ปิด: ความแรงคงที่</string>
+    <string name="x_pip">เมื่อคุณออกจากแอป หน้าต่างเล็กจะแสดง BPM เสียง ระดับถัดไป และแถบที่ค่อยๆ เต็มจนถึงพัลส์ครั้งต่อไป</string>
+    <string name="src_share_note">เมื่อ Android ถามว่าจะแชร์อะไร ให้เลือก “ทั้งหน้าจอ” เพราะการแชร์แอปเดียวมักใช้ไม่ได้ ไม่มีสิ่งใดจากหน้าจอของคุณออกจากมือถือ: ภาพถูกใช้เทียบเฟรมต่อเฟรมในหน่วยความจำเท่านั้น ไม่มีการเก็บหรือส่งออก ซอร์สโค้ดเปิดให้ดู คุณสร้างแอปเองได้</string>
+    <string name="phone_audio_reoffer">Android หยุดการจับเสียงจากมือถือ (จะหยุดเมื่อมือถือล็อก) กำลังขอแชร์หน้าจออีกครั้ง…</string>
+    <string name="arm_no_device_title">ยังไม่ได้เชื่อมต่ออุปกรณ์</string>
+    <string name="arm_no_device_msg">เชื่อมต่อ Coyote, Opossum หรือ YokoNex ก่อน (ขั้นที่ 2) ปิดแอปทางการ จากนั้นสแกนแล้วแตะ “เชื่อมต่อ” ที่อุปกรณ์แต่ละชิ้น</string>
+    <string name="link_ab">ผูก A กับ B (ใช้ตัวปรับชุดเดียวกัน)</string>
+    <string name="x_link">เปิด: ช่อง B ใช้ค่าทุกตัวปรับตามช่อง A ปิด: A และ B มีความแรง รูปคลื่น ความเข้ม และความยาวพัลส์ของตัวเอง เช่น B เบาๆ คู่กับ A ที่แรงกว่า หรือคนละรูปแบบในแต่ละข้าง</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">ช่อง A</string>
+    <string name="chan_b">ช่อง B</string>
+    <string name="tab_music">♪ เพลง</string>
+    <string name="tab_motion">⟲ ไจโร</string>
+    <string name="sec_motion">ไจโรสโคป · การเอียงและการเคลื่อนไหว</string>
+    <string name="motion_hint">เอาต์พุตเปลี่ยนตามลักษณะการถือมือถือ การเอียง = ห่างจากแนวราบแค่ไหน (0° ราบ, 90° ตั้งตรง) การเคลื่อนไหว = ความเร่งหรือการหมุนของมือถือ อุปกรณ์แต่ละชิ้นกำหนดเองว่าการเอียงและการเคลื่อนไหวจะขับมันอย่างไร ทั้งสองค่าคูณกัน ดังนั้นถ้าค่าใดเป็น “ไม่มีเอาต์พุต” อุปกรณ์จะเงียบ</string>
+    <string name="rel_tilt">การเอียง →</string>
+    <string name="rel_move">การเคลื่อนไหว →</string>
+    <string name="rel_ignore">ไม่ใช้</string>
+    <string name="rel_more_tilt">ยิ่งเอียง = ยิ่งแรง (ราบ = ปิด)</string>
+    <string name="rel_less_tilt">ยิ่งเอียง = ยิ่งเบา (ราบ = สูงสุด)</string>
+    <string name="rel_more_move">ยิ่งเคลื่อนไหว = ยิ่งแรง (นิ่ง = ปิด)</string>
+    <string name="rel_less_move">ยิ่งเคลื่อนไหว = ยิ่งเบา (นิ่ง = สูงสุด)</string>
+    <string name="tilt_dead">ช่วงแนวราบ (เอียงน้อยกว่านี้ถือว่าราบ)</string>
+    <string name="tilt_full" formatted="false">เอียงเต็มที่ (มุมนี้ขึ้นไป = 100 %)</string>
+    <string name="move_full">เคลื่อนไหวเต็มที่: ความเร่ง</string>
+    <string name="gyro_full">เคลื่อนไหวเต็มที่: การหมุน</string>
+    <string name="end_flat">◀ ราบ</string>
+    <string name="end_upright">ตั้งตรง ▶</string>
+    <string name="end_still">◀ ขยับเบาๆ ก็นับ</string>
+    <string name="end_vigorous">นับเฉพาะขยับแรงๆ ▶</string>
+    <string name="motion_now">เอาต์พุตตอนนี้</string>
+    <string name="x_motion_mode">โหมดไจโรไม่สนใจเพลงเลย ความแรงมาจากการเอียงและการเคลื่อนไหวตามความสัมพันธ์ด้านล่าง อยู่ระหว่างค่าพื้นฐานกับค่าสูงสุดของแต่ละช่องจากตัวปรับเอาต์พุตด้านบน รูปแบบจะวนต่อเนื่องขณะที่อุปกรณ์ถูกขับ</string>
+    <string name="gyro_wave">รูปคลื่นในโหมดไจโร</string>
+    <string name="wave_same">เหมือนแท็บเพลง</string>
+    <string name="vib_gyro_const">Opossum ในโหมดไจโร</string>
+    <string name="vib_gyro_follow">ตามการเอียงและการเคลื่อนไหว</string>
+    <string name="vib_gyro_on">เปิดตลอด (ที่ค่าสูงสุด)</string>
+    <string name="vib_gyro_off">ปิดตลอด</string>
+    <string name="btn_reset">รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้น</string>
+    <string name="reset_title">รีเซ็ตทุกอย่าง?</string>
+    <string name="reset_msg">ตัวปรับ รูปคลื่น ความสัมพันธ์ ขีดจำกัด และโหมดทั้งหมดจะกลับเป็นค่าเริ่มต้นของแอป เอาต์พุตจะหยุด อุปกรณ์ที่เชื่อมต่ออยู่จะยังเชื่อมต่อต่อไป การทำเช่นนี้ย้อนกลับไม่ได้</string>
+    <string name="reset_confirm">รีเซ็ต</string>
+    <string name="move_delay_title">ไจโรในโหมดเพลง</string>
+    <string name="move_delay">การเคลื่อนไหวเลื่อนช็อตออกไป</string>
+    <string name="x_move_delay">ใช้เซ็นเซอร์การเคลื่อนไหวของมือถือขณะอยู่ในโหมดเพลง วิธีเล่น: ตราบใดที่ผู้เล่นยังเคลื่อนไหว (กระโดด เต้น) Coyote จะถูกพักไว้และมีนาฬิกาที่ซ่อนอยู่เดินไปเรื่อยๆ ถ้าหยุดนานกว่าหนึ่งวินาที นาฬิกาจะกลับเป็นศูนย์ และช็อตครั้งต่อไปจะมาจากเพลงตามปกติ ถ้าเคลื่อนไหวต่อจนนาฬิกาถึงขีดจำกัด ช็อตเมื่อถึงขีดจำกัดด้านล่างจะถูกปล่อย ดังนั้นผู้เล่นที่กระโดดไปเรื่อยๆ แล้วหยุดก่อนถึงขีดจำกัดพอดี จะเลี่ยงช็อตได้นานเท่าที่ต้องการ ส่วนผู้ที่ไม่ยอมหยุดเลยจะโดนช็อต MAX ผู้คุมจะเก็บขีดจำกัดเป็นความลับให้ผู้เล่นหาคำตอบเอง หรือจะบอกก็ได้ ความไวต่อการเคลื่อนไหวเป็นไปตามแถบเลื่อน “เคลื่อนไหวเต็มที่” ในแท็บ “ไจโร” เกมทำงานเฉพาะขณะมีเพลงเล่นอยู่: ไม่มีเพลง ก็ไม่มีการพักช็อต และไม่มีช็อตเมื่อถึงขีดจำกัด</string>
+    <string name="move_delay_max">พักช็อตไว้ได้นานสุด</string>
+    <string name="move_delay_need">ต้องเคลื่อนไหวแค่ไหนจึงจะนับ</string>
+    <string name="move_delay_final">เมื่อถึงขีดจำกัด: ช็อต MAX</string>
+    <string name="x_move_delay_final">เปิด: เมื่อคุณเคลื่อนไหวต่อเนื่องจนครบขีดจำกัด จะมีช็อตที่ความแรง MAX นานเท่าที่ตั้งไว้ด้านล่าง แล้วการพักช็อตจะเริ่มใหม่ ปิด: เมื่อถึงขีดจำกัด จะไม่มีช็อต MAX เพียงแต่ช็อตตามปกติจะกลับมาทำงานแม้คุณยังเคลื่อนไหวอยู่</string>
+    <string name="move_delay_shock">ความยาวช็อต MAX</string>
+    <string name="dip_mode">มือถือเคลื่อนลง = จังหวะแรกของห้อง</string>
+    <string name="x_dip">ตรวจจับการย่อตัว: มือถือเร่งความเร็วลงด้านล่าง เช่นเมื่อคุณทิ้งตัวลงตามบีตโดยมีมือถืออยู่ในกระเป๋าหรือในมือ “ช่วยโหวต” ใช้การย่อแต่ละครั้งเป็นหลักฐานว่าบีตไหนคือ “1” เพื่อให้ช็อตแบบห้องละครั้งลงตรงกับจังหวะที่คุณย่อ “ปล่อย” จะช็อตอุปกรณ์ที่เลือกโดยตรงทุกครั้งที่ย่อ โดยไม่ขึ้นกับบีตของเสียง</string>
+    <string name="dip_off">ปิด</string>
+    <string name="dip_vote">การย่อช่วยโหวตหาจังหวะแรก</string>
+    <string name="dip_fire">ปล่อยทุกครั้งที่ย่อ</string>
+    <string name="dip_thr">ต้องลงแรงแค่ไหนจึงนับเป็นการย่อ</string>
+    <string name="dip_coyote">Coyote ปล่อยเมื่อย่อ</string>
+    <string name="dip_opossum">Opossum สั่นเมื่อย่อ</string>
+    <string name="tab_cage">▣ กรงชอล์ก</string>
+    <string name="sec_cage">กรงชอล์ก · อยู่ในกรอบให้ได้</string>
+    <string name="cage_hint">ตั้งมือถือบนขาตั้งหันเข้าหาผู้เล่น วาดกรอบรอบตัวผู้เล่นบนภาพตัวอย่าง แล้วล็อกกรอบ จะยืน คุกเข่า หรือนอนก็ได้ แอปมองหาร่างกาย ไม่เคยมองหาใบหน้า ถ้าออกนอกกรอบจะมีการนับถอยหลังเตือน ถ้ายังอยู่ข้างนอก Coyote จะช็อต ไม่มีการเก็บหรือส่งสิ่งใดจากกล้อง</string>
+    <string name="cage_lock">ล็อกกรอบ</string>
+    <string name="cage_unlock">แก้กรอบ</string>
+    <string name="cage_pause">พักทั้งหมด</string>
+    <string name="cage_resume">ทำต่อ</string>
+    <string name="cage_flip">สลับกล้อง</string>
+    <string name="cage_st_draw">วาดกรอบ แล้วแตะ “ล็อกกรอบ”</string>
+    <string name="cage_st_paused">พักอยู่: ไม่มีช็อต ไม่มีการสั่น</string>
+    <string name="cage_st_nocam">กล้องปิดอยู่ (ยังไม่ได้ให้สิทธิ์?)</string>
+    <string name="cage_st_none">ตรวจไม่พบ</string>
+    <string name="cage_st_inside">ตรวจพบ · อยู่ในกรอบ</string>
+    <string name="cage_st_outside">ตรวจพบ · อยู่นอกกรอบ</string>
+    <string name="cage_st_warn">⚠ อยู่นอกกรอบ: จะช็อตใน %1$.0f วิ</string>
+    <string name="cage_st_shock">⚡ กำลังช็อต: เหลือ %1$.0f วิ</string>
+    <string name="cage_level">ระดับช็อต (0 = MAX ของ Coyote)</string>
+    <string name="cage_shock_s">ความยาวช็อต</string>
+    <string name="cage_warn_s">เวลาเตือนก่อนช็อต</string>
+    <string name="cage_shock_mode">เมื่อผู้เล่นกลับเข้ามาระหว่างโดนช็อต</string>
+    <string name="cage_mode_full">ลงโทษเต็มทุกครั้ง (ความยาวคงที่)</string>
+    <string name="cage_mode_early">หยุดช็อตเมื่อกลับเข้ามาในกรอบ</string>
+    <string name="cage_mode_until">ช็อตต่อไปจนกว่าจะกลับเข้ามาในกรอบ</string>
+    <string name="cage_vib">Opossum สั่น</string>
+    <string name="cage_vib_off">ปิด</string>
+    <string name="cage_vib_always">ตลอดเวลา</string>
+    <string name="cage_vib_inside">เฉพาะขณะอยู่ในกรอบ (พักเมื่ออยู่นอก)</string>
+    <string name="cage_vib_outside">เฉพาะขณะอยู่นอกกรอบ</string>
+    <string name="cage_outside_pct">สัดส่วนร่างกายที่ออกนอกกรอบจึงจะนับว่า “อยู่นอกกรอบ”</string>
+    <string name="cage_min_area">ขนาดร่างกายขั้นต่ำที่นับว่าตรวจพบ</string>
+    <string name="cage_notdet">ตรวจไม่พบ = อยู่นอกกรอบ (หลังล็อกกรอบแล้ว)</string>
+    <string name="cage_voice">เสียงประกาศ</string>
+    <string name="say_outside">ออกนอกพื้นที่ที่กำหนด</string>
+    <string name="say_returned">กลับเข้าที่แล้ว</string>
+    <string name="end_hand">◀ แค่มือออกก็นับ</string>
+    <string name="end_body">ตัวออกเกือบหมด ▶</string>
+    <string name="end_small">◀ เล็ก / อยู่ไกล</string>
+    <string name="end_big">ใหญ่ / อยู่ใกล้ ▶</string>
+    <string name="cage_howto">การปรับกรอบ: ลากขอบหรือจุดจับที่มุมเพื่อปรับขนาด ลากภายในกรอบเพื่อย้าย หรือลากผ่านส่วนที่ว่างของภาพเพื่อวาดกรอบใหม่ เว้นที่ว่างรอบตัวผู้เล่นไว้บ้าง แตะ “ล็อกกรอบ” เมื่อพอดีแล้ว และแตะ “แก้กรอบ” เพื่อปลดล็อกอีกครั้ง กรอบจะอยู่กับที่ขณะล็อก การเลื่อนหน้าจึงทำให้กรอบเปลี่ยนไม่ได้</string>
+    <string name="cage_zoom">ซูมกล้อง</string>
+    <string name="end_wide">◀ กว้างขึ้น (เห็นห้องมากขึ้น)</string>
+    <string name="end_tele">ใกล้ขึ้น ▶</string>
+    <string name="cage_debug">ดีบัก: แสดงร่างกายที่ตรวจพบ</string>
+    <string name="x_cage_debug">ระบายสีเขียวโปร่งแสงบนภาพตัวอย่างตรงส่วนที่ตัวตรวจจับคิดว่าเป็นคน เพื่อให้คุณตรวจได้ว่ามันมองเห็นผู้เล่นในทุกท่า และไม่ได้เข้าใจผิดว่าเฟอร์นิเจอร์หรือเงาเป็นร่างกาย</string>
+    <string name="cage_st_back">✓ กลับเข้ามาแล้ว การลงโทษยังดำเนินต่อ</string>
+    <string name="cage_dance_title">โหมดเต้น</string>
+    <string name="cage_dance">ช็อตเมื่อไม่เต้น (ยืนนิ่ง)</string>
+    <string name="x_cage_dance">วัดการเคลื่อนไหวจากกล้อง: รูปเงาร่างของผู้เล่นเปลี่ยนไปแค่ไหนระหว่างเฟรม ถ้าอยู่นิ่งนานกว่าเวลาผ่อนผัน Coyote จะช็อตจนกว่าคุณจะขยับอีกครั้ง ใช้ได้กับทุกท่า และกฎเรื่องกรอบยังมีผลพร้อมกันด้วย</string>
+    <string name="cage_dance_grace">นิ่งนานเท่านี้ก่อนจะช็อต</string>
+    <string name="cage_dance_move">ต้องเคลื่อนไหวแค่ไหนจึงนับว่าเต้น</string>
+    <string name="cage_dance_level">ระดับช็อตของโหมดเต้น</string>
+    <string name="cage_same_level">เท่ากับด้านบน</string>
+    <string name="cage_st_dance_shock">⚡ ไม่ได้เต้น: ขยับ!</string>
+    <string name="cage_st_still">💃 นิ่ง %1$.0f / %2$d วิ</string>
+    <string name="move_delay_random">ขีดจำกัดแบบสุ่ม (1 วินาทีถึงค่าด้านบน)</string>
+    <string name="x_move_delay_random">ทุกครั้งที่เริ่มพักช็อตรอบใหม่ ขีดจำกัดจะถูกสุ่มระหว่าง 1 วินาทีกับค่าด้านบน และจะไม่แสดงให้เห็น: ผู้เล่นเห็นแค่ว่าเคลื่อนไหวมานานเท่าไรแล้ว ไม่เห็นว่าเหลืออีกเท่าไร ปิด: ขีดจำกัดเท่ากับค่าด้านบนพอดีเสมอ และตัวนับถอยหลังจะแสดงค่านั้น</string>
+    <string name="move_delay_show">แสดงขีดจำกัดที่สุ่มได้</string>
+    <string name="x_move_delay_show">เปิด: แถบสถานะและหน้าต่างเล็กจะแสดงขีดจำกัดที่สุ่มได้ในรอบนี้ข้างเวลาที่ผ่านไป เช่น ⏳ 12/23s ผู้เล่นจึงเล่นให้พอดีกับเวลานั้นได้ ปิด: แสดงเฉพาะเวลาที่ผ่านไป และขีดจำกัดยังเป็นความลับของผู้คุม</string>
+    <string name="cage_full">กล้องเต็มจอ</string>
+    <string name="cage_exit_full">ออกจากเต็มจอ</string>
+    <string name="cage_tap_hint">แตะหน้าจอเพื่อแสดงปุ่มควบคุม · ลากเพื่อวาดกรอบใหม่ขณะยังไม่ล็อก</string>
+    <string name="btn_arm_short">เปิดเอาต์พุต</string>
+    <string name="ov_dancing">กำลังเต้น</string>
+    <string name="ov_keep_dancing">⚠ เต้นต่อไป  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ ไม่ได้เต้น: ขยับ!</string>
+    <string name="ov_returned">✓ กลับมาแล้ว · ยังช็อตต่อ %1$.0fs</string>
+    <string name="ov_moving">● เคลื่อนไหว %1$.0f%%</string>
+    <string name="ov_still">○ นิ่ง %1$.0f%%</string>
+    <string name="timer_pause_move">การเคลื่อนไหวพักตัวตั้งเวลา</string>
+    <string name="x_timer_pause_move">เปิด: ขณะที่ “การเคลื่อนไหวเลื่อนช็อตออกไป” กำลังพัก Coyote ไว้ ตัวตั้งเวลาจะหยุดนับด้วย การกระโดดจึงช่วยซื้อเวลาจากตัวตั้งเวลาได้เช่นกัน ปิด: ตัวตั้งเวลายังนับต่อระหว่างพักช็อต และพัลส์ของมันจะมาทันทีที่การพักสิ้นสุด</string>
+    <string name="remembered">จำไว้แล้ว</string>
+    <string name="waiting_dev">กำลังรอให้อุปกรณ์เปิด…</string>
+    <string name="paired">จับคู่แล้ว</string>
+    <string name="btn_forget">ลืมอุปกรณ์</string>
+    <string name="ble_bond">จับคู่กับอุปกรณ์ (ให้จำมือถือเครื่องนี้)</string>
+    <string name="x_ble_bond">เปิด: หลังเชื่อมต่อ แอปจะจับคู่กับ Coyote / Opossum ผ่าน Android กล่องที่จับคู่แล้วจะยังจำมือถือเครื่องนี้ได้หลังปิดแล้วเปิดใหม่ และแอปจะเชื่อมต่อกลับเองเมื่อเปิดครั้งต่อไป ปิด: ที่อยู่ Bluetooth ของ Android เปลี่ยนทุกไม่กี่นาที และกล่อง DG-Lab ยอมรับเฉพาะที่อยู่ล่าสุดที่เห็น จึงต้องรีเซ็ต Bluetooth ของกล่อง (Coyote: กดวงล้อทั้งสองค้างไว้ 6 วินาที; Opossum: กดปุ่มเปิดปิด 5 ครั้ง) ก่อนเริ่มใช้งานใหม่ทุกครั้ง</string>
+    <string name="cage_follow_title">เต้นตามวิดีโอ</string>
+    <string name="cage_follow">ช็อตเมื่อท่าไม่ตรงกับวิดีโอ</string>
+    <string name="x_cage_follow">เลือกวิดีโอเต้นจากมือถือเครื่องนี้ วิดีโอจะเล่นข้างภาพจากกล้อง แล้วแอปจะเทียบท่าทางของคุณกับท่าของนักเต้นในช่วงเวลาเดียวกัน (มุมของแขนขาแปดมุม ขนาดตัวและระยะห่างจึงไม่มีผล) ถ้าท่าไม่ตรงนานกว่าเวลาผ่อนผัน Coyote จะช็อตจนกว่าคุณจะทำท่าตรงอีกครั้ง วิดีโอจะถูกวิเคราะห์ครั้งเดียวบนมือถือและเก็บผลไว้ในแคช ไม่มีการอัปโหลดใดๆ เลือกจากแอปสตรีมมิงและวิดีโอที่มี DRM ไม่ได้ เลือกได้เฉพาะไฟล์ในมือถือ</string>
+    <string name="cage_pick_video">เลือกวิดีโอ</string>
+    <string name="cage_video_tap">แตะวิดีโอเพื่อพัก / เล่นต่อ วิดีโอจะเล่นขณะเปิดเอาต์พุตและวนซ้ำ</string>
+    <string name="cage_follow_strict">ความคลาดเคลื่อนของท่าที่ยอมรับ</string>
+    <string name="x_cage_follow_strict">ความต่างเฉลี่ยของมุมแขนขา (องศา) ที่ยังนับว่าตรงกัน จังหวะเวลาคลาดได้ครึ่งวินาทีทั้งก่อนและหลัง ดู % ความตรงแบบสด และเริ่มจากค่าหลวมๆ</string>
+    <string name="end_loose">หลวม</string>
+    <string name="cage_follow_grace">ท่าไม่ตรงนานเท่านี้ก่อนจะช็อต</string>
+    <string name="cage_follow_mirror">กลับด้านวิดีโอแบบกระจก (ขวาของนักเต้น = ซ้ายของคุณ)</string>
+    <string name="x_cage_follow_mirror">เปิดเมื่อคุณทำตามหน้าจอเหมือนส่องกระจก ปิดเมื่อคุณทำตามนักเต้นที่ถ่ายจากด้านหลัง</string>
+    <string name="cage_follow_none">ยังไม่ได้เลือกวิดีโอ</string>
+    <string name="cage_follow_analysing">กำลังวิเคราะห์วิดีโอ… %d%%</string>
+    <string name="cage_follow_ready">พร้อม: %1$d ท่าใน %2$d วินาที</string>
+    <string name="cage_follow_failed">อ่านวิดีโอไม่ได้: %s</string>
+    <string name="cage_follow_match">ตรง %d%%</string>
+    <string name="cage_follow_nojudge">ไม่มีท่าให้เทียบ (วิดีโอพักอยู่หรือมองไม่เห็นร่างกาย)</string>
+    <string name="cage_st_follow_shock">⚡ ทำตามวิดีโอ!</string>
+    <string name="cage_video_show">▶ แตะ: แสดง / ซ่อน\nบีบนิ้ว: ปรับขนาด · ลาก: ย้าย</string>
+    <string name="cage_video_preview">ใช่วิดีโอนี้ไหม? แตะเพื่อพัก</string>
+    <string name="cage_video_use">ใช้วิดีโอนี้</string>
+    <string name="cage_video_another">เลือกวิดีโออื่น</string>
+    <string name="dev_yokonex">YokoNex (กระตุ้นไฟฟ้า)</string>
+    <string name="sec_yokonex">การกระตุ้นไฟฟ้าของ YokoNex</string>
+    <string name="help_yokonex">YokoNex: ปิดแอปทางการ เปิดเครื่องกล่อง แล้วแตะ “สแกนหาอุปกรณ์”</string>
+    <string name="yk_hint">ปล่อยพร้อมกับ Coyote: ทุกอย่างที่สั่งให้ Coyote ปล่อย (บีต ตัวตั้งเวลา การเคลื่อนไหว การย่อ กรง) จะขับ YokoNex ด้วย ไม่ว่าจะเชื่อมต่อ Coyote อยู่หรือไม่ ระดับในส่วนนี้เป็นของ YokoNex เอง 50 บน Coyote ให้ความรู้สึกไม่เหมือน 50 บน YokoNex จึงให้เริ่มจากระดับต่ำสุด</string>
+    <string name="yk_x_max">เพดานตายตัวที่เกินไม่ได้ โดยแอปนี้เป็นผู้บังคับใช้กับทุกคำสั่งที่ส่งออกไป ต่างจาก Coyote ตรงที่กล่อง YokoNex ไม่ได้เก็บขีดจำกัดไว้ในตัวเครื่อง ให้ตั้งขณะอยู่นิ่งๆ ในระดับที่คุณมั่นใจว่ารับไหวแน่นอน แล้วอย่าเปลี่ยนอีก</string>
+    <string name="yk_x_freq">จำนวนพัลส์ต่อวินาทีขณะที่กล่องกำลังปล่อย ค่าต่ำรู้สึกเหมือนตุบช้าๆ ค่าสูงเหมือนสั่นซ่าถี่ๆ</string>
+    <string name="yk_width">ความกว้างพัลส์</string>
+    <string name="yk_x_width">พัลส์ไฟฟ้าแต่ละลูกนานแค่ไหน ยิ่งกว้างยิ่งรู้สึกแรงขึ้นแม้ระดับเท่าเดิม ดังนั้นให้ลดระดับลงก่อนเพิ่มค่านี้</string>
+    <string name="yk_x_burst">ปล่อยหนึ่งครั้งนานแค่ไหน YokoNex รับคำสั่งได้มากสุดหนึ่งคำสั่งทุก 100 ms ดังนั้น 100 ms คือค่าสั้นที่สุด</string>
+    <string name="yk_cage_level">ระดับช็อตของ YokoNex (0 = MAX ของ YokoNex)</string>
+    <string name="yk_dance_level">ระดับช็อตของ YokoNex ในโหมดเต้น</string>
+    <string name="say_move">ขยับต่อไป</string>
+    <string name="ov_draw">วาดกรง</string>
+    <string name="ov_shock">⚡ ช็อต %1$.0fs</string>
+    <string name="ov_inside">อยู่ในกรอบ</string>
+    <string name="ov_outside">อยู่นอกกรอบ</string>
+    <string name="md_sensors_off">เซ็นเซอร์ปิด</string>
+    <string name="md_wait">เซ็นเซอร์เปิด · เคลื่อนไหว %1$.0f%% · กำลังรอเพลง (เกมทำงานเฉพาะขณะเพลงเล่น)</string>
+    <string name="md_run">เซ็นเซอร์เปิด · เคลื่อนไหว %1$.0f%% (ต้องการ %2$d%%) · %3$s · พักช็อต %4$s วิ</string>
+    <string name="md_moving">กำลังขยับ</string>
+    <string name="md_still">นิ่ง</string>
+    <string name="md_held">พัก Coyote ไว้</string>
+    <string name="md_arm">เปิดเอาต์พุตเพื่อเริ่ม</string>
+    <string name="hud_shock">ช็อต %1$s · %2$d วิ</string>
+    <string name="hud_warn">เตือน %1$d วิ</string>
+    <string name="hud_vib">สั่น: %1$s</string>
+    <string name="hud_vib_always">ตลอด</string>
+    <string name="hud_vib_inside">ในกรอบ</string>
+    <string name="hud_vib_outside">นอกกรอบ</string>
+    <string name="hud_dance">เต้น ≥%1$d%% / %2$d วิ</string>
+    <string name="hud_paused">พักอยู่</string>
+    <string name="hud_locked">ล็อกแล้ว</string>
+    <string name="hud_editing">กำลังแก้</string>
+    <string name="hud_armed">เอาต์พุตเปิด</string>
+    <string name="hud_not_armed">เอาต์พุตปิด</string>
+    <string name="hud_zoom">ซูม %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">พัลส์เรียบง่าย</string>
+    <string name="wf_extrustion">บีบเค้น</string>
+    <string name="wf_bubble">ฟองอากาศ</string>
+    <string name="wf_rhythm">ท่วงทำนอง</string>
+    <string name="wf_air_waves">คลื่นไฟฟ้า</string>
+    <string name="wf_dance">ลีลาเต้น</string>
+    <string name="wf_climb">ปีนป่าย</string>
+    <string name="wf_shade">ร่มไม้</string>
+    <string name="wf_pulse">พัลส์</string>
+    <string name="wf_breathing">ลมหายใจ</string>
+    <string name="wf_tide">น้ำขึ้นน้ำลง</string>
+    <string name="wf_pulsating">รัวต่อเนื่อง</string>
+    <string name="wf_quick_rub">นวดเร็ว</string>
+    <string name="wf_gradualrub">นวดแรงขึ้น</string>
+    <string name="wf_heartbeat">หัวใจเต้น</string>
+    <string name="wf_compress">บีบอัด</string>
+    <string name="wf_rhythmic">ก้าวตามจังหวะ</string>
+    <string name="wf_grainy">เม็ดทราย</string>
+    <string name="wf_bouncy">เด้งดึ๋ง</string>
+    <string name="wf_ripple">ระลอกคลื่น</string>
+    <string name="wf_rainfall">สายฝน</string>
+    <string name="wf_tempo_tap">เคาะเปลี่ยนจังหวะ</string>
+    <string name="wf_signal">ไฟสัญญาณ</string>
+    <string name="wf_tease_1">ยั่วเย้า 1</string>
+    <string name="wf_tease_2">ยั่วเย้า 2</string>
+    <string name="wf_alarm">นาฬิกาปลุก</string>
+    <string name="wf_pinpoint">ตรงจุด</string>
+    <string name="wf_undertow">คลื่นใต้น้ำ</string>
+    <string name="wf_soothe">ผ่อนคลาย</string>
+    <string name="wf_trapezoid">สี่เหลี่ยมคางหมู</string>
+    <string name="wf_engine_wave">เสียงเครื่องยนต์</string>
+    <string name="wf_aftershock">อาฟเตอร์ช็อก</string>
+    <string name="wf_steady_hit">กระแทกต่อเนื่อง</string>
+    <string name="wf_curve_press">กดตามโค้ง</string>
+    <string name="wf_beat">ชีพจร</string>
+    <string name="wf_loop_spread">วงแผ่ขยาย</string>
+    <string name="wf_intermittent">เว้นช่วง</string>
+    <string name="wf_surf_wave">โต้คลื่น</string>
+    <string name="wf_loop_push">วนดันหน้า</string>
+    <string name="wf_canopy">ยอดไม้</string>
+    <string name="wf_joy_climb">ไต่สุขสม</string>
+    <string name="wf_decel">ช้าลงเรื่อยๆ</string>
+    <string name="wf_random">สุ่ม</string>
+    <string name="wf_pop_candy">ลูกอมเป๊าะแป๊ะ</string>
+    <string name="wf_phase_shift">เลื่อนเฟส</string>
+</resources>

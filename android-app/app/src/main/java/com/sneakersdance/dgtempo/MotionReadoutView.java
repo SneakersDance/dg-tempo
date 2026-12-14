@@ -32,8 +32,8 @@ public final class MotionReadoutView extends View {
             c.drawText("sensors off", 24, h * 0.55f, pText);
             return;
         }
-        row(c, 0, "TILT", String.format("%3.0f°", tilt), tiltF, 0xFF00E5FF, w, h);
-        row(c, 1, "MOVE", String.format("%4.1f", move), moveF, 0xFF00E5FF, w, h);
+        row(c, 0, "TILT", String.format(java.util.Locale.ROOT, "%3.0f°", tilt), tiltF, 0xFF00E5FF, w, h);
+        row(c, 1, "MOVE", String.format(java.util.Locale.ROOT, "%4.1f", move), moveF, 0xFF00E5FF, w, h);
         row(c, 2, "C", sC > 0 ? String.valueOf(sC) : "off", dC, 0xFFFF3D7F, w, h);
         row(c, 3, "O", sO > 0 ? String.valueOf(sO) : "off", dO, 0xFF00E5FF, w, h);
     }

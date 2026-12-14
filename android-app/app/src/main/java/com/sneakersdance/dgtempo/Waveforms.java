@@ -21,14 +21,15 @@ public final class Waveforms {
         }
         /** Flat pulse at one frequency: the original simple beat "burst". */
         static Waveform simple(int freqByte) {
-            String f = String.format("%02X", freqByte & 0xFF);
+            String f = String.format(java.util.Locale.ROOT, "%02X", freqByte & 0xFF);
             return new Waveform(SIMPLE_ID, "Simple pulse", "简单脉冲", "シンプルパルス", new String[]{f + f + f + f + "64646464"});
         }
         public int rows() { return freq.length; }
         public double seconds() { return rows() * 0.1; }
-        public String label(Locale l) {
-            String lang = l.getLanguage();
-            return "zh".equals(lang) ? cn : "ja".equals(lang) ? ja : en;
+        /** Name in the app language: string wf_<id>, or the library's English name if a new waveform has none yet. */
+        public String label(android.content.Context c) {
+            int res = c.getResources().getIdentifier("wf_" + id.toLowerCase(Locale.ROOT), "string", c.getPackageName());
+            return res == 0 ? en : c.getString(res);
         }
     }
 

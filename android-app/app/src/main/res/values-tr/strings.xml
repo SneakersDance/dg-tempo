@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">tr</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">CİHAZ YOK</string>
+    <string name="state_armed">ETKİN</string>
+    <string name="state_stopped">DURDURULDU</string>
+    <string name="state_mic_off">SES KAPALI</string>
+    <string name="bar_unknown">ölçü ?</string>
+    <string name="bar_n">ölçü %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  darbe %4$d</string>
+    <string name="btn_arm">ETKİNLEŞTİR\ndarbeleri başlat</string>
+    <string name="btn_stop">DURDUR</string>
+    <string name="btn_test">TEST\nDARBESİ</string>
+
+    <string name="step1">Adım 1 · Müzik nereden geliyor?</string>
+    <string name="src_phone_btn">TELEFON SESİ\nbu telefonda çalan videolar &amp; müzik</string>
+    <string name="src_mic_btn">MİKROFON\noda, hoparlörler, dans pisti</string>
+    <string name="src_now_mic">Dinlenen kaynak: mikrofon</string>
+    <string name="src_now_phone">Dinlenen kaynak: telefon sesi (telefonun çaldığı)</string>
+    <string name="src_now_none">Dinlemiyor</string>
+    <string name="src_hint">Bir video uygulamasına geçtiğinde telefon sesi çalışmaya devam eder; Android ekran/ses kaydına izin vermeni ister. Mikrofon, telefonun kendi hoparlöründen çıkan bası duyamaz.</string>
+
+    <string name="step2">Adım 2 · Cihazlarını bağla</string>
+    <string name="btn_scan">CİHAZ ARA</string>
+    <string name="no_devices">Henüz cihaz yok — CİHAZ ARA’ya dokun</string>
+    <string name="scanning">Aranıyor…</string>
+    <string name="dev_coyote">Coyote (e-stim)</string>
+    <string name="dev_opossum">Opossum (titreşim)</string>
+    <string name="connected">bağlı</string>
+    <string name="connecting">bağlanıyor…</string>
+    <string name="btn_connect">BAĞLAN</string>
+    <string name="btn_disconnect">BAĞLANTIYI KES</string>
+    <string name="help_coyote">Coyote bulunamıyor veya bağlanmıyor mu? DG-Lab uygulamasını kapat, sonra kutuyu yeniden başlat: KAPAT, AÇ ve kurt gözü ışığı 5 kez yanıp sönene kadar A ve B tekerleklerini zıt yönlere çevir — bu, eşleştirme modudur. Sonra CİHAZ ARA’ya dokun.</string>
+    <string name="help_opossum">Opossum bulunamıyor mu? Bluetooth simgesi sarıya dönene kadar güç düğmesine 5 kez bas, sonra CİHAZ ARA’ya dokun.</string>
+
+    <string name="step3">Adım 3 · Ne kadar güçlü?</string>
+    <string name="sec_estim">Coyote e-stim</string>
+    <string name="coy_max">MAX güç (kesin üst sınır)</string>
+    <string name="coy_base">Taban güç (yavaş tempo)</string>
+    <string name="coy_auto">Daha hızlı müzik = daha güçlü</string>
+    <string name="coy_intensity">Darbe yoğunluğu</string>
+    <string name="coy_freq">Darbe frekansı</string>
+    <string name="coy_channel_b">B kanalını da çalıştır</string>
+    <string name="sec_vib">Opossum titreşimi</string>
+    <string name="vib_follow">Daha hızlı müzik = daha güçlü titreşim</string>
+    <string name="vib_manual">Titreşim gücü (sabit)</string>
+    <string name="vib_min">Yavaş tempoda titreşim</string>
+    <string name="vib_max">Hızlı tempoda titreşim (üst sınır)</string>
+
+    <string name="step4">Adım 4 · Tam ritimde hisset (gelişmiş)</string>
+    <string name="btn_advanced_show">ZAMANLAMA AYARLARINI GÖSTER</string>
+    <string name="btn_advanced_hide">ZAMANLAMA AYARLARINI GİZLE</string>
+    <string name="timing_latency">Darbe zamanlaması</string>
+    <string name="timing_burst">Darbe süresi</string>
+    <string name="timing_every">Her vuruşta darbe (kapalı = yalnızca her ölçünün ilk vuruşu)</string>
+    <string name="btn_rotate">YANLIŞ VURUŞ MU? İLK VURUŞU BİR KAYDIR</string>
+    <string name="timing_sens">Kick hassasiyeti (düşük = daha çok algılar)</string>
+    <string name="timing_bpm_lo">Yavaş tempo = bu BPM</string>
+    <string name="timing_bpm_hi">Hızlı tempo = bu BPM</string>
+
+    <string name="sec_background">Arka planda çalışmaya devam et</string>
+    <string name="btn_battery">ARKA PLANA İZİN VER (PİL AYARI)</string>
+    <string name="battery_ok">Arka plana zaten izin verildi</string>
+    <string name="btn_quit">ÇIK — bağlantıyı kes ve durdur</string>
+    <string name="sec_log">Günlük</string>
+    <string name="perm_mic_needed">Mikrofon izni gerekli. Ayarlar’dan izin ver ve uygulamayı yeniden aç.</string>
+
+    <string name="notif_title">DG Tempo dinliyor</string>
+    <string name="notif_stop">DARBELERİ DURDUR</string>
+    <string name="notif_stopped">Durduruldu — çıkış yok</string>
+    <string name="dev_pulse_on">Darbeler AÇIK</string>
+    <string name="dev_pulse_off">Darbeler KAPALI (bağlı kalır)</string>
+    <string name="phone_audio_denied">Telefon sesini yakalamaya izin verilmedi — hâlâ mikrofon kullanılıyor.</string>
+    <string name="wave_pick">Dalga formu</string>
+    <string name="wave_mode_beat">Dalga formu her vuruşta baştan başlar (kapalı = resmi uygulamadaki gibi kesintisiz döngü)</string>
+    <string name="sens_level">Vuruş hassasiyeti</string>
+    <string name="sens_hint" formatted="false">Her cihazın kendi hassasiyeti vardır. Sol = katı: yalnızca güvenle kilitlenmiş, düzenli bir vuruşta ateşler (Coyote için bunu kullan). Sağ = istekli: daha erken ve daha gevşek vuruşlarda da ateşler (Opossum için uygundur). Üst bölümde ♪ algılanan kick’leri sayar, lock % bunların ne kadar düzenli olduğunu gösterir, C: / O: satırı ise her cihazın tetiklendiği tempo aralığını ve şu anda ateşleyip ateşlemediğini gösterir (▶ ateşliyor, ✗bpm aralığının dışında, ✗lock vuruş onun için yeterince sağlam değil, · vuruş yok).</string>
+    <string name="pulse_rate">Darbe sıklığı</string>
+    <string name="pulse_rate_downbeat">Ölçü başına bir kez (yalnızca ilk vuruş)</string>
+    <string name="pulse_rate_beat">Her vuruş</string>
+    <string name="pulse_rate_2">Vuruş başına iki kez</string>
+    <string name="pulse_rate_4">Vuruş başına dört kez</string>
+    <string name="vib_burst">Titreşim süresi</string>
+    <string name="vib_intensity">Titreşim yoğunluğu</string>
+    <string name="bpm_min">Yalnızca bu tempodan itibaren ateşle</string>
+    <string name="bpm_max">…bu tempoya kadar</string>
+    <string name="bpm_any">hepsi</string>
+    <string name="vib_any_music">Herhangi bir müzikte titreş</string>
+    <string name="any_sound">her ses</string>
+    <string name="vib_both_motors">İki vibratörü de çalıştır (A ve B)</string>
+    <string name="pip_switch">Uygulamadan çıkınca mini pencere</string>
+    <string name="btn_pip_now">MİNİ\nPENCERE</string>
+    <string name="mic_fallback">Telefon sesi kesilirse mikrofona geç</string>
+    <string name="coy_max_wait">Pencere süresi</string>
+    <string name="off">kapalı</string>
+    <string name="coy_timer">Coyote zamanlayıcısı</string>
+    <string name="timer_off">Zamanlayıcı kapalı</string>
+    <string name="timer_peak">Her zaman penceresinde, temponun zirvesinde</string>
+    <string name="timer_random">Rastgele aralıklar</string>
+    <string name="timer_rand_min">Rastgele aralık: en az</string>
+    <string name="timer_rand_max">Rastgele aralık: en fazla</string>
+    <string name="motion_switch">Ekrandaki hareketi de algıla (yalnızca mini pencere görünürken)</string>
+    <string name="motion_sens">Hareket hassasiyeti</string>
+    <string name="motion_coyote">Coyote ekrandaki harekette ateşler</string>
+    <string name="motion_opossum">Opossum ekrandaki harekette ateşler</string>
+    <string name="coy_random_level">Her darbede rastgele seviye</string>
+    <string name="btn_mute">MİKROFONU\nKAPAT</string>
+    <string name="btn_unmute">MİKROFONU AÇ</string>
+    <string name="state_muted">MİKROFON KAPALI</string>
+    <string name="end_strict">◀ katı · daha az</string>
+    <string name="end_eager">daha çok · istekli ▶</string>
+    <string name="end_soft">◀ daha yumuşak</string>
+    <string name="end_strong">daha güçlü ▶</string>
+    <string name="end_throb">◀ yavaş zonklama</string>
+    <string name="end_buzz">hızlı vızıltı ▶</string>
+    <string name="end_earlier">◀ daha erken</string>
+    <string name="end_later">daha geç ▶</string>
+    <string name="end_short">◀ kısa dokunuş</string>
+    <string name="end_long">uzun tutuş ▶</string>
+    <string name="end_slow">◀ yavaş müzik</string>
+    <string name="end_fast">hızlı müzik ▶</string>
+    <string name="end_gentle">◀ hafif</string>
+    <string name="end_hard">sert ▶</string>
+    <string name="end_sooner">◀ daha çabuk</string>
+    <string name="end_rarer">daha seyrek ▶</string>
+    <string name="x_sens">Bu cihaz ateşlemeden önce vuruşun ne kadar sağlam olması gerektiği. Katı: yalnızca net biçimde kilitlenmiş, düzenli bir vuruş (e-stim için daha güvenli, gevşek parçaları kaçırabilir). İstekli: daha gevşek veya daha hafif vuruşlarda da ateşler (titreşim için uygundur, gürültülü ortamlarda daha çok yanlış tetikleme olur).</string>
+    <string name="x_intensity" formatted="false">Her darbenin dalga formunun ne kadarının iletileceği. 100 %, dalga formunun tasarlandığı hâlidir; güç sınırlarına dokunmadan her darbeyi yumuşatmak için düşür. Maksimum doğru geliyor ama her vuruş fazla keskinse kullan.</string>
+    <string name="x_freq">Basit darbenin frekansı (kütüphaneden bir dalga formu seçiliyse yok sayılır). Düşük değerler yavaş bir zonklama veya güm güm vurma gibi, yüksek değerler hızlı bir vızıltı veya karıncalanma gibi hissedilir. Davul gibi bir vuruş için 20–40, vızıltı için 100+ dene.</string>
+    <string name="x_max">Kesin üst sınır. Coyote’nin kendisine yazılır, bu yüzden bu uygulamadaki hiçbir şey onu aşamaz. Hareketsiz dururken, kesinlikle dayanabileceğin bir seviyeye ayarla ve sonra ona dokunma.</string>
+    <string name="x_base">Taban güç (yavaş tempo) ve rastgele seviyenin alt sınırı. Sessiz veya yavaş şarkılarda hiçbir şey hissetmiyorsan yükselt.</string>
+    <string name="x_auto">Açık: daha hızlı müzik = daha güçlü; Zamanlama’daki iki BPM noktası arasında, yavaş tempo değerinden MAX’a kadar. Kapalı: her zaman yavaş tempo değeri.</string>
+    <string name="x_random">Her 0,5–3 saniyede taban ile MAX arasında yeni bir seviye çekilir; çoğunlukla düşük, bazen MAX’a yakın. Tempoya göre ayarı geçersiz kılar. Tempo hiç değişmiyorsa ve sürpriz istiyorsan iyidir.</string>
+    <string name="x_latency">Bluetooth ve kutu gecikme ekler, bu yüzden darbeler erken gönderilir. Darbeler geç geliyorsa sola kaydır (daha erken); vuruştan önce geliyorsa sağa kaydır. Düzenli bir parçayla bir kez ayarla.</string>
+    <string name="x_burst">Bir darbenin ne kadar sürdüğü. Kısa = vuruşta bir dokunuş; uzun = sonraki vuruşa taşabilen bir tutuş. Kütüphanedeki dalga formları her darbede baştan başlar ve bu süre boyunca çalar.</string>
+    <string name="x_wave">Her darbenin deseni, resmi DG-Lab kütüphanesinden. Basit darbe tek düz bir tondur; kütüphane desenlerinin kendi ritmi ve dokusu vardır.</string>
+    <string name="x_wave_mode">Vuruşta: desen her vuruşta baştan başlar ve darbe süresi kadar sürer. Kesintisiz: desen resmi uygulamadaki gibi döngüde çalar; yalnızca güç müziği izler.</string>
+    <string name="x_rate">Ölçü başına bir kez = her 4 vuruşun yalnızca ilki (ölçünün bulunmuş olması gerekir). Her vuruş ya da iki kat ve dört kat tempo için vuruş başına 2× / 4×.</string>
+    <string name="x_bpm_range">Bu cihaz yalnızca kilitlenen tempo bu aralıktayken ateşler. Coyote’yi yavaş şarkılarda susturmak veya Opossum’u yalnızca hızlı şarkılarda çalıştırmak için kullan. İki kaydırıcı da en uçtaysa = her tempo.</string>
+    <string name="x_timer">Her vuruş yerine: Zirve modu her zaman penceresi için bir darbe borçlanır ve bunu temponun en yüksek noktasında verir (en fazla 3 birikir; 3 = MAX ile ateşlenir). Rastgele modu, belirlediğin aralık içinde öngörülemeyen zamanlarda ateşler. Zamanlayıcı modları açıkken tek tetikleyici onlardır. Her iki zamanlayıcı modu da yalnızca ses çalarken işler (telefon sesi: bir medya uygulaması çalarken). Vuruşa kilitlenmek gerekmez: gürültülü bir odada mikrofonla, tempo bulunamasa bile zamanlayıcı zamanı gelince ateşler.</string>
+    <string name="x_vib_burst">Her titreşimin ne kadar sürdüğü. Motorların hızlanması ~150 ms alır, bu yüzden çok kısa değerler zor hissedilir; 250–400 ms her vuruşta net bir vızıltıdır.</string>
+    <string name="x_vib_any">Açık: algılanan her kick’te hemen titreşir, vuruşa kilitlenmek gerekmez; böylece müzik başladıktan hemen sonra tepki verir. Kapalı: kilitlenmiş bir tempo bekler ve aşağıdaki hassasiyet / sıklık / aralık ayarlarını kullanır. Telefon sesinde “herhangi bir müzik”, sessiz bölümler dahil, çalmakta olan herhangi bir medya uygulaması demektir: Opossum, medya durana kadar titreşmeye devam eder.</string>
+    <string name="x_motion">Paylaşılan ekranı 80×80 okur ve kareler arasındaki değişimi hareket sayar. BPM değeri hızlı bir dansın gerisinde kalsa bile dans hareketleri ve sahne geçişleri seçilen cihazları ateşler. Bu uygulamanın kendi penceresi yok sayılır.</string>
+    <string name="x_mic_fallback">Ekran yakalama sistem tarafından durdurulursa mikrofona geç. Kapalı = bunun yerine dinlemeyi bırak; böylece sen MİKROFON’a dokunmadıkça oda gürültüsü cihazları asla ateşlemez.</string>
+    <string name="x_tempo_points">Gücün arasında değiştiği iki tempo: yavaş BPM’de taban / en düşük değeri, hızlı BPM’de en yüksek değeri alırsın. Bunları çaldığın müziğin tempo aralığına göre ayarla.</string>
+    <string name="x_both">İkinci çıkışı da (Coyote: B kanalı elektrotları; Opossum: B motoru) aynı desen ve seviyeyle çalıştır.</string>
+    <string name="x_vib_follow">Açık: titreşim gücü tempoyla birlikte en düşük ile en yüksek arasında değişir. Kapalı: sabit güç.</string>
+    <string name="x_pip">Uygulamadan çıktığında küçük bir pencere BPM’i, sesi, sonraki seviyeyi ve sonraki darbeye doğru dolan bir çubuğu gösterir.</string>
+    <string name="src_share_note">Android neyin paylaşılacağını sorduğunda “Tüm ekran”ı seç — tek bir uygulamayı paylaşmak çoğu zaman işe yaramaz. Ekranındaki hiçbir şey telefondan çıkmaz: görüntü yalnızca bellekte kare kare karşılaştırılır, asla kaydedilmez veya gönderilmez. Kaynak kodu açıktır; uygulamayı kendin derleyebilirsin.</string>
+    <string name="phone_audio_reoffer">Telefon sesi Android tarafından durduruldu (telefon kilitlenince sona erer). Ekran paylaşımı yeniden isteniyor…</string>
+    <string name="arm_no_device_title">Bağlı cihaz yok</string>
+    <string name="arm_no_device_msg">Önce bir Coyote, Opossum veya YokoNex bağla (Adım 2). Resmi uygulamayı kapat, sonra cihaz ara ve her cihazda BAĞLAN’a dokun.</string>
+    <string name="link_ab">A ve B’yi birleştir (ikisi için aynı ayarlar)</string>
+    <string name="x_link">Açık: B kanalı, A kanalının her ayarını aynen uygular. Kapalı: A ve B’nin gücü, dalga formu, yoğunluğu ve darbe süresi ayrı olur; örneğin daha güçlü bir A’nın altında hafif bir B ya da her tarafta farklı bir desen.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">A kanalı</string>
+    <string name="chan_b">B kanalı</string>
+    <string name="tab_music">♪ MÜZİK</string>
+    <string name="tab_motion">⟲ JİROSKOP</string>
+    <string name="sec_motion">Jiroskop · eğim ve hareket</string>
+    <string name="motion_hint">Çıkış, telefonun nasıl tutulduğunu izler. Eğim = düz yatıştan ne kadar uzak olduğu (0° düz, 90° dik). Hareket = telefonun ivmesi veya dönüşü. Eğim ve hareketin cihazı nasıl yöneteceği her cihaz için ayrı belirlenir; ikisi çarpılır, yani “çıkış yok” durumundaki bir çarpan cihazı susturur.</string>
+    <string name="rel_tilt">Eğim →</string>
+    <string name="rel_move">Hareket →</string>
+    <string name="rel_ignore">yok say</string>
+    <string name="rel_more_tilt">çok eğim = daha güçlü (düz = kapalı)</string>
+    <string name="rel_less_tilt">çok eğim = daha zayıf (düz = maks.)</string>
+    <string name="rel_more_move">çok hareket = daha güçlü (hareketsiz = kapalı)</string>
+    <string name="rel_less_move">çok hareket = daha zayıf (hareketsiz = maks.)</string>
+    <string name="tilt_dead">Düz bölge (bunun altındaki eğim düz sayılır)</string>
+    <string name="tilt_full" formatted="false">Tam eğim (bu açı veya fazlası = 100 %)</string>
+    <string name="move_full">Tam hareket: ivme</string>
+    <string name="gyro_full">Tam hareket: dönüş</string>
+    <string name="end_flat">◀ düz</string>
+    <string name="end_upright">dik ▶</string>
+    <string name="end_still">◀ hafif hareket yeter</string>
+    <string name="end_vigorous">yalnızca sert hareket ▶</string>
+    <string name="motion_now">Şu anki çıkış</string>
+    <string name="x_motion_mode">Jiroskop modu müziği tamamen yok sayar. Güç, aşağıdaki ilişkilere göre eğim ve hareketten gelir; yukarıdaki çıkış ayarlarında her kanal için belirlenen taban ile maksimum arasında kalır. Cihaz çalıştırıldığı sürece desenler kesintisiz döner.</string>
+    <string name="gyro_wave">Jiroskop modunda dalga formu</string>
+    <string name="wave_same">Müzik sekmesiyle aynı</string>
+    <string name="vib_gyro_const">Jiroskop modunda Opossum</string>
+    <string name="vib_gyro_follow">Eğimi ve hareketi izler</string>
+    <string name="vib_gyro_on">Sürekli AÇIK (maksimumda)</string>
+    <string name="vib_gyro_off">Sürekli KAPALI</string>
+    <string name="btn_reset">TÜM AYARLARI VARSAYILANA SIFIRLA</string>
+    <string name="reset_title">Her şey sıfırlansın mı?</string>
+    <string name="reset_msg">Tüm ayarlar, dalga formları, ilişkiler, sınırlar ve mod yerleşik varsayılanlara döner. Çıkış durur. Bağlı cihazlar bağlı kalır. Bu işlem geri alınamaz.</string>
+    <string name="reset_confirm">SIFIRLA</string>
+    <string name="move_delay_title">Müzik modunda jiroskop</string>
+    <string name="move_delay">Hareket şoku geciktirir</string>
+    <string name="x_move_delay">Müzik modundayken telefonun hareket sensörlerini kullanır. Oyun şöyle işler: oyuncu hareket etmeyi sürdürdükçe (zıplama, dans) Coyote bekletilir ve gizli bir sayaç işler. Oyuncu bir saniyeden uzun durursa sayaç sıfırlanır ve sonraki şok her zamanki gibi müzikten gelir. Sayaç sınıra ulaşana kadar hareket etmeyi sürdürürse aşağıdaki sınır şoku verilir. Yani zıplamayı sürdürüp sınırdan hemen önce duran oyuncu şoklardan istediği kadar uzun süre kaçınabilir, hiç durmayan ise MAX şoku alır. Kontrolü elinde tutan kişi sınırı gizli tutup zıplayanın bunu kendisinin çözmesini bekleyebilir ya da ona söyleyebilir. Hareket hassasiyeti, JİROSKOP sekmesindeki “Tam hareket” kaydırıcılarına uyar. Oyun yalnızca müzik çalarken işler: müzik yoksa bekletme de yok, sınır şoku da yok.</string>
+    <string name="move_delay_max">En fazla bekletme süresi</string>
+    <string name="move_delay_need">Sayılması için gereken hareket</string>
+    <string name="move_delay_final">Sınıra ulaşılınca: MAX şok</string>
+    <string name="x_move_delay_final">Açık: sınır dolana kadar hiç durmadan hareket ettiysen, aşağıdaki süre boyunca MAX güçte bir şok verilir, ardından bekletme yeniden başlar. Kapalı: sınıra ulaşıldığında, sen hareket ederken normal şoklar yeniden gelmeye başlar, o kadar.</string>
+    <string name="move_delay_shock">MAX şok süresi</string>
+    <string name="dip_mode">Telefonun alçalması = ölçünün ilk vuruşu</string>
+    <string name="x_dip">Alçalmayı algılar: telefon cebinde veya elindeyken vücudun vuruşla birlikte aşağı indiğinde olduğu gibi, telefonun aşağı doğru ivmelenmesi. “Oy verir”, her alçalmayı hangi vuruşun “1” olduğuna dair bir kanıt sayar; böylece ölçü başına bir gelen şoklar alçalmalarına denk gelir. “Ateşler”, sesteki vuruştan bağımsız olarak her alçalmada seçilen cihazlarla doğrudan şok verir.</string>
+    <string name="dip_off">Kapalı</string>
+    <string name="dip_vote">Alçalma ilk vuruş için oy verir</string>
+    <string name="dip_fire">Her alçalmada ateşler</string>
+    <string name="dip_thr">Alçalma sayılması için gereken düşüş</string>
+    <string name="dip_coyote">Coyote alçalmalarda ateşler</string>
+    <string name="dip_opossum">Opossum alçalmalarda ateşler</string>
+    <string name="tab_cage">▣ KAFES</string>
+    <string name="sec_cage">Tebeşir Kafes · kutunun içinde kal</string>
+    <string name="cage_hint">Telefonu oyuncuya bakacak şekilde bir tripoda koy, sonra önizlemede oyuncunun çevresine bir kutu çiz ve kilitle. Ayakta durmak, diz çökmek veya uzanmak, hepsi olur; uygulama bir vücut arar, asla yüz aramaz. Kutunun dışına çıkınca bir geri sayım uyarır; dışarıda kalınırsa Coyote şok verir. Kameradan gelen hiçbir şey kaydedilmez veya gönderilmez.</string>
+    <string name="cage_lock">KUTUYU KİLİTLE</string>
+    <string name="cage_unlock">KUTUYU DÜZENLE</string>
+    <string name="cage_pause">TÜMÜNÜ DURAKLAT</string>
+    <string name="cage_resume">DEVAM ET</string>
+    <string name="cage_flip">KAMERAYI ÇEVİR</string>
+    <string name="cage_st_draw">kutuyu çiz, sonra KUTUYU KİLİTLE</string>
+    <string name="cage_st_paused">DURAKLATILDI — şok yok, titreşim yok</string>
+    <string name="cage_st_nocam">kamera kapalı (izin?)</string>
+    <string name="cage_st_none">ALGILANMADI</string>
+    <string name="cage_st_inside">ALGILANDI · İÇERİDE</string>
+    <string name="cage_st_outside">ALGILANDI · DIŞARIDA</string>
+    <string name="cage_st_warn">⚠ DIŞARIDA — %1$.0f sn sonra şok</string>
+    <string name="cage_st_shock">⚡ ŞOK — %1$.0f sn kaldı</string>
+    <string name="cage_level">Şok seviyesi (0 = Coyote MAX)</string>
+    <string name="cage_shock_s">Şok süresi</string>
+    <string name="cage_warn_s">Şoktan önceki uyarı süresi</string>
+    <string name="cage_shock_mode">Oyuncu şok sırasında geri dönerse</string>
+    <string name="cage_mode_full">Her seferinde tam ceza (sabit süre)</string>
+    <string name="cage_mode_early">İçeri dönünce şoku durdur</string>
+    <string name="cage_mode_until">İçeri dönene kadar şoku sürdür</string>
+    <string name="cage_vib">Opossum titreşir</string>
+    <string name="cage_vib_off">Kapalı</string>
+    <string name="cage_vib_always">Her zaman</string>
+    <string name="cage_vib_inside">Yalnızca içerideyken (dışarıda duraklar)</string>
+    <string name="cage_vib_outside">Yalnızca dışarıdayken</string>
+    <string name="cage_outside_pct">“Dışarıda” sayılmak için vücudun dışarıda kalan oranı</string>
+    <string name="cage_min_area">Algılanmış sayılmak için en küçük vücut boyutu</string>
+    <string name="cage_notdet">Algılanmadı = dışarıda (kutu kilitlendikten sonra)</string>
+    <string name="cage_voice">Sesli duyurular</string>
+    <string name="say_outside">Alanın dışına çıktın</string>
+    <string name="say_returned">Yerine döndün</string>
+    <string name="end_hand">◀ bir elin çıkması yeter</string>
+    <string name="end_body">vücudun çoğu dışarıda ▶</string>
+    <string name="end_small">◀ küçük / uzak</string>
+    <string name="end_big">büyük / yakın ▶</string>
+    <string name="cage_howto">Kutuyu ayarlama: boyutunu değiştirmek için bir kenarı veya köşe tutamacını sürükle, taşımak için kutunun içinden sürükle ya da yeni bir kutu çizmek için görüntünün boş bir yerinde sürükle. Oyuncunun çevresinde biraz pay bırak. Uygun görününce KUTUYU KİLİTLE’ye dokun; KUTUYU DÜZENLE kilidi yeniden açar. Kutu kilitliyken yerinde kalır, yani sayfayı kaydırmak onu değiştiremez.</string>
+    <string name="cage_zoom">Kamera yakınlaştırması</string>
+    <string name="end_wide">◀ daha geniş (daha çok alan)</string>
+    <string name="end_tele">daha yakın ▶</string>
+    <string name="cage_debug">Hata ayıklama: algılanan vücudu göster</string>
+    <string name="x_cage_debug">Algılayıcının insan sandığı şeyi önizlemede yarı saydam yeşile boyar; böylece oyuncuyu her duruşta gördüğünü ve mobilyaları veya gölgeleri vücut sanmadığını kontrol edebilirsin.</string>
+    <string name="cage_st_back">✓ geri döndü, ceza sürüyor</string>
+    <string name="cage_dance_title">Dans modu</string>
+    <string name="cage_dance">Dans edilmediğinde şok ver (hareketsiz durma)</string>
+    <string name="x_cage_dance">Hareket kameradan ölçülür: oyuncunun silüetinin kareler arasında ne kadar değiştiği. Tolerans süresinden uzun hareketsiz kalınırsa Coyote, yeniden hareket edilene kadar şok verir. Her duruşta çalışır; kutu kuralı da aynı anda geçerliliğini korur.</string>
+    <string name="cage_dance_grace">Şoktan önce hareketsiz kalınabilecek süre</string>
+    <string name="cage_dance_move">Dans sayılması için gereken hareket</string>
+    <string name="cage_dance_level">Dans şoku seviyesi</string>
+    <string name="cage_same_level">yukarıdakiyle aynı</string>
+    <string name="cage_st_dance_shock">⚡ DANS YOK — hareket et!</string>
+    <string name="cage_st_still">💃 hareketsiz %1$.0f / %2$d sn</string>
+    <string name="move_delay_random">Rastgele sınır (1 sn ile yukarıdaki değer arası)</string>
+    <string name="x_move_delay_random">Her yeni bekletme başladığında sınır, 1 saniye ile yukarıdaki değer arasında rastgele çekilir ve gösterilmez: zıplayan yalnızca ne kadar süredir hareket ettiğini görür, ne kadar kaldığını asla görmez. Kapalı: sınır her zaman tam olarak yukarıdaki değerdir ve geri sayım bunu gösterir.</string>
+    <string name="move_delay_show">Çekilen sınırı göster</string>
+    <string name="x_move_delay_show">Açık: durum satırı ve mini pencere, geçen sürenin yanında o anki rastgele sınırı gösterir, örneğin ⏳ 12/23s; böylece zıplayan buna göre oynayabilir. Kapalı: yalnızca geçen süre gösterilir ve sınır, kontrolü elinde tutan kişinin sırrı olarak kalır.</string>
+    <string name="cage_full">TAM EKRAN KAMERA</string>
+    <string name="cage_exit_full">TAM EKRANDAN ÇIK</string>
+    <string name="cage_tap_hint">Kontroller için ekrana dokun · kilit açıkken kutuyu yeniden çizmek için sürükle</string>
+    <string name="btn_arm_short">ETKİNLEŞTİR</string>
+    <string name="ov_dancing">DANS EDİYOR</string>
+    <string name="ov_keep_dancing">⚠ DANSA DEVAM  %1$.0f/%2$.0fsn</string>
+    <string name="ov_not_dancing">⚡ DANS YOK — HAREKET ET!</string>
+    <string name="ov_returned">✓ GERİ DÖNDÜ · şok sürüyor %1$.0fsn</string>
+    <string name="ov_moving">● HAREKETLİ %1$.0f%%</string>
+    <string name="ov_still">○ HAREKETSİZ %1$.0f%%</string>
+    <string name="timer_pause_move">Hareket zamanlayıcıyı duraklatır</string>
+    <string name="x_timer_pause_move">Açık: “Hareket şoku geciktirir” Coyote’yi bekletirken zamanlayıcı da durur, yani zıplamak zamanlayıcıya karşı da süre kazandırır. Kapalı: zamanlayıcı bekletme sırasında saymayı sürdürür ve darbesi, bekletme biter bitmez gelir.</string>
+    <string name="remembered">hatırlanıyor</string>
+    <string name="waiting_dev">açılması bekleniyor…</string>
+    <string name="paired">eşleştirildi</string>
+    <string name="btn_forget">UNUT</string>
+    <string name="ble_bond">Cihazlarla eşleştir (bu telefonu hatırlasınlar)</string>
+    <string name="x_ble_bond">Açık: bağlandıktan sonra uygulama, Android üzerinden Coyote / Opossum ile eşleşir. Eşleşen kutu, kapatılıp açıldıktan sonra da bu telefonu tanır ve uygulama bir sonraki açılışta ona kendiliğinden yeniden bağlanır. Kapalı: Android’in Bluetooth adresi birkaç dakikada bir değişir ve DG-Lab kutusu yalnızca gördüğü son adresi kabul eder; bu yüzden her yeni oturumdan önce Bluetooth’unun sıfırlanması gerekir (Coyote: iki tekerlek de 6 sn aşağıda; Opossum: güç düğmesine 5 kez).</string>
+    <string name="cage_follow_title">Videoyu takip et</string>
+    <string name="cage_follow">Poz videoyla eşleşmediğinde şok ver</string>
+    <string name="x_cage_follow">Bu telefondan bir dans videosu seç. Video kameranın yanında oynar; uygulama senin vücut pozunu dansçının aynı andaki pozuyla karşılaştırır (sekiz kol ve bacak açısı, yani vücut ölçüsü ve mesafe önemli değildir). Poz, tolerans süresinden uzun süre tutmazsa Coyote, pozun yeniden eşleşene kadar şok verir. Video telefonda bir kez analiz edilir ve önbelleğe alınır; hiçbir şey yüklenmez. Yayın uygulamaları ve DRM’li videolar seçilemez, yalnızca telefondaki dosyalar seçilebilir.</string>
+    <string name="cage_pick_video">VİDEO SEÇ</string>
+    <string name="cage_video_tap">Duraklatmak / sürdürmek için videoya dokun. Etkin durumdayken döngü hâlinde oynar.</string>
+    <string name="cage_follow_strict">Poz toleransı</string>
+    <string name="x_cage_follow_strict">Hâlâ eşleşme sayılan ortalama kol ve bacak açısı farkı (derece). Zamanlamada her iki yönde yarım saniye pay vardır. Canlı eşleşme yüzdesini (%) izle ve gevşek ayarla başla.</string>
+    <string name="end_loose">gevşek</string>
+    <string name="cage_follow_grace">Şoktan önce pozun tutmayabileceği süre</string>
+    <string name="cage_follow_mirror">Videoyu aynala (dansçının sağı = senin solun)</string>
+    <string name="x_cage_follow_mirror">Ekranı ayna gibi taklit ediyorsan açık. Arkadan çekilmiş bir dansçıyı takip ediyorsan kapalı.</string>
+    <string name="cage_follow_none">Video seçilmedi</string>
+    <string name="cage_follow_analysing">Video analiz ediliyor… %d%%</string>
+    <string name="cage_follow_ready">Hazır: %2$d saniyede %1$d poz</string>
+    <string name="cage_follow_failed">Video okunamadı: %s</string>
+    <string name="cage_follow_match">eşleşme %d%%</string>
+    <string name="cage_follow_nojudge">karşılaştırılacak poz yok (video duraklatıldı veya vücut görünmüyor)</string>
+    <string name="cage_st_follow_shock">⚡ VİDEOYU TAKİP ET!</string>
+    <string name="cage_video_show">▶ dokun: göster / gizle\niki parmak: boyutlandır · sürükle: taşı</string>
+    <string name="cage_video_preview">Video bu mu? Duraklatmak için dokun.</string>
+    <string name="cage_video_use">BU VİDEOYU KULLAN</string>
+    <string name="cage_video_another">BAŞKA SEÇ</string>
+    <string name="dev_yokonex">YokoNex (e-stim)</string>
+    <string name="sec_yokonex">YokoNex e-stim</string>
+    <string name="help_yokonex">YokoNex: resmi uygulamasını kapat, kutuyu aç, sonra CİHAZ ARA’ya dokun.</string>
+    <string name="yk_hint">Coyote ile birlikte ateşler: Coyote’yi tetikleyen her şey (vuruş, zamanlayıcı, hareket, alçalma, kafes), bir Coyote bağlı olsun ya da olmasın YokoNex’i de çalıştırır. Buradaki seviyeler YokoNex’in kendi seviyeleridir. Coyote’de 50, YokoNex’te 50 gibi hissettirmez; bu yüzden en alttan başla.</string>
+    <string name="yk_x_max">Kesin üst sınır; bu uygulama onu her komutta uygular. Coyote’den farklı olarak YokoNex’in kutusunda kayıtlı bir sınır yoktur. Hareketsiz dururken, kesinlikle dayanabileceğin bir seviyeye ayarla ve sonra ona dokunma.</string>
+    <string name="yk_x_freq">Kutu ateşlerken saniyedeki darbe sayısı. Düşük değerler yavaş bir zonklama, yüksek değerler hızlı bir vızıltı gibi hissedilir.</string>
+    <string name="yk_width">Darbe genişliği</string>
+    <string name="yk_x_width">Her elektrik darbesinin ne kadar sürdüğü. Aynı seviyede daha geniş darbe daha güçlü hissedilir; bu yüzden bunu yükseltmeden önce seviyeyi düşür.</string>
+    <string name="yk_x_burst">Bir vuruşun ne kadar sürdüğü. YokoNex her 100 ms’de en fazla bir komut alır, bu yüzden en kısa süre 100 ms’dir.</string>
+    <string name="yk_cage_level">YokoNex şok seviyesi (0 = YokoNex MAX)</string>
+    <string name="yk_dance_level">YokoNex dans şoku seviyesi</string>
+    <string name="say_move">Hareket etmeye devam et</string>
+    <string name="ov_draw">KAFESİ ÇİZ</string>
+    <string name="ov_shock">⚡ ŞOK %1$.0fsn</string>
+    <string name="ov_inside">İÇERİDE</string>
+    <string name="ov_outside">DIŞARIDA</string>
+    <string name="md_sensors_off">sensörler KAPALI</string>
+    <string name="md_wait">sensörler açık · hareket %1$.0f%% · müzik bekleniyor (oyun yalnızca müzik çalarken işler)</string>
+    <string name="md_run">sensörler açık · hareket %1$.0f%% (gereken %2$d%%) · %3$s · bekletme %4$s sn</string>
+    <string name="md_moving">HAREKETLİ</string>
+    <string name="md_still">hareketsiz</string>
+    <string name="md_held">Coyote BEKLETİLİYOR</string>
+    <string name="md_arm">başlamak için etkinleştir</string>
+    <string name="hud_shock">şok %1$s · %2$d sn</string>
+    <string name="hud_warn">uyarı %1$d sn</string>
+    <string name="hud_vib">titreşim: %1$s</string>
+    <string name="hud_vib_always">her zaman</string>
+    <string name="hud_vib_inside">içeride</string>
+    <string name="hud_vib_outside">dışarıda</string>
+    <string name="hud_dance">dans ≥%1$d%% / %2$d sn</string>
+    <string name="hud_paused">DURAKLATILDI</string>
+    <string name="hud_locked">kilitli</string>
+    <string name="hud_editing">düzenleniyor</string>
+    <string name="hud_armed">etkin</string>
+    <string name="hud_not_armed">etkin değil</string>
+    <string name="hud_zoom">yakınlık %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Basit darbe</string>
+    <string name="wf_extrustion">Sıkma</string>
+    <string name="wf_bubble">Kabarcık</string>
+    <string name="wf_rhythm">Ritim</string>
+    <string name="wf_air_waves">Radyo Dalgası</string>
+    <string name="wf_dance">Dans Adımı</string>
+    <string name="wf_climb">Tırmanış</string>
+    <string name="wf_shade">Ağaç Gölgesi</string>
+    <string name="wf_pulse">Darbe</string>
+    <string name="wf_breathing">Nefes</string>
+    <string name="wf_tide">Gelgit</string>
+    <string name="wf_pulsating">Seri Vuruş</string>
+    <string name="wf_quick_rub">Hızlı Yoğurma</string>
+    <string name="wf_gradualrub">Artan Yoğurma</string>
+    <string name="wf_heartbeat">Kalp Atışı</string>
+    <string name="wf_compress">Sıkıştırma</string>
+    <string name="wf_rhythmic">Ritmik Adımlar</string>
+    <string name="wf_grainy">Pütürlü</string>
+    <string name="wf_bouncy">Zıplama</string>
+    <string name="wf_ripple">Dalgacık</string>
+    <string name="wf_rainfall">Sağanak</string>
+    <string name="wf_tempo_tap">Değişken Tempo</string>
+    <string name="wf_signal">Trafik Işığı</string>
+    <string name="wf_tease_1">Kışkırtma 1</string>
+    <string name="wf_tease_2">Kışkırtma 2</string>
+    <string name="wf_alarm">Çalar Saat</string>
+    <string name="wf_pinpoint">Nokta Atışı</string>
+    <string name="wf_undertow">Dip Akıntısı</string>
+    <string name="wf_soothe">Rahatlama</string>
+    <string name="wf_trapezoid">Yamuk</string>
+    <string name="wf_engine_wave">Motor Sesi</string>
+    <string name="wf_aftershock">Artçı Sarsıntı</string>
+    <string name="wf_steady_hit">Sürekli Darbe</string>
+    <string name="wf_curve_press">Kavisli Baskı</string>
+    <string name="wf_beat">Nabız</string>
+    <string name="wf_loop_spread">Döngüsel Yayılma</string>
+    <string name="wf_intermittent">Kesik Kesik</string>
+    <string name="wf_surf_wave">Sörf Dalgası</string>
+    <string name="wf_loop_push">Döngüsel İtiş</string>
+    <string name="wf_canopy">Ağaç Tepesi</string>
+    <string name="wf_joy_climb">Keyifli Tırmanış</string>
+    <string name="wf_decel">Yavaşlama</string>
+    <string name="wf_random">Rastgele</string>
+    <string name="wf_pop_candy">Patlayan Şeker</string>
+    <string name="wf_phase_shift">Faz Kayması</string>
+</resources>

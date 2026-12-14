@@ -102,7 +102,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public final CageLogic cageLogic = new CageLogic();
     public volatile CageLogic.Out cageOut = new CageLogic.Out();
     public volatile double cageArea = 0, cageOutsideShare = 1, cageMotion = 0; public volatile float cageCx = -1, cageCy = -1;
-    private android.media.MediaPlayer voice;             // bundled announcement clips (no TTS engine needed)
+    private android.media.MediaPlayer voice;             // bundled announcement clips for en / zh / ja
+    private android.speech.tts.TextToSpeech tts;          // the phone's speech engine, for the other languages
+    private volatile boolean ttsReady;
+    private static final long SAY_AFTER_BEEP_MS = 250;
     private android.media.ToneGenerator tone;
 
     public void startCage() {
@@ -158,13 +161,22 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     public void setCageFront(boolean f) { settings.cageFront = f; settings.save(this); if (cage != null) cage.setFront(f); }
 
-    /** Beep, then the bundled clip for the app language (en / zh / ja), at full media volume. */
+    /**
+     * Beep, then the announcement at full media volume. English, Mandarin and Japanese are bundled clips; other
+     * languages use the phone's own speech engine, and the English clip if it has no voice for them.
+     */
     private void say(String what) {
         if (!settings.cageVoice) return;
         try { if (tone != null) tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 200); } catch (Exception ignored) {}
-        String lang = getResources().getConfiguration().getLocales().get(0).getLanguage();
-        String sfx = lang.startsWith("zh") ? "zh" : lang.startsWith("ja") ? "ja" : "en";
-        int res = getResources().getIdentifier("say_" + what + "_" + sfx, "raw", getPackageName());
+        String tag = Lang.tag(this), clip = clipFor(tag);
+        if (clip == null && ttsReady && ttsHasVoice(tag)) {
+            int line = "outside".equals(what) ? R.string.say_outside : "returned".equals(what) ? R.string.say_returned : R.string.say_move;
+            String text = Lang.str(this, line);
+            main.postDelayed(() -> { if (tts != null) tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, what); }, SAY_AFTER_BEEP_MS);
+            return;
+        }
+        if (clip == null) prepareSpeech();       // language changed since start: have the engine ready for the next one
+        int res = getResources().getIdentifier("say_" + what + "_" + (clip == null ? "en" : clip), "raw", getPackageName());
         if (res == 0) return;
         main.postDelayed(() -> {
             try {
@@ -179,7 +191,44 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             } catch (Exception e) {
                 log("voice: " + e.getMessage());
             }
-        }, 250);
+        }, SAY_AFTER_BEEP_MS);
+    }
+
+    /** Suffix of the bundled clips for a language, null if it has none. Cantonese is not Mandarin, so zh-HK has none. */
+    static String clipFor(String tag) {
+        switch (tag) {
+            case "en": return "en";
+            case "zh-CN": case "zh-TW": return "zh";
+            case "ja": return "ja";
+            default: return null;
+        }
+    }
+
+    /** Start the speech engine if the app language needs it: it takes a moment, so not on the first announcement. */
+    private void prepareSpeech() {
+        if (tts != null || clipFor(Lang.tag(this)) != null) return;
+        tts = new android.speech.tts.TextToSpeech(this, status -> {
+            ttsReady = status == android.speech.tts.TextToSpeech.SUCCESS;
+            if (!ttsReady) log("voice: no speech engine, using the English clips");
+        });
+    }
+
+    private boolean ttsHasVoice(String tag) {
+        try {
+            // "yue" is what some engines call Cantonese; others list it as zh-HK
+            for (String t : "zh-HK".equals(tag) ? new String[]{"yue-HK", "zh-HK"} : new String[]{tag}) {
+                java.util.Locale l = java.util.Locale.forLanguageTag(t);
+                int need = l.getCountry().isEmpty() ? android.speech.tts.TextToSpeech.LANG_AVAILABLE : android.speech.tts.TextToSpeech.LANG_COUNTRY_AVAILABLE;
+                if (tts.isLanguageAvailable(l) < need || tts.setLanguage(l) < need) continue;
+                tts.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                return true;
+            }
+        } catch (Exception e) {
+            log("voice: " + e.getMessage());
+        }
+        return false;
     }
 
     private CageLogic.Config cageConfig() {
@@ -259,7 +308,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                         byte[] buf = new byte[1 << 16]; int n; while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                     }
                     if (!tmp.renameTo(local)) throw new java.io.IOException("cannot store the copy");
-                    log(String.format("follow: video stored (%d MB)", local.length() >> 20));
+                    log(String.format(java.util.Locale.ROOT, "follow: video stored (%d MB)", local.length() >> 20));
                 }
                 File[] old = dir.listFiles();
                 if (old != null) for (File f : old) if (!f.getName().startsWith(key)) f.delete();   // keep one video + its poses
@@ -269,7 +318,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                     try {
                         PoseTrack t = PoseTrack.load(poses);
                         poseRef = t; poseAnalysisPct = 100; poseStatus = "ready";
-                        log(String.format("follow: choreography loaded (%d poses, %d judged)", t.size(), t.judged()));
+                        log(String.format(java.util.Locale.ROOT, "follow: choreography loaded (%d poses, %d judged)", t.size(), t.judged()));
                         return;
                     } catch (Exception e) { log("follow: saved poses unreadable, re-analysing"); }
                 }
@@ -290,14 +339,14 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             int lastLogged = -10;
             @Override public void onProgress(int pct, int frames, int judged) {
                 poseAnalysisPct = pct;
-                if (pct - lastLogged >= 10) { lastLogged = pct; log(String.format("follow: %d%% (%d poses, %d judged)", pct, frames, judged)); }
+                if (pct - lastLogged >= 10) { lastLogged = pct; log(String.format(java.util.Locale.ROOT, "follow: %d%% (%d poses, %d judged)", pct, frames, judged)); }
             }
             @Override public void onDone(PoseTrack t, String err) {
                 if (a.cancelled) return;
                 if (t == null) { poseAnalysisPct = -1; poseStatus = "error: " + err; log("follow: FAILED - " + err); return; }
                 try { t.save(poses); } catch (Exception e) { log("follow: could not save the poses: " + e.getMessage()); }
                 poseRef = t; poseAnalysisPct = 100; poseStatus = "ready";
-                log(String.format("follow: ready - %d poses over %d s, %d with a visible dancer", t.size(), t.durationMs / 1000, t.judged()));
+                log(String.format(java.util.Locale.ROOT, "follow: ready - %d poses over %d s, %d with a visible dancer", t.size(), t.durationMs / 1000, t.judged()));
                 UiListener l = ui; if (l != null) main.post(l::onDevices);
             }
         });
@@ -418,16 +467,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     /** Is the Coyote currently held off by movement? (music mode only) */
     /** Live readout for the music-tab Coyote section: sensors, movement vs threshold, hold clock. */
-    public String moveDelayReadout() {
+    public String moveDelayReadout(Context ui) {
         boolean run = motionSensors != null && motionSensors.running;
         if (!settings.moveDelayOn) return "";
-        if (!run) return "sensors OFF";
+        if (!run) return Lang.str(ui, R.string.md_sensors_off);
         double limitShown = settings.moveDelayRandom && !settings.moveDelayShowLimit ? -1 : Math.max(1, delayLimit);
-        if (!musicOn) return String.format("sensors on · movement %.0f%% · waiting for music (the game runs only while music plays)", moveF * 100);
-        return String.format("sensors on · movement %.0f%% (need %d%%) · %s · hold %.1f%s s%s",
-                moveF * 100, settings.moveDelayNeedPct, moveF >= settings.moveDelayNeedPct / 100.0 ? "MOVING" : "still",
-                holdS, limitShown < 0 ? "" : String.format("/%.0f", limitShown),
-                armed ? (coyoteHeld() ? " · Coyote HELD" : "") : " · arm to start");
+        if (!musicOn) return Lang.str(ui, R.string.md_wait, moveF * 100);
+        String hold = String.format(java.util.Locale.ROOT, limitShown < 0 ? "%.1f" : "%.1f/%.0f", holdS, limitShown);
+        return Lang.str(ui, R.string.md_run, moveF * 100, settings.moveDelayNeedPct,
+                Lang.str(ui, moveF >= settings.moveDelayNeedPct / 100.0 ? R.string.md_moving : R.string.md_still), hold)
+                + (!armed ? " · " + Lang.str(ui, R.string.md_arm) : coyoteHeld() ? " · " + Lang.str(ui, R.string.md_held) : "");
     }
 
     public boolean coyoteHeld() {
@@ -450,11 +499,11 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             holdS = 0; lastMoveAt = -1; delayNote = settings.moveDelayOn && armed ? "waiting for music" : "";
             return;
         }
-        if (now < maxShockUntil) { delayNote = String.format("⚡MAX %.0fs", maxShockUntil - now); return; }
+        if (now < maxShockUntil) { delayNote = String.format(java.util.Locale.ROOT, "⚡MAX %.0fs", maxShockUntil - now); return; }
         if (!armed) { holdS = 0; delayNote = ""; return; }
         boolean recent = lastMoveAt > 0 && now - lastMoveAt < 1.0;      // 1 s grace: a short pause does not reset
         if (recent) {
-            if (holdS == 0) { delayLimit = drawDelayLimit(); log(String.format("movement hold started (limit %.0f s%s)", delayLimit, settings.moveDelayRandom ? ", random" : "")); }
+            if (holdS == 0) { delayLimit = drawDelayLimit(); log(String.format(java.util.Locale.ROOT, "movement hold started (limit %.0f s%s)", delayLimit, settings.moveDelayRandom ? ", random" : "")); }
             holdS += dt;
             if (holdS >= delayLimit) {
                 if (settings.moveDelayFinal) {
@@ -468,8 +517,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                 return;
             }
             delayNote = (settings.moveDelayRandom && !settings.moveDelayShowLimit
-                    ? String.format("⏸⏳ %.0fs", holdS)                                  // random + hidden: elapsed only
-                    : String.format("⏸⏳ %.0f/%.0fs", holdS, delayLimit));               // ⏸ = Coyote paused by movement
+                    ? String.format(java.util.Locale.ROOT, "⏸⏳ %.0fs", holdS)                                  // random + hidden: elapsed only
+                    : String.format(java.util.Locale.ROOT, "⏸⏳ %.0f/%.0fs", holdS, delayLimit));               // ⏸ = Coyote paused by movement
         } else {
             if (holdS > 0) log("movement stopped: Coyote released");
             holdS = 0; delayNote = "";
@@ -624,13 +673,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             if (nextRandomAt == 0 || lo != randLoUsed || hi != randHiUsed) {   // first time, or the range was changed: redraw
                 nextRandomAt = now + lo + rng.nextDouble() * (hi - lo);
                 randLoUsed = lo; randHiUsed = hi;
-                log(String.format("Coyote random timer: next in %.0f s (%d-%d)", nextRandomAt - now, lo, hi));
+                log(String.format(java.util.Locale.ROOT, "Coyote random timer: next in %.0f s (%d-%d)", nextRandomAt - now, lo, hi));
             }
-            timerNote = String.format("rnd %.0fs%s", Math.max(0, nextRandomAt - now), sound ? "" : " (waiting for music)");
+            timerNote = String.format(java.util.Locale.ROOT, "rnd %.0fs%s", Math.max(0, nextRandomAt - now), sound ? "" : " (waiting for music)");
             if (now >= nextRandomAt && sound && now >= coyoteForceUntil) {
                 forceCoyote(1, false, "random interval");
                 nextRandomAt = now + lo + rng.nextDouble() * (hi - lo);
-                log(String.format("Coyote random timer: next in %.0f s", nextRandomAt - now));
+                log(String.format(java.util.Locale.ROOT, "Coyote random timer: next in %.0f s", nextRandomAt - now));
             }
             return;
         }
@@ -645,7 +694,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             owed = Math.min(3, owed + 1);
             winStart = now;
         }
-        timerNote = String.format("win %.0f/%.0fs owed %d peak %.0f", now - winStart, x, owed, winMaxBpm);
+        timerNote = String.format(java.util.Locale.ROOT, "win %.0f/%.0fs owed %d peak %.0f", now - winStart, x, owed, winMaxBpm);
         if (owed <= 0 || !sound || now < coyoteForceUntil) return;
         // "visible highest point": the tempo is at the window's high (within 1 BPM). If no such moment shows up
         // for a whole extra window, fire anyway so "every X seconds" still roughly holds.
@@ -675,6 +724,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         settings = Settings.load(this);
         applySensitivity();
         main.post(this::ensureSensors);
+        main.post(this::prepareSpeech);
         main.post(this::startMediaWatch);
         android.content.IntentFilter bf = new android.content.IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(bondRx, bf, Context.RECEIVER_EXPORTED); else registerReceiver(bondRx, bf);
@@ -728,6 +778,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         quitInternal();
         lifecycle.setCurrentState(androidx.lifecycle.Lifecycle.State.DESTROYED);
         if (voice != null) { try { voice.release(); } catch (Exception ignored) {} voice = null; }
+        if (tts != null) { tts.shutdown(); tts = null; }
         super.onDestroy();
     }
 
@@ -753,15 +804,15 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     private String notifText() {
-        if (!armed) return getString(R.string.notif_stopped) + " · " + (gyroMode() ? "gyro" : audioLabel());
+        if (!armed) return Lang.str(this, R.string.notif_stopped) + " · " + (gyroMode() ? "gyro" : audioLabel());
         StringBuilder sb = new StringBuilder();
-        if (cageMode()) sb.append("cage: ").append(cageNote());
-        else if (gyroMode()) sb.append(String.format("tilt %.0f° move %.0f%%", motionSensors == null ? 0 : motionSensors.tiltDeg, moveF * 100));
-        else sb.append(tracker.locked() ? String.format("%.0f BPM ●", tracker.bpm()) : "… BPM");
+        if (cageMode()) sb.append("cage: ").append(cageNote(Lang.localized(this)));
+        else if (gyroMode()) sb.append(String.format(java.util.Locale.ROOT, "tilt %.0f° move %.0f%%", motionSensors == null ? 0 : motionSensors.tiltDeg, moveF * 100));
+        else sb.append(tracker.locked() ? String.format(java.util.Locale.ROOT, "%.0f BPM ●", tracker.bpm()) : "… BPM");
         for (BleDevice d : devices.values()) if (d.connected)
             sb.append("  ").append(d.label.charAt(0)).append(':').append(Math.max(0, d.strength))
               .append(settings.secondChannel(d.kind) && !settings.linked(d.kind) ? "/" + Math.max(0, d.strengthB) : "");
-        if (!gyroMode() && !cageMode()) sb.append("  ").append(audioLabel()).append(String.format(" %.0f dB", detector.levelDb));
+        if (!gyroMode() && !cageMode()) sb.append("  ").append(audioLabel()).append(String.format(java.util.Locale.ROOT, " %.0f dB", detector.levelDb));
         return sb.toString();
     }
 
@@ -777,10 +828,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         lastNotifText = notifText();
         return new NotificationCompat.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(getString(R.string.notif_title))
+                .setContentTitle(Lang.str(this, R.string.notif_title))
                 .setContentText(lastNotifText)
                 .setContentIntent(pOpen)
-                .addAction(0, getString(R.string.notif_stop), pStop)
+                .addAction(0, Lang.str(this, R.string.notif_stop), pStop)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setSilent(true)
@@ -1160,31 +1211,31 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         return d.targetStrength(x, "coyote".equals(kind) ? offset : 0, settings, c);
     }
 
-    public String cageNote() {
+    public String cageNote(Context ui) {
         CageLogic.Out o = cageOut;
-        if (settings.cagePaused) return "paused";
-        if (!settings.cageLocked) return "draw box";
-        if (o.state == CageLogic.SHOCK) return String.format("⚡%.0fs", o.shockLeft);
-        if (o.danceShock) return "⚡dance!";
-        if (settings.cageDance && o.stillS > 0) return String.format("still %.0fs", o.stillS);
-        if (o.state == CageLogic.WARNING) return String.format("⚠%.0fs", o.warnLeft);
-        return o.detected ? (o.inside ? "inside" : "outside") : "no one";
+        if (settings.cagePaused) return ui.getString(R.string.hud_paused);
+        if (!settings.cageLocked) return ui.getString(R.string.ov_draw);
+        if (o.state == CageLogic.SHOCK) return String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft);
+        if (o.danceShock) return "⚡ 💃";
+        if (settings.cageDance && o.stillS > 0) return ui.getString(R.string.md_still) + String.format(java.util.Locale.ROOT, " %.0fs", o.stillS);
+        if (o.state == CageLogic.WARNING) return String.format(java.util.Locale.ROOT, "⚠%.0fs", o.warnLeft);
+        return ui.getString(!o.detected ? R.string.cage_st_none : o.inside ? R.string.ov_inside : R.string.ov_outside);
     }
 
     /** Short reason text for the PiP view. */
-    public String readinessNote(String kind) {
-        if (!armed) return "off";
+    public String readinessNote(Context ui, String kind) {
+        if (!armed) return ui.getString(R.string.off);
         if (deviceActive(kind)) return "▶";
-        if (gyroMode()) return String.format("%.0f%%", drive(kind) * 100);
-        if (cageMode()) return cageNote();
+        if (gyroMode()) return String.format(java.util.Locale.ROOT, "%.0f%%", drive(kind) * 100);
+        if (cageMode()) return cageNote(ui);
         if (Settings.estim(kind) && !delayNote.isEmpty() && musicOn) return delayNote;
-        if (muted) return "muted";
+        if (muted) return ui.getString(R.string.state_muted);
         if (!musicOn) return "quiet";
         if (Settings.estim(kind) && settings.coyoteTimerMode == 2 && nextRandomAt > 0)
-            return String.format("⏱%.0fs", Math.max(0, nextRandomAt - System.nanoTime() / 1e9));
+            return String.format(java.util.Locale.ROOT, "⏱%.0fs", Math.max(0, nextRandomAt - System.nanoTime() / 1e9));
         if (Settings.estim(kind) && settings.coyoteTimerMode == 1)
             return "⏱" + owed + "/3";
-        if ("opossum".equals(kind) && settings.vibAnyMusic) return "sound";
+        if ("opossum".equals(kind) && settings.vibAnyMusic) return ui.getString(R.string.any_sound);
         if (tracker.locked() && !settings.bpmAllowed(kind, tracker.bpm())) return settings.bpmMin(kind) + "-" + settings.bpmMax(kind);
         return "lock";
     }
@@ -1193,7 +1244,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         boolean l = tracker.locked(), b = tracker.barKnown();
         if (l != wasLocked) {
             wasLocked = l;
-            log((l ? "LOCKED " : "UNLOCKED ") + String.format("%.1f BPM", tracker.bpm()));
+            log((l ? "LOCKED " : "UNLOCKED ") + String.format(java.util.Locale.ROOT, "%.1f BPM", tracker.bpm()));
         }
         if (b != wasBarKnown) {
             wasBarKnown = b;

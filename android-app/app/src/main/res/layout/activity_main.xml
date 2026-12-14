@@ -23,13 +23,17 @@
         android:layout_margin="14dp" android:padding="8dp" android:background="#AA000000" android:gravity="end"
         android:fontFamily="monospace" android:textSize="14sp" android:textColor="#E8EEF8"/>
     <!-- control bar: hidden until the screen is tapped; sits above the bottom HUD rows -->
-    <LinearLayout android:id="@+id/fullBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="120dp" android:orientation="horizontal"
+    <LinearLayout android:id="@+id/fullBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:layout_marginBottom="120dp" android:orientation="horizontal" android:baselineAligned="false"
         android:padding="6dp" android:background="#CC0A0C12" android:visibility="gone">
-        <Button android:id="@+id/btnFullArm" style="@style/BtnAccent" android:layout_width="wrap_content" android:layout_height="44dp" android:minWidth="72dp" android:maxLines="1" android:textSize="13sp" android:text="@string/btn_arm_short"/>
-        <Button android:id="@+id/btnFullLock" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:maxLines="1" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_lock"/>
-        <Button android:id="@+id/btnFullPause" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:maxLines="1" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_pause"/>
-        <Button android:id="@+id/btnFullExit" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:maxLines="1" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_exit_full"/>
+        <Button android:id="@+id/btnFullArm" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="1"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:textSize="13sp" android:text="@string/btn_arm_short"/>
+        <Button android:id="@+id/btnFullLock" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_lock"/>
+        <Button android:id="@+id/btnFullPause" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_pause"/>
+        <Button android:id="@+id/btnFullExit" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="6dp" android:textSize="12sp" android:text="@string/cage_exit_full"/>
     </LinearLayout>
     <TextView android:id="@+id/fullTapHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
         android:padding="10dp" android:background="#AA000000" android:textColor="#E8EEF8" android:textSize="13sp" android:text="@string/cage_tap_hint"/>
@@ -43,14 +47,16 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"
         android:paddingTop="10dp" android:paddingBottom="10dp" android:background="@color/panel">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        <!-- live readout: numbers and symbols, left to right in every language -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr"
             android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:id="@+id/tvBpm" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                android:textSize="38sp" android:textStyle="bold" android:fontFamily="monospace"
+            <TextView android:id="@+id/tvBpm" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:layout_marginEnd="8dp"
+                android:maxLines="1" android:gravity="center_vertical|left" android:textSize="38sp"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp" app:autoSizeMaxTextSize="38sp" app:autoSizeStepGranularity="1sp" android:textStyle="bold" android:fontFamily="monospace"
                 android:textColor="@color/dim" android:text="@string/bpm_none"/>
             <Spinner android:id="@+id/spLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         </LinearLayout>
-        <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <TextView android:id="@+id/tvStatus" android:layoutDirection="ltr" android:textDirection="ltr" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textSize="12sp" android:textColor="@color/muted" android:fontFamily="monospace" android:text="…"/>
         <ProgressBar android:id="@+id/meter" style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="6dp"
@@ -107,10 +113,13 @@
             </LinearLayout>
 
             <!-- tabs -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
-                <Button android:id="@+id/tabMusic" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:text="@string/tab_music"/>
-                <Button android:id="@+id/tabMotion" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:layout_marginStart="8dp" android:text="@string/tab_motion"/>
-                <Button android:id="@+id/tabCage" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:layout_marginStart="8dp" android:text="@string/tab_cage"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginBottom="12dp">
+                <Button android:id="@+id/tabMusic" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:text="@string/tab_music"/>
+                <Button android:id="@+id/tabMotion" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_motion"/>
+                <Button android:id="@+id/tabCage" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_cage"/>
             </LinearLayout>
 
             <!-- CHALK CAGE tab -->
@@ -128,10 +137,13 @@
                         <FrameLayout android:id="@+id/cageVideoBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="4dp" android:background="#000000" android:visibility="gone"/>
                     </LinearLayout>
                     <TextView style="@style/Hint" android:textColor="@color/text" android:text="@string/cage_howto"/>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                        <Button android:id="@+id/btnCageLock" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/cage_lock"/>
-                        <Button android:id="@+id/btnCagePause" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/cage_pause"/>
-                        <Button android:id="@+id/btnCageFlip" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/cage_flip"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="8dp">
+                        <Button android:id="@+id/btnCageLock" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:text="@string/cage_lock"/>
+                        <Button android:id="@+id/btnCagePause" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/cage_pause"/>
+                        <Button android:id="@+id/btnCageFlip" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/cage_flip"/>
                     </LinearLayout>
                     <Button android:id="@+id/btnCageFull" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/cage_full"/>
                     <LinearLayout android:id="@+id/llCage" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>

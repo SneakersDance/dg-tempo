@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">fa</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">بدون دستگاه</string>
+    <string name="state_armed">فعال</string>
+    <string name="state_stopped">متوقف</string>
+    <string name="state_mic_off">بدون صدا</string>
+    <string name="bar_unknown">میزان ؟</string>
+    <string name="bar_n">میزان %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  پالس‌ها %4$d</string>
+    <string name="btn_arm">فعال‌سازی\nشروع پالس‌ها</string>
+    <string name="btn_stop">توقف</string>
+    <string name="btn_test">پالس\nآزمایشی</string>
+
+    <string name="step1">مرحلهٔ 1 · موسیقی از کجا می‌آید؟</string>
+    <string name="src_phone_btn">صدای گوشی\nویدیو و موسیقی در حال پخش روی این گوشی</string>
+    <string name="src_mic_btn">میکروفون\nاتاق، بلندگوها، پیست رقص</string>
+    <string name="src_now_mic">منبع صدا: میکروفون</string>
+    <string name="src_now_phone">منبع صدا: صدای گوشی (آنچه گوشی پخش می‌کند)</string>
+    <string name="src_now_none">در حال گوش دادن نیست</string>
+    <string name="src_hint">صدای گوشی با رفتن به یک برنامهٔ ویدیویی هم کار می‌کند؛ سیستم Android برای ضبط صفحه/صدا اجازه می‌خواهد. میکروفون نمی‌تواند بیس بلندگوی خود گوشی را بشنود.</string>
+
+    <string name="step2">مرحلهٔ 2 · دستگاه‌هایتان را وصل کنید</string>
+    <string name="btn_scan">جستجوی دستگاه‌ها</string>
+    <string name="no_devices">هنوز دستگاهی نیست — روی «جستجوی دستگاه‌ها» بزنید</string>
+    <string name="scanning">در حال جستجو…</string>
+    <string name="dev_coyote">Coyote (تحریک الکتریکی)</string>
+    <string name="dev_opossum">Opossum (لرزش)</string>
+    <string name="connected">وصل است</string>
+    <string name="connecting">در حال اتصال…</string>
+    <string name="btn_connect">اتصال</string>
+    <string name="btn_disconnect">قطع اتصال</string>
+    <string name="help_coyote">دستگاه Coyote پیدا نمی‌شود یا وصل نمی‌شود؟ برنامهٔ DG-Lab را ببندید، سپس دستگاه را خاموش و دوباره روشن کنید و چرخ‌های A و B را در جهت مخالف هم بچرخانید تا چراغ «چشم گرگ» 5 بار چشمک بزند — این حالت جفت‌سازی است. سپس روی «جستجوی دستگاه‌ها» بزنید.</string>
+    <string name="help_opossum">دستگاه Opossum پیدا نمی‌شود؟ دکمهٔ روشن/خاموش آن را 5 بار فشار دهید تا نماد Bluetooth زرد شود، سپس روی «جستجوی دستگاه‌ها» بزنید.</string>
+
+    <string name="step3">مرحلهٔ 3 · با چه شدتی؟</string>
+    <string name="sec_estim">تحریک الکتریکی Coyote</string>
+    <string name="coy_max">حداکثر شدت MAX (سقف قطعی و غیرقابل عبور)</string>
+    <string name="coy_base">شدت پایه (تمپوی کند)</string>
+    <string name="coy_auto">موسیقی تندتر = شدت بیشتر</string>
+    <string name="coy_intensity">قوت پالس</string>
+    <string name="coy_freq">فرکانس پالس</string>
+    <string name="coy_channel_b">کانال B هم کار کند</string>
+    <string name="sec_vib">لرزش Opossum</string>
+    <string name="vib_follow">موسیقی تندتر = لرزش شدیدتر</string>
+    <string name="vib_manual">شدت لرزش (ثابت)</string>
+    <string name="vib_min">لرزش در تمپوی کند</string>
+    <string name="vib_max">لرزش در تمپوی تند (سقف)</string>
+
+    <string name="step4">مرحلهٔ 4 · تنظیم روی ضرب (پیشرفته)</string>
+    <string name="btn_advanced_show">نمایش تنظیمات زمان‌بندی</string>
+    <string name="btn_advanced_hide">پنهان کردن تنظیمات زمان‌بندی</string>
+    <string name="timing_latency">زمان‌بندی پالس</string>
+    <string name="timing_burst">طول پالس</string>
+    <string name="timing_every">پالس روی هر ضرب (خاموش = فقط ضرب اول هر میزان)</string>
+    <string name="btn_rotate">ضرب اشتباه است؟ ضرب اول را یکی جابه‌جا کنید</string>
+    <string name="timing_sens">حساسیت به ضربهٔ کیک (کمتر = تشخیص بیشتر)</string>
+    <string name="timing_bpm_lo">تمپوی کند = این BPM</string>
+    <string name="timing_bpm_hi">تمپوی تند = این BPM</string>
+
+    <string name="sec_background">ادامهٔ کار در پس‌زمینه</string>
+    <string name="btn_battery">اجازهٔ کار در پس‌زمینه (تنظیم باتری)</string>
+    <string name="battery_ok">کار در پس‌زمینه از قبل مجاز است</string>
+    <string name="btn_quit">خروج — قطع اتصال و توقف</string>
+    <string name="sec_log">گزارش</string>
+    <string name="perm_mic_needed">مجوز میکروفون لازم است. آن را در تنظیمات بدهید و برنامه را دوباره باز کنید.</string>
+
+    <string name="notif_title">برنامهٔ DG Tempo در حال گوش دادن است</string>
+    <string name="notif_stop">توقف پالس‌ها</string>
+    <string name="notif_stopped">متوقف — بدون خروجی</string>
+    <string name="dev_pulse_on">پالس‌ها روشن</string>
+    <string name="dev_pulse_off">پالس‌ها خاموش (وصل می‌ماند)</string>
+    <string name="phone_audio_denied">اجازهٔ ضبط صدای گوشی داده نشد — همچنان از میکروفون استفاده می‌شود.</string>
+    <string name="wave_pick">شکل‌موج</string>
+    <string name="wave_mode_beat">شروع دوبارهٔ شکل‌موج با هر ضرب (خاموش = تکرار پیوسته، مثل برنامهٔ رسمی)</string>
+    <string name="sens_level">حساسیت به ضرب</string>
+    <string name="sens_hint" formatted="false">هر دستگاه حساسیت خودش را دارد. راست = سخت‌گیر: فقط روی ضربی یکنواخت که با اطمینان قفل شده شلیک می‌کند (برای Coyote استفاده کنید). چپ = آسان‌گیر: زودتر و با ضرب‌های نامنظم‌تر هم شلیک می‌کند (برای Opossum مناسب است). در نوار بالا، ♪ تعداد ضربه‌های کیک تشخیص‌داده‌شده است، lock % میزان منظم بودن آن‌هاست، و خط C: / O: بازهٔ تمپوی هر دستگاه و این را که همین حالا شلیک می‌کند یا نه نشان می‌دهد (▶ در حال شلیک، ✗bpm خارج از بازهٔ آن، ✗lock ضرب برای آن به اندازهٔ کافی محکم نیست، · بدون ضرب).</string>
+    <string name="pulse_rate">هر چند وقت یک پالس</string>
+    <string name="pulse_rate_downbeat">یک بار در هر میزان (فقط ضرب اول)</string>
+    <string name="pulse_rate_beat">هر ضرب</string>
+    <string name="pulse_rate_2">دو بار در هر ضرب</string>
+    <string name="pulse_rate_4">چهار بار در هر ضرب</string>
+    <string name="vib_burst">طول لرزش</string>
+    <string name="vib_intensity">قوت لرزش</string>
+    <string name="bpm_min">شلیک فقط از این تمپو</string>
+    <string name="bpm_max">…تا این تمپو</string>
+    <string name="bpm_any">هر تمپو</string>
+    <string name="vib_any_music">لرزش با هر صدای موسیقی</string>
+    <string name="any_sound">هر صدایی</string>
+    <string name="vib_both_motors">هر دو ویبراتور کار کنند (A و B)</string>
+    <string name="pip_switch">پنجرهٔ کوچک هنگام خروج از برنامه</string>
+    <string name="btn_pip_now">پنجرهٔ\nکوچک</string>
+    <string name="mic_fallback">اگر صدای گوشی قطع شد، رفتن به میکروفون</string>
+    <string name="coy_max_wait">طول بازهٔ زمانی</string>
+    <string name="off">خاموش</string>
+    <string name="coy_timer">تایمر Coyote</string>
+    <string name="timer_off">تایمر خاموش</string>
+    <string name="timer_peak">در هر بازهٔ زمانی، در اوج تمپو</string>
+    <string name="timer_random">فاصله‌های تصادفی</string>
+    <string name="timer_rand_min">فاصلهٔ تصادفی: دست‌کم</string>
+    <string name="timer_rand_max">فاصلهٔ تصادفی: حداکثر</string>
+    <string name="motion_switch">تشخیص حرکت صفحه هم انجام شود (فقط وقتی پنجرهٔ کوچک دیده می‌شود)</string>
+    <string name="motion_sens">حساسیت به حرکت</string>
+    <string name="motion_coyote">شلیک Coyote با حرکت صفحه</string>
+    <string name="motion_opossum">لرزش Opossum با حرکت صفحه</string>
+    <string name="coy_random_level">شدت تصادفی برای هر پالس</string>
+    <string name="btn_mute">قطع\nمیکروفون</string>
+    <string name="btn_unmute">وصل میکروفون</string>
+    <string name="state_muted">بی‌صدا</string>
+    <string name="end_strict">▶ سخت‌گیر · کمتر</string>
+    <string name="end_eager">بیشتر · آسان‌گیر ◀</string>
+    <string name="end_soft">▶ ملایم‌تر</string>
+    <string name="end_strong">شدیدتر ◀</string>
+    <string name="end_throb">▶ تپش کند</string>
+    <string name="end_buzz">وزوز تند ◀</string>
+    <string name="end_earlier">▶ زودتر</string>
+    <string name="end_later">دیرتر ◀</string>
+    <string name="end_short">▶ ضربهٔ کوتاه</string>
+    <string name="end_long">فشار طولانی ◀</string>
+    <string name="end_slow">▶ موسیقی کند</string>
+    <string name="end_fast">موسیقی تند ◀</string>
+    <string name="end_gentle">▶ ملایم</string>
+    <string name="end_hard">شدید ◀</string>
+    <string name="end_sooner">▶ زودبه‌زود</string>
+    <string name="end_rarer">دیربه‌دیر ◀</string>
+    <string name="x_sens">ضرب باید چقدر محکم باشد تا این دستگاه شلیک کند. سخت‌گیر: فقط ضرب یکنواختی که آشکارا قفل شده (برای تحریک الکتریکی امن‌تر است، ولی شاید آهنگ‌های نامنظم را از دست بدهد). آسان‌گیر: با ضرب‌های نامنظم‌تر یا آرام‌تر هم شلیک می‌کند (برای لرزش مناسب است، ولی در اتاق‌های پرسروصدا شلیک‌های اشتباه بیشتری دارد).</string>
+    <string name="x_intensity" formatted="false">چه مقدار از شکل‌موج هر پالس فرستاده می‌شود. 100 % همان شکل‌موج طراحی‌شده است؛ آن را کم کنید تا هر پالس ملایم‌تر شود، بی‌آنکه سقف‌های شدت تغییر کند. وقتی به کار می‌آید که حداکثر مناسب است ولی هر ضربه زیادی تیز است.</string>
+    <string name="x_freq">فرکانس پالس ساده (وقتی شکل‌موجی از کتابخانه انتخاب شده باشد نادیده گرفته می‌شود). مقدارهای کم مثل تپش یا کوبش کند حس می‌شوند و مقدارهای زیاد مثل وزوز یا مورمور تند. برای ضربه‌ای شبیه درام 20 تا 40 و برای وزوز 100 به بالا را امتحان کنید.</string>
+    <string name="x_max">سقف قطعی و غیرقابل عبور. در خود دستگاه Coyote نوشته می‌شود، پس هیچ چیز در این برنامه نمی‌تواند از آن فراتر برود. آن را در حالت ساکن روی شدتی بگذارید که مطمئنید تحملش می‌کنید، و دیگر به آن دست نزنید.</string>
+    <string name="x_base">شدت پایه (تمپوی کند) و کف شدت تصادفی. اگر در آهنگ‌های آرام یا کند چیزی حس نمی‌کنید، آن را بالا ببرید.</string>
+    <string name="x_auto">روشن: موسیقی تندتر = شدت بیشتر، از مقدار تمپوی کند تا MAX، بین دو نقطهٔ BPM در تنظیمات زمان‌بندی. خاموش: همیشه مقدار تمپوی کند.</string>
+    <string name="x_random">هر 0.5 تا 3 ثانیه شدت تازه‌ای بین پایه و MAX به‌تصادف انتخاب می‌شود؛ بیشتر وقت‌ها کم و گاهی نزدیک MAX. جای تنظیم شدت بر اساس تمپو را می‌گیرد. وقتی خوب است که تمپو هیچ‌وقت عوض نمی‌شود و می‌خواهید غافلگیر شوید.</string>
+    <string name="x_latency">هم Bluetooth و هم دستگاه تأخیر دارند، برای همین پالس‌ها زودتر فرستاده می‌شوند. اگر پالس‌ها دیر حس می‌شوند، به راست ببرید (زودتر)؛ اگر پیش از ضرب می‌رسند، به چپ ببرید. یک بار با آهنگی یکنواخت تنظیم کنید.</string>
+    <string name="x_burst">هر پالس چقدر طول می‌کشد. کوتاه = ضربه‌ای روی ضرب؛ بلند = فشاری که ممکن است تا ضرب بعدی کش بیاید. شکل‌موج‌های کتابخانه با هر پالس از اول شروع می‌شوند و همین مدت پخش می‌شوند.</string>
+    <string name="x_wave">الگوی هر پالس، از کتابخانهٔ رسمی DG-Lab. پالس ساده یک تون یکنواخت است؛ الگوهای کتابخانه ریتم و بافت خودشان را دارند.</string>
+    <string name="x_wave_mode">روی ضرب: الگو با هر ضرب از نو شروع می‌شود و به اندازهٔ طول پالس ادامه دارد. پیوسته: الگو مثل برنامهٔ رسمی تکرار می‌شود؛ فقط شدت از موسیقی پیروی می‌کند.</string>
+    <string name="x_rate">یک بار در هر میزان = فقط ضرب اول از هر 4 ضرب (باید میزان پیدا شده باشد). یا هر ضرب، یا 2× یا 4× در هر ضرب برای ریتم دو برابر و چهار برابر.</string>
+    <string name="x_bpm_range">این دستگاه فقط وقتی شلیک می‌کند که تمپوی قفل‌شده درون بازه باشد. با آن می‌توانید Coyote را در آهنگ‌های کند ساکت نگه دارید، یا Opossum را فقط در آهنگ‌های تند به کار بیندازید. هر دو سر در انتهای خود = هر تمپویی.</string>
+    <string name="x_timer">به‌جای هر ضرب: حالت اوج برای هر بازهٔ زمانی یک پالس بدهکار می‌شود و آن را در بالاترین نقطهٔ تمپو آزاد می‌کند (تا 3 پالس جمع می‌شود؛ با 3 پالس، شلیک با شدت MAX انجام می‌شود). حالت تصادفی در فاصله‌های پیش‌بینی‌ناپذیر درون بازهٔ شما شلیک می‌کند. تا وقتی یکی از حالت‌های تایمر روشن است، تنها عامل شلیک همان است. هر دو حالت تایمر فقط هنگام پخش صدا کار می‌کنند (صدای گوشی: وقتی یک برنامهٔ رسانه‌ای در حال پخش است). قفل شدن ضرب لازم نیست: با میکروفون در اتاقی پرسروصدا، تایمر سر وقت شلیک می‌کند حتی اگر هیچ تمپویی پیدا نشود.</string>
+    <string name="x_vib_burst">هر لرزش چقدر طول می‌کشد. موتورها حدود 150 ms زمان می‌خواهند تا دور بگیرند، پس مقدارهای خیلی کوتاه به‌سختی حس می‌شوند؛ 250 تا 400 ms در هر ضرب لرزشی واضح می‌دهد.</string>
+    <string name="x_vib_any">روشن: هر ضربهٔ کیک که تشخیص داده شود بی‌درنگ لرزش ایجاد می‌کند و قفل شدن ضرب لازم نیست، پس یک لحظه پس از شروع موسیقی واکنش نشان می‌دهد. خاموش: منتظر قفل شدن تمپو می‌ماند و از حساسیت / تعداد / بازهٔ پایین استفاده می‌کند. با صدای گوشی، «هر صدای موسیقی» یعنی هر برنامهٔ رسانه‌ای در حال پخش، حتی در بخش‌های بی‌صدا: Opossum تا توقف پخش همچنان می‌لرزد.</string>
+    <string name="x_motion">صفحهٔ به‌اشتراک‌گذاشته‌شده را با اندازهٔ 80×80 می‌خواند و تغییر از فریم به فریم را حرکت حساب می‌کند. حرکت‌های محکم رقص و کات‌ها دستگاه‌های انتخاب‌شده را به شلیک وامی‌دارند، حتی وقتی عدد BPM از رقص تند عقب می‌ماند. پنجرهٔ خود این برنامه نادیده گرفته می‌شود.</string>
+    <string name="x_mic_fallback">اگر سیستم ضبط صفحه را متوقف کند، به میکروفون می‌رود. خاموش = به‌جای آن گوش دادن متوقف می‌شود، تا سروصدای اتاق هرگز دستگاه‌ها را به شلیک واندارد، مگر اینکه خودتان روی «میکروفون» بزنید.</string>
+    <string name="x_tempo_points">دو تمپویی که شدت بین آن‌ها تغییر می‌کند: در BPM کند مقدار پایه / حداقل را می‌گیرید و در BPM تند مقدار حداکثر را. آن‌ها را روی بازهٔ تمپوی موسیقی‌ای که پخش می‌کنید تنظیم کنید.</string>
+    <string name="x_both">خروجی دوم هم (در Coyote: الکترودهای کانال B؛ در Opossum: موتور B) با همان الگو و همان شدت کار می‌کند.</string>
+    <string name="x_vib_follow">روشن: شدت لرزش همراه تمپو بین حداقل و حداکثر تغییر می‌کند. خاموش: شدت ثابت.</string>
+    <string name="x_pip">وقتی از برنامه بیرون می‌روید، پنجره‌ای کوچک BPM، صدا، شدت بعدی و نواری را نشان می‌دهد که تا پالس بعدی پر می‌شود.</string>
+    <string name="src_share_note">وقتی Android می‌پرسد چه چیزی به اشتراک گذاشته شود، «کل صفحه» را انتخاب کنید — اشتراک‌گذاری یک برنامهٔ تنها اغلب کار نمی‌کند. هیچ چیزی از صفحهٔ شما از گوشی بیرون نمی‌رود: تصویر فقط در حافظه و فریم به فریم مقایسه می‌شود و هرگز ذخیره یا فرستاده نمی‌شود. کد منبع باز است؛ می‌توانید برنامه را خودتان بسازید.</string>
+    <string name="phone_audio_reoffer">صدای گوشی را Android متوقف کرد (با قفل شدن گوشی پایان می‌یابد). در حال درخواست دوباره برای اشتراک‌گذاری صفحه…</string>
+    <string name="arm_no_device_title">هیچ دستگاهی وصل نیست</string>
+    <string name="arm_no_device_msg">اول یک Coyote، Opossum یا YokoNex وصل کنید (مرحلهٔ 2). برنامهٔ رسمی را ببندید، سپس جستجو کنید و برای هر دستگاه روی «اتصال» بزنید.</string>
+    <string name="link_ab">پیوند A و B (تنظیمات یکسان برای هر دو)</string>
+    <string name="x_link">روشن: کانال B همهٔ تنظیمات کانال A را تکرار می‌کند. خاموش: A و B هرکدام شدت، شکل‌موج، قوت و طول پالس خودشان را دارند، مثلاً B ملایم زیر A شدیدتر، یا الگویی متفاوت در هر طرف.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">کانال A</string>
+    <string name="chan_b">کانال B</string>
+    <string name="tab_music">♪ موسیقی</string>
+    <string name="tab_motion">⟲ ژیرو</string>
+    <string name="sec_motion">ژیروسکوپ · کج شدن و حرکت</string>
+    <string name="motion_hint">خروجی از نحوهٔ نگه داشتن گوشی پیروی می‌کند. کجی = فاصله از حالت خوابیده (0° خوابیده، 90° ایستاده). حرکت = شتاب یا چرخش گوشی. برای هر دستگاه جداگانه تعیین می‌شود که کجی و حرکت چطور آن را به کار بیندازند؛ این دو در هم ضرب می‌شوند، پس اگر یکی روی «بدون خروجی» باشد، دستگاه ساکت می‌شود.</string>
+    <string name="rel_tilt">کجی ←</string>
+    <string name="rel_move">حرکت ←</string>
+    <string name="rel_ignore">نادیده گرفتن</string>
+    <string name="rel_more_tilt">کجی بیشتر = شدیدتر (تراز = بدون خروجی)</string>
+    <string name="rel_less_tilt">کجی بیشتر = ضعیف‌تر (تراز = حداکثر)</string>
+    <string name="rel_more_move">حرکت بیشتر = شدیدتر (بی‌حرکت = بدون خروجی)</string>
+    <string name="rel_less_move">حرکت بیشتر = ضعیف‌تر (بی‌حرکت = حداکثر)</string>
+    <string name="tilt_dead">محدودهٔ تراز (کجی کمتر از این، خوابیده حساب می‌شود)</string>
+    <string name="tilt_full" formatted="false">کجی کامل (این زاویه یا بیشتر = 100 %)</string>
+    <string name="move_full">حرکت کامل: شتاب</string>
+    <string name="gyro_full">حرکت کامل: چرخش</string>
+    <string name="end_flat">▶ خوابیده</string>
+    <string name="end_upright">ایستاده ◀</string>
+    <string name="end_still">▶ حرکت ملایم هم حساب است</string>
+    <string name="end_vigorous">فقط حرکت شدید ◀</string>
+    <string name="motion_now">خروجی فعلی</string>
+    <string name="x_motion_mode">حالت ژیرو موسیقی را کاملاً نادیده می‌گیرد. شدت از کجی و حرکت و بر اساس رابطه‌های زیر به دست می‌آید، بین پایه و حداکثر هر کانال در تنظیمات خروجی بالا. تا وقتی دستگاه کار می‌کند، الگوها پیوسته تکرار می‌شوند.</string>
+    <string name="gyro_wave">شکل‌موج در حالت ژیرو</string>
+    <string name="wave_same">همان زبانهٔ موسیقی</string>
+    <string name="vib_gyro_const">دستگاه Opossum در حالت ژیرو</string>
+    <string name="vib_gyro_follow">پیروی از کجی و حرکت</string>
+    <string name="vib_gyro_on">همیشه روشن (روی حداکثر)</string>
+    <string name="vib_gyro_off">همیشه خاموش</string>
+    <string name="btn_reset">بازگرداندن همهٔ تنظیمات به پیش‌فرض</string>
+    <string name="reset_title">همه چیز بازنشانی شود؟</string>
+    <string name="reset_msg">همهٔ تنظیمات، شکل‌موج‌ها، رابطه‌ها، سقف‌ها و حالت برنامه به پیش‌فرض داخلی برمی‌گردند. خروجی متوقف می‌شود. دستگاه‌های وصل، وصل می‌مانند. این کار برگشت‌پذیر نیست.</string>
+    <string name="reset_confirm">بازنشانی</string>
+    <string name="move_delay_title">ژیرو در حالت موسیقی</string>
+    <string name="move_delay">حرکت شوک را عقب می‌اندازد</string>
+    <string name="x_move_delay">در حالت موسیقی از حسگرهای حرکت گوشی استفاده می‌کند. روش بازی: تا وقتی بازیکن به حرکت ادامه می‌دهد (پریدن، رقصیدن)، شوک Coyote عقب می‌افتد و ساعتی پنهان کار می‌کند. اگر بیش از یک ثانیه بایستد، ساعت به صفر برمی‌گردد و شوک بعدی طبق معمول از موسیقی می‌آید. اگر آن‌قدر به حرکت ادامه دهد که ساعت به سقف برسد، شوک سقف که در پایین تنظیم شده وارد می‌شود. پس بازیکنی که مدام می‌پرد و درست پیش از سقف می‌ایستد، می‌تواند تا هر وقت بخواهد از شوک در امان بماند، و کسی که هرگز نمی‌ایستد شوک MAX را می‌گیرد. کنترل‌کننده می‌تواند سقف را پنهان نگه دارد تا کسی که می‌پرد خودش آن را کشف کند، یا آن را به او بگوید. حساسیت به حرکت از لغزنده‌های «حرکت کامل» در زبانهٔ «ژیرو» پیروی می‌کند. بازی فقط هنگام پخش موسیقی اجرا می‌شود: بدون موسیقی، نه عقب افتادنی در کار است و نه شوک سقف.</string>
+    <string name="move_delay_max">حداکثر زمان عقب انداختن</string>
+    <string name="move_delay_need">حرکت لازم برای حساب شدن</string>
+    <string name="move_delay_final">با رسیدن به سقف: شوک MAX</string>
+    <string name="x_move_delay_final">روشن: وقتی در تمام مدت سقف به حرکت ادامه داده باشید، شوکی با شدت MAX به مدت زیر وارد می‌شود و سپس عقب انداختن از نو شروع می‌شود. خاموش: رسیدن به سقف فقط باعث می‌شود شوک‌های معمولی هنگام حرکت شما از سر گرفته شوند.</string>
+    <string name="move_delay_shock">طول شوک MAX</string>
+    <string name="dip_mode">پایین رفتن گوشی = ضرب اول</string>
+    <string name="x_dip">فرود را تشخیص می‌دهد: شتاب گرفتن گوشی به سمت پایین، مثل وقتی که بدنتان روی ضرب پایین می‌آید و گوشی در جیب یا دستتان است. «رأی» هر فرود را نشانه‌ای می‌گیرد از اینکه کدام ضرب «1» است، تا شوک‌های یک بار در هر میزان روی فرودهای شما بنشینند. «شلیک» با هر فرود مستقیماً با دستگاه‌های انتخاب‌شده شوک می‌دهد، مستقل از ضرب صدا.</string>
+    <string name="dip_off">خاموش</string>
+    <string name="dip_vote">رأی فرودها به ضرب اول</string>
+    <string name="dip_fire">شلیک با هر فرود</string>
+    <string name="dip_thr">افت لازم برای حساب شدن به‌عنوان فرود</string>
+    <string name="dip_coyote">شلیک Coyote با فرودها</string>
+    <string name="dip_opossum">لرزش Opossum با فرودها</string>
+    <string name="tab_cage">▣ قفس گچی</string>
+    <string name="sec_cage">قفس گچی · داخل کادر بمانید</string>
+    <string name="cage_hint">گوشی را روی سه‌پایه رو به بازیکن بگذارید، سپس روی پیش‌نمایش کادری دور او بکشید و آن را قفل کنید. ایستاده، زانوزده یا خوابیده فرقی ندارد؛ برنامه دنبال بدن می‌گردد، هرگز دنبال چهره نیست. اگر از کادر بیرون بروید، شمارش معکوس هشدار می‌دهد؛ اگر بیرون بمانید، Coyote شوک الکتریکی می‌دهد. هیچ چیزی از دوربین ذخیره یا فرستاده نمی‌شود.</string>
+    <string name="cage_lock">قفل کادر</string>
+    <string name="cage_unlock">ویرایش کادر</string>
+    <string name="cage_pause">مکث همه</string>
+    <string name="cage_resume">ادامه</string>
+    <string name="cage_flip">تعویض دوربین</string>
+    <string name="cage_st_draw">کادر را بکشید، سپس «قفل کادر» را بزنید</string>
+    <string name="cage_st_paused">مکث — بدون شوک، بدون لرزش</string>
+    <string name="cage_st_nocam">دوربین خاموش است (مجوز؟)</string>
+    <string name="cage_st_none">شناسایی نشد</string>
+    <string name="cage_st_inside">شناسایی شد · داخل</string>
+    <string name="cage_st_outside">شناسایی شد · بیرون</string>
+    <string name="cage_st_warn">⚠ بیرون — شوک تا %1$.0f ثانیهٔ دیگر</string>
+    <string name="cage_st_shock">⚡ شوک — %1$.0f ثانیه مانده</string>
+    <string name="cage_level">شدت شوک (0 = مقدار MAX در Coyote)</string>
+    <string name="cage_shock_s">طول شوک</string>
+    <string name="cage_warn_s">هشدار پیش از شوک</string>
+    <string name="cage_shock_mode">وقتی بازیکن در حین شوک برمی‌گردد</string>
+    <string name="cage_mode_full">هر بار تنبیه کامل (مدت ثابت)</string>
+    <string name="cage_mode_early">توقف شوک با برگشتن به داخل</string>
+    <string name="cage_mode_until">ادامهٔ شوک تا برگشتن به داخل</string>
+    <string name="cage_vib">لرزش Opossum</string>
+    <string name="cage_vib_off">خاموش</string>
+    <string name="cage_vib_always">همیشه</string>
+    <string name="cage_vib_inside">فقط در داخل (در بیرون مکث می‌کند)</string>
+    <string name="cage_vib_outside">فقط در بیرون</string>
+    <string name="cage_outside_pct">سهمی از بدن که بیرون بودنش «بیرون» حساب می‌شود</string>
+    <string name="cage_min_area">حداقل اندازهٔ بدن برای شناسایی</string>
+    <string name="cage_notdet">شناسایی نشدن = بیرون (پس از قفل شدن کادر)</string>
+    <string name="cage_voice">اعلام صوتی</string>
+    <string name="say_outside">خارج از محدودهٔ تعیین‌شده</string>
+    <string name="say_returned">به محدوده برگشتید</string>
+    <string name="end_hand">▶ بیرون بودن یک دست</string>
+    <string name="end_body">بیرون بودن بیشتر بدن ◀</string>
+    <string name="end_small">▶ کوچک / دور</string>
+    <string name="end_big">بزرگ / نزدیک ◀</string>
+    <string name="cage_howto">تنظیم کادر: برای تغییر اندازه، یک لبه یا دستگیرهٔ گوشه را بکشید؛ برای جابه‌جا کردن، داخل کادر را بکشید؛ برای کشیدن کادر تازه، روی بخش خالی تصویر بکشید. کمی فاصله دور بازیکن بگذارید. وقتی مناسب بود «قفل کادر» را بزنید؛ «ویرایش کادر» دوباره آن را باز می‌کند. کادر تا وقتی قفل است سر جایش می‌ماند، پس پیمایش صفحه نمی‌تواند آن را تغییر دهد.</string>
+    <string name="cage_zoom">زوم دوربین</string>
+    <string name="end_wide">▶ بازتر (جای بیشتر)</string>
+    <string name="end_tele">نزدیک‌تر ◀</string>
+    <string name="cage_debug">اشکال‌زدایی: نمایش بدن شناسایی‌شده</string>
+    <string name="x_cage_debug">آنچه را که شناساگر انسان می‌پندارد با سبز نیمه‌شفاف روی پیش‌نمایش رنگ می‌کند، تا ببینید بازیکن را در هر حالتی می‌بیند و وسایل یا سایه‌ها را با بدن اشتباه نمی‌گیرد.</string>
+    <string name="cage_st_back">✓ برگشت، تنبیه ادامه دارد</string>
+    <string name="cage_dance_title">حالت رقص</string>
+    <string name="cage_dance">شوک هنگام نرقصیدن (بی‌حرکت ایستادن)</string>
+    <string name="x_cage_dance">حرکت با دوربین سنجیده می‌شود: اینکه نمای بیرونی بدن بازیکن بین فریم‌ها چقدر تغییر می‌کند. اگر بیش از مهلت بی‌حرکت بمانید، Coyote پیوسته شوک می‌دهد تا وقتی که دوباره حرکت کنید. در هر حالتی از بدن کار می‌کند؛ قانون کادر هم هم‌زمان برقرار است.</string>
+    <string name="cage_dance_grace">مدت بی‌حرکتی پیش از شوک</string>
+    <string name="cage_dance_move">حرکت لازم برای حساب شدن به‌عنوان رقص</string>
+    <string name="cage_dance_level">شدت شوک رقص</string>
+    <string name="cage_same_level">همان مقدار بالا</string>
+    <string name="cage_st_dance_shock">⚡ نمی‌رقصید — حرکت کنید!</string>
+    <string name="cage_st_still">💃 بی‌حرکت %1$.0f از %2$d ثانیه</string>
+    <string name="move_delay_random">سقف تصادفی (از 1 ثانیه تا مقدار بالا)</string>
+    <string name="x_move_delay_random">هر بار که عقب انداختن تازه‌ای شروع می‌شود، سقف به‌تصادف بین 1 ثانیه و مقدار بالا انتخاب می‌شود و نشان داده نمی‌شود: کسی که می‌پرد فقط می‌بیند چه مدت در حرکت بوده، هرگز نمی‌بیند چقدر مانده است. خاموش: سقف همیشه دقیقاً همان مقدار بالاست و شمارش معکوس آن را نشان می‌دهد.</string>
+    <string name="move_delay_show">نمایش سقف انتخاب‌شده</string>
+    <string name="x_move_delay_show">روشن: خط وضعیت و پنجرهٔ کوچک، سقف تصادفی فعلی را کنار زمان سپری‌شده نشان می‌دهند، مثلاً ⏳ 12/23s، تا کسی که می‌پرد بر اساس آن بازی کند. خاموش: فقط زمان سپری‌شده نشان داده می‌شود و سقف راز کنترل‌کننده می‌ماند.</string>
+    <string name="cage_full">دوربین تمام‌صفحه</string>
+    <string name="cage_exit_full">خروج از تمام‌صفحه</string>
+    <string name="cage_tap_hint">برای دیدن دکمه‌ها روی صفحه بزنید · تا وقتی کادر قفل نیست، برای کشیدن دوبارهٔ آن بکشید</string>
+    <string name="btn_arm_short">فعال‌سازی</string>
+    <string name="ov_dancing">در حال رقص</string>
+    <string name="ov_keep_dancing">⚠ به رقص ادامه دهید  %1$.0f/%2$.0f ثانیه</string>
+    <string name="ov_not_dancing">⚡ نمی‌رقصید — حرکت کنید!</string>
+    <string name="ov_returned">✓ برگشت · شوک ادامه دارد %1$.0f ثانیه</string>
+    <string name="ov_moving">● در حرکت %1$.0f%%</string>
+    <string name="ov_still">○ بی‌حرکت %1$.0f%%</string>
+    <string name="timer_pause_move">حرکت تایمر را نگه می‌دارد</string>
+    <string name="x_timer_pause_move">روشن: تا وقتی «حرکت شوک را عقب می‌اندازد» جلوی Coyote را گرفته است، تایمر هم می‌ایستد، پس پریدن در برابر تایمر هم زمان می‌خرد. خاموش: تایمر در این مدت به شمردن ادامه می‌دهد و پالس آن به محض پایان عقب انداختن می‌آید.</string>
+    <string name="remembered">ذخیره‌شده</string>
+    <string name="waiting_dev">در انتظار روشن شدن دستگاه…</string>
+    <string name="paired">جفت‌شده</string>
+    <string name="btn_forget">فراموش کردن</string>
+    <string name="ble_bond">جفت‌سازی با دستگاه‌ها (این گوشی به خاطر سپرده شود)</string>
+    <string name="x_ble_bond">روشن: پس از اتصال، برنامه از طریق Android با Coyote / Opossum جفت می‌شود. دستگاه جفت‌شده پس از خاموش و روشن شدن هم این گوشی را می‌شناسد، و برنامه در اجرای بعدی خودش دوباره به آن وصل می‌شود. خاموش: نشانی Bluetooth در Android هر چند دقیقه عوض می‌شود و دستگاه DG-Lab فقط آخرین نشانی‌ای را که دیده می‌پذیرد، پس پیش از هر جلسهٔ تازه باید Bluetooth آن بازنشانی شود (Coyote: هر دو چرخ را با هم 6 ثانیه فشرده نگه دارید؛ Opossum: دکمهٔ روشن/خاموش را 5 بار بزنید).</string>
+    <string name="cage_follow_title">دنبال کردن ویدیو</string>
+    <string name="cage_follow">شوک وقتی حالت بدن با ویدیو نمی‌خواند</string>
+    <string name="x_cage_follow">یک ویدیوی رقص از این گوشی انتخاب کنید. ویدیو کنار دوربین پخش می‌شود؛ برنامه حالت بدن شما را با حالت بدن رقصنده در همان لحظه مقایسه می‌کند (هشت زاویهٔ دست و پا، پس اندازهٔ بدن و فاصله مهم نیست). اگر ناهماهنگی بیش از مهلت طول بکشد، Coyote پیوسته شوک می‌دهد تا وقتی که دوباره هماهنگ شوید. ویدیو یک بار روی گوشی تحلیل و نتیجه همان‌جا ذخیره می‌شود؛ هیچ چیزی بارگذاری نمی‌شود. برنامه‌های پخش آنلاین و ویدیوهای دارای DRM را نمی‌توان انتخاب کرد، فقط فایل‌های روی گوشی.</string>
+    <string name="cage_pick_video">انتخاب ویدیو</string>
+    <string name="cage_video_tap">برای مکث / ادامه روی ویدیو بزنید. تا وقتی خروجی فعال است پخش و تکرار می‌شود.</string>
+    <string name="cage_follow_strict">رواداری حالت بدن</string>
+    <string name="x_cage_follow_strict">میانگین اختلاف زاویهٔ دست و پا (به درجه) که هنوز هماهنگ حساب می‌شود. در زمان‌بندی تا نیم ثانیه جلوتر یا عقب‌تر پذیرفته است. به درصد هماهنگی زنده (%) نگاه کنید و با حالت آسان‌گیر شروع کنید.</string>
+    <string name="end_loose">آسان‌گیر</string>
+    <string name="cage_follow_grace">مدت ناهماهنگی پیش از شوک</string>
+    <string name="cage_follow_mirror">آینه‌ای کردن ویدیو (راست رقصنده = چپ شما)</string>
+    <string name="x_cage_follow_mirror">وقتی از صفحه مثل آینه تقلید می‌کنید، روشن. وقتی رقصنده‌ای را دنبال می‌کنید که از پشت فیلم‌برداری شده، خاموش.</string>
+    <string name="cage_follow_none">ویدیویی انتخاب نشده</string>
+    <string name="cage_follow_analysing">در حال تحلیل ویدیو… %d%%</string>
+    <string name="cage_follow_ready">آماده: %1$d حالت در %2$d ثانیه</string>
+    <string name="cage_follow_failed">ویدیو خوانده نشد: %s</string>
+    <string name="cage_follow_match">هماهنگی %d%%</string>
+    <string name="cage_follow_nojudge">حالتی برای مقایسه نیست (ویدیو در مکث است یا بدن دیده نمی‌شود)</string>
+    <string name="cage_st_follow_shock">⚡ ویدیو را دنبال کنید!</string>
+    <string name="cage_video_show">▶ ضربه: نمایش / پنهان\nدو انگشت: اندازه · کشیدن: جابه‌جایی</string>
+    <string name="cage_video_preview">ویدیو همین است؟ برای مکث بزنید.</string>
+    <string name="cage_video_use">استفاده از این ویدیو</string>
+    <string name="cage_video_another">انتخاب ویدیوی دیگر</string>
+    <string name="dev_yokonex">YokoNex (تحریک الکتریکی)</string>
+    <string name="sec_yokonex">تحریک الکتریکی YokoNex</string>
+    <string name="help_yokonex">برای YokoNex: برنامهٔ رسمی آن را ببندید، دستگاه را روشن کنید، سپس روی «جستجوی دستگاه‌ها» بزنید.</string>
+    <string name="yk_hint">همراه با Coyote شلیک می‌کند: هر چیزی که Coyote را به شلیک وامی‌دارد (ضرب، تایمر، حرکت، فرود، قفس) YokoNex را هم به کار می‌اندازد، چه Coyote وصل باشد چه نباشد. شدت‌های اینجا مخصوص خود آن است. 50 روی Coyote همان حس 50 روی YokoNex را ندارد، پس از پایین‌ترین مقدار شروع کنید.</string>
+    <string name="yk_x_max">سقف قطعی و غیرقابل عبور که این برنامه روی هر فرمان اعمال می‌کند. برخلاف Coyote، در خود دستگاه YokoNex هیچ سقفی ذخیره نشده است. آن را در حالت ساکن روی شدتی بگذارید که مطمئنید تحملش می‌کنید، و دیگر به آن دست نزنید.</string>
+    <string name="yk_x_freq">تعداد پالس در ثانیه وقتی دستگاه شلیک می‌کند. مقدارهای کم مثل تپش کند حس می‌شوند و مقدارهای زیاد مثل وزوز تند.</string>
+    <string name="yk_width">پهنای پالس</string>
+    <string name="yk_x_width">هر پالس الکتریکی چقدر طول می‌کشد. پالس پهن‌تر با همان شدت، قوی‌تر حس می‌شود، پس پیش از بالا بردن این مقدار، شدت را کم کنید.</string>
+    <string name="yk_x_burst">هر ضربه چقدر طول می‌کشد. دستگاه YokoNex هر 100 ms حداکثر یک فرمان می‌پذیرد، پس 100 ms کوتاه‌ترین مقدار است.</string>
+    <string name="yk_cage_level">شدت شوک YokoNex (0 = مقدار MAX در YokoNex)</string>
+    <string name="yk_dance_level">شدت شوک رقص YokoNex</string>
+    <string name="say_move">به حرکت ادامه دهید</string>
+    <string name="ov_draw">قفس را بکشید</string>
+    <string name="ov_shock">⚡ شوک %1$.0f ثانیه</string>
+    <string name="ov_inside">داخل</string>
+    <string name="ov_outside">بیرون</string>
+    <string name="md_sensors_off">حسگرها خاموش</string>
+    <string name="md_wait">حسگرها روشن · حرکت %1$.0f%% · در انتظار موسیقی (بازی فقط هنگام پخش موسیقی اجرا می‌شود)</string>
+    <string name="md_run">حسگرها روشن · حرکت %1$.0f%% (لازم: %2$d%%) · %3$s · عقب انداختن %4$s ثانیه</string>
+    <string name="md_moving">در حرکت</string>
+    <string name="md_still">بی‌حرکت</string>
+    <string name="md_held">شوک Coyote عقب افتاده</string>
+    <string name="md_arm">برای شروع، فعال کنید</string>
+    <string name="hud_shock">شوک %1$s · %2$d ثانیه</string>
+    <string name="hud_warn">هشدار %1$d ثانیه</string>
+    <string name="hud_vib">لرزش: %1$s</string>
+    <string name="hud_vib_always">همیشه</string>
+    <string name="hud_vib_inside">داخل</string>
+    <string name="hud_vib_outside">بیرون</string>
+    <string name="hud_dance">رقص ≥%1$d%% / %2$d ثانیه</string>
+    <string name="hud_paused">مکث</string>
+    <string name="hud_locked">قفل</string>
+    <string name="hud_editing">در حال ویرایش</string>
+    <string name="hud_armed">فعال</string>
+    <string name="hud_not_armed">غیرفعال</string>
+    <string name="hud_zoom">زوم %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">پالس ساده</string>
+    <string name="wf_extrustion">فشردن</string>
+    <string name="wf_bubble">حباب</string>
+    <string name="wf_rhythm">ریتم</string>
+    <string name="wf_air_waves">امواج رادیویی</string>
+    <string name="wf_dance">گام رقص</string>
+    <string name="wf_climb">صعود</string>
+    <string name="wf_shade">سایهٔ درخت</string>
+    <string name="wf_pulse">پالس</string>
+    <string name="wf_breathing">تنفس</string>
+    <string name="wf_tide">جزر و مد</string>
+    <string name="wf_pulsating">ضربه‌های پیاپی</string>
+    <string name="wf_quick_rub">مالش تند</string>
+    <string name="wf_gradualrub">مالش فزاینده</string>
+    <string name="wf_heartbeat">تپش قلب</string>
+    <string name="wf_compress">تراکم</string>
+    <string name="wf_rhythmic">گام‌های موزون</string>
+    <string name="wf_grainy">سایش زبر</string>
+    <string name="wf_bouncy">جهنده</string>
+    <string name="wf_ripple">موجک</string>
+    <string name="wf_rainfall">بارش باران</string>
+    <string name="wf_tempo_tap">ضربه با تمپوی متغیر</string>
+    <string name="wf_signal">چراغ راهنما</string>
+    <string name="wf_tease_1">وسوسه 1</string>
+    <string name="wf_tease_2">وسوسه 2</string>
+    <string name="wf_alarm">زنگ ساعت</string>
+    <string name="wf_pinpoint">ضربهٔ دقیق</string>
+    <string name="wf_undertow">جریان پنهان</string>
+    <string name="wf_soothe">آرامش</string>
+    <string name="wf_trapezoid">ذوزنقه</string>
+    <string name="wf_engine_wave">غرش موتور</string>
+    <string name="wf_aftershock">پس‌لرزه</string>
+    <string name="wf_steady_hit">کوبش پیوسته</string>
+    <string name="wf_curve_press">فشار منحنی</string>
+    <string name="wf_beat">نبض</string>
+    <string name="wf_loop_spread">گسترش حلقه‌ای</string>
+    <string name="wf_intermittent">متناوب</string>
+    <string name="wf_surf_wave">موج‌سواری</string>
+    <string name="wf_loop_push">رانش چرخه‌ای</string>
+    <string name="wf_canopy">تاج درختان</string>
+    <string name="wf_joy_climb">صعود لذت</string>
+    <string name="wf_decel">کاهش سرعت</string>
+    <string name="wf_random">تصادفی</string>
+    <string name="wf_pop_candy">آب‌نبات ترقه‌ای</string>
+    <string name="wf_phase_shift">جابه‌جایی فاز</string>
+</resources>

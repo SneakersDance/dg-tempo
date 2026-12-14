@@ -86,7 +86,7 @@ public final class PipView extends View {
             c.drawRect(bx0 + (bx1 - bx0) * tg - 1, by0 - 2, bx0 + (bx1 - bx0) * tg + 1, by1 + 2, pBar);
             pText.setTextSize(h * 0.10f);
             pText.setColor(MUTED);
-            c.drawText(String.format("▦%.1f/s", mRate), bx0, by1 + h * 0.11f, pText);
+            c.drawText(String.format(java.util.Locale.ROOT, "▦%.1f/s", mRate), bx0, by1 + h * 0.11f, pText);
         }
 
         drawRow(c, "C", rC, nC, lvC, COYOTE, y2, w, rowH, pad);

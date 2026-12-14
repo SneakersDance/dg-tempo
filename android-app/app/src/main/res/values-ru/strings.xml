@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">ru</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">НЕТ УСТРОЙСТВА</string>
+    <string name="state_armed">ВЫХОД ВКЛ</string>
+    <string name="state_stopped">ОСТАНОВЛЕНО</string>
+    <string name="state_mic_off">ЗВУК ВЫКЛ</string>
+    <string name="bar_unknown">такт ?</string>
+    <string name="bar_n">такт %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  импульсы %4$d</string>
+    <string name="btn_arm">ВКЛЮЧИТЬ\nподачу импульсов</string>
+    <string name="btn_stop">СТОП</string>
+    <string name="btn_test">ТЕСТ\nИМПУЛЬСА</string>
+
+    <string name="step1">Шаг 1 · Откуда музыка?</string>
+    <string name="src_phone_btn">ЗВУК ТЕЛЕФОНА\nвидео и музыка, которые играют на этом телефоне</string>
+    <string name="src_mic_btn">МИКРОФОН\nкомната, колонки, танцпол</string>
+    <string name="src_now_mic">Источник: микрофон</string>
+    <string name="src_now_phone">Источник: звук телефона (то, что он воспроизводит)</string>
+    <string name="src_now_none">Не слушает</string>
+    <string name="src_hint">Звук телефона продолжает работать, когда вы переходите в приложение с видео; Android попросит разрешить запись экрана и звука. Микрофон не слышит басов из динамика самого телефона.</string>
+
+    <string name="step2">Шаг 2 · Подключите устройства</string>
+    <string name="btn_scan">ИСКАТЬ УСТРОЙСТВА</string>
+    <string name="no_devices">Устройств пока нет — нажмите ИСКАТЬ УСТРОЙСТВА</string>
+    <string name="scanning">Поиск…</string>
+    <string name="dev_coyote">Coyote (электростимуляция)</string>
+    <string name="dev_opossum">Opossum (вибрация)</string>
+    <string name="connected">подключено</string>
+    <string name="connecting">подключение…</string>
+    <string name="btn_connect">ПОДКЛЮЧИТЬ</string>
+    <string name="btn_disconnect">ОТКЛЮЧИТЬ</string>
+    <string name="help_coyote">Coyote не находится или не подключается? Закройте приложение DG-Lab, затем перезапустите блок: ВЫКЛЮЧИТЕ его, ВКЛЮЧИТЕ и крутите колёсики A и B в противоположные стороны, пока индикатор «волчий глаз» не мигнёт 5 раз — это режим сопряжения. Затем нажмите ИСКАТЬ УСТРОЙСТВА.</string>
+    <string name="help_opossum">Opossum не находится? Нажмите его кнопку питания 5 раз, пока значок Bluetooth не станет жёлтым, затем нажмите ИСКАТЬ УСТРОЙСТВА.</string>
+
+    <string name="step3">Шаг 3 · Насколько сильно?</string>
+    <string name="sec_estim">Электростимуляция Coyote</string>
+    <string name="coy_max">Сила MAX (жёсткий предел)</string>
+    <string name="coy_base">Базовая сила (медленный темп)</string>
+    <string name="coy_auto">Быстрее музыка = сильнее</string>
+    <string name="coy_intensity">Интенсивность импульса</string>
+    <string name="coy_freq">Частота импульса</string>
+    <string name="coy_channel_b">Задействовать и канал B</string>
+    <string name="sec_vib">Вибрация Opossum</string>
+    <string name="vib_follow">Быстрее музыка = сильнее вибрация</string>
+    <string name="vib_manual">Сила вибрации (постоянная)</string>
+    <string name="vib_min">Вибрация при медленном темпе</string>
+    <string name="vib_max">Вибрация при быстром темпе (предел)</string>
+
+    <string name="step4">Шаг 4 · Точно в бит (дополнительно)</string>
+    <string name="btn_advanced_show">ПОКАЗАТЬ НАСТРОЙКИ ТАЙМИНГА</string>
+    <string name="btn_advanced_hide">СКРЫТЬ НАСТРОЙКИ ТАЙМИНГА</string>
+    <string name="timing_latency">Сдвиг импульса</string>
+    <string name="timing_burst">Длина импульса</string>
+    <string name="timing_every">Импульс на каждый бит (выкл = только на первый бит такта)</string>
+    <string name="btn_rotate">НЕ ТОТ БИТ? СДВИНУТЬ СИЛЬНУЮ ДОЛЮ НА ОДИН</string>
+    <string name="timing_sens">Чувствительность к бочке (ниже = ловит больше)</string>
+    <string name="timing_bpm_lo">Медленный темп = столько BPM</string>
+    <string name="timing_bpm_hi">Быстрый темп = столько BPM</string>
+
+    <string name="sec_background">Работа в фоне</string>
+    <string name="btn_battery">РАЗРЕШИТЬ РАБОТУ В ФОНЕ (НАСТРОЙКА БАТАРЕИ)</string>
+    <string name="battery_ok">Работа в фоне уже разрешена</string>
+    <string name="btn_quit">ЗАКРЫТЬ — отключить устройства и остановить</string>
+    <string name="sec_log">Журнал</string>
+    <string name="perm_mic_needed">Нужен доступ к микрофону. Разрешите его в настройках и откройте приложение снова.</string>
+
+    <string name="notif_title">DG Tempo слушает</string>
+    <string name="notif_stop">ОСТАНОВИТЬ ИМПУЛЬСЫ</string>
+    <string name="notif_stopped">Остановлено — нет сигнала</string>
+    <string name="dev_pulse_on">Импульсы ВКЛ</string>
+    <string name="dev_pulse_off">Импульсы ВЫКЛ (остаётся подключённым)</string>
+    <string name="phone_audio_denied">Захват звука телефона не разрешён — по-прежнему используется микрофон.</string>
+    <string name="wave_pick">Форма волны</string>
+    <string name="wave_mode_beat">Волна начинается заново на каждый бит (выкл = непрерывный цикл, как в официальном приложении)</string>
+    <string name="sens_level">Чувствительность к биту</string>
+    <string name="sens_hint" formatted="false">У каждого устройства своя чувствительность. Влево = строго: срабатывает только на уверенно пойманный, ровный бит (для Coyote). Вправо = охотно: срабатывает раньше и на менее чёткий бит (подходит для Opossum). В шапке ♪ считает пойманные удары бочки, lock % показывает, насколько они регулярны, а строка C: / O: — диапазон темпа, в котором срабатывает каждое устройство, и срабатывает ли оно сейчас (▶ срабатывает, ✗bpm вне своего диапазона, ✗lock бит для него недостаточно уверенный, · бита нет).</string>
+    <string name="pulse_rate">Как часто давать импульс</string>
+    <string name="pulse_rate_downbeat">Раз за такт (только первый бит)</string>
+    <string name="pulse_rate_beat">Каждый бит</string>
+    <string name="pulse_rate_2">Дважды за бит</string>
+    <string name="pulse_rate_4">Четырежды за бит</string>
+    <string name="vib_burst">Длина вибрации</string>
+    <string name="vib_intensity">Интенсивность вибрации</string>
+    <string name="bpm_min">Срабатывать только от этого темпа</string>
+    <string name="bpm_max">…и до этого темпа</string>
+    <string name="bpm_any">любой</string>
+    <string name="vib_any_music">Вибрация, когда играет любая музыка</string>
+    <string name="any_sound">любой звук</string>
+    <string name="vib_both_motors">Задействовать оба вибратора (A и B)</string>
+    <string name="pip_switch">Мини-окно при выходе из приложения</string>
+    <string name="btn_pip_now">МИНИ-\nОКНО</string>
+    <string name="mic_fallback">Перейти на микрофон, если звук телефона прервётся</string>
+    <string name="coy_max_wait">Длина окна</string>
+    <string name="off">выкл</string>
+    <string name="coy_timer">Таймер Coyote</string>
+    <string name="timer_off">Таймер выключен</string>
+    <string name="timer_peak">В каждом окне, на пике темпа</string>
+    <string name="timer_random">Случайные интервалы</string>
+    <string name="timer_rand_min">Случайный интервал: не менее</string>
+    <string name="timer_rand_max">Случайный интервал: не более</string>
+    <string name="motion_switch">Замечать и движение на экране (только пока показано мини-окно)</string>
+    <string name="motion_sens">Чувствительность к движению</string>
+    <string name="motion_coyote">Coyote срабатывает на движение на экране</string>
+    <string name="motion_opossum">Opossum срабатывает на движение на экране</string>
+    <string name="coy_random_level">Случайный уровень для каждого импульса</string>
+    <string name="btn_mute">ВЫКЛ.\nМИКРОФОН</string>
+    <string name="btn_unmute">ВКЛ. МИКРОФОН</string>
+    <string name="state_muted">МИКРОФОН ВЫКЛ</string>
+    <string name="end_strict">◀ строго · реже</string>
+    <string name="end_eager">чаще · охотно ▶</string>
+    <string name="end_soft">◀ мягче</string>
+    <string name="end_strong">сильнее ▶</string>
+    <string name="end_throb">◀ медленные толчки</string>
+    <string name="end_buzz">быстрое жужжание ▶</string>
+    <string name="end_earlier">◀ раньше</string>
+    <string name="end_later">позже ▶</string>
+    <string name="end_short">◀ короткий удар</string>
+    <string name="end_long">долгое удержание ▶</string>
+    <string name="end_slow">◀ медленная музыка</string>
+    <string name="end_fast">быстрая музыка ▶</string>
+    <string name="end_gentle">◀ слабо</string>
+    <string name="end_hard">сильно ▶</string>
+    <string name="end_sooner">◀ скорее</string>
+    <string name="end_rarer">реже ▶</string>
+    <string name="x_sens">Насколько уверенным должен быть бит, чтобы это устройство сработало. Строго: только чётко пойманный, ровный бит (безопаснее для электростимуляции, но может пропускать нечёткие треки). Охотно: срабатывает и на менее чёткий или тихий бит (подходит для вибрации, но в шумных местах больше ложных срабатываний).</string>
+    <string name="x_intensity" formatted="false">Какая часть волны каждого импульса подаётся. 100 % — волна, как она задумана; уменьшите значение, чтобы смягчить каждый импульс, не трогая пределы силы. Пригодится, если максимум подобран верно, но каждый удар слишком резкий.</string>
+    <string name="x_freq">Частота для простого импульса (не учитывается, если выбрана волна из библиотеки). Низкие значения ощущаются как медленные толчки или удары, высокие — как быстрое жужжание или покалывание. Попробуйте 20–40 для удара, похожего на барабан, 100+ для жужжания.</string>
+    <string name="x_max">Жёсткий предел. Он записывается в сам Coyote, поэтому ничто в этом приложении не может его превысить. Настраивайте его, не двигаясь, на уровень, который вы точно выдержите, и больше не меняйте.</string>
+    <string name="x_base">Базовая сила (медленный темп) и нижняя граница случайного уровня. Увеличьте её, если на тихих или медленных песнях ничего не чувствуется.</string>
+    <string name="x_auto">Вкл: чем быстрее музыка, тем сильнее — от значения для медленного темпа до MAX, между двумя точками BPM в настройках тайминга. Выкл: всегда значение для медленного темпа.</string>
+    <string name="x_random">Каждые 0,5–3 с выбирается новый уровень между базовым и MAX, чаще низкий, иногда близкий к MAX. Отменяет зависимость от темпа. Хорошо, когда темп не меняется, а хочется неожиданности.</string>
+    <string name="x_latency">Bluetooth и сам блок дают задержку, поэтому импульсы отправляются заранее. Если импульсы запаздывают, сдвиньте влево (раньше); если опережают бит — вправо. Настройте один раз на треке с ровным ритмом.</string>
+    <string name="x_burst">Сколько длится один импульс. Коротко = удар в бит; долго = удержание, которое может перейти в следующий бит. Волны из библиотеки на каждом импульсе начинаются сначала и играют столько времени.</string>
+    <string name="x_wave">Рисунок каждого импульса из официальной библиотеки DG-Lab. Простой импульс — один ровный тон; у волн из библиотеки свой ритм и своя фактура.</string>
+    <string name="x_wave_mode">В бит: рисунок начинается заново на каждый бит и длится столько, сколько импульс. Непрерывно: рисунок идёт по кругу, как в официальном приложении; за музыкой следует только сила.</string>
+    <string name="x_rate">Раз за такт = только первый бит из каждых 4 (такт должен быть определён). Каждый бит или 2× / 4× за бит для двойного и четверного темпа.</string>
+    <string name="x_bpm_range">Устройство срабатывает, только когда пойманный темп попадает в диапазон. Так Coyote может молчать на медленных песнях, а Opossum — работать только на быстрых. Оба ползунка на крайних значениях = любой темп.</string>
+    <string name="x_timer">Вместо каждого бита: режим пика копит по одному импульсу за окно и выдаёт его в высшей точке темпа (в запасе до 3; 3 = разряд на MAX). Случайный режим срабатывает через непредсказуемые интервалы в заданных вами границах. Пока включён таймер, других причин для срабатывания нет. Оба режима таймера работают, только пока идёт звук (звук телефона: пока играет медиаприложение). Ловить бит не нужно: с микрофоном в шумном месте таймер срабатывает по расписанию, даже если темп не найден.</string>
+    <string name="x_vib_burst">Сколько длится каждая вибрация. Моторам нужно ~150 мс на разгон, поэтому очень короткие значения почти не ощущаются; 250–400 мс — отчётливое жужжание на каждый бит.</string>
+    <string name="x_vib_any">Вкл: каждый пойманный удар бочки сразу даёт вибрацию, уверенный бит не нужен, поэтому реакция начинается почти сразу после начала музыки. Выкл: ждёт пойманного темпа и использует чувствительность / частоту / диапазон ниже. При звуке телефона «любая музыка» — это любое играющее медиаприложение, включая тихие места: Opossum продолжает вибрировать, пока воспроизведение не остановится.</string>
+    <string name="x_motion">Считывает экран, к которому вы дали доступ, в разрешении 80×80 и принимает разницу между кадрами за движение. Танцевальные акценты и монтажные склейки вызывают срабатывание выбранных устройств, даже если показания BPM не успевают за быстрым танцем. Окно самого приложения не учитывается.</string>
+    <string name="x_mic_fallback">Если система остановит захват экрана, перейти на микрофон. Выкл = вместо этого перестать слушать, чтобы шум в комнате не вызывал срабатываний, пока вы сами не нажмёте МИКРОФОН.</string>
+    <string name="x_tempo_points">Два темпа, между которыми меняется сила: при медленном BPM вы получаете базовое / минимальное значение, при быстром — максимум. Задайте их по темпу музыки, которую включаете.</string>
+    <string name="x_both">Задействовать и второй выход (Coyote: электроды канала B; Opossum: мотор B) с тем же рисунком и уровнем.</string>
+    <string name="x_vib_follow">Вкл: сила вибрации меняется с темпом между минимумом и максимумом. Выкл: постоянная сила.</string>
+    <string name="x_pip">Когда вы выходите из приложения, маленькое окно показывает BPM, звук, следующий уровень и шкалу, которая заполняется к следующему импульсу.</string>
+    <string name="src_share_note">Когда Android спросит, что показывать, выберите «Весь экран» — доступ к одному приложению часто не работает. Ничто с вашего экрана не покидает телефон: кадры только сравниваются между собой в памяти, они не сохраняются и не отправляются. Исходный код открыт; вы можете собрать приложение сами.</string>
+    <string name="phone_audio_reoffer">Android остановил захват звука телефона (он прекращается при блокировке телефона). Снова запрашиваем доступ к экрану…</string>
+    <string name="arm_no_device_title">Нет подключённых устройств</string>
+    <string name="arm_no_device_msg">Сначала подключите Coyote, Opossum или YokoNex (шаг 2). Закройте официальное приложение, запустите поиск и нажмите ПОДКЛЮЧИТЬ у каждого устройства.</string>
+    <string name="link_ab">Связать A и B (общие настройки)</string>
+    <string name="x_link">Вкл: канал B повторяет все настройки канала A. Выкл: у A и B своя сила, форма волны, интенсивность и длина импульса — например, мягкий B под более сильным A или разный рисунок с каждой стороны.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Канал A</string>
+    <string name="chan_b">Канал B</string>
+    <string name="tab_music">♪ МУЗЫКА</string>
+    <string name="tab_motion">⟲ ГИРОСКОП</string>
+    <string name="sec_motion">Гироскоп · наклон и движение</string>
+    <string name="motion_hint">Сигнал зависит от того, как держат телефон. Наклон = насколько он отклонён от горизонтали (0° лежит, 90° стоит). Движение = ускорение или вращение телефона. Для каждого устройства задаётся, как на него влияют наклон и движение; они перемножаются, поэтому если один из множителей даёт «нет сигнала», устройство молчит.</string>
+    <string name="rel_tilt">Наклон →</string>
+    <string name="rel_move">Движение →</string>
+    <string name="rel_ignore">не учитывать</string>
+    <string name="rel_more_tilt">больше наклон = сильнее (ровно = выкл)</string>
+    <string name="rel_less_tilt">больше наклон = слабее (ровно = макс.)</string>
+    <string name="rel_more_move">больше движения = сильнее (покой = выкл)</string>
+    <string name="rel_less_move">больше движения = слабее (покой = макс.)</string>
+    <string name="tilt_dead">Зона покоя (меньший наклон считается ровным положением)</string>
+    <string name="tilt_full" formatted="false">Полный наклон (этот угол и больше = 100 %)</string>
+    <string name="move_full">Полное движение: ускорение</string>
+    <string name="gyro_full">Полное движение: вращение</string>
+    <string name="end_flat">◀ лежит</string>
+    <string name="end_upright">стоит ▶</string>
+    <string name="end_still">◀ хватит и лёгких</string>
+    <string name="end_vigorous">только энергичные ▶</string>
+    <string name="motion_now">Сигнал сейчас</string>
+    <string name="x_motion_mode">Режим гироскопа полностью игнорирует музыку. Сила зависит от наклона и движения по правилам ниже и меняется между базовым и максимальным значением каждого канала из настроек выхода выше. Пока устройство активно, рисунок повторяется без остановки.</string>
+    <string name="gyro_wave">Форма волны в режиме гироскопа</string>
+    <string name="wave_same">Как на вкладке музыки</string>
+    <string name="vib_gyro_const">Opossum в режиме гироскопа</string>
+    <string name="vib_gyro_follow">Следует за наклоном и движением</string>
+    <string name="vib_gyro_on">Постоянно ВКЛ (на максимуме)</string>
+    <string name="vib_gyro_off">Постоянно ВЫКЛ</string>
+    <string name="btn_reset">СБРОСИТЬ ВСЕ НАСТРОЙКИ</string>
+    <string name="reset_title">Сбросить всё?</string>
+    <string name="reset_msg">Все регуляторы, формы волны, правила, пределы и режим вернутся к встроенным значениям по умолчанию. Подача сигнала прекратится. Подключённые устройства останутся подключёнными. Отменить это нельзя.</string>
+    <string name="reset_confirm">СБРОСИТЬ</string>
+    <string name="move_delay_title">Гироскоп в режиме музыки</string>
+    <string name="move_delay">Движение откладывает разряд</string>
+    <string name="x_move_delay">Использует датчики движения телефона в режиме музыки. Как устроена игра: пока игрок продолжает двигаться (прыгать, танцевать), Coyote удерживается от разряда, а скрытый счётчик отсчитывает время. Если игрок остановится больше чем на секунду, счётчик сбросится на ноль, и следующий разряд придёт от музыки как обычно. Если игрок будет двигаться, пока счётчик не дойдёт до предела, последует предельный разряд, заданный ниже. Значит, тот, кто продолжает прыгать и останавливается перед самым пределом, может избегать разрядов сколько угодно, а тот, кто не останавливается, получит разряд MAX. Ведущий может держать предел в секрете, чтобы прыгающий вычислил его сам, или сообщить его. Чувствительность к движению задают ползунки «Полное движение» на вкладке ГИРОСКОП. Игра идёт, только пока играет музыка: нет музыки — нет удержания и нет предельного разряда.</string>
+    <string name="move_delay_max">Удерживать не дольше</string>
+    <string name="move_delay_need">Сколько движения нужно для зачёта</string>
+    <string name="move_delay_final">При достижении предела: разряд MAX</string>
+    <string name="x_move_delay_final">Вкл: если вы двигались до самого предела, подаётся разряд силой MAX с длительностью, заданной ниже, затем удержание начинается заново. Выкл: по достижении предела просто возобновляются обычные разряды, пока вы двигаетесь.</string>
+    <string name="move_delay_shock">Длительность разряда MAX</string>
+    <string name="dip_mode">Телефон идёт вниз = сильная доля</string>
+    <string name="x_dip">Замечает движение вниз: телефон ускоряется к полу, когда вы опускаетесь всем телом в бит, а телефон лежит в кармане или в руке. «Подсказывает» — каждое движение вниз служит подсказкой, какой бит считать «1», чтобы разряды раз за такт попадали на ваши движения вниз. «Срабатывает» — выбранные устройства дают разряд сразу на каждое движение вниз, независимо от бита в звуке.</string>
+    <string name="dip_off">Выкл</string>
+    <string name="dip_vote">Движение вниз подсказывает сильную долю</string>
+    <string name="dip_fire">Срабатывает на каждое движение вниз</string>
+    <string name="dip_thr">Насколько резким должно быть движение вниз</string>
+    <string name="dip_coyote">Coyote срабатывает на движение вниз</string>
+    <string name="dip_opossum">Opossum срабатывает на движение вниз</string>
+    <string name="tab_cage">▣ КЛЕТКА</string>
+    <string name="sec_cage">Меловая клетка · не выходите за рамку</string>
+    <string name="cage_hint">Поставьте телефон на штатив камерой к игроку, обведите игрока рамкой на экране и закрепите её. Можно стоять, стоять на коленях или лежать; приложение ищет тело и никогда — лицо. При выходе за рамку начинается предупреждающий отсчёт; если не вернуться, Coyote даёт разряд. Ничто с камеры не сохраняется и не отправляется.</string>
+    <string name="cage_lock">ЗАКРЕПИТЬ РАМКУ</string>
+    <string name="cage_unlock">ИЗМЕНИТЬ РАМКУ</string>
+    <string name="cage_pause">ПАУЗА ДЛЯ ВСЕГО</string>
+    <string name="cage_resume">ПРОДОЛЖИТЬ</string>
+    <string name="cage_flip">ДРУГАЯ КАМЕРА</string>
+    <string name="cage_st_draw">нарисуйте рамку, затем ЗАКРЕПИТЬ РАМКУ</string>
+    <string name="cage_st_paused">ПАУЗА — ни разрядов, ни вибрации</string>
+    <string name="cage_st_nocam">камера выключена (нет разрешения?)</string>
+    <string name="cage_st_none">НЕ ОБНАРУЖЕН</string>
+    <string name="cage_st_inside">ОБНАРУЖЕН · ВНУТРИ</string>
+    <string name="cage_st_outside">ОБНАРУЖЕН · СНАРУЖИ</string>
+    <string name="cage_st_warn">⚠ СНАРУЖИ — разряд через %1$.0f с</string>
+    <string name="cage_st_shock">⚡ РАЗРЯД — ещё %1$.0f с</string>
+    <string name="cage_level">Уровень разряда (0 = MAX для Coyote)</string>
+    <string name="cage_shock_s">Длительность разряда</string>
+    <string name="cage_warn_s">Предупреждение перед разрядом</string>
+    <string name="cage_shock_mode">Если игрок вернулся во время разряда</string>
+    <string name="cage_mode_full">Каждый раз полное наказание (фиксированная длительность)</string>
+    <string name="cage_mode_early">Прекратить разряд при возвращении внутрь</string>
+    <string name="cage_mode_until">Продолжать разряд до возвращения внутрь</string>
+    <string name="cage_vib">Opossum вибрирует</string>
+    <string name="cage_vib_off">Выкл</string>
+    <string name="cage_vib_always">Всё время</string>
+    <string name="cage_vib_inside">Только внутри (снаружи пауза)</string>
+    <string name="cage_vib_outside">Только снаружи</string>
+    <string name="cage_outside_pct">Какая часть тела за рамкой считается как «снаружи»</string>
+    <string name="cage_min_area">Минимальный размер тела для обнаружения</string>
+    <string name="cage_notdet">Не обнаружен = снаружи (когда рамка закреплена)</string>
+    <string name="cage_voice">Голосовые сообщения</string>
+    <string name="say_outside">Вы вышли за рамку</string>
+    <string name="say_returned">Вы вернулись на место</string>
+    <string name="end_hand">◀ хватит и руки</string>
+    <string name="end_body">большая часть тела ▶</string>
+    <string name="end_small">◀ мелко / далеко</string>
+    <string name="end_big">крупно / близко ▶</string>
+    <string name="cage_howto">Как настроить рамку: потяните за сторону или угол, чтобы изменить размер, потяните внутри рамки, чтобы переместить её, или проведите по пустой части картинки, чтобы нарисовать новую. Оставьте вокруг игрока немного места. Когда всё готово, нажмите ЗАКРЕПИТЬ РАМКУ; кнопка ИЗМЕНИТЬ РАМКУ снова её освободит. Закреплённая рамка не двигается, так что прокрутка страницы её не сдвинет.</string>
+    <string name="cage_zoom">Зум камеры</string>
+    <string name="end_wide">◀ шире (больше места)</string>
+    <string name="end_tele">ближе ▶</string>
+    <string name="cage_debug">Отладка: показать обнаруженное тело</string>
+    <string name="x_cage_debug">Закрашивает на картинке полупрозрачным зелёным то, что детектор принимает за человека, чтобы вы могли проверить, что он видит игрока в любой позе и не путает с телом мебель или тени.</string>
+    <string name="cage_st_back">✓ внутри, наказание продолжается</string>
+    <string name="cage_dance_title">Режим танца</string>
+    <string name="cage_dance">Разряд, если не танцевать (стоять на месте)</string>
+    <string name="x_cage_dance">Движение измеряется по камере: насколько силуэт игрока меняется между кадрами. Если замереть дольше допустимого времени, Coyote будет давать разряд, пока движение не возобновится. Работает в любой позе; правило рамки при этом продолжает действовать.</string>
+    <string name="cage_dance_grace">Сколько можно не двигаться до разряда</string>
+    <string name="cage_dance_move">Сколько движения считается танцем</string>
+    <string name="cage_dance_level">Уровень разряда в режиме танца</string>
+    <string name="cage_same_level">как выше</string>
+    <string name="cage_st_dance_shock">⚡ НЕТ ТАНЦА — двигайтесь!</string>
+    <string name="cage_st_still">💃 без движения %1$.0f / %2$d с</string>
+    <string name="move_delay_random">Случайный предел (от 1 с до значения выше)</string>
+    <string name="x_move_delay_random">При каждом новом удержании предел случайно выбирается между 1 секундой и значением выше и не показывается: прыгающий видит только, сколько времени уже двигается, но никогда — сколько осталось. Выкл: предел всегда точно равен значению выше, и обратный отсчёт его показывает.</string>
+    <string name="move_delay_show">Показывать выбранный предел</string>
+    <string name="x_move_delay_show">Вкл: в строке состояния и мини-окне рядом с прошедшим временем виден текущий случайный предел, например ⏳ 12/23s, и прыгающий может на него ориентироваться. Выкл: показывается только прошедшее время, а предел остаётся секретом ведущего.</string>
+    <string name="cage_full">КАМЕРА НА ВЕСЬ ЭКРАН</string>
+    <string name="cage_exit_full">ВЫЙТИ ИЗ ПОЛНОГО ЭКРАНА</string>
+    <string name="cage_tap_hint">Коснитесь экрана, чтобы открыть управление · проведите, чтобы нарисовать рамку заново, пока она не закреплена</string>
+    <string name="btn_arm_short">ВКЛЮЧИТЬ</string>
+    <string name="ov_dancing">ТАНЕЦ ИДЁТ</string>
+    <string name="ov_keep_dancing">⚠ ТАНЦУЙТЕ ДАЛЬШЕ  %1$.0f/%2$.0fс</string>
+    <string name="ov_not_dancing">⚡ НЕТ ТАНЦА — ДВИГАЙТЕСЬ!</string>
+    <string name="ov_returned">✓ ВНУТРИ · разряд ещё %1$.0fс</string>
+    <string name="ov_moving">● ДВИЖЕНИЕ %1$.0f%%</string>
+    <string name="ov_still">○ ПОКОЙ %1$.0f%%</string>
+    <string name="timer_pause_move">Движение ставит таймер на паузу</string>
+    <string name="x_timer_pause_move">Вкл: пока «Движение откладывает разряд» удерживает Coyote, таймер тоже стоит, так что прыжки дают отсрочку и от таймера. Выкл: таймер продолжает отсчёт во время удержания, и его импульс приходит, как только удержание закончится.</string>
+    <string name="remembered">сохранено</string>
+    <string name="waiting_dev">ждём, когда оно включится…</string>
+    <string name="paired">сопряжено</string>
+    <string name="btn_forget">ЗАБЫТЬ</string>
+    <string name="ble_bond">Сопряжение с устройствами (запомнить этот телефон)</string>
+    <string name="x_ble_bond">Вкл: после подключения приложение выполняет сопряжение с Coyote / Opossum через Android. Сопряжённый блок узнаёт этот телефон и после выключения и включения, а приложение при следующем запуске само к нему подключается. Выкл: Bluetooth-адрес Android меняется каждые несколько минут, а блок DG-Lab принимает только последний известный ему адрес, поэтому перед каждым новым сеансом нужно сбрасывать его Bluetooth (Coyote: оба колёсика вниз на 6 с; Opossum: кнопка питания 5 раз).</string>
+    <string name="cage_follow_title">Повторять за видео</string>
+    <string name="cage_follow">Разряд, если поза не совпадает с видео</string>
+    <string name="x_cage_follow">Выберите видео с танцем на этом телефоне. Оно идёт рядом с картинкой камеры; приложение сравнивает вашу позу с позой танцора в тот же момент (восемь углов рук и ног, поэтому рост и расстояние не важны). Если поза не совпадает дольше допустимого времени, Coyote даёт разряд, пока вы снова не совпадёте. Видео один раз анализируется на телефоне, результат сохраняется в кэше; никуда ничего не загружается. Выбрать можно только файлы на телефоне, но не стриминговые приложения и не видео с DRM.</string>
+    <string name="cage_pick_video">ВЫБРАТЬ ВИДЕО</string>
+    <string name="cage_video_tap">Коснитесь видео, чтобы поставить на паузу / продолжить. Оно идёт по кругу, пока выход включён.</string>
+    <string name="cage_follow_strict">Допуск по позе</string>
+    <string name="x_cage_follow_strict">Средняя разница углов рук и ног (в градусах), которая ещё считается совпадением. По времени допускается полсекунды в обе стороны. Следите за текущим % совпадения и начинайте со свободной настройки.</string>
+    <string name="end_loose">свободно</string>
+    <string name="cage_follow_grace">Сколько поза может не совпадать до разряда</string>
+    <string name="cage_follow_mirror">Отразить видео (правая сторона танцора = ваша левая)</string>
+    <string name="x_cage_follow_mirror">Вкл, если вы повторяете за экраном, как за зеркалом. Выкл, если танцора снимали со спины.</string>
+    <string name="cage_follow_none">Видео не выбрано</string>
+    <string name="cage_follow_analysing">Анализ видео… %d%%</string>
+    <string name="cage_follow_ready">Готово: поз — %1$d, длительность — %2$d с</string>
+    <string name="cage_follow_failed">Не удалось прочитать видео: %s</string>
+    <string name="cage_follow_match">совпадение %d%%</string>
+    <string name="cage_follow_nojudge">нет позы для сравнения (видео на паузе или тело не видно)</string>
+    <string name="cage_st_follow_shock">⚡ ПОВТОРЯЙТЕ ЗА ВИДЕО!</string>
+    <string name="cage_video_show">▶ касание: показать / скрыть\nщипок: размер · перетаскивание: место</string>
+    <string name="cage_video_preview">Это то видео? Коснитесь, чтобы поставить на паузу.</string>
+    <string name="cage_video_use">ВЗЯТЬ ЭТО ВИДЕО</string>
+    <string name="cage_video_another">ВЫБРАТЬ ДРУГОЕ</string>
+    <string name="dev_yokonex">YokoNex (электростимуляция)</string>
+    <string name="sec_yokonex">Электростимуляция YokoNex</string>
+    <string name="help_yokonex">YokoNex: закройте его официальное приложение, включите блок и нажмите ИСКАТЬ УСТРОЙСТВА.</string>
+    <string name="yk_hint">Срабатывает вместе с Coyote: всё, что запускает Coyote (бит, таймер, движение, движение вниз, клетка), запускает и YokoNex, подключён Coyote или нет. Уровни здесь свои, отдельные. 50 на Coyote ощущается не так, как 50 на YokoNex, поэтому начинайте с самого низа.</string>
+    <string name="yk_x_max">Жёсткий предел, который приложение соблюдает при каждой команде. В отличие от Coyote, в блоке YokoNex никакой предел не хранится. Настраивайте его, не двигаясь, на уровень, который вы точно выдержите, и больше не меняйте.</string>
+    <string name="yk_x_freq">Импульсов в секунду, пока блок подаёт сигнал. Низкие значения ощущаются как медленные толчки, высокие — как быстрое жужжание.</string>
+    <string name="yk_width">Ширина импульса</string>
+    <string name="yk_x_width">Сколько длится каждый электрический импульс. Чем он шире, тем сильнее ощущается при том же уровне, поэтому сначала снизьте уровень и только потом увеличивайте это значение.</string>
+    <string name="yk_x_burst">Сколько длится один удар. YokoNex принимает не больше одной команды каждые 100 мс, поэтому 100 мс — это минимум.</string>
+    <string name="yk_cage_level">Уровень разряда YokoNex (0 = MAX для YokoNex)</string>
+    <string name="yk_dance_level">Уровень разряда YokoNex в режиме танца</string>
+    <string name="say_move">Продолжайте двигаться</string>
+    <string name="ov_draw">НАРИСУЙТЕ КЛЕТКУ</string>
+    <string name="ov_shock">⚡ РАЗРЯД %1$.0fс</string>
+    <string name="ov_inside">ВНУТРИ</string>
+    <string name="ov_outside">СНАРУЖИ</string>
+    <string name="md_sensors_off">датчики ВЫКЛ</string>
+    <string name="md_wait">датчики вкл · движение %1$.0f%% · ждём музыку (игра идёт, только пока играет музыка)</string>
+    <string name="md_run">датчики вкл · движение %1$.0f%% (нужно %2$d%%) · %3$s · удержание %4$s с</string>
+    <string name="md_moving">ДВИЖЕНИЕ</string>
+    <string name="md_still">покой</string>
+    <string name="md_held">Coyote УДЕРЖИВАЕТСЯ</string>
+    <string name="md_arm">для начала включите выход</string>
+    <string name="hud_shock">разряд %1$s · %2$d с</string>
+    <string name="hud_warn">предупреждение %1$d с</string>
+    <string name="hud_vib">вибрация: %1$s</string>
+    <string name="hud_vib_always">всегда</string>
+    <string name="hud_vib_inside">внутри</string>
+    <string name="hud_vib_outside">снаружи</string>
+    <string name="hud_dance">танец ≥%1$d%% / %2$d с</string>
+    <string name="hud_paused">ПАУЗА</string>
+    <string name="hud_locked">закреплено</string>
+    <string name="hud_editing">правка</string>
+    <string name="hud_armed">выход вкл</string>
+    <string name="hud_not_armed">выход выкл</string>
+    <string name="hud_zoom">зум %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Простой импульс</string>
+    <string name="wf_extrustion">Сжатие</string>
+    <string name="wf_bubble">Пузырьки</string>
+    <string name="wf_rhythm">Грув</string>
+    <string name="wf_air_waves">Радиоволны</string>
+    <string name="wf_dance">Танец</string>
+    <string name="wf_climb">Подъём</string>
+    <string name="wf_shade">Тень деревьев</string>
+    <string name="wf_pulse">Импульс</string>
+    <string name="wf_breathing">Дыхание</string>
+    <string name="wf_tide">Прилив</string>
+    <string name="wf_pulsating">Серия ударов</string>
+    <string name="wf_quick_rub">Быстрое разминание</string>
+    <string name="wf_gradualrub">Нарастающее разминание</string>
+    <string name="wf_heartbeat">Сердцебиение</string>
+    <string name="wf_compress">Компрессия</string>
+    <string name="wf_rhythmic">Ритмичный шаг</string>
+    <string name="wf_grainy">Зернистое трение</string>
+    <string name="wf_bouncy">Прыжки</string>
+    <string name="wf_ripple">Рябь</string>
+    <string name="wf_rainfall">Ливень</string>
+    <string name="wf_tempo_tap">Смена темпа</string>
+    <string name="wf_signal">Светофор</string>
+    <string name="wf_tease_1">Дразнилка 1</string>
+    <string name="wf_tease_2">Дразнилка 2</string>
+    <string name="wf_alarm">Будильник</string>
+    <string name="wf_pinpoint">Точный удар</string>
+    <string name="wf_undertow">Подводное течение</string>
+    <string name="wf_soothe">Умиротворение</string>
+    <string name="wf_trapezoid">Трапеция</string>
+    <string name="wf_engine_wave">Рёв мотора</string>
+    <string name="wf_aftershock">Афтершок</string>
+    <string name="wf_steady_hit">Непрерывный удар</string>
+    <string name="wf_curve_press">Плавный нажим</string>
+    <string name="wf_beat">Пульс</string>
+    <string name="wf_loop_spread">Расходящиеся круги</string>
+    <string name="wf_intermittent">С перерывами</string>
+    <string name="wf_surf_wave">Прибой</string>
+    <string name="wf_loop_push">Круговой напор</string>
+    <string name="wf_canopy">Крона</string>
+    <string name="wf_joy_climb">Радостный подъём</string>
+    <string name="wf_decel">Замедление</string>
+    <string name="wf_random">Случайный ритм</string>
+    <string name="wf_pop_candy">Взрывная карамель</string>
+    <string name="wf_phase_shift">Сдвиг фазы</string>
+</resources>

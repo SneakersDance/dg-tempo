@@ -135,9 +135,11 @@ public final class CageOverlayView extends View {
             pDot.setColor(detected ? col : 0xFF8B97AB);
             c.drawCircle(cx * w, cy * h, 14f, pDot);
         }
-        String where = !detected ? "NOT DETECTED" : inside ? "INSIDE" : "OUTSIDE";
-        String t = !locked ? "DRAW THE CAGE" : state == CageLogic.SHOCK ? String.format("⚡ SHOCK %.0fs", shockLeft) : state == CageLogic.WARNING ? "⚠ " + where : where;
+        String where = getContext().getString(!detected ? R.string.cage_st_none : inside ? R.string.ov_inside : R.string.ov_outside);
+        String t = !locked ? getContext().getString(R.string.ov_draw) : state == CageLogic.SHOCK ? Lang.str(getContext(), R.string.ov_shock, shockLeft) : state == CageLogic.WARNING ? "⚠ " + where : where;
+        fit(pText, t, w * 0.6f, 34f);                            // clear of the movement meter
         c.drawText(t, 20, 46, pText);
+        pText.setTextSize(34f);
         if (showMotion && detected) {
             boolean moving = motion >= motionMin;
             // big dancer / keep-dancing cue, top centre: obvious from across the room
@@ -159,7 +161,7 @@ public final class CageOverlayView extends View {
                 c.drawText(txt, w / 2f, h * 0.27f, pc);
                 postInvalidateDelayed(200);
             } else if (danceMode) {
-                String txt = getContext().getString(R.string.ov_keep_dancing, stillS, graceS);
+                String txt = Lang.str(getContext(), R.string.ov_keep_dancing, stillS, graceS);
                 pc.setColor(0xDD7A4F00);
                 c.drawRoundRect(bx0, h * 0.10f, bx1, h * 0.24f, 20, 20, pc);
                 pc.setColor(0xFFFFE082); fit(pc, txt, bannerW - 32, h * 0.055f);
@@ -179,7 +181,7 @@ public final class CageOverlayView extends View {
             c.drawRect(tx - 2, by - 4, tx + 2, by + bh + 4, pb);
             pText.setTextSize(26f);
             pText.setColor(moving ? 0xFF4DFF88 : 0xFFFFB300);
-            String badge = getContext().getString(moving ? R.string.ov_moving : R.string.ov_still, motion * 100);
+            String badge = Lang.str(getContext(), moving ? R.string.ov_moving : R.string.ov_still, motion * 100);
             fit(pText, badge, bw + 8, 26f);
             c.drawText(badge, bx, by + bh + 26, pText);
             pText.setTextSize(34f); pText.setColor(0xFFFFFFFF);
@@ -190,7 +192,7 @@ public final class CageOverlayView extends View {
             ban.setColor(0xDD1B5E20);
             c.drawRoundRect(14, h - 86, w - 14, h - 14, 18, 18, ban);
             pText.setColor(0xFF4DFF88);
-            String rt = getContext().getString(R.string.ov_returned, shockLeft);
+            String rt = Lang.str(getContext(), R.string.ov_returned, shockLeft);
             fit(pText, rt, w - 60, 34f);
             c.drawText(rt, 30, h - 38, pText);
             pText.setTextSize(34f); pText.setColor(0xFFFFFFFF);

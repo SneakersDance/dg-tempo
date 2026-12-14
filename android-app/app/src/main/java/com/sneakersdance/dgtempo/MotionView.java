@@ -44,7 +44,7 @@ public final class MotionView extends View {
         float tx = left + (x1 - left) * pos(trigger);
         c.drawLine(tx, h * 0.1f, tx, h * 0.9f, pMark);
         pText.setTextSize(24f);
-        String txt = String.format("%.1f  trig %.1f  %d hits  %.1f/s", level, trigger, onsets, rate);
+        String txt = String.format(java.util.Locale.ROOT, "%.1f  trig %.1f  %d hits  %.1f/s", level, trigger, onsets, rate);
         c.drawText(txt, left + 8, h * 0.95f, pText);
         pText.setTextSize(28f);
     }

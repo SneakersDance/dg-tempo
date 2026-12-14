@@ -1,6 +1,7 @@
 <resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">ja</string>
     <string name="app_name">DG Tempo</string>
-    <string name="btn_language">EN / 中文 / 日本語</string>
 
     <string name="state_no_device">デバイス未接続</string>
     <string name="state_armed">動作中</string>
@@ -76,7 +77,7 @@
     <string name="wave_pick">波形</string>
     <string name="wave_mode_beat">波形を拍ごとに再スタート（オフ＝公式アプリのような連続ループ）</string>
     <string name="sens_level">ビート感度</string>
-    <string name="sens_hint">デバイスごとに感度を設定できます。左 = 厳格：確実にロックした安定ビートでのみ出力（Coyote 向け）。右 = 敏感：早めに、緩いビートでも出力（Opossum 向け）。ヘッダーの ♪ は検出キック数、ロック %% は周期性、C: / O: の行は各デバイスの出力テンポ範囲と現在の状態（▶ 出力中、✗bpm 範囲外、✗lock ビートが不安定、· ビートなし）。</string>
+    <string name="sens_hint" formatted="false">デバイスごとに感度を設定できます。左 = 厳格：確実にロックした安定ビートでのみ出力（Coyote 向け）。右 = 敏感：早めに、緩いビートでも出力（Opossum 向け）。ヘッダーの ♪ は検出キック数、ロック % は周期性、C: / O: の行は各デバイスの出力テンポ範囲と現在の状態（▶ 出力中、✗bpm 範囲外、✗lock ビートが不安定、· ビートなし）。</string>
     <string name="pulse_rate">パルスの頻度</string>
     <string name="pulse_rate_downbeat">小節ごと（1 拍目のみ）</string>
     <string name="pulse_rate_beat">毎拍</string>
@@ -91,9 +92,6 @@
     <string name="any_sound">音があれば</string>
     <string name="vib_both_motors">両方のバイブ（A と B）を駆動</string>
     <string name="pip_switch">アプリを離れたら小窓を表示</string>
-    <string name="lang_en">English</string>
-    <string name="lang_zh">中文</string>
-    <string name="lang_ja">日本語</string>
     <string name="btn_pip_now">小窓\n表示</string>
     <string name="mic_fallback">内部音声が止まったらマイクへ</string>
     <string name="coy_max_wait">時間窓の長さ</string>
@@ -129,7 +127,7 @@
     <string name="end_sooner">◀ 早めに</string>
     <string name="end_rarer">まれに ▶</string>
     <string name="x_sens">このデバイスが出力するのに必要なビートの確かさ。厳格：はっきりロックした安定ビートのみ（電気刺激には安全、ゆるい曲は取りこぼすことも）。敏感：ゆるい／弱いビートでも出力（振動向き、騒がしい部屋では誤動作が増える）。</string>
-    <string name="x_intensity">各パルスの波形をどれだけ届けるか。100%% が設計通り。下げると強度の上限はそのままに一発一発が柔らかくなる。「上限は良いが一発が鋭すぎる」時に。</string>
+    <string name="x_intensity" formatted="false">各パルスの波形をどれだけ届けるか。100% が設計通り。下げると強度の上限はそのままに一発一発が柔らかくなる。「上限は良いが一発が鋭すぎる」時に。</string>
     <string name="x_freq">シンプルパルスの周波数（ライブラリ波形選択時は無視）。低いとゆっくりした脈打ち／叩き、高いと速いビリビリ／チクチク。ドラム感は 20–40、ビリビリは 100 以上。</string>
     <string name="x_max">絶対上限。Coyote 本体に書き込まれ、このアプリでは超えられない。静止した状態で確実に耐えられる値に決めて、以後は触らない。</string>
     <string name="x_base">遅いテンポでの強さ。ランダム強度の下限でもある。遅い曲や静かな曲で物足りなければ上げる。</string>
@@ -171,7 +169,7 @@
     <string name="rel_more_move">動くほど強く（静止＝オフ）</string>
     <string name="rel_less_move">動くほど弱く（静止＝最大）</string>
     <string name="tilt_dead">水平ゾーン（この角度未満は水平扱い）</string>
-    <string name="tilt_full">全傾き（この角度以上＝100%%）</string>
+    <string name="tilt_full" formatted="false">全傾き（この角度以上＝100%）</string>
     <string name="move_full">全動き：加速度</string>
     <string name="gyro_full">全動き：回転</string>
     <string name="end_flat">◀ 水平</string>
@@ -315,4 +313,76 @@
     <string name="yk_x_burst">1 回の出力の長さ。YokoNex は最短 100 ms ごとにしかコマンドを受け付けないため、最短は 100 ms です。</string>
     <string name="yk_cage_level">YokoNex の刺激の強さ（0 = YokoNex 最大）</string>
     <string name="yk_dance_level">YokoNex のダンスモードの強さ</string>
+    <string name="say_move">動き続けてください</string>
+    <string name="ov_draw">枠を描いてください</string>
+    <string name="ov_shock">⚡ 電撃 %1$.0f 秒</string>
+    <string name="ov_inside">枠内</string>
+    <string name="ov_outside">枠外</string>
+    <string name="md_sensors_off">センサーOFF</string>
+    <string name="md_wait">センサーON · 動き %1$.0f%% · 音楽待ち（ゲームは音楽の再生中だけ動きます）</string>
+    <string name="md_run">センサーON · 動き %1$.0f%%（必要 %2$d%%）· %3$s · 保留 %4$s 秒</string>
+    <string name="md_moving">動いています</string>
+    <string name="md_still">静止</string>
+    <string name="md_held">Coyote 保留中</string>
+    <string name="md_arm">作動させると開始</string>
+    <string name="hud_shock">電撃 %1$s · %2$d 秒</string>
+    <string name="hud_warn">警告 %1$d 秒</string>
+    <string name="hud_vib">振動：%1$s</string>
+    <string name="hud_vib_always">常時</string>
+    <string name="hud_vib_inside">枠内</string>
+    <string name="hud_vib_outside">枠外</string>
+    <string name="hud_dance">ダンス ≥%1$d%% / %2$d 秒</string>
+    <string name="hud_paused">一時停止中</string>
+    <string name="hud_locked">ロック中</string>
+    <string name="hud_editing">編集中</string>
+    <string name="hud_armed">作動中</string>
+    <string name="hud_not_armed">未作動</string>
+    <string name="hud_zoom">ズーム %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">シンプルパルス</string>
+    <string name="wf_extrustion">圧搾</string>
+    <string name="wf_bubble">泡</string>
+    <string name="wf_rhythm">律動</string>
+    <string name="wf_air_waves">電波</string>
+    <string name="wf_dance">ダンス</string>
+    <string name="wf_climb">登攀</string>
+    <string name="wf_shade">木陰</string>
+    <string name="wf_pulse">パルス</string>
+    <string name="wf_breathing">呼吸</string>
+    <string name="wf_tide">潮汐</string>
+    <string name="wf_pulsating">連打</string>
+    <string name="wf_quick_rub">速い揉み</string>
+    <string name="wf_gradualrub">揉み漸強</string>
+    <string name="wf_heartbeat">心拍</string>
+    <string name="wf_compress">圧縮</string>
+    <string name="wf_rhythmic">リズムステップ</string>
+    <string name="wf_grainy">粒状摩擦</string>
+    <string name="wf_bouncy">弾む漸変</string>
+    <string name="wf_ripple">波紋</string>
+    <string name="wf_rainfall">雨</string>
+    <string name="wf_tempo_tap">変速タップ</string>
+    <string name="wf_signal">信号灯</string>
+    <string name="wf_tease_1">じらし1</string>
+    <string name="wf_tease_2">じらし2</string>
+    <string name="wf_alarm">アラーム</string>
+    <string name="wf_pinpoint">ピンポイント</string>
+    <string name="wf_undertow">暗流</string>
+    <string name="wf_soothe">癒し</string>
+    <string name="wf_trapezoid">台形波</string>
+    <string name="wf_engine_wave">エンジン音</string>
+    <string name="wf_aftershock">余震</string>
+    <string name="wf_steady_hit">連続打撃</string>
+    <string name="wf_curve_press">曲線圧縮</string>
+    <string name="wf_beat">脈拍</string>
+    <string name="wf_loop_spread">循環拡散</string>
+    <string name="wf_intermittent">間欠リズム</string>
+    <string name="wf_surf_wave">波乗り</string>
+    <string name="wf_loop_push">循環推進</string>
+    <string name="wf_canopy">樹冠パルス</string>
+    <string name="wf_joy_climb">悦びの登攀</string>
+    <string name="wf_decel">減速</string>
+    <string name="wf_random">ランダム</string>
+    <string name="wf_pop_candy">パチパチキャンディ</string>
+    <string name="wf_phase_shift">位相シフト</string>
 </resources>

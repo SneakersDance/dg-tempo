@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">ha</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">BABU NA’URA</string>
+    <string name="state_armed">A KUNNE</string>
+    <string name="state_stopped">AN TSAYAR</string>
+    <string name="state_mic_off">SAUTI A KASHE</string>
+    <string name="bar_unknown">bar ?</string>
+    <string name="bar_n">bar %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  pulse %4$d</string>
+    <string name="btn_arm">KUNNA\nfara pulse</string>
+    <string name="btn_stop">TSAYAR</string>
+    <string name="btn_test">GWADA\nPULSE</string>
+
+    <string name="step1">Mataki na 1 · Ina kiɗan yake?</string>
+    <string name="src_phone_btn">SAUTIN WAYA\nbidiyo &amp; kiɗan da ake kunnawa a wannan wayar</string>
+    <string name="src_mic_btn">MAKIRUFO\nɗaki, lasifika, filin rawa</string>
+    <string name="src_now_mic">Ana saurare ta: makirufo</string>
+    <string name="src_now_phone">Ana saurare ta: sautin waya (abin da wayar ke kunnawa)</string>
+    <string name="src_now_none">Ba a saurare</string>
+    <string name="src_hint">Sautin waya yana ci gaba da aiki idan ka koma manhajar bidiyo; Android za ta nemi izinin ɗaukar allo/sauti. Makirufo ba ya iya jin bass na lasifikar wayar kanta.</string>
+
+    <string name="step2">Mataki na 2 · Haɗa na’urorinka</string>
+    <string name="btn_scan">NEMO NA’URORI</string>
+    <string name="no_devices">Babu na’ura tukuna — taɓa NEMO NA’URORI</string>
+    <string name="scanning">Ana nema…</string>
+    <string name="dev_coyote">Coyote (e-stim)</string>
+    <string name="dev_opossum">Opossum (girgiza)</string>
+    <string name="connected">an haɗa</string>
+    <string name="connecting">ana haɗawa…</string>
+    <string name="btn_connect">HAƊA</string>
+    <string name="btn_disconnect">CIRE HAƊI</string>
+    <string name="help_coyote">Ba a samu Coyote ba ko ta ƙi haɗuwa? Rufe manhajar DG-Lab, sannan ka sake kunna na’urar: KASHE ta, KUNNA ta, sannan ka juya ƙafafun A da B zuwa ɓangarori masu saɓani har sai fitilar idon kerkeci ta ƙifta sau 5 — wannan shi ne yanayin ƙulla haɗi. Sannan ka taɓa NEMO NA’URORI.</string>
+    <string name="help_opossum">Ba a samu Opossum ba? Danna maɓallin kunnawarta sau 5 har sai alamar Bluetooth ta zama rawaya, sannan ka taɓa NEMO NA’URORI.</string>
+
+    <string name="step3">Mataki na 3 · Yaya ƙarfin zai kasance?</string>
+    <string name="sec_estim">E-stim na Coyote</string>
+    <string name="coy_max">Ƙarfin MAX (iyakar da ba a iya wucewa)</string>
+    <string name="coy_base">Ƙarfin farko (tempo a hankali)</string>
+    <string name="coy_auto">Kiɗa mai sauri = ƙarin ƙarfi</string>
+    <string name="coy_intensity">Tsananin pulse</string>
+    <string name="coy_freq">Mitar pulse</string>
+    <string name="coy_channel_b">Sarrafa tashar B ma</string>
+    <string name="sec_vib">Girgizar Opossum</string>
+    <string name="vib_follow">Kiɗa mai sauri = girgiza mai ƙarin ƙarfi</string>
+    <string name="vib_manual">Ƙarfin girgiza (tsayayye)</string>
+    <string name="vib_min">Girgiza a tempo na hankali</string>
+    <string name="vib_max">Girgiza a tempo mai sauri (iyaka)</string>
+
+    <string name="step4">Mataki na 4 · Ji shi daidai kan bugu (na ƙwararru)</string>
+    <string name="btn_advanced_show">NUNA SAITUNAN LOKACI</string>
+    <string name="btn_advanced_hide">ƁOYE SAITUNAN LOKACI</string>
+    <string name="timing_latency">Lokacin pulse</string>
+    <string name="timing_burst">Tsawon pulse</string>
+    <string name="timing_every">Pulse a kowane bugu (a kashe = bugun farko na kowace bar kawai)</string>
+    <string name="btn_rotate">BUGUN BA DAIDAI BA? MATSAR DA BUGUN FARKO DA ƊAYA</string>
+    <string name="timing_sens">Saurin gane kick (ƙasa = yana gano ƙari)</string>
+    <string name="timing_bpm_lo">Tempo na hankali = wannan BPM</string>
+    <string name="timing_bpm_hi">Tempo mai sauri = wannan BPM</string>
+
+    <string name="sec_background">Ci gaba da aiki a bango</string>
+    <string name="btn_battery">BA DA IZININ AIKI A BANGO (SAITIN BATIRI)</string>
+    <string name="battery_ok">An riga an ba da izinin aiki a bango</string>
+    <string name="btn_quit">FITA — cire haɗi kuma tsayar</string>
+    <string name="sec_log">Rajista</string>
+    <string name="perm_mic_needed">Ana buƙatar izinin makirufo. Ba da shi a Saituna sannan ka sake buɗe manhajar.</string>
+
+    <string name="notif_title">DG Tempo tana saurare</string>
+    <string name="notif_stop">TSAYAR DA PULSE</string>
+    <string name="notif_stopped">An tsayar — babu fitarwa</string>
+    <string name="dev_pulse_on">Pulse A KUNNE</string>
+    <string name="dev_pulse_off">Pulse A KASHE (haɗin yana nan)</string>
+    <string name="phone_audio_denied">Ba a ba da izinin ɗaukar sautin waya ba — har yanzu ana amfani da makirufo.</string>
+    <string name="wave_pick">Waveform</string>
+    <string name="wave_mode_beat">Waveform yana sake farawa a kowane bugu (a kashe = yana maimaituwa ba tsayawa, kamar manhajar asali)</string>
+    <string name="sens_level">Saurin gane bugu</string>
+    <string name="sens_hint" formatted="false">Kowace na’ura tana da nata saurin gane bugu. Hagu = tsauri: tana harbawa ne kawai kan tsayayyen bugu da aka kama da tabbaci (yi amfani da shi ga Coyote). Dama = gaggawa: tana harbawa da wuri, har ma kan bugun da bai daidaita sosai ba (ya dace da Opossum). A saman allo, ♪ yana ƙirga kick da aka gano, % na kamawa yana nuna yadda suke zuwa bisa tsari, layin C: / O: kuma yana nuna iyakar tempo da kowace na’ura ke harbawa da ko tana harbawa yanzu (▶ tana harbawa, ✗bpm a wajen iyakarta, ✗lock bugun bai tabbata yadda take buƙata ba, · babu bugu).</string>
+    <string name="pulse_rate">Sau nawa za a yi pulse</string>
+    <string name="pulse_rate_downbeat">Sau ɗaya a kowace bar (bugun farko kawai)</string>
+    <string name="pulse_rate_beat">Kowane bugu</string>
+    <string name="pulse_rate_2">Sau biyu a kowane bugu</string>
+    <string name="pulse_rate_4">Sau huɗu a kowane bugu</string>
+    <string name="vib_burst">Tsawon girgiza</string>
+    <string name="vib_intensity">Tsananin girgiza</string>
+    <string name="bpm_min">Harba daga wannan tempo kawai</string>
+    <string name="bpm_max">…zuwa wannan tempo</string>
+    <string name="bpm_any">kowanne</string>
+    <string name="vib_any_music">Yi girgiza da kowane kiɗa</string>
+    <string name="any_sound">kowane sauti</string>
+    <string name="vib_both_motors">Sarrafa vibrator biyun duka (A da B)</string>
+    <string name="pip_switch">Ƙaramar taga idan ka fita daga manhajar</string>
+    <string name="btn_pip_now">ƘARAMAR\nTAGA</string>
+    <string name="mic_fallback">Koma makirufo idan sautin waya ya tsaya</string>
+    <string name="coy_max_wait">Tsawon wa’adi</string>
+    <string name="off">a kashe</string>
+    <string name="coy_timer">Agogon Coyote</string>
+    <string name="timer_off">Agogo a kashe</string>
+    <string name="timer_peak">Kowane wa’adi, a ƙololuwar tempo</string>
+    <string name="timer_random">Tazarar ba-zata</string>
+    <string name="timer_rand_min">Tazarar ba-zata: aƙalla</string>
+    <string name="timer_rand_max">Tazarar ba-zata: aƙasari</string>
+    <string name="motion_switch">Gano motsin allo ma (sai lokacin da ƙaramar taga ke bayyane kawai)</string>
+    <string name="motion_sens">Saurin gane motsi</string>
+    <string name="motion_coyote">Coyote tana harbawa da motsin allo</string>
+    <string name="motion_opossum">Opossum tana harbawa da motsin allo</string>
+    <string name="coy_random_level">Matakin ba-zata ga kowane pulse</string>
+    <string name="btn_mute">KASHE\nMAKIRUFO</string>
+    <string name="btn_unmute">KUNNA MAKIRUFO</string>
+    <string name="state_muted">MAKIRUFO A KASHE</string>
+    <string name="end_strict">◀ tsauri · kaɗan</string>
+    <string name="end_eager">da yawa · gaggawa ▶</string>
+    <string name="end_soft">◀ mafi laushi</string>
+    <string name="end_strong">mafi ƙarfi ▶</string>
+    <string name="end_throb">◀ bugawa a hankali</string>
+    <string name="end_buzz">rawar sauri ▶</string>
+    <string name="end_earlier">◀ da wuri</string>
+    <string name="end_later">a makare ▶</string>
+    <string name="end_short">◀ gajeriyar taɓawa</string>
+    <string name="end_long">dogon riƙo ▶</string>
+    <string name="end_slow">◀ kiɗa a hankali</string>
+    <string name="end_fast">kiɗa mai sauri ▶</string>
+    <string name="end_gentle">◀ a sassauƙe</string>
+    <string name="end_hard">da tsanani ▶</string>
+    <string name="end_sooner">◀ da sauri</string>
+    <string name="end_rarer">jefi-jefi ▶</string>
+    <string name="x_sens">Yadda bugu ya kamata ya tabbata kafin wannan na’urar ta harba. Tsauri: tsayayyen bugu da aka kama sarai kawai (ya fi aminci ga e-stim, zai iya tsallake waƙoƙi marasa tsayayyen bugu). Gaggawa: tana harbawa kan bugun da bai daidaita ba ko mai laushi (ya dace da girgiza, ana ƙara samun harbin kuskure a ɗakuna masu hayaniya).</string>
+    <string name="x_intensity" formatted="false">Nawa ne ake bayarwa daga waveform na kowane pulse. 100 % shi ne waveform kamar yadda aka tsara shi; rage shi don sassauta kowane pulse ba tare da taɓa iyakokin ƙarfi ba. Yi amfani da shi idan MAX ya yi daidai amma kowane bugu ya yi kaifi da yawa.</string>
+    <string name="x_freq">Mitar pulse ga pulse mai sauƙi (ba a la’akari da ita idan an zaɓi waveform na tarin). Ƙananan lambobi ana jin su kamar bugawa a hankali ko naushi, manyan lambobi kamar rawar sauri ko tsikari. Gwada 20–40 don bugu irin na ganga, 100+ don rawar sauri.</string>
+    <string name="x_max">Iyakar ƙarshe da ba a iya wucewa. Ana rubuta ta a cikin Coyote ɗin kanta, don haka babu abin da zai iya wuce ta a wannan manhajar. Saita ta yayin da ba ka motsi, a matakin da ka tabbata za ka iya jurewa, sannan ka bar ta haka.</string>
+    <string name="x_base">Ƙarfin farko (tempo a hankali), kuma shi ne mafi ƙanƙantar matakin ba-zata. Ƙara shi idan ba ka jin komai a waƙoƙi masu shiru ko na hankali.</string>
+    <string name="x_auto">A kunne: kiɗa mai sauri = ƙarin ƙarfi, daga ƙimar tempo na hankali har zuwa MAX tsakanin wuraren BPM biyu da ke saitunan lokaci. A kashe: koyaushe ƙimar tempo na hankali.</string>
+    <string name="x_random">Bayan kowane daƙiƙa 0.5–3 ana zaɓar sabon mataki tsakanin ƙarfin farko da MAX, galibi ƙarami, wani lokaci kusa da MAX. Yana maye gurbin bin tempo. Ya dace idan tempo ba ya canjawa kuma kana son abin mamaki.</string>
+    <string name="x_latency">Bluetooth da na’urar suna ƙara jinkiri, don haka ana aika pulse da wuri. Idan ana jin pulse a makare, matsa hagu (da wuri); idan yana sauka kafin bugu, matsa dama. Daidaita sau ɗaya da waƙa mai tsayayyen bugu.</string>
+    <string name="x_burst">Tsawon lokacin da pulse ɗaya ke ɗauka. Gajere = taɓawa kan bugu; dogo = riƙo da zai iya shiga bugu na gaba. Waveform na tarin suna sake farawa daga farkonsu a kowane pulse kuma suna aiki har tsawon wannan lokacin.</string>
+    <string name="x_wave">Tsarin kowane pulse, daga tarin DG-Lab na asali. Pulse mai sauƙi sauti ɗaya ne madaidaici; tsare-tsaren tarin suna da nasu salon kiɗa da yanayin ji.</string>
+    <string name="x_wave_mode">Kan bugu: tsarin yana sake farawa a kowane bugu kuma yana ɗaukar tsawon pulse. Ba tsayawa: tsarin yana maimaituwa kamar a manhajar asali; ƙarfi kawai ke bin kiɗan.</string>
+    <string name="x_rate">Sau ɗaya a kowace bar = bugun farko kawai cikin kowane 4 (sai an gano bar ɗin). Kowane bugu, ko 2× / 4× a kowane bugu don ninka saurin sau biyu ko sau huɗu.</string>
+    <string name="x_bpm_range">Wannan na’urar tana harbawa ne kawai idan tempo da aka kama yana cikin iyakar. Yi amfani da ita don Coyote ta yi shiru a waƙoƙin hankali, ko Opossum ta yi aiki a masu sauri kawai. Idan ƙarshen biyu suna can ƙarshe = kowane tempo.</string>
+    <string name="x_timer">Maimakon kowane bugu: yanayin ƙololuwa yana tara bashin pulse ɗaya a kowane wa’adi kuma yana sakin sa lokacin da tempo ya kai mafi girma (har bashi 3; 3 = a harba a MAX). Yanayin ba-zata yana harbawa a tazarar da ba a iya hasashenta cikin iyakar da ka saita. Idan yanayin agogo yana kunne, shi kaɗai ne ke sa harbi. Duka yanayin agogo biyun suna aiki ne kawai yayin da sauti ke tashi (sautin waya: yayin da manhajar midiya ke kunna wani abu). Ba a buƙatar kama bugu: idan ana amfani da makirufo a ɗaki mai hayaniya, agogon yana harbawa a kan lokaci ko da ba a samu tempo ba.</string>
+    <string name="x_vib_burst">Tsawon lokacin da kowace girgiza ke ɗauka. Injinan suna buƙatar ~150 ms kafin su ɗauki gudu, don haka da ƙyar ake jin gajerun lambobi sosai; 250–400 ms girgiza ce bayyananna a kowane bugu.</string>
+    <string name="x_vib_any">A kunne: kowane kick da aka gano yana sa girgiza nan take, ba a buƙatar kama bugu, don haka tana amsawa da zarar kiɗa ya fara. A kashe: tana jiran a kama tempo kuma tana amfani da saurin ganewa / yawan pulse / iyakar tempo da ke ƙasa. Da sautin waya, “kowane kiɗa” yana nufin kowace manhajar midiya da ke kunna wani abu, har da wuraren da suke shiru: Opossum tana ci gaba da girgiza har sai midiyar ta tsaya.</string>
+    <string name="x_motion">Tana karanta allon da aka raba a girman 80×80 kuma tana ɗaukar canji tsakanin firam da firam a matsayin motsi. Motsin rawa da yankan bidiyo suna sa na’urorin da aka zaɓa su harba ko da karatun BPM ya kasa bin rawa mai sauri. Ba a la’akari da tagar wannan manhajar kanta.</string>
+    <string name="x_mic_fallback">Idan tsarin waya ya tsayar da ɗaukar allo, a koma makirufo. A kashe = a daina saurare maimakon haka, don kada hayaniyar ɗaki ta taɓa sa na’urorin su harba sai dai idan kai da kanka ka taɓa MAKIRUFO.</string>
+    <string name="x_tempo_points">Tempo biyu da ƙarfi ke canjawa a tsakaninsu: a BPM na hankali za ka samu ƙimar farko / mafi ƙaranci, a BPM mai sauri kuma mafi girma. Saita su daidai da tempo na kiɗan da kake kunnawa.</string>
+    <string name="x_both">Sarrafa fitarwa ta biyu ma (Coyote: lantarkodin tashar B; Opossum: injin B) da tsari da mataki iri ɗaya.</string>
+    <string name="x_vib_follow">A kunne: ƙarfin girgiza yana canjawa tsakanin mafi ƙaranci da mafi girma bisa tempo. A kashe: tsayayyen ƙarfi.</string>
+    <string name="x_pip">Idan ka fita daga manhajar, wata ƙaramar taga tana nuna BPM, sauti, mataki na gaba da sandar da ke cika har zuwa pulse na gaba.</string>
+    <string name="src_share_note">Idan Android ta tambayi abin da za a raba, zaɓi “Allo gaba ɗaya” — raba manhaja ɗaya sau da yawa ba ya aiki. Babu abin da ke fita daga wayar daga allonka: ana kwatanta hoton ne kawai firam da firam a ƙwaƙwalwa, ba a taɓa adana shi ko aika shi ba. Lambar tushe a buɗe take; za ka iya gina manhajar da kanka.</string>
+    <string name="phone_audio_reoffer">Android ta tsayar da sautin waya (yana ƙarewa idan wayar ta kulle). Ana sake neman izinin raba allo…</string>
+    <string name="arm_no_device_title">Ba a haɗa na’ura ba</string>
+    <string name="arm_no_device_msg">Fara haɗa Coyote, Opossum ko YokoNex tukuna (Mataki na 2). Rufe manhajar asali, sannan ka nemo na’urori ka taɓa HAƊA a kan kowace na’ura.</string>
+    <string name="link_ab">Haɗa A da B (saituna iri ɗaya ga duka biyun)</string>
+    <string name="x_link">A kunne: tashar B tana kwaikwayon kowane saiti na tashar A. A kashe: A da B kowacce tana da nata ƙarfi, waveform, tsanani da tsawon pulse, misali B mai sassauci ƙarƙashin A mai ƙarfi, ko tsari dabam a kowane ɓangare.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Tashar A</string>
+    <string name="chan_b">Tashar B</string>
+    <string name="tab_music">♪ KIƊA</string>
+    <string name="tab_motion">⟲ GYRO</string>
+    <string name="sec_motion">Gyroscope · karkata da motsi</string>
+    <string name="motion_hint">Fitarwa tana bin yadda ake riƙe da wayar. Karkata = nisan wayar daga kwanciya a shimfiɗe (0° a shimfiɗe, 90° a tsaye). Motsi = ƙaruwar gudu ko juyawar wayar. Kowace na’ura tana da nata saitin yadda karkata da motsi ke sarrafa ta; ana ninka biyun da juna, don haka idan ɗaya yana “babu fitarwa” na’urar za ta yi shiru.</string>
+    <string name="rel_tilt">Karkata →</string>
+    <string name="rel_move">Motsi →</string>
+    <string name="rel_ignore">yi watsi</string>
+    <string name="rel_more_tilt">ƙarin karkata = ƙarin ƙarfi (a shimfiɗe = a kashe)</string>
+    <string name="rel_less_tilt">ƙarin karkata = raguwar ƙarfi (a shimfiɗe = mafi girma)</string>
+    <string name="rel_more_move">ƙarin motsi = ƙarin ƙarfi (babu motsi = a kashe)</string>
+    <string name="rel_less_move">ƙarin motsi = raguwar ƙarfi (babu motsi = mafi girma)</string>
+    <string name="tilt_dead">Yankin shimfiɗa (karkatar da ba ta kai wannan ba ana ɗaukarta a shimfiɗe)</string>
+    <string name="tilt_full" formatted="false">Cikakkiyar karkata (wannan kusurwa ko fiye = 100 %)</string>
+    <string name="move_full">Cikakken motsi: ƙaruwar gudu</string>
+    <string name="gyro_full">Cikakken motsi: juyawa</string>
+    <string name="end_flat">◀ a shimfiɗe</string>
+    <string name="end_upright">a tsaye ▶</string>
+    <string name="end_still">◀ har ƙaramin motsi</string>
+    <string name="end_vigorous">motsi mai ƙarfi kawai ▶</string>
+    <string name="motion_now">Fitarwa a yanzu</string>
+    <string name="x_motion_mode">Yanayin gyro ba ya la’akari da kiɗa kwata-kwata. Ƙarfi yana zuwa ne daga karkata da motsi ta hanyar alaƙoƙin da ke ƙasa, tsakanin ƙarfin farko da mafi girma na kowace tasha a saitunan fitarwa da ke sama. Tsare-tsaren suna maimaituwa ba tsayawa yayin da ake sarrafa na’ura.</string>
+    <string name="gyro_wave">Waveform a yanayin gyro</string>
+    <string name="wave_same">Iri ɗaya da na shafin kiɗa</string>
+    <string name="vib_gyro_const">Opossum a yanayin gyro</string>
+    <string name="vib_gyro_follow">Tana bin karkata da motsi</string>
+    <string name="vib_gyro_on">Koyaushe A KUNNE (a mafi girma)</string>
+    <string name="vib_gyro_off">Koyaushe A KASHE</string>
+    <string name="btn_reset">MAYAR DA DUK SAITUNA NA ASALI</string>
+    <string name="reset_title">A mayar da komai na asali?</string>
+    <string name="reset_msg">Duk saituna, waveform, alaƙoƙi, iyakoki da yanayin aiki za su koma na asalin manhajar. Fitarwa za ta tsaya. Na’urorin da aka haɗa za su ci gaba da kasancewa a haɗe. Ba za a iya soke wannan ba.</string>
+    <string name="reset_confirm">MAYAR</string>
+    <string name="move_delay_title">Gyro a yanayin kiɗa</string>
+    <string name="move_delay">Motsi yana jinkirta shock</string>
+    <string name="x_move_delay">Yana amfani da na’urorin gane motsi na wayar a yanayin kiɗa. Yadda wasan yake: muddin mai wasa yana ci gaba da motsi (tsalle, rawa) ana riƙe Coyote, kuma wani ɓoyayyen agogo yana gudu. Idan ya tsaya fiye da daƙiƙa ɗaya, agogon yana komawa sifili, shock na gaba kuma yana zuwa daga kiɗan kamar yadda aka saba. Idan ya ci gaba da motsi har agogon ya kai iyaka, ana ba da shock na iyaka da ke ƙasa. Don haka mai wasan da ke ta tsalle kuma ya tsaya daf da iyaka zai iya guje wa shock har tsawon lokacin da yake so, wanda bai taɓa tsayawa ba kuma zai samu shock na MAX. Mai sarrafawa zai iya ɓoye iyakar ya bar mai tsallen ya gano ta da kansa, ko ya gaya masa. Saurin gane motsi yana bin sandunan “cikakken motsi” da ke shafin GYRO. Wasan yana aiki ne kawai yayin da kiɗa ke tashi: babu kiɗa, babu jinkiri, babu shock na iyaka.</string>
+    <string name="move_delay_max">Mafi tsawon lokacin jinkirtawa</string>
+    <string name="move_delay_need">Motsin da ake buƙata kafin a ƙirga</string>
+    <string name="move_delay_final">Idan an kai iyaka: shock na MAX</string>
+    <string name="x_move_delay_final">A kunne: idan ka ci gaba da motsi har tsawon iyakar gaba ɗaya, ana ba da shock mai ƙarfin MAX na tsawon lokacin da ke ƙasa, sannan jinkirin ya sake farawa. A kashe: kaiwa iyaka yana barin shock na yau da kullum su ci gaba ne kawai yayin da kake motsi.</string>
+    <string name="move_delay_shock">Tsawon shock na MAX</string>
+    <string name="dip_mode">Saukar waya ƙasa = bugun farko</string>
+    <string name="x_dip">Yana gano sauka: wayar tana ƙara gudu zuwa ƙasa, kamar lokacin da jikinka ya sauka tare da bugu yayin da wayar ke aljihu ko a hannu. “Zaɓe” yana amfani da kowace sauka a matsayin shaidar ko wane bugu ne “1”, don haka shock na sau ɗaya a kowace bar suna faɗowa kan saukarka. “Harbi” yana sa na’urorin da aka zaɓa su ba da shock kai tsaye a kowace sauka, ba tare da dogaro da bugun sauti ba.</string>
+    <string name="dip_off">A kashe</string>
+    <string name="dip_vote">Sauka tana zaɓen bugun farko</string>
+    <string name="dip_fire">Harbi a kowace sauka</string>
+    <string name="dip_thr">Yawan saukar da ake buƙata kafin a ƙirga</string>
+    <string name="dip_coyote">Coyote tana harbawa idan an sauka</string>
+    <string name="dip_opossum">Opossum tana harbawa idan an sauka</string>
+    <string name="tab_cage">▣ KEJIN ALLI</string>
+    <string name="sec_cage">Kejin Alli · ka tsaya cikin akwatin</string>
+    <string name="cage_hint">Ɗora wayar a kan tripod tana fuskantar mai wasa, sannan ka zana akwati kewaye da shi a kan hoton kyamara ka kulle shi. Tsayuwa, durƙusawa ko kwanciya duk suna aiki; manhajar tana neman jiki ne, ba ta taɓa neman fuska. Idan aka fita daga akwatin, ƙidayar baya tana yin gargaɗi; idan aka ci gaba da zama a waje, Coyote tana ba da shock. Ba a adana ko aika komai daga kyamarar.</string>
+    <string name="cage_lock">KULLE AKWATI</string>
+    <string name="cage_unlock">GYARA AKWATI</string>
+    <string name="cage_pause">DAKATAR DA DUKA</string>
+    <string name="cage_resume">CI GABA</string>
+    <string name="cage_flip">JUYA KYAMARA</string>
+    <string name="cage_st_draw">zana akwati, sannan KULLE AKWATI</string>
+    <string name="cage_st_paused">AN DAKATAR — babu shock, babu girgiza</string>
+    <string name="cage_st_nocam">kyamara a kashe (izini?)</string>
+    <string name="cage_st_none">BA A GANO BA</string>
+    <string name="cage_st_inside">AN GANO · A CIKI</string>
+    <string name="cage_st_outside">AN GANO · A WAJE</string>
+    <string name="cage_st_warn">⚠ A WAJE — shock cikin daƙ. %1$.0f</string>
+    <string name="cage_st_shock">⚡ SHOCK — saura daƙ. %1$.0f</string>
+    <string name="cage_level">Matakin shock (0 = MAX na Coyote)</string>
+    <string name="cage_shock_s">Tsawon shock</string>
+    <string name="cage_warn_s">Gargaɗi kafin shock</string>
+    <string name="cage_shock_mode">Idan mai wasa ya dawo yayin da ake shock</string>
+    <string name="cage_mode_full">Cikakken hukunci kowane lokaci (tsayayyen tsawo)</string>
+    <string name="cage_mode_early">Tsayar da shock idan ya dawo ciki</string>
+    <string name="cage_mode_until">Ci gaba da shock har sai ya dawo ciki</string>
+    <string name="cage_vib">Opossum tana girgiza</string>
+    <string name="cage_vib_off">A kashe</string>
+    <string name="cage_vib_always">Kowane lokaci</string>
+    <string name="cage_vib_inside">Yayin da yake ciki kawai (tana dakatawa idan yana waje)</string>
+    <string name="cage_vib_outside">Yayin da yake waje kawai</string>
+    <string name="cage_outside_pct">Kason jikin da ke waje da ake ɗauka a matsayin “a waje”</string>
+    <string name="cage_min_area">Mafi ƙanƙantar girman jiki kafin a ce an gano</string>
+    <string name="cage_notdet">Ba a gano ba = a waje (bayan an kulle akwatin)</string>
+    <string name="cage_voice">Sanarwar murya</string>
+    <string name="say_outside">Ka fita daga wurinka</string>
+    <string name="say_returned">Ka dawo ciki</string>
+    <string name="end_hand">◀ ko hannu ya fita</string>
+    <string name="end_body">yawancin jiki ya fita ▶</string>
+    <string name="end_small">◀ ƙarami / nesa</string>
+    <string name="end_big">babba / kusa ▶</string>
+    <string name="cage_howto">Daidaita akwatin: ja gefe ko mariƙin kusurwa don sauya girmansa, ja cikin akwatin don matsar da shi, ko ja a wurin da babu komai a hoton don zana sabon akwati. Bar ɗan fili kewaye da mai wasa. Taɓa KULLE AKWATI idan ya yi daidai; GYARA AKWATI yana sake buɗe shi. Akwatin ba ya motsi idan yana kulle, don haka gungura shafin ba zai iya canja shi ba.</string>
+    <string name="cage_zoom">Zuƙowar kyamara</string>
+    <string name="end_wide">◀ faɗi (ƙarin fili)</string>
+    <string name="end_tele">kusa ▶</string>
+    <string name="cage_debug">Gyaran matsala: nuna jikin da aka gano</string>
+    <string name="x_cage_debug">Yana shafa koren launi mai haske-haske a kan abin da mai ganowa ke ɗauka mutum ne a hoton kyamara, don ka tabbatar yana ganin mai wasa a kowane matsayi kuma ba ya ɗaukar kayan ɗaki ko inuwa a matsayin jiki.</string>
+    <string name="cage_st_back">✓ ya dawo, hukunci yana ci gaba</string>
+    <string name="cage_dance_title">Yanayin rawa</string>
+    <string name="cage_dance">Shock idan ba a rawa (an tsaya cik)</string>
+    <string name="x_cage_dance">Ana auna motsi ne daga kyamara: yadda siffar mai wasa ke canjawa tsakanin firam da firam. Idan ka tsaya cik fiye da lokacin sassauci, Coyote tana ba da shock har sai ka sake motsi. Yana aiki a kowane matsayin jiki; dokar akwatin ma tana nan tana aiki a lokaci guda.</string>
+    <string name="cage_dance_grace">Tsayuwa cik ta tsawon wannan lokaci kafin shock</string>
+    <string name="cage_dance_move">Motsin da ake buƙata kafin a ɗauke shi rawa</string>
+    <string name="cage_dance_level">Matakin shock na rawa</string>
+    <string name="cage_same_level">daidai da na sama</string>
+    <string name="cage_st_dance_shock">⚡ BA KA RAWA — motsa!</string>
+    <string name="cage_st_still">💃 tsaye cik daƙ. %1$.0f / %2$d</string>
+    <string name="move_delay_random">Iyakar ba-zata (daƙ. 1 zuwa ƙimar da ke sama)</string>
+    <string name="x_move_delay_random">Duk lokacin da sabon jinkiri ya fara, ana zaɓar iyakar ba-zata tsakanin daƙiƙa 1 da ƙimar da ke sama, kuma ba a nuna ta: mai tsalle yana ganin tsawon lokacin da ya yi yana motsi ne kawai, ba ya taɓa ganin saura nawa. A kashe: iyakar koyaushe daidai take da ƙimar da ke sama kuma ƙidayar baya tana nuna ta.</string>
+    <string name="move_delay_show">Nuna iyakar da aka zaɓa</string>
+    <string name="x_move_delay_show">A kunne: layin matsayi da ƙaramar taga suna nuna iyakar ba-zata ta yanzu kusa da lokacin da ya wuce, misali ⏳ 12/23s, don mai tsalle ya yi wasa daidai da ita. A kashe: ana nuna lokacin da ya wuce kawai, iyakar kuma ta kasance sirrin mai sarrafawa.</string>
+    <string name="cage_full">KYAMARA A CIKAKKEN ALLO</string>
+    <string name="cage_exit_full">FITA CIKAKKEN ALLO</string>
+    <string name="cage_tap_hint">Taɓa allo don ganin maɓallai · ja don sake zana akwatin idan ba a kulle yake ba</string>
+    <string name="btn_arm_short">KUNNA</string>
+    <string name="ov_dancing">ANA RAWA</string>
+    <string name="ov_keep_dancing">⚠ CI GABA DA RAWA  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ BA KA RAWA — MOTSA!</string>
+    <string name="ov_returned">✓ YA DAWO · shock yana ci gaba %1$.0fs</string>
+    <string name="ov_moving">● ANA MOTSI %1$.0f%%</string>
+    <string name="ov_still">○ BABU MOTSI %1$.0f%%</string>
+    <string name="timer_pause_move">Motsi yana dakatar da agogo</string>
+    <string name="x_timer_pause_move">A kunne: yayin da “Motsi yana jinkirta shock” ke riƙe da Coyote, agogon ma yana tsayawa cik, don haka tsalle yana ƙara maka lokaci a kan agogon ma. A kashe: agogon yana ci gaba da ƙirga yayin jinkiri, pulse ɗinsa kuma yana zuwa da zarar jinkirin ya ƙare.</string>
+    <string name="remembered">an tuna da ita</string>
+    <string name="waiting_dev">ana jiran ta kunnu…</string>
+    <string name="paired">an ƙulla haɗi</string>
+    <string name="btn_forget">MANTA</string>
+    <string name="ble_bond">Ƙulla haɗi da na’urorin (su tuna da wannan wayar)</string>
+    <string name="x_ble_bond">A kunne: bayan haɗawa, manhajar tana ƙulla haɗi da Coyote / Opossum ta hanyar Android. Na’urar da aka ƙulla haɗi da ita tana ci gaba da gane wannan wayar bayan an kashe ta an kunna, manhajar kuma tana sake haɗuwa da ita da kanta a buɗewa ta gaba. A kashe: adireshin Bluetooth na Android yana canjawa bayan ’yan mintuna, na’urar DG-Lab kuma tana karɓar adireshin ƙarshe da ta gani ne kawai, don haka tana buƙatar a sake saita Bluetooth ɗinta (Coyote: danna duka ƙafafun biyu ƙasa na daƙiƙa 6; Opossum: danna maɓallin kunnawa sau 5) kafin kowane sabon zama.</string>
+    <string name="cage_follow_title">Bi bidiyo</string>
+    <string name="cage_follow">Shock idan matsayin jiki bai yi daidai da bidiyon ba</string>
+    <string name="x_cage_follow">Zaɓi bidiyon rawa daga wannan wayar. Yana tashi kusa da kyamara; manhajar tana kwatanta matsayin jikinka da na mai rawar a daidai wannan lokacin (kusurwoyin gaɓoɓi takwas, don haka girman jiki da nisa ba su da muhimmanci). Idan matsayin bai yi daidai ba fiye da lokacin sassauci, Coyote tana ba da shock har sai ka sake yin daidai. Ana nazarin bidiyon sau ɗaya a kan wayar kuma a adana sakamakon a cikinta; ba a ɗora komai a intanet. Ba a iya zaɓar manhajojin yawo da bidiyon DRM, sai fayilolin da ke kan wayar kawai.</string>
+    <string name="cage_pick_video">ZAƁI BIDIYO</string>
+    <string name="cage_video_tap">Taɓa bidiyon don dakatarwa / ci gaba. Yana tashi yayin da fitarwa take a kunne kuma yana maimaituwa.</string>
+    <string name="cage_follow_strict">Bambancin matsayi da ake yarda da shi</string>
+    <string name="x_cage_follow_strict">Matsakaicin bambancin kusurwoyin gaɓoɓi (digiri) da har yanzu ake ɗauka ya yi daidai. Ana yafe bambancin lokaci na rabin daƙiƙa gaba ko baya. Kalli % na daidaito kai tsaye kuma ka fara da sassauci.</string>
+    <string name="end_loose">sassauci</string>
+    <string name="cage_follow_grace">Rashin daidaiton matsayi na tsawon wannan lokaci kafin shock</string>
+    <string name="cage_follow_mirror">Juya bidiyon kamar madubi (daman mai rawa = hagunka)</string>
+    <string name="x_cage_follow_mirror">Kunna idan kana kwaikwayon allon kamar madubi. Kashe idan kana bin mai rawar da aka ɗauka daga baya.</string>
+    <string name="cage_follow_none">Ba a zaɓi bidiyo ba</string>
+    <string name="cage_follow_analysing">Ana nazarin bidiyon… %d%%</string>
+    <string name="cage_follow_ready">A shirye: matsayi %1$d cikin daƙ. %2$d</string>
+    <string name="cage_follow_failed">An kasa karanta bidiyon: %s</string>
+    <string name="cage_follow_match">daidaito %d%%</string>
+    <string name="cage_follow_nojudge">babu matsayin da za a kwatanta (an dakatar da bidiyo ko ba a ganin jiki)</string>
+    <string name="cage_st_follow_shock">⚡ BI BIDIYON!</string>
+    <string name="cage_video_show">▶ taɓa: nuna / ɓoye\ntsuke yatsu: sauya girma · ja: matsar</string>
+    <string name="cage_video_preview">Wannan ne bidiyon? Taɓa don dakatarwa.</string>
+    <string name="cage_video_use">YI AMFANI DA WANNAN</string>
+    <string name="cage_video_another">ZAƁI WANI</string>
+    <string name="dev_yokonex">YokoNex (e-stim)</string>
+    <string name="sec_yokonex">E-stim na YokoNex</string>
+    <string name="help_yokonex">YokoNex: rufe manhajarta ta asali, kunna na’urar, sannan ka taɓa NEMO NA’URORI.</string>
+    <string name="yk_hint">Tana harbawa tare da Coyote: duk abin da ke sa Coyote ta harba (bugu, agogo, motsi, sauka, keji) yana sarrafa YokoNex ma, ko an haɗa Coyote ko ba a haɗa ba. Matakan da ke nan nata ne na kanta. 50 a Coyote ba ya jin kamar 50 a YokoNex, don haka ka fara daga can ƙasa.</string>
+    <string name="yk_x_max">Iyakar ƙarshe da ba a iya wucewa, wadda wannan manhajar ke tilastawa a kowane umarni. Ba kamar Coyote ba, YokoNex ba ta da wata iyaka da aka adana a cikin na’urar. Saita ta yayin da ba ka motsi, a matakin da ka tabbata za ka iya jurewa, sannan ka bar ta haka.</string>
+    <string name="yk_x_freq">Adadin pulse a kowace daƙiƙa yayin da na’urar ke harbawa. Ƙananan lambobi ana jin su kamar bugawa a hankali, manyan lambobi kamar rawar sauri.</string>
+    <string name="yk_width">Faɗin pulse</string>
+    <string name="yk_x_width">Tsawon lokacin da kowane pulse na lantarki ke ɗauka. Mafi faɗi ana jin sa da ƙarin ƙarfi a mataki ɗaya, don haka ka rage matakin kafin ka ƙara wannan.</string>
+    <string name="yk_x_burst">Tsawon lokacin da bugu ɗaya ke ɗauka. YokoNex tana karɓar umarni ɗaya ne kawai aƙasari a kowane 100 ms, don haka 100 ms shi ne mafi gajarta.</string>
+    <string name="yk_cage_level">Matakin shock na YokoNex (0 = MAX na YokoNex)</string>
+    <string name="yk_dance_level">Matakin shock na rawa na YokoNex</string>
+    <string name="say_move">Ci gaba da motsi</string>
+    <string name="ov_draw">ZANA KEJIN</string>
+    <string name="ov_shock">⚡ SHOCK %1$.0fs</string>
+    <string name="ov_inside">A CIKI</string>
+    <string name="ov_outside">A WAJE</string>
+    <string name="md_sensors_off">na’urorin gane motsi A KASHE</string>
+    <string name="md_wait">na’urorin gane motsi a kunne · motsi %1$.0f%% · ana jiran kiɗa (wasan yana aiki ne kawai idan kiɗa na tashi)</string>
+    <string name="md_run">na’urorin gane motsi a kunne · motsi %1$.0f%% (ana buƙatar %2$d%%) · %3$s · jinkiri daƙ. %4$s</string>
+    <string name="md_moving">ANA MOTSI</string>
+    <string name="md_still">babu motsi</string>
+    <string name="md_held">AN RIƘE Coyote</string>
+    <string name="md_arm">taɓa KUNNA don farawa</string>
+    <string name="hud_shock">shock %1$s · daƙ. %2$d</string>
+    <string name="hud_warn">gargaɗi daƙ. %1$d</string>
+    <string name="hud_vib">girgiza: %1$s</string>
+    <string name="hud_vib_always">koyaushe</string>
+    <string name="hud_vib_inside">a ciki</string>
+    <string name="hud_vib_outside">a waje</string>
+    <string name="hud_dance">rawa ≥%1$d%% / daƙ. %2$d</string>
+    <string name="hud_paused">AN DAKATAR</string>
+    <string name="hud_locked">a kulle</string>
+    <string name="hud_editing">ana gyarawa</string>
+    <string name="hud_armed">a kunne</string>
+    <string name="hud_not_armed">ba a kunna ba</string>
+    <string name="hud_zoom">zuƙowa %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Pulse mai sauƙi</string>
+    <string name="wf_extrustion">Matsa</string>
+    <string name="wf_bubble">Kumfa</string>
+    <string name="wf_rhythm">Karin Kiɗa</string>
+    <string name="wf_air_waves">Igiyoyin Rediyo</string>
+    <string name="wf_dance">Rawa</string>
+    <string name="wf_climb">Hawa</string>
+    <string name="wf_shade">Inuwar Bishiya</string>
+    <string name="wf_pulse">Pulse</string>
+    <string name="wf_breathing">Numfashi</string>
+    <string name="wf_tide">Hawan Teku</string>
+    <string name="wf_pulsating">Bugu Jere</string>
+    <string name="wf_quick_rub">Tausa da Sauri</string>
+    <string name="wf_gradualrub">Tausa Mai Ƙaruwa</string>
+    <string name="wf_heartbeat">Bugun Zuciya</string>
+    <string name="wf_compress">Dannewa</string>
+    <string name="wf_rhythmic">Takun Kiɗa</string>
+    <string name="wf_grainy">Gogayyar Tsakuwa</string>
+    <string name="wf_bouncy">Tsalle-tsalle</string>
+    <string name="wf_ripple">Ƙananan Raƙuma</string>
+    <string name="wf_rainfall">Ruwan Sama</string>
+    <string name="wf_tempo_tap">Ƙwanƙwasa Tempo</string>
+    <string name="wf_signal">Fitilar Sigina</string>
+    <string name="wf_tease_1">Tsokana 1</string>
+    <string name="wf_tease_2">Tsokana 2</string>
+    <string name="wf_alarm">Ƙararrawa</string>
+    <string name="wf_pinpoint">Bugun Saiti</string>
+    <string name="wf_undertow">Igiyar Ƙasa</string>
+    <string name="wf_soothe">Lallashi</string>
+    <string name="wf_trapezoid">Trapezoid</string>
+    <string name="wf_engine_wave">Rurin Inji</string>
+    <string name="wf_aftershock">Girgizar Baya</string>
+    <string name="wf_steady_hit">Bugu Ba Tsayawa</string>
+    <string name="wf_curve_press">Matsi Mai Lanƙwasa</string>
+    <string name="wf_beat">Bugun Jijiya</string>
+    <string name="wf_loop_spread">Da’ira Mai Faɗaɗa</string>
+    <string name="wf_intermittent">Yi-bari</string>
+    <string name="wf_surf_wave">Hawan Igiyar Ruwa</string>
+    <string name="wf_loop_push">Turin Zagaye</string>
+    <string name="wf_canopy">Rumfar Ganye</string>
+    <string name="wf_joy_climb">Hawan Farin Ciki</string>
+    <string name="wf_decel">Rage Gudu</string>
+    <string name="wf_random">Ba-zata</string>
+    <string name="wf_pop_candy">Alewa Mai Fashewa</string>
+    <string name="wf_phase_shift">Sauyin Mataki</string>
+</resources>

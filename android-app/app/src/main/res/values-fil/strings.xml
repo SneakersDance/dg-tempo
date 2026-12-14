@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">fil</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">WALANG DEVICE</string>
+    <string name="state_armed">NAKA-ARM</string>
+    <string name="state_stopped">NAKAHINTO</string>
+    <string name="state_mic_off">AUDIO OFF</string>
+    <string name="bar_unknown">bar ?</string>
+    <string name="bar_n">bar %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  pulse %4$d</string>
+    <string name="btn_arm">I-ARM\nsimulan</string>
+    <string name="btn_stop">IHINTO</string>
+    <string name="btn_test">SUBUKAN\nANG PULSE</string>
+
+    <string name="step1">Hakbang 1 · Saan galing ang musika?</string>
+    <string name="src_phone_btn">AUDIO NG PHONE\nmga video at musikang tumutugtog sa phone na ito</string>
+    <string name="src_mic_btn">MIKROPONO\nkuwarto, speaker, dance floor</string>
+    <string name="src_now_mic">Nakikinig gamit ang: mikropono</string>
+    <string name="src_now_phone">Nakikinig gamit ang: audio ng phone (ang pinapatugtog ng phone)</string>
+    <string name="src_now_none">Hindi nakikinig</string>
+    <string name="src_hint">Tuloy ang audio ng phone kahit lumipat ka sa video app; hihingi ang Android ng pahintulot na i-capture ang screen/audio. Hindi naririnig ng mikropono ang bass mula sa sariling speaker ng phone.</string>
+
+    <string name="step2">Hakbang 2 · Ikonekta ang mga device mo</string>
+    <string name="btn_scan">I-SCAN ANG MGA DEVICE</string>
+    <string name="no_devices">Wala pang device — i-tap ang I-SCAN</string>
+    <string name="scanning">Nag-i-scan…</string>
+    <string name="dev_coyote">Coyote (e-stim)</string>
+    <string name="dev_opossum">Opossum (vibration)</string>
+    <string name="connected">nakakonekta</string>
+    <string name="connecting">kumokonekta…</string>
+    <string name="btn_connect">IKONEKTA</string>
+    <string name="btn_disconnect">IDISKONEKTA</string>
+    <string name="help_coyote">Hindi makita o ayaw kumonekta ng Coyote? Isara ang DG-Lab app, saka i-restart ang box: i-OFF, i-ON, at pihitin ang A at B wheel sa magkasalungat na direksyon hanggang kumurap nang 5 beses ang ilaw na mata ng lobo — iyon ang pairing mode. Pagkatapos, i-tap ang I-SCAN.</string>
+    <string name="help_opossum">Hindi makita ang Opossum? Pindutin nang 5 beses ang power button nito hanggang maging dilaw ang icon ng Bluetooth, saka i-tap ang I-SCAN.</string>
+
+    <string name="step3">Hakbang 3 · Gaano kalakas?</string>
+    <string name="sec_estim">Coyote e-stim</string>
+    <string name="coy_max">MAX na lakas (hard limit, hindi malalampasan)</string>
+    <string name="coy_base">Base na lakas (mabagal na tempo)</string>
+    <string name="coy_auto">Mas mabilis na musika = mas malakas</string>
+    <string name="coy_intensity">Intensity ng pulse</string>
+    <string name="coy_freq">Frequency ng pulse</string>
+    <string name="coy_channel_b">Paganahin din ang channel B</string>
+    <string name="sec_vib">Vibration ng Opossum</string>
+    <string name="vib_follow">Mas mabilis na musika = mas malakas na vibration</string>
+    <string name="vib_manual">Lakas ng vibration (hindi nagbabago)</string>
+    <string name="vib_min">Vibration sa mabagal na tempo</string>
+    <string name="vib_max">Vibration sa mabilis na tempo (limit)</string>
+
+    <string name="step4">Hakbang 4 · Damhin sa mismong beat (advanced)</string>
+    <string name="btn_advanced_show">IPAKITA ANG TIMING SETTINGS</string>
+    <string name="btn_advanced_hide">ITAGO ANG TIMING SETTINGS</string>
+    <string name="timing_latency">Timing ng pulse</string>
+    <string name="timing_burst">Haba ng pulse</string>
+    <string name="timing_every">Pulse sa bawat beat (off = unang beat lang ng bawat bar)</string>
+    <string name="btn_rotate">MALING BEAT? IUSOG NG ISA ANG DOWNBEAT</string>
+    <string name="timing_sens">Sensitivity sa kick (mas mababa = mas maraming nade-detect)</string>
+    <string name="timing_bpm_lo">Mabagal na tempo = BPM na ito</string>
+    <string name="timing_bpm_hi">Mabilis na tempo = BPM na ito</string>
+
+    <string name="sec_background">Patuloy na tumakbo sa background</string>
+    <string name="btn_battery">PAYAGAN SA BACKGROUND (SETTING NG BATTERY)</string>
+    <string name="battery_ok">Pinapayagan na sa background</string>
+    <string name="btn_quit">UMALIS — idiskonekta at ihinto</string>
+    <string name="sec_log">Log</string>
+    <string name="perm_mic_needed">Kailangan ng pahintulot sa mikropono. Ibigay ito sa Settings at buksan ulit ang app.</string>
+
+    <string name="notif_title">Nakikinig ang DG Tempo</string>
+    <string name="notif_stop">IHINTO ANG MGA PULSE</string>
+    <string name="notif_stopped">Nakahinto — walang output</string>
+    <string name="dev_pulse_on">Naka-ON ang pulse</string>
+    <string name="dev_pulse_off">Naka-OFF ang pulse (nakakonekta pa rin)</string>
+    <string name="phone_audio_denied">Hindi pinayagan ang pag-capture sa audio ng phone — mikropono pa rin ang gamit.</string>
+    <string name="wave_pick">Waveform</string>
+    <string name="wave_mode_beat">Nagsisimula ulit ang waveform sa bawat beat (off = tuloy-tuloy na loop, gaya ng opisyal na app)</string>
+    <string name="sens_level">Sensitivity sa beat</string>
+    <string name="sens_hint" formatted="false">May sariling sensitivity ang bawat device. Kaliwa = mahigpit: tumitira lang kapag siguradong naka-lock ang steady na beat (gamitin para sa Coyote). Kanan = sabik: mas maagang tumitira at pati sa mas maluwag na beat (ayos para sa Opossum). Sa itaas ng screen, binibilang ng ♪ ang mga na-detect na kick, ang lock % ay kung gaano karegular ang mga ito, at ipinapakita ng linyang C: / O: ang tempo range na nagti-trigger sa bawat device at kung tumitira ito ngayon (▶ tumitira, ✗bpm wala sa range nito, ✗lock kulang pa sa solid ang beat para dito, · walang beat).</string>
+    <string name="pulse_rate">Gaano kadalas mag-pulse</string>
+    <string name="pulse_rate_downbeat">Isang beses bawat bar (unang beat lang)</string>
+    <string name="pulse_rate_beat">Bawat beat</string>
+    <string name="pulse_rate_2">Dalawang beses bawat beat</string>
+    <string name="pulse_rate_4">Apat na beses bawat beat</string>
+    <string name="vib_burst">Haba ng vibration</string>
+    <string name="vib_intensity">Intensity ng vibration</string>
+    <string name="bpm_min">Tumira lang mula sa tempong ito</string>
+    <string name="bpm_max">…hanggang sa tempong ito</string>
+    <string name="bpm_any">kahit ano</string>
+    <string name="vib_any_music">Mag-vibrate sa kahit anong musika</string>
+    <string name="any_sound">kahit anong tunog</string>
+    <string name="vib_both_motors">Paganahin ang dalawang vibrator (A at B)</string>
+    <string name="pip_switch">Mini window kapag umalis sa app</string>
+    <string name="btn_pip_now">MINI\nWINDOW</string>
+    <string name="mic_fallback">Lumipat sa mikropono kapag huminto ang audio ng phone</string>
+    <string name="coy_max_wait">Haba ng window ng oras</string>
+    <string name="off">off</string>
+    <string name="coy_timer">Timer ng Coyote</string>
+    <string name="timer_off">Naka-off ang timer</string>
+    <string name="timer_peak">Bawat window ng oras, sa tugatog ng tempo</string>
+    <string name="timer_random">Random na pagitan</string>
+    <string name="timer_rand_min">Random na pagitan: hindi bababa sa</string>
+    <string name="timer_rand_max">Random na pagitan: hindi lalampas sa</string>
+    <string name="motion_switch">I-detect din ang galaw sa screen (habang nakikita lang ang mini window)</string>
+    <string name="motion_sens">Sensitivity sa galaw</string>
+    <string name="motion_coyote">Tumitira ang Coyote sa galaw sa screen</string>
+    <string name="motion_opossum">Tumitira ang Opossum sa galaw sa screen</string>
+    <string name="coy_random_level">Random na level bawat pulse</string>
+    <string name="btn_mute">I-MUTE\nANG MIC</string>
+    <string name="btn_unmute">I-UNMUTE</string>
+    <string name="state_muted">NAKA-MUTE</string>
+    <string name="end_strict">◀ mahigpit · mas kaunti</string>
+    <string name="end_eager">mas marami · sabik ▶</string>
+    <string name="end_soft">◀ mas mahina</string>
+    <string name="end_strong">mas malakas ▶</string>
+    <string name="end_throb">◀ mabagal na pintig</string>
+    <string name="end_buzz">mabilis na ugong ▶</string>
+    <string name="end_earlier">◀ mas maaga</string>
+    <string name="end_later">mas huli ▶</string>
+    <string name="end_short">◀ maikling tapik</string>
+    <string name="end_long">matagal na diin ▶</string>
+    <string name="end_slow">◀ mabagal na musika</string>
+    <string name="end_fast">mabilis na musika ▶</string>
+    <string name="end_gentle">◀ banayad</string>
+    <string name="end_hard">matindi ▶</string>
+    <string name="end_sooner">◀ mas madalas</string>
+    <string name="end_rarer">mas madalang ▶</string>
+    <string name="x_sens">Gaano dapat kasolid ang beat bago tumira ang device na ito. Mahigpit: sa malinaw na naka-lock at steady na beat lang (mas ligtas para sa e-stim, puwedeng lumaktaw sa mga kantang maluwag ang beat). Sabik: tumitira sa mas maluwag o mas mahinang beat (ayos para sa vibration, mas maraming maling trigger sa maingay na kuwarto).</string>
+    <string name="x_intensity" formatted="false">Gaano karami sa waveform ng bawat pulse ang inilalabas. Ang 100 % ay ang waveform ayon sa disenyo nito; babaan para lumambot ang bawat pulse nang hindi ginagalaw ang mga limit ng lakas. Gamitin kapag tama na ang max pero masyadong matalas ang bawat tira.</string>
+    <string name="x_freq">Frequency ng pulse para sa simpleng pulse (hindi ginagamit kapag may napiling waveform mula sa library). Ang mababang value ay parang mabagal na pintig o kabog, ang mataas ay parang mabilis na ugong o kiliti. Subukan ang 20–40 para sa parang palo ng drum, 100+ para sa ugong.</string>
+    <string name="x_max">Hard limit na hindi malalampasan. Nakasulat ito sa mismong Coyote, kaya walang anuman sa app na ito ang makakalampas dito. Itakda ito habang hindi ka gumagalaw, sa level na siguradong kaya mo, at huwag nang galawin.</string>
+    <string name="x_base">Base na lakas (mabagal na tempo) at ang pinakamababa ng random na level. Taasan kung parang walang nararamdaman sa mahihina o mababagal na kanta.</string>
+    <string name="x_auto">On: mas mabilis na musika = mas malakas, mula sa value ng mabagal na tempo hanggang MAX sa pagitan ng dalawang BPM sa timing settings. Off: laging ang value ng mabagal na tempo.</string>
+    <string name="x_random">Bawat 0.5–3 s, may bagong level na binubunot sa pagitan ng base at MAX, kadalasan mababa, minsan malapit sa MAX. Pinapalitan nito ang pagsunod ng lakas sa tempo. Maganda kapag hindi nagbabago ang tempo at gusto mo ng sorpresa.</string>
+    <string name="x_latency">May dagdag na delay ang Bluetooth at ang box, kaya maagang ipinapadala ang mga pulse. Kung parang huli ang pulse, iusog pakaliwa (mas maaga); kung nauuna sa beat, iusog pakanan. Isang beses lang itong itono gamit ang kantang steady ang beat.</string>
+    <string name="x_burst">Gaano katagal ang isang pulse. Maikli = tapik sa beat; mahaba = diin na puwedeng umabot sa susunod na beat. Nagsisimula ulit sa umpisa ang mga waveform ng library sa bawat pulse at tumatagal nang ganito.</string>
+    <string name="x_wave">Pattern ng bawat pulse, mula sa opisyal na library ng DG-Lab. Ang simpleng pulse ay isang patag na tono; may sariling ritmo at tekstura ang mga pattern ng library.</string>
+    <string name="x_wave_mode">Sa beat: nagsisimula ulit ang pattern sa bawat beat at tumatagal nang kasinghaba ng pulse. Tuloy-tuloy: naglu-loop ang pattern gaya sa opisyal na app; ang lakas lang ang sumusunod sa musika.</string>
+    <string name="x_rate">Isang beses bawat bar = unang beat lang ng bawat 4 (kailangang matukoy muna ang bar). Bawat beat, o 2× / 4× bawat beat para sa doble at apat na beses na bilis.</string>
+    <string name="x_bpm_range">Tumitira lang ang device na ito kapag nasa loob ng range ang naka-lock na tempo. Gamitin para manahimik ang Coyote sa mababagal na kanta, o para sa mabibilis lang gumana ang Opossum. Nasa magkabilang sukdulan ang dalawang dulo = kahit anong tempo.</string>
+    <string name="x_timer">Sa halip na bawat beat: sa Tugatog mode, may isang pulse na utang bawat window ng oras at pinapakawalan ito sa pinakamataas na punto ng tempo (hanggang 3 ang utang; 3 = ititira sa MAX). Sa Random mode, tumitira ito sa mga pagitang hindi mahuhulaan sa loob ng range mo. Ang timer mode lang ang trigger habang naka-on ito. Tumatakbo lang ang dalawang timer mode habang may tunog (audio ng phone: habang may tumutugtog na media app). Hindi kailangan ng beat lock: gamit ang mikropono sa maingay na kuwarto, tumitira ang timer sa takdang oras kahit walang nahanap na tempo.</string>
+    <string name="x_vib_burst">Gaano katagal ang bawat vibration. Kailangan ng motor ng ~150 ms para umikot nang todo, kaya halos hindi maramdaman ang napakaikling value; ang 250–400 ms ay malinaw na ugong bawat beat.</string>
+    <string name="x_vib_any">On: nagva-vibrate agad sa bawat na-detect na kick, hindi kailangan ng beat lock, kaya tumutugon ito ilang saglit lang pagkasimula ng musika. Off: naghihintay ng naka-lock na tempo at ginagamit ang sensitivity / dalas / range sa ibaba. Sa audio ng phone, ang “kahit anong musika” ay kahit anong media app na tumutugtog, kasama ang mga tahimik na bahagi: tuloy ang vibration ng Opossum hanggang huminto ang media.</string>
+    <string name="x_motion">Binabasa ang naka-share na screen sa 80×80 at itinuturing na galaw ang pagbabago sa bawat frame. Pinapatira ng mga bagsak ng sayaw at putol ng eksena ang mga napiling device kahit nahuhuli ang BPM sa mabilis na sayaw. Hindi isinasama ang sariling window ng app na ito.</string>
+    <string name="x_mic_fallback">Kapag inihinto ng system ang screen capture, lumipat sa mikropono. Off = humihinto na lang sa pakikinig, kaya hindi kailanman mapapatira ng ingay sa kuwarto ang mga device maliban kung ikaw mismo ang mag-tap ng MIKROPONO.</string>
+    <string name="x_tempo_points">Ang dalawang tempo kung saan nag-iiba ang lakas: sa mabagal na BPM, makukuha mo ang base / min na value, sa mabilis na BPM ang max. Itakda ayon sa tempo range ng musikang pinapatugtog mo.</string>
+    <string name="x_both">Paganahin din ang pangalawang output (Coyote: mga electrode ng channel B; Opossum: motor B) sa parehong pattern at level.</string>
+    <string name="x_vib_follow">On: nag-iiba ang lakas ng vibration sa pagitan ng min at max ayon sa tempo. Off: hindi nagbabago ang lakas.</string>
+    <string name="x_pip">Kapag umalis ka sa app, may maliit na window na nagpapakita ng BPM, tunog, susunod na level, at bar na napupuno hanggang sa susunod na pulse.</string>
+    <string name="src_share_note">Kapag tinanong ng Android kung ano ang ise-share, piliin ang “Buong screen” — madalas hindi gumagana ang pag-share ng iisang app. Walang anuman sa screen mo ang lumalabas sa phone: pinaghahambing lang ang larawan frame por frame sa memory, hindi kailanman sine-save o ipinapadala. Bukas ang source code; puwede mong i-build ang app nang ikaw mismo.</string>
+    <string name="phone_audio_reoffer">Inihinto ng Android ang audio ng phone (natatapos ito kapag nag-lock ang phone). Hinihiling ulit na i-share ang screen…</string>
+    <string name="arm_no_device_title">Walang nakakonektang device</string>
+    <string name="arm_no_device_msg">Ikonekta muna ang Coyote, Opossum, o YokoNex (Hakbang 2). Isara ang opisyal na app, saka mag-scan at i-tap ang IKONEKTA sa bawat device.</string>
+    <string name="link_ab">I-link ang A at B (iisang setting para sa dalawa)</string>
+    <string name="x_link">On: ginagaya ng channel B ang bawat setting ng channel A. Off: may sariling lakas, waveform, intensity, at haba ng pulse ang A at B, hal. banayad na B sa ilalim ng mas malakas na A, o magkaibang pattern sa bawat panig.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Channel A</string>
+    <string name="chan_b">Channel B</string>
+    <string name="tab_music">♪ MUSIKA</string>
+    <string name="tab_motion">⟲ GYRO</string>
+    <string name="sec_motion">Gyroscope · pagtagilid at galaw</string>
+    <string name="motion_hint">Sumusunod ang output sa pagkakahawak sa phone. Pagtagilid = gaano kalayo sa pagkakahiga nang patag (0° patag, 90° patayo). Galaw = acceleration o pag-ikot ng phone. Bawat device ang nagtatakda kung paano ito pinapagana ng pagtagilid at galaw; pinagmu-multiply ang dalawa, kaya kapag ang isa ay nasa “walang output,” tatahimik ang device.</string>
+    <string name="rel_tilt">Pagtagilid →</string>
+    <string name="rel_move">Galaw →</string>
+    <string name="rel_ignore">huwag pansinin</string>
+    <string name="rel_more_tilt">mas tagilid = mas malakas (patag = off)</string>
+    <string name="rel_less_tilt">mas tagilid = mas mahina (patag = max)</string>
+    <string name="rel_more_move">mas magalaw = mas malakas (hindi gumagalaw = off)</string>
+    <string name="rel_less_move">mas magalaw = mas mahina (hindi gumagalaw = max)</string>
+    <string name="tilt_dead">Patag na zone (itinuturing na patag ang tagilid na mas mababa rito)</string>
+    <string name="tilt_full" formatted="false">Todong tagilid (ang anggulong ito o higit pa = 100 %)</string>
+    <string name="move_full">Todong galaw: acceleration</string>
+    <string name="gyro_full">Todong galaw: pag-ikot</string>
+    <string name="end_flat">◀ patag</string>
+    <string name="end_upright">patayo ▶</string>
+    <string name="end_still">◀ bilang ang marahan</string>
+    <string name="end_vigorous">malakas na galaw lang ▶</string>
+    <string name="motion_now">Output ngayon</string>
+    <string name="x_motion_mode">Hindi talaga pinapansin ng gyro mode ang musika. Galing ang lakas sa pagtagilid at galaw ayon sa mga ugnayan sa ibaba, sa pagitan ng base at max ng bawat channel mula sa mga setting ng output sa itaas. Tuloy-tuloy na naglu-loop ang mga pattern habang pinapagana ang device.</string>
+    <string name="gyro_wave">Waveform sa gyro mode</string>
+    <string name="wave_same">Pareho sa tab ng musika</string>
+    <string name="vib_gyro_const">Opossum sa gyro mode</string>
+    <string name="vib_gyro_follow">Sumusunod sa pagtagilid at galaw</string>
+    <string name="vib_gyro_on">Laging naka-ON (sa max)</string>
+    <string name="vib_gyro_off">Laging naka-OFF</string>
+    <string name="btn_reset">IBALIK SA DEFAULT ANG LAHAT NG SETTING</string>
+    <string name="reset_title">I-reset ang lahat?</string>
+    <string name="reset_msg">Babalik sa built-in na default ang lahat ng setting, waveform, ugnayan, limit, at ang mode. Hihinto ang output. Mananatiling nakakonekta ang mga nakakonektang device. Hindi na ito mababawi.</string>
+    <string name="reset_confirm">I-RESET</string>
+    <string name="move_delay_title">Gyro sa music mode</string>
+    <string name="move_delay">Inaantala ng galaw ang kuryente</string>
+    <string name="x_move_delay">Ginagamit ang mga motion sensor ng phone habang nasa music mode. Ganito ang laro: habang tuloy ang galaw ng player (tumatalon, sumasayaw), pinipigil ang Coyote at may nakatagong orasang tumatakbo. Kapag huminto ang player nang mahigit isang segundo, babalik sa zero ang orasan at manggagaling sa musika ang susunod na kuryente gaya ng dati. Kapag tuloy ang galaw hanggang umabot sa limit ang orasan, ibibigay ang kuryente ng limit na nasa ibaba. Kaya ang player na tuloy-tuloy ang talon at humihinto bago mismo ang limit ay makakaiwas sa kuryente hangga’t gusto niya, at ang hindi kailanman humihinto ay makakatanggap ng MAX na kuryente. Puwedeng ilihim ng controller ang limit at hayaang tuklasin ito ng tumatalon, o sabihin ito sa kanya. Sumusunod ang sensitivity sa galaw sa mga slider na “todong galaw” sa tab na GYRO. Tumatakbo lang ang laro habang may tumutugtog na musika: walang musika, walang pagpigil, walang kuryente ng limit.</string>
+    <string name="move_delay_max">Pinakamatagal na pagpigil</string>
+    <string name="move_delay_need">Galaw na kailangan para mabilang</string>
+    <string name="move_delay_final">Kapag naabot ang limit: MAX na kuryente</string>
+    <string name="x_move_delay_final">On: kapag tuloy-tuloy kang gumalaw hanggang sa buong limit, may kuryenteng nasa MAX na lakas na ibibigay sa loob ng tagal na nasa ibaba, saka magsisimula ulit ang pagpigil. Off: kapag naabot ang limit, ang mga normal na kuryente lang ang babalik kahit gumagalaw ka pa.</string>
+    <string name="move_delay_shock">Tagal ng MAX na kuryente</string>
+    <string name="dip_mode">Pagbaba ng phone = downbeat</string>
+    <string name="x_dip">Nade-detect ang pagbaba ng katawan: bumibilis pababa ang phone, gaya ng kapag bumababa ang katawan mo sa beat habang nasa bulsa o kamay ang phone. Sa “Bumoboto,” ginagamit ang bawat pagbaba bilang patunay kung aling beat ang “1,” para tumama sa mga pagbaba mo ang kuryenteng isang beses bawat bar. Sa “Tumira,” direktang nangunguryente ang mga napiling device sa bawat pagbaba, hiwalay sa beat ng audio.</string>
+    <string name="dip_off">Off</string>
+    <string name="dip_vote">Bumoboto ang pagbaba para sa downbeat</string>
+    <string name="dip_fire">Tumira sa bawat pagbaba</string>
+    <string name="dip_thr">Bagsak na kailangan para mabilang na pagbaba</string>
+    <string name="dip_coyote">Tumitira ang Coyote sa pagbaba ng katawan</string>
+    <string name="dip_opossum">Tumitira ang Opossum sa pagbaba ng katawan</string>
+    <string name="tab_cage">▣ CHALK CAGE</string>
+    <string name="sec_cage">Chalk Cage · manatili sa loob ng kahon</string>
+    <string name="cage_hint">Ilagay ang phone sa tripod na nakaharap sa player, saka gumuhit ng kahon sa paligid ng player sa preview at i-lock ito. Puwedeng nakatayo, nakaluhod, o nakahiga; katawan ang hinahanap ng app, hindi kailanman mukha. Kapag lumabas sa kahon, may countdown na magbababala; kapag nanatili sa labas, mangunguryente ang Coyote. Walang anuman mula sa camera ang sine-save o ipinapadala.</string>
+    <string name="cage_lock">I-LOCK ANG KAHON</string>
+    <string name="cage_unlock">I-EDIT ANG KAHON</string>
+    <string name="cage_pause">I-PAUSE LAHAT</string>
+    <string name="cage_resume">ITULOY</string>
+    <string name="cage_flip">IBANG CAMERA</string>
+    <string name="cage_st_draw">iguhit ang kahon, saka I-LOCK</string>
+    <string name="cage_st_paused">NAKA-PAUSE — walang kuryente, walang vibration</string>
+    <string name="cage_st_nocam">naka-off ang camera (pahintulot?)</string>
+    <string name="cage_st_none">HINDI MA-DETECT</string>
+    <string name="cage_st_inside">NA-DETECT · NASA LOOB</string>
+    <string name="cage_st_outside">NA-DETECT · NASA LABAS</string>
+    <string name="cage_st_warn">⚠ NASA LABAS — kuryente sa loob ng %1$.0f s</string>
+    <string name="cage_st_shock">⚡ KURYENTE — %1$.0f s pa</string>
+    <string name="cage_level">Level ng kuryente (0 = MAX ng Coyote)</string>
+    <string name="cage_shock_s">Tagal ng kuryente</string>
+    <string name="cage_warn_s">Babala bago ang kuryente</string>
+    <string name="cage_shock_mode">Kapag bumalik ang player habang kinukuryente</string>
+    <string name="cage_mode_full">Buong parusa sa bawat pagkakataon (takdang tagal)</string>
+    <string name="cage_mode_early">Ihinto ang kuryente kapag nakabalik sa loob</string>
+    <string name="cage_mode_until">Tuloy ang kuryente hanggang makabalik sa loob</string>
+    <string name="cage_vib">Nagva-vibrate ang Opossum</string>
+    <string name="cage_vib_off">Off</string>
+    <string name="cage_vib_always">Sa lahat ng oras</string>
+    <string name="cage_vib_inside">Habang nasa loob lang (naka-pause sa labas)</string>
+    <string name="cage_vib_outside">Habang nasa labas lang</string>
+    <string name="cage_outside_pct">Bahagi ng katawan sa labas para mabilang na “nasa labas”</string>
+    <string name="cage_min_area">Pinakamaliit na laki ng katawan para mabilang na na-detect</string>
+    <string name="cage_notdet">Hindi ma-detect = nasa labas (kapag naka-lock na ang kahon)</string>
+    <string name="cage_voice">Mga anunsiyong may boses</string>
+    <string name="say_outside">Nasa labas ng itinakdang lugar</string>
+    <string name="say_returned">Nakabalik na sa puwesto</string>
+    <string name="end_hand">◀ kahit isang kamay lang</string>
+    <string name="end_body">halos buong katawan ▶</string>
+    <string name="end_small">◀ maliit / malayo</string>
+    <string name="end_big">malaki / malapit ▶</string>
+    <string name="cage_howto">Pag-aayos ng kahon: i-drag ang gilid o ang hawakan sa sulok para baguhin ang laki, i-drag sa loob ng kahon para ilipat ito, o i-drag sa bakanteng bahagi ng larawan para gumuhit ng bagong kahon. Mag-iwan ng kaunting espasyo sa paligid ng player. I-tap ang I-LOCK ANG KAHON kapag ayos na; ina-unlock ulit ito ng I-EDIT ANG KAHON. Hindi gumagalaw ang kahon habang naka-lock, kaya hindi ito mababago ng pag-scroll sa page.</string>
+    <string name="cage_zoom">Zoom ng camera</string>
+    <string name="end_wide">◀ mas malawak (mas maluwag)</string>
+    <string name="end_tele">mas malapit ▶</string>
+    <string name="cage_debug">Debug: ipakita ang na-detect na katawan</string>
+    <string name="x_cage_debug">Kinukulayan ng naaaninag na berde sa preview ang inaakala ng detector na tao, para matingnan mong nakikita nito ang player sa bawat posisyon at hindi nito napagkakamalang katawan ang muwebles o anino.</string>
+    <string name="cage_st_back">✓ nakabalik na, tuloy ang parusa</string>
+    <string name="cage_dance_title">Dance mode</string>
+    <string name="cage_dance">Kuryente kapag hindi sumasayaw (hindi gumagalaw)</string>
+    <string name="x_cage_dance">Sinusukat ang galaw mula sa camera: gaano nagbabago ang silhouette ng player sa bawat frame. Kapag hindi ka gumalaw nang mas matagal sa palugit, mangunguryente ang Coyote hanggang gumalaw ka ulit. Gumagana sa kahit anong posisyon; sabay pa ring umiiral ang patakaran sa kahon.</string>
+    <string name="cage_dance_grace">Ganito katagal na walang galaw bago ang kuryente</string>
+    <string name="cage_dance_move">Galaw na kailangan para mabilang na sumasayaw</string>
+    <string name="cage_dance_level">Level ng kuryente sa dance mode</string>
+    <string name="cage_same_level">pareho sa itaas</string>
+    <string name="cage_st_dance_shock">⚡ HINDI SUMASAYAW — galaw!</string>
+    <string name="cage_st_still">💃 walang galaw %1$.0f / %2$d s</string>
+    <string name="move_delay_random">Random na limit (1 s hanggang sa value sa itaas)</string>
+    <string name="x_move_delay_random">Tuwing may bagong pagpigil, random na binubunot ang limit sa pagitan ng 1 segundo at ng value sa itaas, at hindi ito ipinapakita: ang nakikita lang ng tumatalon ay kung gaano katagal na siyang gumagalaw, hindi kailanman kung gaano pa katagal ang natitira. Off: laging eksaktong ang value sa itaas ang limit at ipinapakita ito ng countdown.</string>
+    <string name="move_delay_show">Ipakita ang nabunot na limit</string>
+    <string name="x_move_delay_show">On: ipinapakita ng status at ng mini window ang kasalukuyang random na limit katabi ng lumipas na oras, hal. ⏳ 12/23s, para maiayon dito ng tumatalon ang laro niya. Off: ang lumipas na oras lang ang ipinapakita at nananatiling lihim ng controller ang limit.</string>
+    <string name="cage_full">FULL SCREEN NA CAMERA</string>
+    <string name="cage_exit_full">UMALIS SA FULL SCREEN</string>
+    <string name="cage_tap_hint">I-tap ang screen para sa mga kontrol · i-drag para iguhit ulit ang kahon habang hindi naka-lock</string>
+    <string name="btn_arm_short">I-ARM</string>
+    <string name="ov_dancing">SUMASAYAW</string>
+    <string name="ov_keep_dancing">⚠ SAYAW PA  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ HINDI SUMASAYAW — GALAW!</string>
+    <string name="ov_returned">✓ NAKABALIK · tuloy ang kuryente %1$.0fs</string>
+    <string name="ov_moving">● GUMAGALAW %1$.0f%%</string>
+    <string name="ov_still">○ WALANG GALAW %1$.0f%%</string>
+    <string name="timer_pause_move">Pino-pause ng galaw ang timer</string>
+    <string name="x_timer_pause_move">On: habang pinipigil ng “Inaantala ng galaw ang kuryente” ang Coyote, nakahinto rin ang timer, kaya nakakabili rin ng oras sa timer ang pagtalon. Off: tuloy ang bilang ng timer habang may pagpigil at darating ang pulse nito sa sandaling matapos ang pagpigil.</string>
+    <string name="remembered">natatandaan</string>
+    <string name="waiting_dev">hinihintay itong mag-on…</string>
+    <string name="paired">naka-pair</string>
+    <string name="btn_forget">KALIMUTAN</string>
+    <string name="ble_bond">Makipag-pair sa mga device (tandaan ang phone na ito)</string>
+    <string name="x_ble_bond">On: pagkakonekta, nakikipag-pair ang app sa Coyote / Opossum sa pamamagitan ng Android. Makikilala pa rin ng naka-pair na box ang phone na ito kahit patayin at buksan ulit, at kusang kokonekta ulit dito ang app sa susunod na pagbukas. Off: nagbabago ang Bluetooth address ng Android bawat ilang minuto, at ang huling address na nakita lang ang tinatanggap ng DG-Lab box, kaya kailangang i-reset ang Bluetooth nito (Coyote: idiin ang dalawang wheel nang 6 s; Opossum: power button nang 5 beses) bago ang bawat bagong session.</string>
+    <string name="cage_follow_title">Sumunod sa video</string>
+    <string name="cage_follow">Kuryente kapag hindi tugma ang pose sa video</string>
+    <string name="x_cage_follow">Pumili ng dance video mula sa phone na ito. Magpe-play ito sa tabi ng camera; ikinukumpara ng app ang pose ng katawan mo sa pose ng dancer sa parehong sandali (walong anggulo ng mga braso at binti, kaya walang epekto ang laki ng katawan at layo). Kapag hindi tugma ang pose nang mas matagal sa palugit, mangunguryente ang Coyote hanggang tumugma ka ulit. Isang beses sinusuri ang video sa phone at naka-cache ito; walang ina-upload. Hindi mapipili ang mga streaming app at video na may DRM, mga file lang sa phone.</string>
+    <string name="cage_pick_video">PUMILI NG VIDEO</string>
+    <string name="cage_video_tap">I-tap ang video para i-pause / ituloy. Nagpe-play ito habang naka-arm at naglu-loop.</string>
+    <string name="cage_follow_strict">Palugit sa pose</string>
+    <string name="x_cage_follow_strict">Karaniwang diperensya ng anggulo ng mga braso at binti (degrees) na itinuturing pa ring tugma. May palugit na kalahating segundo ang timing, maaga man o huli. Bantayan ang live na % ng pagtugma at magsimula sa maluwag.</string>
+    <string name="end_loose">maluwag</string>
+    <string name="cage_follow_grace">Ganito katagal na hindi tugma ang pose bago ang kuryente</string>
+    <string name="cage_follow_mirror">I-mirror ang video (kanan ng dancer = kaliwa mo)</string>
+    <string name="x_cage_follow_mirror">I-on kapag ginagaya mo ang screen na parang salamin. I-off kapag sinusundan mo ang dancer na kinunan mula sa likod.</string>
+    <string name="cage_follow_none">Walang napiling video</string>
+    <string name="cage_follow_analysing">Sinusuri ang video… %d%%</string>
+    <string name="cage_follow_ready">Handa na: %1$d pose sa %2$d s</string>
+    <string name="cage_follow_failed">Hindi mabasa ang video: %s</string>
+    <string name="cage_follow_match">tugma %d%%</string>
+    <string name="cage_follow_nojudge">walang pose na maikukumpara (naka-pause ang video o hindi kita ang katawan)</string>
+    <string name="cage_st_follow_shock">⚡ SUNDAN ANG VIDEO!</string>
+    <string name="cage_video_show">▶ i-tap: ipakita / itago\ni-pinch: baguhin ang laki · i-drag: ilipat</string>
+    <string name="cage_video_preview">Ito ba ang video? I-tap para i-pause.</string>
+    <string name="cage_video_use">GAMITIN ITO</string>
+    <string name="cage_video_another">PUMILI NG IBA</string>
+    <string name="dev_yokonex">YokoNex (e-stim)</string>
+    <string name="sec_yokonex">YokoNex e-stim</string>
+    <string name="help_yokonex">YokoNex: isara ang opisyal na app nito, i-on ang box, saka i-tap ang I-SCAN.</string>
+    <string name="yk_hint">Sabay itong tumitira sa Coyote: bawat trigger ng Coyote (beat, timer, galaw, pagbaba ng katawan, cage) ay nagpapagana rin sa YokoNex, may nakakonektang Coyote man o wala. Sariling level ng YokoNex ang mga narito. Hindi kapareho ng 50 sa Coyote ang pakiramdam ng 50 sa YokoNex, kaya magsimula sa pinakamababa.</string>
+    <string name="yk_x_max">Hard limit na hindi malalampasan, ipinapatupad ng app na ito sa bawat utos. Hindi gaya ng Coyote, walang limit na naka-store sa box ng YokoNex. Itakda ito habang hindi ka gumagalaw, sa level na siguradong kaya mo, at huwag nang galawin.</string>
+    <string name="yk_x_freq">Bilang ng pulse bawat segundo habang tumitira ang box. Ang mababang value ay parang mabagal na pintig, ang mataas ay parang mabilis na ugong.</string>
+    <string name="yk_width">Lapad ng pulse</string>
+    <string name="yk_x_width">Gaano katagal ang bawat pulse ng kuryente. Mas malakas ang pakiramdam ng mas malapad kahit pareho ang level, kaya babaan muna ang level bago ito taasan.</string>
+    <string name="yk_x_burst">Gaano katagal ang isang tira. Hanggang isang utos lang bawat 100 ms ang tinatanggap ng YokoNex, kaya 100 ms ang pinakamaikli.</string>
+    <string name="yk_cage_level">Level ng kuryente ng YokoNex (0 = MAX ng YokoNex)</string>
+    <string name="yk_dance_level">Level ng kuryente ng YokoNex sa dance mode</string>
+    <string name="say_move">Galaw lang nang galaw</string>
+    <string name="ov_draw">IGUHIT ANG CAGE</string>
+    <string name="ov_shock">⚡ KURYENTE %1$.0fs</string>
+    <string name="ov_inside">NASA LOOB</string>
+    <string name="ov_outside">NASA LABAS</string>
+    <string name="md_sensors_off">sensors OFF</string>
+    <string name="md_wait">naka-on ang sensors · galaw %1$.0f%% · naghihintay ng musika (tumatakbo lang ang laro habang may musika)</string>
+    <string name="md_run">naka-on ang sensors · galaw %1$.0f%% (kailangan %2$d%%) · %3$s · pigil %4$s s</string>
+    <string name="md_moving">GUMAGALAW</string>
+    <string name="md_still">walang galaw</string>
+    <string name="md_held">PINIPIGIL ang Coyote</string>
+    <string name="md_arm">i-arm para magsimula</string>
+    <string name="hud_shock">kuryente %1$s · %2$d s</string>
+    <string name="hud_warn">babala %1$d s</string>
+    <string name="hud_vib">vibration: %1$s</string>
+    <string name="hud_vib_always">lagi</string>
+    <string name="hud_vib_inside">sa loob</string>
+    <string name="hud_vib_outside">sa labas</string>
+    <string name="hud_dance">sayaw ≥%1$d%% / %2$d s</string>
+    <string name="hud_paused">NAKA-PAUSE</string>
+    <string name="hud_locked">naka-lock</string>
+    <string name="hud_editing">ine-edit</string>
+    <string name="hud_armed">naka-arm</string>
+    <string name="hud_not_armed">hindi naka-arm</string>
+    <string name="hud_zoom">zoom %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Simpleng pulse</string>
+    <string name="wf_extrustion">Piga</string>
+    <string name="wf_bubble">Bula</string>
+    <string name="wf_rhythm">Indayog</string>
+    <string name="wf_air_waves">Alon ng Kuryente</string>
+    <string name="wf_dance">Hakbang-Sayaw</string>
+    <string name="wf_climb">Akyat</string>
+    <string name="wf_shade">Lilim ng Puno</string>
+    <string name="wf_pulse">Pulse</string>
+    <string name="wf_breathing">Hininga</string>
+    <string name="wf_tide">Taog at Kati</string>
+    <string name="wf_pulsating">Sunod-sunod</string>
+    <string name="wf_quick_rub">Mabilis na Himas</string>
+    <string name="wf_gradualrub">Himas na Lumalakas</string>
+    <string name="wf_heartbeat">Tibok ng Puso</string>
+    <string name="wf_compress">Siksik</string>
+    <string name="wf_rhythmic">Yapak sa Ritmo</string>
+    <string name="wf_grainy">Butil-butil</string>
+    <string name="wf_bouncy">Talbog</string>
+    <string name="wf_ripple">Munting Alon</string>
+    <string name="wf_rainfall">Buhos ng Ulan</string>
+    <string name="wf_tempo_tap">Tapik na Nag-iiba</string>
+    <string name="wf_signal">Ilaw-Trapiko</string>
+    <string name="wf_tease_1">Tukso 1</string>
+    <string name="wf_tease_2">Tukso 2</string>
+    <string name="wf_alarm">Alarm</string>
+    <string name="wf_pinpoint">Saktong Tama</string>
+    <string name="wf_undertow">Agos sa Ilalim</string>
+    <string name="wf_soothe">Ginhawa</string>
+    <string name="wf_trapezoid">Trapezoid</string>
+    <string name="wf_engine_wave">Ugong ng Makina</string>
+    <string name="wf_aftershock">Aftershock</string>
+    <string name="wf_steady_hit">Tuloy-tuloy na Hampas</string>
+    <string name="wf_curve_press">Kurbadong Diin</string>
+    <string name="wf_beat">Pulso</string>
+    <string name="wf_loop_spread">Ikot na Kumakalat</string>
+    <string name="wf_intermittent">Patigil-tigil</string>
+    <string name="wf_surf_wave">Sakay sa Alon</string>
+    <string name="wf_loop_push">Paulit-ulit na Tulak</string>
+    <string name="wf_canopy">Tuktok ng Puno</string>
+    <string name="wf_joy_climb">Akyat-Sarap</string>
+    <string name="wf_decel">Pabagal</string>
+    <string name="wf_random">Random</string>
+    <string name="wf_pop_candy">Pop Candy</string>
+    <string name="wf_phase_shift">Lipat-Phase</string>
+</resources>

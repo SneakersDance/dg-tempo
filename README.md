@@ -29,7 +29,8 @@ moment the music stops, and a small picture-in-picture window keeps the BPM, the
 音乐一停输出立刻停止，小窗（画中画）则会在你继续刷视频时一直显示 BPM、下一次的强度和"即将电击"的进度条。
 
 No web layer: a foreground service owns the audio thread, the tempo tracker and the 100 ms BLE frame loop, so it keeps pulsing while you watch
-videos in other apps or the screen is off. UI in English, 中文 and 日本語 (button top-right).
+videos in other apps or the screen is off. UI in 28 languages,
+the same set as sneakersdance.com: follows the phone's language, or pick one top-right.
 
 ```bash
 cd android-app

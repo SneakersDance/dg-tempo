@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">vi</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">CHƯA CÓ THIẾT BỊ</string>
+    <string name="state_armed">ĐÃ KÍCH HOẠT</string>
+    <string name="state_stopped">ĐÃ DỪNG</string>
+    <string name="state_mic_off">TẮT ÂM THANH</string>
+    <string name="bar_unknown">ô nhịp ?</string>
+    <string name="bar_n">ô nhịp %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  xung %4$d</string>
+    <string name="btn_arm">KÍCH HOẠT\nbắt đầu phát xung</string>
+    <string name="btn_stop">DỪNG</string>
+    <string name="btn_test">THỬ\nXUNG</string>
+
+    <string name="step1">Bước 1 · Nhạc phát từ đâu?</string>
+    <string name="src_phone_btn">ÂM THANH ĐIỆN THOẠI\nvideo và nhạc đang phát trên máy này</string>
+    <string name="src_mic_btn">MICRO\ntrong phòng, dàn loa, sàn nhảy</string>
+    <string name="src_now_mic">Đang nghe bằng: micro</string>
+    <string name="src_now_phone">Đang nghe bằng: âm thanh điện thoại (những gì máy đang phát)</string>
+    <string name="src_now_none">Không nghe</string>
+    <string name="src_hint">Âm thanh điện thoại vẫn hoạt động khi bạn chuyển sang ứng dụng video; Android sẽ hỏi quyền ghi màn hình/âm thanh. Micro không nghe được tiếng bass từ loa của chính điện thoại.</string>
+
+    <string name="step2">Bước 2 · Kết nối thiết bị</string>
+    <string name="btn_scan">QUÉT TÌM THIẾT BỊ</string>
+    <string name="no_devices">Chưa có thiết bị, hãy chạm QUÉT</string>
+    <string name="scanning">Đang quét…</string>
+    <string name="dev_coyote">Coyote (kích thích điện)</string>
+    <string name="dev_opossum">Opossum (rung)</string>
+    <string name="connected">đã kết nối</string>
+    <string name="connecting">đang kết nối…</string>
+    <string name="btn_connect">KẾT NỐI</string>
+    <string name="btn_disconnect">NGẮT KẾT NỐI</string>
+    <string name="help_coyote">Không tìm thấy Coyote hoặc không kết nối được? Đóng ứng dụng DG-Lab, rồi khởi động lại hộp: TẮT máy, BẬT máy, và xoay hai núm A và B ngược chiều nhau cho đến khi đèn mắt sói nháy 5 lần, đó là chế độ ghép đôi. Sau đó chạm QUÉT.</string>
+    <string name="help_opossum">Không tìm thấy Opossum? Nhấn nút nguồn 5 lần cho đến khi biểu tượng Bluetooth chuyển sang màu vàng, rồi chạm QUÉT.</string>
+
+    <string name="step3">Bước 3 · Mạnh cỡ nào?</string>
+    <string name="sec_estim">Kích thích điện Coyote</string>
+    <string name="coy_max">Cường độ MAX (giới hạn cứng, không thể vượt)</string>
+    <string name="coy_base">Cường độ nền (tempo chậm)</string>
+    <string name="coy_auto">Nhạc nhanh hơn = mạnh hơn</string>
+    <string name="coy_intensity">Độ đậm của xung</string>
+    <string name="coy_freq">Tần số xung</string>
+    <string name="coy_channel_b">Phát cả kênh B</string>
+    <string name="sec_vib">Rung Opossum</string>
+    <string name="vib_follow">Nhạc nhanh hơn = rung mạnh hơn</string>
+    <string name="vib_manual">Cường độ rung (cố định)</string>
+    <string name="vib_min">Mức rung ở tempo chậm</string>
+    <string name="vib_max">Mức rung ở tempo nhanh (giới hạn)</string>
+
+    <string name="step4">Bước 4 · Cảm nhận đúng nhịp (nâng cao)</string>
+    <string name="btn_advanced_show">HIỆN CÀI ĐẶT THỜI ĐIỂM</string>
+    <string name="btn_advanced_hide">ẨN CÀI ĐẶT THỜI ĐIỂM</string>
+    <string name="timing_latency">Thời điểm phát xung</string>
+    <string name="timing_burst">Độ dài xung</string>
+    <string name="timing_every">Phát xung ở mọi nhịp (tắt = chỉ phách đầu của mỗi ô nhịp)</string>
+    <string name="btn_rotate">SAI NHỊP? DỜI PHÁCH ĐẦU MỘT NHỊP</string>
+    <string name="timing_sens">Độ nhạy tiếng kick (thấp hơn = bắt được nhiều hơn)</string>
+    <string name="timing_bpm_lo">Tempo chậm = BPM này</string>
+    <string name="timing_bpm_hi">Tempo nhanh = BPM này</string>
+
+    <string name="sec_background">Tiếp tục chạy nền</string>
+    <string name="btn_battery">CHO PHÉP CHẠY NỀN (CÀI ĐẶT PIN)</string>
+    <string name="battery_ok">Đã cho phép chạy nền</string>
+    <string name="btn_quit">THOÁT: ngắt kết nối và dừng</string>
+    <string name="sec_log">Nhật ký</string>
+    <string name="perm_mic_needed">Cần có quyền dùng micro. Hãy cấp quyền trong Cài đặt rồi mở lại ứng dụng.</string>
+
+    <string name="notif_title">DG Tempo đang nghe</string>
+    <string name="notif_stop">DỪNG XUNG</string>
+    <string name="notif_stopped">Đã dừng, không phát gì</string>
+    <string name="dev_pulse_on">Xung: BẬT</string>
+    <string name="dev_pulse_off">Xung: TẮT (vẫn kết nối)</string>
+    <string name="phone_audio_denied">Chưa được phép thu âm thanh điện thoại, vẫn đang dùng micro.</string>
+    <string name="wave_pick">Dạng sóng</string>
+    <string name="wave_mode_beat">Dạng sóng chạy lại từ đầu ở mỗi nhịp (tắt = lặp liên tục, như ứng dụng chính thức)</string>
+    <string name="sens_level">Độ nhạy nhịp</string>
+    <string name="sens_hint" formatted="false">Mỗi thiết bị có độ nhạy riêng. Trái = chặt: chỉ phát khi đã khóa chắc một nhịp đều (nên dùng cho Coyote). Phải = nhạy: phát sớm hơn và cả ở nhịp lỏng hơn (phù hợp với Opossum). Ở phần đầu màn hình, ♪ đếm số tiếng kick bắt được, lock % cho biết chúng đều đến mức nào, còn dòng C: / O: cho biết khoảng tempo kích phát của từng thiết bị và hiện có đang phát hay không (▶ đang phát, ✗bpm ngoài khoảng tempo, ✗lock nhịp chưa đủ chắc cho thiết bị đó, · không có nhịp).</string>
+    <string name="pulse_rate">Tần suất phát xung</string>
+    <string name="pulse_rate_downbeat">Mỗi ô nhịp một lần (chỉ phách đầu)</string>
+    <string name="pulse_rate_beat">Mọi nhịp</string>
+    <string name="pulse_rate_2">Hai lần mỗi nhịp</string>
+    <string name="pulse_rate_4">Bốn lần mỗi nhịp</string>
+    <string name="vib_burst">Độ dài rung</string>
+    <string name="vib_intensity">Độ đậm của rung</string>
+    <string name="bpm_min">Chỉ phát từ tempo này</string>
+    <string name="bpm_max">…đến tempo này</string>
+    <string name="bpm_any">bất kỳ</string>
+    <string name="vib_any_music">Rung theo bất kỳ tiếng nhạc nào</string>
+    <string name="any_sound">mọi âm thanh</string>
+    <string name="vib_both_motors">Chạy cả hai máy rung (A và B)</string>
+    <string name="pip_switch">Cửa sổ nhỏ khi rời ứng dụng</string>
+    <string name="btn_pip_now">CỬA SỔ\nNHỎ</string>
+    <string name="mic_fallback">Chuyển sang micro nếu âm thanh điện thoại bị ngắt</string>
+    <string name="coy_max_wait">Độ dài khung thời gian</string>
+    <string name="off">tắt</string>
+    <string name="coy_timer">Hẹn giờ Coyote</string>
+    <string name="timer_off">Tắt hẹn giờ</string>
+    <string name="timer_peak">Mỗi khung thời gian, lúc tempo lên đỉnh</string>
+    <string name="timer_random">Khoảng cách ngẫu nhiên</string>
+    <string name="timer_rand_min">Khoảng ngẫu nhiên: ít nhất</string>
+    <string name="timer_rand_max">Khoảng ngẫu nhiên: nhiều nhất</string>
+    <string name="motion_switch">Dò cả chuyển động trên màn hình (chỉ khi cửa sổ nhỏ đang hiện)</string>
+    <string name="motion_sens">Độ nhạy chuyển động</string>
+    <string name="motion_coyote">Coyote phát theo chuyển động màn hình</string>
+    <string name="motion_opossum">Opossum phát theo chuyển động màn hình</string>
+    <string name="coy_random_level">Mức ngẫu nhiên cho mỗi xung</string>
+    <string name="btn_mute">TẮT\nMICRO</string>
+    <string name="btn_unmute">BẬT MICRO</string>
+    <string name="state_muted">ĐÃ TẮT MICRO</string>
+    <string name="end_strict">◀ chặt · ít hơn</string>
+    <string name="end_eager">nhiều hơn · nhạy ▶</string>
+    <string name="end_soft">◀ nhẹ hơn</string>
+    <string name="end_strong">mạnh hơn ▶</string>
+    <string name="end_throb">◀ đập chậm</string>
+    <string name="end_buzz">rần nhanh ▶</string>
+    <string name="end_earlier">◀ sớm hơn</string>
+    <string name="end_later">muộn hơn ▶</string>
+    <string name="end_short">◀ chạm ngắn</string>
+    <string name="end_long">giữ lâu ▶</string>
+    <string name="end_slow">◀ nhạc chậm</string>
+    <string name="end_fast">nhạc nhanh ▶</string>
+    <string name="end_gentle">◀ nhẹ nhàng</string>
+    <string name="end_hard">mạnh tay ▶</string>
+    <string name="end_sooner">◀ dày hơn</string>
+    <string name="end_rarer">thưa hơn ▶</string>
+    <string name="x_sens">Nhịp phải chắc đến mức nào thì thiết bị này mới phát. Chặt: chỉ nhịp đều, đã khóa rõ ràng (an toàn hơn cho kích thích điện, có thể bỏ lỡ bài có nhịp lỏng). Nhạy: phát cả ở nhịp lỏng hoặc nhẹ hơn (phù hợp với rung, dễ phát nhầm hơn trong phòng ồn).</string>
+    <string name="x_intensity" formatted="false">Phần dạng sóng của mỗi xung được phát ra là bao nhiêu. 100 % là dạng sóng đúng như thiết kế; giảm xuống để mọi xung dịu hơn mà không đụng đến các giới hạn cường độ. Dùng khi mức tối đa đã vừa nhưng từng cú vẫn quá gắt.</string>
+    <string name="x_freq">Tần số xung cho xung đơn giản (bỏ qua khi đã chọn dạng sóng trong thư viện). Giá trị thấp cho cảm giác đập hoặc thúc chậm, giá trị cao cho cảm giác rần hoặc tê nhanh. Thử 20–40 để có cú đánh như tiếng trống, 100+ để có cảm giác rần.</string>
+    <string name="x_max">Giới hạn cứng, không thể vượt. Được ghi vào chính Coyote nên không gì trong ứng dụng này có thể vượt quá. Hãy đặt khi đang đứng yên, ở mức bạn chắc chắn chịu được, rồi để nguyên.</string>
+    <string name="x_base">Cường độ nền (tempo chậm), đồng thời là mức thấp nhất của mức ngẫu nhiên. Tăng lên nếu các bài êm hoặc chậm gần như không có cảm giác gì.</string>
+    <string name="x_auto">Bật: nhạc nhanh hơn = mạnh hơn, từ giá trị tempo chậm lên đến MAX giữa hai mốc BPM trong cài đặt thời điểm. Tắt: luôn dùng giá trị tempo chậm.</string>
+    <string name="x_random">Cứ 0.5–3 s, một mức mới được chọn ngẫu nhiên giữa mức nền và MAX, phần lớn là thấp, đôi khi gần MAX. Thay thế việc chỉnh cường độ theo tempo. Hợp khi tempo không bao giờ đổi và bạn muốn bất ngờ.</string>
+    <string name="x_latency">Bluetooth và hộp gây ra độ trễ, nên xung được gửi sớm. Nếu thấy xung đến muộn, kéo sang trái (sớm hơn); nếu xung đến trước nhịp, kéo sang phải. Chỉ cần chỉnh một lần với một bài có nhịp đều.</string>
+    <string name="x_burst">Một xung kéo dài bao lâu. Ngắn = một cú chạm đúng nhịp; dài = một cú giữ có thể lấn sang nhịp kế tiếp. Dạng sóng trong thư viện chạy lại từ đầu ở mỗi xung và phát trong khoảng thời gian này.</string>
+    <string name="x_wave">Kiểu của mỗi xung, lấy từ thư viện chính thức của DG-Lab. Xung đơn giản chỉ là một âm đều; các kiểu trong thư viện có nhịp điệu và chất cảm riêng.</string>
+    <string name="x_wave_mode">Theo nhịp: kiểu sóng chạy lại ở mỗi nhịp và kéo dài bằng độ dài xung. Liên tục: kiểu sóng lặp như trong ứng dụng chính thức; chỉ có cường độ đi theo nhạc.</string>
+    <string name="x_rate">Mỗi ô nhịp một lần = chỉ nhịp đầu trong mỗi 4 nhịp (cần xác định được ô nhịp). Mọi nhịp, hoặc 2× / 4× mỗi nhịp để nhanh gấp đôi và gấp bốn.</string>
+    <string name="x_bpm_range">Thiết bị này chỉ phát khi tempo đã khóa nằm trong khoảng này. Dùng để giữ Coyote im ở bài chậm, hoặc chỉ cho Opossum chạy ở bài nhanh. Kéo cả hai đầu hết cỡ = tempo bất kỳ.</string>
+    <string name="x_timer">Thay cho phát ở mọi nhịp: chế độ Đỉnh nợ một xung trong mỗi khung thời gian và nhả ra ở điểm cao nhất của tempo (nợ tối đa 3 xung; 3 = phát ở MAX). Chế độ Ngẫu nhiên phát ở những khoảng cách không đoán trước được trong phạm vi bạn đặt. Khi bật, chế độ hẹn giờ là nguồn kích phát duy nhất. Cả hai chế độ hẹn giờ chỉ chạy khi có âm thanh đang phát (âm thanh điện thoại: khi một ứng dụng đa phương tiện đang phát). Không cần khóa nhịp: dùng micro trong phòng ồn, hẹn giờ vẫn phát đúng lịch ngay cả khi không tìm được tempo.</string>
+    <string name="x_vib_burst">Mỗi lần rung kéo dài bao lâu. Mô-tơ cần ~150 ms để quay đủ đà nên giá trị quá ngắn gần như không cảm nhận được; 250–400 ms cho một cú rung rõ ở mỗi nhịp.</string>
+    <string name="x_vib_any">Bật: mỗi tiếng kick bắt được đều rung ngay, không cần khóa nhịp, nên phản ứng gần như tức thì khi nhạc bắt đầu. Tắt: chờ khóa được tempo và dùng độ nhạy / tần suất / khoảng tempo bên dưới. Với âm thanh điện thoại, “bất kỳ tiếng nhạc nào” nghĩa là bất kỳ ứng dụng đa phương tiện nào đang phát, kể cả những đoạn im lặng: Opossum tiếp tục rung cho đến khi ứng dụng đó ngừng phát.</string>
+    <string name="x_motion">Đọc màn hình được chia sẻ ở độ phân giải 80×80 và coi thay đổi giữa các khung hình là chuyển động. Những cú nhảy dứt khoát và cảnh cắt sẽ khiến các thiết bị đã chọn phát, ngay cả khi số BPM không theo kịp điệu nhảy nhanh. Cửa sổ của chính ứng dụng này được bỏ qua.</string>
+    <string name="x_mic_fallback">Nếu hệ thống dừng việc ghi màn hình, chuyển sang micro. Tắt = ngừng nghe, nhờ đó tiếng ồn trong phòng không bao giờ làm thiết bị phát, trừ khi bạn tự chạm MICRO.</string>
+    <string name="x_tempo_points">Hai mốc tempo để cường độ thay đổi ở giữa: ở BPM chậm bạn nhận mức nền / tối thiểu, ở BPM nhanh là mức tối đa. Đặt theo khoảng tempo của nhạc bạn nghe.</string>
+    <string name="x_both">Phát cả đầu ra thứ hai (Coyote: điện cực kênh B; Opossum: mô-tơ B) với cùng kiểu và cùng mức.</string>
+    <string name="x_vib_follow">Bật: cường độ rung thay đổi giữa mức tối thiểu và tối đa theo tempo. Tắt: cường độ cố định.</string>
+    <string name="x_pip">Khi bạn rời ứng dụng, một cửa sổ nhỏ hiển thị BPM, âm thanh, mức tiếp theo và một thanh đầy dần cho đến xung kế tiếp.</string>
+    <string name="src_share_note">Khi Android hỏi muốn chia sẻ gì, hãy chọn “Toàn bộ màn hình”, vì chia sẻ một ứng dụng riêng lẻ thường không hoạt động. Không có gì trên màn hình rời khỏi điện thoại: hình ảnh chỉ được so sánh từng khung hình trong bộ nhớ, không bao giờ được lưu hay gửi đi. Mã nguồn mở; bạn có thể tự build ứng dụng.</string>
+    <string name="phone_audio_reoffer">Android đã dừng âm thanh điện thoại (việc này xảy ra khi điện thoại khóa). Đang yêu cầu chia sẻ màn hình lại…</string>
+    <string name="arm_no_device_title">Chưa kết nối thiết bị nào</string>
+    <string name="arm_no_device_msg">Hãy kết nối Coyote, Opossum hoặc YokoNex trước (Bước 2). Đóng ứng dụng chính thức, rồi quét và chạm KẾT NỐI ở từng thiết bị.</string>
+    <string name="link_ab">Liên kết A và B (dùng chung các nút chỉnh)</string>
+    <string name="x_link">Bật: kênh B lặp lại mọi nút chỉnh của kênh A. Tắt: A và B có cường độ, dạng sóng, độ đậm và độ dài xung riêng, ví dụ B nhẹ đi cùng A mạnh hơn, hoặc mỗi bên một kiểu khác nhau.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">Kênh A</string>
+    <string name="chan_b">Kênh B</string>
+    <string name="tab_music">♪ NHẠC</string>
+    <string name="tab_motion">⟲ GYRO</string>
+    <string name="sec_motion">Con quay hồi chuyển · độ nghiêng và chuyển động</string>
+    <string name="motion_hint">Đầu ra đi theo cách cầm điện thoại. Độ nghiêng = lệch bao nhiêu so với nằm phẳng (0° phẳng, 90° dựng đứng). Chuyển động = gia tốc hoặc độ xoay của điện thoại. Mỗi thiết bị tự quyết định độ nghiêng và chuyển động điều khiển nó ra sao; hai yếu tố nhân với nhau, nên một yếu tố ở mức “không phát” sẽ làm thiết bị im lặng.</string>
+    <string name="rel_tilt">Độ nghiêng →</string>
+    <string name="rel_move">Chuyển động →</string>
+    <string name="rel_ignore">bỏ qua</string>
+    <string name="rel_more_tilt">nghiêng nhiều hơn = mạnh hơn (phẳng = tắt)</string>
+    <string name="rel_less_tilt">nghiêng nhiều hơn = yếu hơn (phẳng = tối đa)</string>
+    <string name="rel_more_move">chuyển động nhiều hơn = mạnh hơn (đứng yên = tắt)</string>
+    <string name="rel_less_move">chuyển động nhiều hơn = yếu hơn (đứng yên = tối đa)</string>
+    <string name="tilt_dead">Vùng phẳng (nghiêng ít hơn mức này được coi là phẳng)</string>
+    <string name="tilt_full" formatted="false">Nghiêng tối đa (từ góc này trở lên = 100 %)</string>
+    <string name="move_full">Chuyển động tối đa: gia tốc</string>
+    <string name="gyro_full">Chuyển động tối đa: độ xoay</string>
+    <string name="end_flat">◀ phẳng</string>
+    <string name="end_upright">dựng đứng ▶</string>
+    <string name="end_still">◀ cử động nhẹ cũng tính</string>
+    <string name="end_vigorous">chỉ tính cử động mạnh ▶</string>
+    <string name="motion_now">Đầu ra hiện tại</string>
+    <string name="x_motion_mode">Chế độ gyro hoàn toàn bỏ qua nhạc. Cường độ đến từ độ nghiêng và chuyển động theo các quan hệ bên dưới, nằm giữa mức nền và mức tối đa của từng kênh ở các nút chỉnh đầu ra phía trên. Kiểu sóng lặp liên tục khi thiết bị đang được điều khiển.</string>
+    <string name="gyro_wave">Dạng sóng ở chế độ gyro</string>
+    <string name="wave_same">Giống tab nhạc</string>
+    <string name="vib_gyro_const">Opossum ở chế độ gyro</string>
+    <string name="vib_gyro_follow">Theo độ nghiêng và chuyển động</string>
+    <string name="vib_gyro_on">Luôn BẬT (ở mức tối đa)</string>
+    <string name="vib_gyro_off">Luôn TẮT</string>
+    <string name="btn_reset">ĐẶT LẠI MỌI CÀI ĐẶT VỀ MẶC ĐỊNH</string>
+    <string name="reset_title">Đặt lại tất cả?</string>
+    <string name="reset_msg">Mọi nút chỉnh, dạng sóng, quan hệ, giới hạn và chế độ sẽ trở về mặc định có sẵn. Đầu ra dừng lại. Thiết bị đang kết nối vẫn giữ kết nối. Không thể hoàn tác thao tác này.</string>
+    <string name="reset_confirm">ĐẶT LẠI</string>
+    <string name="move_delay_title">Gyro trong chế độ nhạc</string>
+    <string name="move_delay">Chuyển động hoãn cú giật</string>
+    <string name="x_move_delay">Dùng cảm biến chuyển động của điện thoại trong chế độ nhạc. Cách chơi: khi người chơi còn tiếp tục chuyển động (nhún nhảy, khiêu vũ), Coyote bị hoãn lại và một đồng hồ ẩn chạy. Nếu dừng hơn một giây, đồng hồ trở về 0 và cú giật tiếp theo đến từ nhạc như bình thường. Nếu tiếp tục chuyển động cho đến khi đồng hồ chạm giới hạn, cú giật giới hạn bên dưới sẽ được phát. Vì vậy, người chơi nhảy liên tục và dừng ngay trước giới hạn có thể tránh bị giật bao lâu tùy thích, còn ai không bao giờ dừng sẽ nhận cú giật MAX. Người điều khiển có thể giữ bí mật giới hạn để người nhảy tự đoán ra, hoặc nói cho họ biết. Độ nhạy chuyển động theo các thanh trượt “chuyển động tối đa” trong tab GYRO. Trò chơi chỉ chạy khi nhạc đang phát: không có nhạc thì không hoãn và không có cú giật giới hạn.</string>
+    <string name="move_delay_max">Hoãn tối đa</string>
+    <string name="move_delay_need">Mức chuyển động cần có để được tính</string>
+    <string name="move_delay_final">Khi chạm giới hạn: cú giật MAX</string>
+    <string name="x_move_delay_final">Bật: khi bạn đã chuyển động liên tục hết giới hạn, một cú giật ở cường độ MAX được phát trong khoảng thời gian bên dưới, rồi việc hoãn bắt đầu lại. Tắt: khi chạm giới hạn, chỉ có các cú giật bình thường trở lại dù bạn vẫn đang chuyển động.</string>
+    <string name="move_delay_shock">Độ dài cú giật MAX</string>
+    <string name="dip_mode">Điện thoại đi xuống = phách đầu</string>
+    <string name="x_dip">Dò cú nhún: điện thoại tăng tốc xuống dưới, như khi cơ thể bạn hạ xuống theo nhịp với điện thoại trong túi hoặc trên tay. “Bỏ phiếu” dùng mỗi cú nhún làm bằng chứng xem nhịp nào là “1”, để cú giật mỗi ô nhịp một lần rơi đúng vào cú nhún của bạn. “Phát” giật trực tiếp các thiết bị đã chọn ở mỗi cú nhún, không phụ thuộc vào nhịp của âm thanh.</string>
+    <string name="dip_off">Tắt</string>
+    <string name="dip_vote">Cú nhún bỏ phiếu cho phách đầu</string>
+    <string name="dip_fire">Phát ở mỗi cú nhún</string>
+    <string name="dip_thr">Độ hạ xuống cần có để tính là cú nhún</string>
+    <string name="dip_coyote">Coyote phát theo cú nhún</string>
+    <string name="dip_opossum">Opossum phát theo cú nhún</string>
+    <string name="tab_cage">▣ LỒNG PHẤN</string>
+    <string name="sec_cage">Lồng Phấn · ở yên trong khung</string>
+    <string name="cage_hint">Đặt điện thoại lên chân máy, hướng về phía người chơi, rồi vẽ một khung quanh người chơi trên hình xem trước và khóa khung lại. Đứng, quỳ hay nằm đều được; ứng dụng tìm cơ thể, không bao giờ tìm khuôn mặt. Bước ra ngoài khung thì có đếm ngược cảnh báo; vẫn ở ngoài thì Coyote sẽ giật. Không có gì từ camera được lưu hay gửi đi.</string>
+    <string name="cage_lock">KHÓA KHUNG</string>
+    <string name="cage_unlock">SỬA KHUNG</string>
+    <string name="cage_pause">TẠM DỪNG HẾT</string>
+    <string name="cage_resume">TIẾP TỤC</string>
+    <string name="cage_flip">ĐỔI CAMERA</string>
+    <string name="cage_st_draw">vẽ khung, rồi chạm KHÓA KHUNG</string>
+    <string name="cage_st_paused">TẠM DỪNG: không giật, không rung</string>
+    <string name="cage_st_nocam">camera tắt (chưa cấp quyền?)</string>
+    <string name="cage_st_none">KHÔNG PHÁT HIỆN</string>
+    <string name="cage_st_inside">ĐÃ PHÁT HIỆN · BÊN TRONG</string>
+    <string name="cage_st_outside">ĐÃ PHÁT HIỆN · BÊN NGOÀI</string>
+    <string name="cage_st_warn">⚠ BÊN NGOÀI: giật sau %1$.0f s</string>
+    <string name="cage_st_shock">⚡ ĐANG GIẬT: còn %1$.0f s</string>
+    <string name="cage_level">Mức giật (0 = MAX của Coyote)</string>
+    <string name="cage_shock_s">Độ dài cú giật</string>
+    <string name="cage_warn_s">Thời gian cảnh báo trước khi giật</string>
+    <string name="cage_shock_mode">Khi người chơi quay lại trong lúc đang giật</string>
+    <string name="cage_mode_full">Luôn phạt đủ (độ dài cố định)</string>
+    <string name="cage_mode_early">Dừng giật khi đã trở lại bên trong</string>
+    <string name="cage_mode_until">Giật liên tục cho đến khi trở lại bên trong</string>
+    <string name="cage_vib">Opossum rung</string>
+    <string name="cage_vib_off">Tắt</string>
+    <string name="cage_vib_always">Mọi lúc</string>
+    <string name="cage_vib_inside">Chỉ khi ở bên trong (ra ngoài thì tạm ngừng)</string>
+    <string name="cage_vib_outside">Chỉ khi ở bên ngoài</string>
+    <string name="cage_outside_pct">Phần cơ thể ở ngoài để tính là “bên ngoài”</string>
+    <string name="cage_min_area">Kích thước cơ thể tối thiểu để tính là đã phát hiện</string>
+    <string name="cage_notdet">Không phát hiện = bên ngoài (sau khi khung đã khóa)</string>
+    <string name="cage_voice">Thông báo bằng giọng nói</string>
+    <string name="say_outside">Ra ngoài khu vực quy định</string>
+    <string name="say_returned">Đã trở lại vị trí</string>
+    <string name="end_hand">◀ thò một tay là tính</string>
+    <string name="end_body">gần hết người ở ngoài ▶</string>
+    <string name="end_small">◀ nhỏ / ở xa</string>
+    <string name="end_big">lớn / ở gần ▶</string>
+    <string name="cage_howto">Chỉnh khung: kéo một cạnh hoặc một góc để đổi kích thước, kéo bên trong khung để di chuyển, hoặc kéo qua phần trống của hình để vẽ khung mới. Chừa một khoảng quanh người chơi. Chạm KHÓA KHUNG khi đã vừa ý; SỬA KHUNG sẽ mở khóa lại. Khung đứng yên khi đã khóa, nên cuộn trang không thể làm nó thay đổi.</string>
+    <string name="cage_zoom">Thu phóng camera</string>
+    <string name="end_wide">◀ rộng hơn (thấy nhiều hơn)</string>
+    <string name="end_tele">gần hơn ▶</string>
+    <string name="cage_debug">Gỡ lỗi: hiện cơ thể phát hiện được</string>
+    <string name="x_cage_debug">Tô màu xanh lá trong suốt lên hình xem trước ở phần mà bộ dò cho là người, để bạn kiểm tra xem nó có thấy người chơi ở mọi tư thế và không nhầm đồ đạc hay bóng đổ với cơ thể.</string>
+    <string name="cage_st_back">✓ đã quay lại, hình phạt vẫn tiếp tục</string>
+    <string name="cage_dance_title">Chế độ nhảy</string>
+    <string name="cage_dance">Giật khi không nhảy (đứng yên)</string>
+    <string name="x_cage_dance">Chuyển động được đo từ camera: hình bóng người chơi thay đổi bao nhiêu giữa các khung hình. Đứng yên lâu hơn thời gian cho phép thì Coyote sẽ giật cho đến khi bạn chuyển động lại. Dùng được ở mọi tư thế; luật ở trong khung vẫn áp dụng cùng lúc.</string>
+    <string name="cage_dance_grace">Đứng yên bao lâu thì bị giật</string>
+    <string name="cage_dance_move">Mức chuyển động cần có để tính là đang nhảy</string>
+    <string name="cage_dance_level">Mức giật của chế độ nhảy</string>
+    <string name="cage_same_level">như trên</string>
+    <string name="cage_st_dance_shock">⚡ KHÔNG NHẢY: cử động đi!</string>
+    <string name="cage_st_still">💃 đứng yên %1$.0f / %2$d s</string>
+    <string name="move_delay_random">Giới hạn ngẫu nhiên (1 s đến giá trị ở trên)</string>
+    <string name="x_move_delay_random">Mỗi khi bắt đầu một lần hoãn mới, giới hạn được chọn ngẫu nhiên giữa 1 giây và giá trị ở trên, và không được hiển thị: người nhảy chỉ thấy mình đã chuyển động bao lâu, không bao giờ thấy còn lại bao lâu. Tắt: giới hạn luôn đúng bằng giá trị ở trên và đồng hồ đếm ngược cho thấy nó.</string>
+    <string name="move_delay_show">Hiện giới hạn đã chọn ngẫu nhiên</string>
+    <string name="x_move_delay_show">Bật: dòng trạng thái và cửa sổ nhỏ hiển thị giới hạn ngẫu nhiên hiện tại cạnh thời gian đã trôi qua, ví dụ ⏳ 12/23s, để người nhảy canh theo đó. Tắt: chỉ hiện thời gian đã trôi qua và giới hạn vẫn là bí mật của người điều khiển.</string>
+    <string name="cage_full">CAMERA TOÀN MÀN HÌNH</string>
+    <string name="cage_exit_full">THOÁT TOÀN MÀN HÌNH</string>
+    <string name="cage_tap_hint">Chạm màn hình để hiện nút điều khiển · kéo để vẽ lại khung khi chưa khóa</string>
+    <string name="btn_arm_short">KÍCH HOẠT</string>
+    <string name="ov_dancing">ĐANG NHẢY</string>
+    <string name="ov_keep_dancing">⚠ NHẢY TIẾP ĐI  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ KHÔNG NHẢY: CỬ ĐỘNG ĐI!</string>
+    <string name="ov_returned">✓ ĐÃ QUAY LẠI · còn giật %1$.0fs</string>
+    <string name="ov_moving">● CHUYỂN ĐỘNG %1$.0f%%</string>
+    <string name="ov_still">○ ĐỨNG YÊN %1$.0f%%</string>
+    <string name="timer_pause_move">Chuyển động tạm dừng hẹn giờ</string>
+    <string name="x_timer_pause_move">Bật: trong lúc “Chuyển động hoãn cú giật” đang hoãn Coyote, hẹn giờ cũng đứng lại, nên nhún nhảy cũng câu được giờ với hẹn giờ. Tắt: hẹn giờ vẫn đếm trong lúc hoãn và xung của nó đến ngay khi hết hoãn.</string>
+    <string name="remembered">đã nhớ</string>
+    <string name="waiting_dev">đang chờ thiết bị bật…</string>
+    <string name="paired">đã ghép đôi</string>
+    <string name="btn_forget">QUÊN</string>
+    <string name="ble_bond">Ghép đôi với thiết bị (để thiết bị nhớ điện thoại này)</string>
+    <string name="x_ble_bond">Bật: sau khi kết nối, ứng dụng ghép đôi với Coyote / Opossum qua Android. Hộp đã ghép đôi vẫn nhận ra điện thoại này sau khi tắt rồi bật lại, và ứng dụng tự kết nối lại ở lần khởi động sau. Tắt: địa chỉ Bluetooth của Android đổi vài phút một lần, còn hộp DG-Lab chỉ chấp nhận địa chỉ cuối cùng nó thấy, nên phải đặt lại Bluetooth của hộp (Coyote: nhấn giữ cả hai núm trong 6 s; Opossum: nhấn nút nguồn 5 lần) trước mỗi phiên mới.</string>
+    <string name="cage_follow_title">Nhảy theo video</string>
+    <string name="cage_follow">Giật khi tư thế không khớp với video</string>
+    <string name="x_cage_follow">Chọn một video nhảy từ điện thoại này. Video phát bên cạnh hình camera; ứng dụng so tư thế cơ thể bạn với tư thế của người nhảy trong video ở cùng thời điểm (tám góc tay chân, nên vóc dáng và khoảng cách không ảnh hưởng). Sai tư thế lâu hơn thời gian cho phép thì Coyote sẽ giật cho đến khi bạn khớp lại. Video được phân tích một lần trên điện thoại và lưu vào bộ nhớ đệm; không có gì được tải lên. Không thể chọn từ ứng dụng phát trực tuyến hay video có DRM, chỉ chọn được tệp trên điện thoại.</string>
+    <string name="cage_pick_video">CHỌN VIDEO</string>
+    <string name="cage_video_tap">Chạm vào video để tạm dừng / tiếp tục. Video phát khi đã kích hoạt và lặp lại.</string>
+    <string name="cage_follow_strict">Dung sai tư thế</string>
+    <string name="x_cage_follow_strict">Độ lệch trung bình của góc tay chân (độ) vẫn được tính là khớp. Thời điểm được phép lệch nửa giây về cả hai phía. Hãy xem % khớp trực tiếp và bắt đầu ở mức lỏng.</string>
+    <string name="end_loose">lỏng</string>
+    <string name="cage_follow_grace">Sai tư thế bao lâu thì bị giật</string>
+    <string name="cage_follow_mirror">Lật gương video (bên phải người nhảy = bên trái bạn)</string>
+    <string name="x_cage_follow_mirror">Bật khi bạn bắt chước màn hình như soi gương. Tắt khi bạn theo một người nhảy được quay từ phía sau.</string>
+    <string name="cage_follow_none">Chưa chọn video</string>
+    <string name="cage_follow_analysing">Đang phân tích video… %d%%</string>
+    <string name="cage_follow_ready">Sẵn sàng: %1$d tư thế trong %2$d s</string>
+    <string name="cage_follow_failed">Không đọc được video: %s</string>
+    <string name="cage_follow_match">khớp %d%%</string>
+    <string name="cage_follow_nojudge">không có tư thế để so (video đang tạm dừng hoặc không thấy cơ thể)</string>
+    <string name="cage_st_follow_shock">⚡ NHẢY THEO VIDEO!</string>
+    <string name="cage_video_show">▶ chạm: hiện / ẩn\nchụm: đổi cỡ · kéo: di chuyển</string>
+    <string name="cage_video_preview">Đây có phải video đó không? Chạm để tạm dừng.</string>
+    <string name="cage_video_use">DÙNG VIDEO NÀY</string>
+    <string name="cage_video_another">CHỌN VIDEO KHÁC</string>
+    <string name="dev_yokonex">YokoNex (kích thích điện)</string>
+    <string name="sec_yokonex">Kích thích điện YokoNex</string>
+    <string name="help_yokonex">YokoNex: đóng ứng dụng chính thức của nó, bật hộp lên, rồi chạm QUÉT.</string>
+    <string name="yk_hint">Phát cùng lúc với Coyote: mọi thứ kích phát Coyote (nhịp, hẹn giờ, chuyển động, cú nhún, lồng) cũng điều khiển YokoNex, dù có kết nối Coyote hay không. Các mức ở đây là của riêng YokoNex. Mức 50 trên Coyote không cho cảm giác giống mức 50 trên YokoNex, nên hãy bắt đầu từ mức thấp nhất.</string>
+    <string name="yk_x_max">Giới hạn cứng, không thể vượt, được ứng dụng này áp dụng cho mọi lệnh. Khác với Coyote, YokoNex không lưu giới hạn nào trong hộp. Hãy đặt khi đang đứng yên, ở mức bạn chắc chắn chịu được, rồi để nguyên.</string>
+    <string name="yk_x_freq">Số xung mỗi giây khi hộp đang phát. Giá trị thấp cho cảm giác đập chậm, giá trị cao cho cảm giác rần nhanh.</string>
+    <string name="yk_width">Độ rộng xung</string>
+    <string name="yk_x_width">Mỗi xung điện kéo dài bao lâu. Xung rộng hơn cho cảm giác mạnh hơn ở cùng một mức, nên hãy giảm mức trước khi tăng giá trị này.</string>
+    <string name="yk_x_burst">Một cú kéo dài bao lâu. YokoNex nhận tối đa một lệnh mỗi 100 ms, nên 100 ms là ngắn nhất.</string>
+    <string name="yk_cage_level">Mức giật của YokoNex (0 = MAX của YokoNex)</string>
+    <string name="yk_dance_level">Mức giật của YokoNex ở chế độ nhảy</string>
+    <string name="say_move">Tiếp tục chuyển động</string>
+    <string name="ov_draw">VẼ LỒNG</string>
+    <string name="ov_shock">⚡ GIẬT %1$.0fs</string>
+    <string name="ov_inside">BÊN TRONG</string>
+    <string name="ov_outside">BÊN NGOÀI</string>
+    <string name="md_sensors_off">cảm biến TẮT</string>
+    <string name="md_wait">cảm biến bật · chuyển động %1$.0f%% · đang chờ nhạc (trò chơi chỉ chạy khi nhạc phát)</string>
+    <string name="md_run">cảm biến bật · chuyển động %1$.0f%% (cần %2$d%%) · %3$s · hoãn %4$s s</string>
+    <string name="md_moving">ĐANG ĐỘNG</string>
+    <string name="md_still">đứng yên</string>
+    <string name="md_held">ĐANG HOÃN Coyote</string>
+    <string name="md_arm">kích hoạt để bắt đầu</string>
+    <string name="hud_shock">giật %1$s · %2$d s</string>
+    <string name="hud_warn">cảnh báo %1$d s</string>
+    <string name="hud_vib">rung: %1$s</string>
+    <string name="hud_vib_always">luôn luôn</string>
+    <string name="hud_vib_inside">bên trong</string>
+    <string name="hud_vib_outside">bên ngoài</string>
+    <string name="hud_dance">nhảy ≥%1$d%% / %2$d s</string>
+    <string name="hud_paused">TẠM DỪNG</string>
+    <string name="hud_locked">đã khóa</string>
+    <string name="hud_editing">đang sửa</string>
+    <string name="hud_armed">đã kích hoạt</string>
+    <string name="hud_not_armed">chưa kích hoạt</string>
+    <string name="hud_zoom">zoom %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">Xung đơn giản</string>
+    <string name="wf_extrustion">Bóp chặt</string>
+    <string name="wf_bubble">Bong bóng</string>
+    <string name="wf_rhythm">Nhịp điệu</string>
+    <string name="wf_air_waves">Sóng điện</string>
+    <string name="wf_dance">Bước nhảy</string>
+    <string name="wf_climb">Leo dốc</string>
+    <string name="wf_shade">Bóng cây</string>
+    <string name="wf_pulse">Xung</string>
+    <string name="wf_breathing">Hơi thở</string>
+    <string name="wf_tide">Thủy triều</string>
+    <string name="wf_pulsating">Liên hoàn</string>
+    <string name="wf_quick_rub">Xoa nhanh</string>
+    <string name="wf_gradualrub">Xoa mạnh dần</string>
+    <string name="wf_heartbeat">Nhịp tim</string>
+    <string name="wf_compress">Nén</string>
+    <string name="wf_rhythmic">Bước theo nhịp</string>
+    <string name="wf_grainy">Hạt nhám</string>
+    <string name="wf_bouncy">Nảy tưng</string>
+    <string name="wf_ripple">Gợn sóng</string>
+    <string name="wf_rainfall">Mưa rơi</string>
+    <string name="wf_tempo_tap">Gõ đổi nhịp</string>
+    <string name="wf_signal">Đèn tín hiệu</string>
+    <string name="wf_tease_1">Trêu ghẹo 1</string>
+    <string name="wf_tease_2">Trêu ghẹo 2</string>
+    <string name="wf_alarm">Báo thức</string>
+    <string name="wf_pinpoint">Trúng điểm</string>
+    <string name="wf_undertow">Sóng ngầm</string>
+    <string name="wf_soothe">Xoa dịu</string>
+    <string name="wf_trapezoid">Hình thang</string>
+    <string name="wf_engine_wave">Tiếng động cơ</string>
+    <string name="wf_aftershock">Dư chấn</string>
+    <string name="wf_steady_hit">Dồn dập</string>
+    <string name="wf_curve_press">Ép cong</string>
+    <string name="wf_beat">Mạch đập</string>
+    <string name="wf_loop_spread">Vòng lan tỏa</string>
+    <string name="wf_intermittent">Ngắt quãng</string>
+    <string name="wf_surf_wave">Lướt sóng</string>
+    <string name="wf_loop_push">Vòng đẩy tới</string>
+    <string name="wf_canopy">Tán cây</string>
+    <string name="wf_joy_climb">Leo khoái cảm</string>
+    <string name="wf_decel">Chậm dần</string>
+    <string name="wf_random">Ngẫu nhiên</string>
+    <string name="wf_pop_candy">Kẹo nổ</string>
+    <string name="wf_phase_shift">Lệch pha</string>
+</resources>

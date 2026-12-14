@@ -1,0 +1,388 @@
+<resources>
+    <!-- which of Lang.TAGS this file is: tells the app what Android actually loaded -->
+    <string name="lang_tag" translatable="false">mr</string>
+    <string name="app_name">DG Tempo</string>
+
+    <string name="state_no_device">डिव्हाइस नाही</string>
+    <string name="state_armed">आउटपुट चालू</string>
+    <string name="state_stopped">आउटपुट बंद</string>
+    <string name="state_mic_off">ऑडिओ बंद</string>
+    <string name="bar_unknown">बार ?</string>
+    <string name="bar_n">बार %d</string>
+    <string name="bpm_none">— BPM</string>
+    <string name="status_fmt">%1$s  %2$s  %3$s  पल्स %4$d</string>
+    <string name="btn_arm">चालू करा\nपल्स सुरू</string>
+    <string name="btn_stop">थांबवा</string>
+    <string name="btn_test">टेस्ट\nपल्स</string>
+
+    <string name="step1">पायरी 1 · म्युझिक कुठे वाजतंय?</string>
+    <string name="src_phone_btn">फोनचा ऑडिओ\nया फोनवर सुरू असलेले व्हिडिओ आणि म्युझिक</string>
+    <string name="src_mic_btn">मायक्रोफोन\nखोली, स्पीकर, डान्स फ्लोर</string>
+    <string name="src_now_mic">ऐकण्याचा स्रोत: मायक्रोफोन</string>
+    <string name="src_now_phone">ऐकण्याचा स्रोत: फोनचा ऑडिओ (फोनवर जे वाजतंय ते)</string>
+    <string name="src_now_none">सध्या काहीही ऐकलं जात नाही</string>
+    <string name="src_hint">तुम्ही व्हिडिओ अ‍ॅपवर गेलात तरी फोनचा ऑडिओ काम करत राहतो; Android स्क्रीन/ऑडिओ कॅप्चरची परवानगी मागेल. मायक्रोफोनला फोनच्या स्वतःच्या स्पीकरचा बेस ऐकू येत नाही.</string>
+
+    <string name="step2">पायरी 2 · तुमची डिव्हाइस कनेक्ट करा</string>
+    <string name="btn_scan">डिव्हाइस स्कॅन करा</string>
+    <string name="no_devices">अजून एकही डिव्हाइस नाही — “डिव्हाइस स्कॅन करा” वर टॅप करा</string>
+    <string name="scanning">स्कॅन होत आहे…</string>
+    <string name="dev_coyote">Coyote (ई-स्टिम)</string>
+    <string name="dev_opossum">Opossum (व्हायब्रेशन)</string>
+    <string name="connected">कनेक्टेड</string>
+    <string name="connecting">कनेक्ट होत आहे…</string>
+    <string name="btn_connect">कनेक्ट करा</string>
+    <string name="btn_disconnect">डिस्कनेक्ट करा</string>
+    <string name="help_coyote">Coyote सापडत नाही किंवा कनेक्ट होत नाही? DG-Lab अ‍ॅप बंद करा, मग डिव्हाइस रीस्टार्ट करा: ते बंद करा, चालू करा आणि A व B चाकं एकमेकांच्या विरुद्ध दिशेने फिरवा, वुल्फ-आय लाइट 5 वेळा लुकलुकेपर्यंत — हाच पेअरिंग मोड. मग “डिव्हाइस स्कॅन करा” वर टॅप करा.</string>
+    <string name="help_opossum">Opossum सापडत नाही? Bluetooth आयकन पिवळा होईपर्यंत त्याचं पॉवर बटण 5 वेळा दाबा, मग “डिव्हाइस स्कॅन करा” वर टॅप करा.</string>
+
+    <string name="step3">पायरी 3 · किती जोरात?</string>
+    <string name="sec_estim">Coyote ई-स्टिम</string>
+    <string name="coy_max">MAX स्ट्रेंग्थ (पक्की मर्यादा)</string>
+    <string name="coy_base">बेस स्ट्रेंग्थ (संथ टेम्पो)</string>
+    <string name="coy_auto">वेगवान म्युझिक = जास्त स्ट्रेंग्थ</string>
+    <string name="coy_intensity">पल्सची तीव्रता</string>
+    <string name="coy_freq">पल्सची फ्रिक्वेन्सी</string>
+    <string name="coy_channel_b">चॅनल B सुद्धा चालवा</string>
+    <string name="sec_vib">Opossum व्हायब्रेशन</string>
+    <string name="vib_follow">वेगवान म्युझिक = जास्त व्हायब्रेशन</string>
+    <string name="vib_manual">व्हायब्रेशनची स्ट्रेंग्थ (स्थिर)</string>
+    <string name="vib_min">संथ टेम्पोला व्हायब्रेशन</string>
+    <string name="vib_max">वेगवान टेम्पोला व्हायब्रेशन (मर्यादा)</string>
+
+    <string name="step4">पायरी 4 · बरोबर बीटवर अनुभवा (प्रगत)</string>
+    <string name="btn_advanced_show">टायमिंग सेटिंग्ज दाखवा</string>
+    <string name="btn_advanced_hide">टायमिंग सेटिंग्ज लपवा</string>
+    <string name="timing_latency">पल्सचं टायमिंग</string>
+    <string name="timing_burst">पल्सचा कालावधी</string>
+    <string name="timing_every">प्रत्येक बीटवर पल्स (बंद = प्रत्येक बारच्या फक्त पहिल्या बीटवर)</string>
+    <string name="btn_rotate">चुकीचा बीट? डाउनबीट एकने पुढे सरकवा</string>
+    <string name="timing_sens">किकची सेन्सिटिव्हिटी (कमी = जास्त किक ओळखते)</string>
+    <string name="timing_bpm_lo">संथ टेम्पो = हा BPM</string>
+    <string name="timing_bpm_hi">वेगवान टेम्पो = हा BPM</string>
+
+    <string name="sec_background">बॅकग्राउंडमध्ये चालू ठेवा</string>
+    <string name="btn_battery">बॅकग्राउंडची परवानगी द्या (बॅटरी सेटिंग)</string>
+    <string name="battery_ok">बॅकग्राउंडची परवानगी आधीच दिली आहे</string>
+    <string name="btn_quit">अ‍ॅप सोडा — डिस्कनेक्ट करून बंद करा</string>
+    <string name="sec_log">लॉग</string>
+    <string name="perm_mic_needed">मायक्रोफोनची परवानगी आवश्यक आहे. सेटिंग्जमध्ये ती द्या आणि अ‍ॅप पुन्हा उघडा.</string>
+
+    <string name="notif_title">DG Tempo ऐकत आहे</string>
+    <string name="notif_stop">पल्स बंद करा</string>
+    <string name="notif_stopped">बंद — आउटपुट नाही</string>
+    <string name="dev_pulse_on">पल्स चालू</string>
+    <string name="dev_pulse_off">पल्स बंद (कनेक्टेड राहतं)</string>
+    <string name="phone_audio_denied">फोनचा ऑडिओ कॅप्चर करण्याची परवानगी मिळाली नाही — अजूनही मायक्रोफोन वापरला जात आहे.</string>
+    <string name="wave_pick">वेव्हफॉर्म</string>
+    <string name="wave_mode_beat">वेव्हफॉर्म प्रत्येक बीटवर पुन्हा सुरू होतो (बंद = सलग लूप, ऑफिशियल अ‍ॅपसारखा)</string>
+    <string name="sens_level">बीट सेन्सिटिव्हिटी</string>
+    <string name="sens_hint" formatted="false">प्रत्येक डिव्हाइसची स्वतःची सेन्सिटिव्हिटी असते. डावीकडे = काटेकोर: फक्त खात्रीने लॉक झालेल्या, स्थिर बीटवर ट्रिगर होतं (Coyote साठी हे वापरा). उजवीकडे = उतावळं: लवकर आणि सैल बीटवरही ट्रिगर होतं (Opossum साठी ठीक). वरच्या हेडरमध्ये ♪ ओळखलेल्या किक मोजतं, लॉक % म्हणजे त्या किती नियमित आहेत, आणि C: / O: ची ओळ प्रत्येक डिव्हाइसची ट्रिगर टेम्पो रेंज दाखवते आणि ते आत्ता ट्रिगर होतंय का तेही (▶ ट्रिगर होतंय, ✗bpm रेंजच्या बाहेर, ✗lock बीट त्याच्यासाठी पुरेसा पक्का नाही, · बीट नाही).</string>
+    <string name="pulse_rate">पल्स किती वेळा</string>
+    <string name="pulse_rate_downbeat">प्रत्येक बारमध्ये एकदा (फक्त पहिला बीट)</string>
+    <string name="pulse_rate_beat">प्रत्येक बीटवर</string>
+    <string name="pulse_rate_2">प्रत्येक बीटमध्ये दोनदा</string>
+    <string name="pulse_rate_4">प्रत्येक बीटमध्ये चार वेळा</string>
+    <string name="vib_burst">व्हायब्रेशनचा कालावधी</string>
+    <string name="vib_intensity">व्हायब्रेशनची तीव्रता</string>
+    <string name="bpm_min">या टेम्पोपासूनच ट्रिगर करा</string>
+    <string name="bpm_max">…या टेम्पोपर्यंत</string>
+    <string name="bpm_any">कोणताही</string>
+    <string name="vib_any_music">कोणत्याही म्युझिकच्या आवाजावर व्हायब्रेट करा</string>
+    <string name="any_sound">कोणताही आवाज</string>
+    <string name="vib_both_motors">दोन्ही व्हायब्रेटर चालवा (A आणि B)</string>
+    <string name="pip_switch">अ‍ॅपमधून बाहेर पडल्यावर मिनी विंडो</string>
+    <string name="btn_pip_now">मिनी\nविंडो</string>
+    <string name="mic_fallback">फोनचा ऑडिओ थांबल्यास मायक्रोफोनवर जा</string>
+    <string name="coy_max_wait">टाइम विंडोची लांबी</string>
+    <string name="off">बंद</string>
+    <string name="coy_timer">Coyote टायमर</string>
+    <string name="timer_off">टायमर बंद</string>
+    <string name="timer_peak">प्रत्येक टाइम विंडोमध्ये, टेम्पोच्या शिखरावर</string>
+    <string name="timer_random">रँडम अंतरं</string>
+    <string name="timer_rand_min">रँडम अंतर: किमान</string>
+    <string name="timer_rand_max">रँडम अंतर: कमाल</string>
+    <string name="motion_switch">स्क्रीनवरची हालचालही ओळखा (फक्त मिनी विंडो दिसत असताना)</string>
+    <string name="motion_sens">हालचालीची सेन्सिटिव्हिटी</string>
+    <string name="motion_coyote">स्क्रीनवरच्या हालचालीवर Coyote ट्रिगर होतं</string>
+    <string name="motion_opossum">स्क्रीनवरच्या हालचालीवर Opossum ट्रिगर होतं</string>
+    <string name="coy_random_level">प्रत्येक पल्सची लेव्हल रँडम</string>
+    <string name="btn_mute">माइक\nम्यूट</string>
+    <string name="btn_unmute">अनम्यूट</string>
+    <string name="state_muted">म्यूट आहे</string>
+    <string name="end_strict">◀ काटेकोर · कमी</string>
+    <string name="end_eager">जास्त · उतावळं ▶</string>
+    <string name="end_soft">◀ हलकं</string>
+    <string name="end_strong">जोरदार ▶</string>
+    <string name="end_throb">◀ संथ ठोके</string>
+    <string name="end_buzz">जलद झिणझिण्या ▶</string>
+    <string name="end_earlier">◀ आधी</string>
+    <string name="end_later">नंतर ▶</string>
+    <string name="end_short">◀ छोटी टिचकी</string>
+    <string name="end_long">लांब पकड ▶</string>
+    <string name="end_slow">◀ संथ म्युझिक</string>
+    <string name="end_fast">वेगवान म्युझिक ▶</string>
+    <string name="end_gentle">◀ सौम्य</string>
+    <string name="end_hard">तीव्र ▶</string>
+    <string name="end_sooner">◀ लवकर</string>
+    <string name="end_rarer">क्वचित ▶</string>
+    <string name="x_sens">हे डिव्हाइस ट्रिगर होण्याआधी बीट किती पक्का असायला हवा. काटेकोर: फक्त स्पष्टपणे लॉक झालेला, स्थिर बीट (ई-स्टिमसाठी जास्त सुरक्षित, सैल ट्रॅक सुटू शकतात). उतावळं: सैल किंवा हलक्या बीटवरही ट्रिगर होतं (व्हायब्रेशनसाठी ठीक, गोंगाटाच्या खोलीत चुकीचे ट्रिगर जास्त).</string>
+    <string name="x_intensity" formatted="false">प्रत्येक पल्सच्या वेव्हफॉर्मचा किती भाग पोहोचवायचा. 100 % म्हणजे वेव्हफॉर्म जसा बनवला आहे तसाच; हे कमी केल्यास स्ट्रेंग्थच्या मर्यादांना हात न लावता प्रत्येक पल्स सौम्य होते. MAX योग्य वाटतं पण प्रत्येक वार फार तीक्ष्ण लागतो, तेव्हा वापरा.</string>
+    <string name="x_freq">साध्या पल्सची फ्रिक्वेन्सी (लायब्ररीतला वेव्हफॉर्म निवडला असेल तर हिचा परिणाम होत नाही). कमी मूल्यं संथ ठोक्यांसारखी किंवा धक्क्यासारखी वाटतात, जास्त मूल्यं जलद झिणझिण्यांसारखी किंवा गुदगुल्यांसारखी. ड्रमसारख्या ठोक्यासाठी 20–40 वापरून पाहा, झिणझिण्यांसाठी 100+.</string>
+    <string name="x_max">पक्की कमाल मर्यादा. ही थेट Coyote मध्येच लिहिली जाते, त्यामुळे या अ‍ॅपमधली कोणतीही गोष्ट तिच्या वर जाऊ शकत नाही. स्थिर असताना, तुम्ही नक्की सहन करू शकाल अशा लेव्हलवर ती सेट करा आणि मग बदलू नका.</string>
+    <string name="x_base">बेस स्ट्रेंग्थ (संथ टेम्पो) आणि रँडम लेव्हलची खालची मर्यादा. हळू आवाजाच्या किंवा संथ गाण्यांमध्ये काहीच जाणवत नसेल तर ही वाढवा.</string>
+    <string name="x_auto">चालू: वेगवान म्युझिक = जास्त स्ट्रेंग्थ; टायमिंगमधल्या दोन BPM च्या दरम्यान, संथ टेम्पोच्या मूल्यापासून MAX पर्यंत. बंद: नेहमी संथ टेम्पोचं मूल्य.</string>
+    <string name="x_random">दर 0.5–3 सेकंदांनी बेस आणि MAX च्या मध्ये एक नवीन लेव्हल निवडली जाते, बहुतेक वेळा कमी, कधीकधी MAX च्या जवळ. टेम्पोनुसार बदलणाऱ्या स्ट्रेंग्थऐवजी हीच लागू होते. टेम्पो कधीच बदलत नसेल आणि तुम्हाला सरप्राइज हवं असेल तेव्हा छान.</string>
+    <string name="x_latency">Bluetooth आणि डिव्हाइसमुळे उशीर होतो, म्हणून पल्स आधी पाठवल्या जातात. पल्स उशिरा वाटत असतील तर डावीकडे सरकवा (आधी); बीटच्या आधी बसत असतील तर उजवीकडे सरकवा. स्थिर ट्रॅक लावून एकदाच जुळवा.</string>
+    <string name="x_burst">एक पल्स किती वेळ टिकते. छोटी = बीटवर एक टिचकी; लांब = पुढच्या बीटपर्यंत जाऊ शकणारी पकड. लायब्ररीतले वेव्हफॉर्म प्रत्येक पल्सला आपल्या सुरुवातीपासून पुन्हा सुरू होतात आणि इतका वेळ चालतात.</string>
+    <string name="x_wave">प्रत्येक पल्सचा पॅटर्न, DG-Lab च्या ऑफिशियल लायब्ररीतून. साधी पल्स म्हणजे एक सपाट टोन; लायब्ररीतल्या पॅटर्नना स्वतःचा ताल आणि पोत असतो.</string>
+    <string name="x_wave_mode">बीटवर: पॅटर्न प्रत्येक बीटवर पुन्हा सुरू होतो आणि पल्सच्या कालावधीइतका चालतो. सलग: पॅटर्न ऑफिशियल अ‍ॅपसारखा लूपमध्ये चालतो; फक्त स्ट्रेंग्थ म्युझिकप्रमाणे बदलते.</string>
+    <string name="x_rate">प्रत्येक बारमध्ये एकदा = दर 4 पैकी फक्त पहिला बीट (त्यासाठी बार ओळखला जाणं गरजेचं). किंवा प्रत्येक बीटवर, किंवा दुप्पट आणि चौपट टाइमसाठी प्रत्येक बीटमध्ये 2× / 4×.</string>
+    <string name="x_bpm_range">लॉक झालेला टेम्पो या रेंजमध्ये असेल तेव्हाच हे डिव्हाइस ट्रिगर होतं. Coyote ला संथ गाण्यांवर शांत ठेवण्यासाठी किंवा Opossum ला फक्त वेगवान गाण्यांवर चालवण्यासाठी वापरा. दोन्ही टोकं शेवटापर्यंत = कोणताही टेम्पो.</string>
+    <string name="x_timer">प्रत्येक बीटऐवजी: पीक मोडमध्ये प्रत्येक टाइम विंडोमागे एक पल्स देणं लागते आणि ती टेम्पोच्या सर्वोच्च बिंदूवर सोडली जाते (जास्तीत जास्त 3 बाकी; 3 = MAX वर सोडली जाते). रँडम मोड तुमच्या रेंजमध्ये, अंदाज न लावता येणाऱ्या अंतरांनी ट्रिगर होतो. टायमर मोड चालू असताना ट्रिगर फक्त त्याचाच असतो. दोन्ही टायमर मोड आवाज सुरू असतानाच चालतात (फोनचा ऑडिओ: एखादं मीडिया अ‍ॅप सुरू असताना). बीट लॉकची गरज नाही: गोंगाटाच्या खोलीत मायक्रोफोन वापरताना, टेम्पो सापडला नाही तरीही टायमर ठरलेल्या वेळी ट्रिगर होतो.</string>
+    <string name="x_vib_burst">प्रत्येक व्हायब्रेशन किती वेळ टिकतं. मोटरला वेग घ्यायला ~150 ms लागतात, त्यामुळे खूप छोटी मूल्यं जेमतेम जाणवतात; 250–400 ms ला प्रत्येक बीटचं व्हायब्रेशन स्पष्ट जाणवतं.</string>
+    <string name="x_vib_any">चालू: ओळखलेल्या प्रत्येक किकवर लगेच व्हायब्रेट होतं, बीट लॉकची गरज नाही, त्यामुळे म्युझिक सुरू झाल्यावर क्षणात प्रतिसाद मिळतो. बंद: टेम्पो लॉक होण्याची वाट पाहतं आणि खालची सेन्सिटिव्हिटी / दर / रेंज वापरतं. फोनच्या ऑडिओमध्ये “कोणत्याही म्युझिक” चा अर्थ सुरू असलेलं कोणतंही मीडिया अ‍ॅप, त्यातले आवाज नसलेले भागही: मीडिया थांबेपर्यंत Opossum व्हायब्रेट होत राहतं.</string>
+    <string name="x_motion">शेअर केलेली स्क्रीन 80×80 मध्ये वाचतं आणि एका फ्रेमपासून दुसऱ्या फ्रेमपर्यंतचा बदल हालचाल मानतं. वेगवान डान्समध्ये BPM चं रीडिंग मागे पडलं तरी डान्समधल्या जोरदार मूव्ह आणि व्हिडिओतले कट निवडलेली डिव्हाइस ट्रिगर करतात. या अ‍ॅपची स्वतःची विंडो दुर्लक्षित केली जाते.</string>
+    <string name="x_mic_fallback">सिस्टिमने स्क्रीन कॅप्चर थांबवल्यास मायक्रोफोनवर जातं. बंद = त्याऐवजी ऐकणं थांबवतं, म्हणजे तुम्ही स्वतः “मायक्रोफोन” वर टॅप केल्याशिवाय खोलीतला गोंगाट डिव्हाइसना कधीच ट्रिगर करत नाही.</string>
+    <string name="x_tempo_points">ज्या दोन टेम्पोंच्या मध्ये स्ट्रेंग्थ बदलते ते: संथ BPM ला बेस / किमान मूल्य मिळतं, वेगवान BPM ला कमाल. तुम्ही लावत असलेल्या म्युझिकच्या टेम्पो रेंजप्रमाणे ते सेट करा.</string>
+    <string name="x_both">दुसरं आउटपुटही (Coyote: चॅनल B चे इलेक्ट्रोड; Opossum: मोटर B) त्याच पॅटर्नने आणि लेव्हलने चालवतं.</string>
+    <string name="x_vib_follow">चालू: व्हायब्रेशनची स्ट्रेंग्थ टेम्पोनुसार किमान आणि कमालच्या मध्ये बदलते. बंद: स्थिर स्ट्रेंग्थ.</string>
+    <string name="x_pip">अ‍ॅपमधून बाहेर पडल्यावर एक छोटी विंडो BPM, आवाज, पुढची लेव्हल आणि पुढच्या पल्सकडे भरत जाणारी पट्टी दाखवते.</string>
+    <string name="src_share_note">काय शेअर करायचं असं Android ने विचारल्यावर “पूर्ण स्क्रीन” निवडा — फक्त एक अ‍ॅप शेअर करणं अनेकदा चालत नाही. तुमच्या स्क्रीनवरचं काहीही फोनबाहेर जात नाही: चित्राची तुलना फक्त मेमरीमध्ये फ्रेम-दर-फ्रेम होते, ते कधीही साठवलं किंवा पाठवलं जात नाही. सोर्स कोड खुला आहे; तुम्ही स्वतः अ‍ॅप बिल्ड करू शकता.</string>
+    <string name="phone_audio_reoffer">Android ने फोनचा ऑडिओ थांबवला (फोन लॉक झाल्यावर तो बंद होतो). स्क्रीन शेअर करण्यासाठी पुन्हा विचारत आहे…</string>
+    <string name="arm_no_device_title">एकही डिव्हाइस कनेक्टेड नाही</string>
+    <string name="arm_no_device_msg">आधी Coyote, Opossum किंवा YokoNex कनेक्ट करा (पायरी 2). ऑफिशियल अ‍ॅप बंद करा, मग स्कॅन करा आणि प्रत्येक डिव्हाइसवर “कनेक्ट करा” वर टॅप करा.</string>
+    <string name="link_ab">A आणि B जोडा (दोघांसाठी तेच डायल)</string>
+    <string name="x_link">चालू: चॅनल B, चॅनल A च्या प्रत्येक डायलची नक्कल करतो. बंद: A आणि B ला स्वतःची वेगळी स्ट्रेंग्थ, वेव्हफॉर्म, तीव्रता आणि पल्सचा कालावधी मिळतो, उदा. जोरदार A सोबत सौम्य B, किंवा प्रत्येक बाजूला वेगळा पॅटर्न.</string>
+    <string name="chan_ab">A + B</string>
+    <string name="chan_a">चॅनल A</string>
+    <string name="chan_b">चॅनल B</string>
+    <string name="tab_music">♪ म्युझिक</string>
+    <string name="tab_motion">⟲ गायरो</string>
+    <string name="sec_motion">गायरोस्कोप · झुकाव आणि हालचाल</string>
+    <string name="motion_hint">फोन कसा धरला आहे त्यानुसार आउटपुट बदलतं. झुकाव = सपाट स्थितीपासून किती दूर (0° सपाट, 90° उभा). हालचाल = फोनचं अ‍ॅक्सिलरेशन किंवा फिरणं. झुकाव आणि हालचाल यांनी डिव्हाइस कसं चालवायचं हे प्रत्येक डिव्हाइससाठी ठरवता येतं; दोन्हींचा गुणाकार होतो, त्यामुळे “आउटपुट नाही” वर असलेला एक घटकही डिव्हाइस शांत करतो.</string>
+    <string name="rel_tilt">झुकाव →</string>
+    <string name="rel_move">हालचाल →</string>
+    <string name="rel_ignore">दुर्लक्ष करा</string>
+    <string name="rel_more_tilt">जास्त झुकाव = जास्त जोर (सपाट = बंद)</string>
+    <string name="rel_less_tilt">जास्त झुकाव = कमी जोर (सपाट = कमाल)</string>
+    <string name="rel_more_move">जास्त हालचाल = जास्त जोर (स्थिर = बंद)</string>
+    <string name="rel_less_move">जास्त हालचाल = कमी जोर (स्थिर = कमाल)</string>
+    <string name="tilt_dead">सपाट झोन (यापेक्षा कमी झुकाव सपाट मानला जातो)</string>
+    <string name="tilt_full" formatted="false">पूर्ण झुकाव (हा कोन किंवा जास्त = 100 %)</string>
+    <string name="move_full">पूर्ण हालचाल: अ‍ॅक्सिलरेशन</string>
+    <string name="gyro_full">पूर्ण हालचाल: फिरणं</string>
+    <string name="end_flat">◀ सपाट</string>
+    <string name="end_upright">उभा ▶</string>
+    <string name="end_still">◀ हलकी हालचालही मोजा</string>
+    <string name="end_vigorous">फक्त जोरदार हालचाल ▶</string>
+    <string name="motion_now">आत्ताचं आउटपुट</string>
+    <string name="x_motion_mode">गायरो मोड म्युझिककडे पूर्णपणे दुर्लक्ष करतो. स्ट्रेंग्थ खाली दिलेल्या संबंधांनुसार झुकाव आणि हालचालीवरून ठरते, वरच्या आउटपुट डायलमधल्या प्रत्येक चॅनलच्या बेस आणि MAX च्या मध्ये. डिव्हाइस चालू असताना पॅटर्न सलग लूपमध्ये चालतात.</string>
+    <string name="gyro_wave">गायरो मोडमधला वेव्हफॉर्म</string>
+    <string name="wave_same">म्युझिक टॅबसारखाच</string>
+    <string name="vib_gyro_const">गायरो मोडमध्ये Opossum</string>
+    <string name="vib_gyro_follow">झुकाव आणि हालचालीनुसार</string>
+    <string name="vib_gyro_on">सतत चालू (कमालवर)</string>
+    <string name="vib_gyro_off">सतत बंद</string>
+    <string name="btn_reset">सर्व सेटिंग्ज डिफॉल्टवर रीसेट करा</string>
+    <string name="reset_title">सगळं रीसेट करायचं?</string>
+    <string name="reset_msg">सर्व डायल, वेव्हफॉर्म, संबंध, मर्यादा आणि मोड अ‍ॅपच्या मूळ डिफॉल्टवर परत जातील. आउटपुट बंद होईल. कनेक्टेड डिव्हाइस कनेक्टेड राहतील. हे पूर्ववत करता येणार नाही.</string>
+    <string name="reset_confirm">रीसेट करा</string>
+    <string name="move_delay_title">म्युझिक मोडमध्ये गायरो</string>
+    <string name="move_delay">हालचाल झटका लांबवते</string>
+    <string name="x_move_delay">म्युझिक मोडमध्ये फोनचे मोशन सेन्सर वापरतं. खेळ असा चालतो: खेळाडूची हालचाल (उड्या, नाच) सुरू असेपर्यंत Coyote रोखून धरलं जातं आणि एक लपलेलं घड्याळ चालू असतं. हालचाल एका सेकंदापेक्षा जास्त थांबली, तर घड्याळ शून्यावर येतं आणि पुढचा झटका नेहमीप्रमाणे म्युझिकवरून येतो. घड्याळ मर्यादेला पोहोचेपर्यंत हालचाल सुरूच राहिली, तर खाली दिलेला मर्यादेचा झटका दिला जातो. म्हणजे जी व्यक्ती उड्या मारत राहते आणि मर्यादेच्या अगदी आधी थांबते, ती हवा तितका वेळ झटके टाळू शकते, आणि जी कधीच थांबत नाही तिला MAX झटका बसतो. नियंत्रण करणारी व्यक्ती मर्यादा गुप्त ठेवून उड्या मारणाऱ्या व्यक्तीला ती स्वतः शोधू देऊ शकते, किंवा सांगू शकते. हालचालीची सेन्सिटिव्हिटी गायरो टॅबमधल्या “पूर्ण हालचाल” स्लायडरप्रमाणे असते. खेळ फक्त म्युझिक सुरू असतानाच चालतो: म्युझिक नाही, तर झटका लांबवणं नाही आणि मर्यादेचा झटकाही नाही.</string>
+    <string name="move_delay_max">जास्तीत जास्त इतका वेळ लांबवा</string>
+    <string name="move_delay_need">मोजली जाण्यासाठी लागणारी हालचाल</string>
+    <string name="move_delay_final">मर्यादा गाठल्यावर: MAX झटका</string>
+    <string name="x_move_delay_final">चालू: तुमची हालचाल पूर्ण मर्यादेपर्यंत सुरू राहिली, तर खाली दिलेल्या कालावधीइतका MAX स्ट्रेंग्थचा झटका दिला जातो, मग लांबवणं पुन्हा सुरू होतं. बंद: मर्यादा गाठल्यावर, तुमची हालचाल सुरू असतानाही नेहमीचे झटके फक्त पुन्हा सुरू होतात.</string>
+    <string name="move_delay_shock">MAX झटक्याचा कालावधी</string>
+    <string name="dip_mode">फोन खाली जाणं = डाउनबीट</string>
+    <string name="x_dip">डिप ओळखतं: फोन वेगाने खालच्या दिशेने जाणं, जसं खिशात किंवा हातात फोन असताना तुमचं शरीर बीटवर खाली झुकतं. “मत” प्रत्येक डिप हा कोणता बीट “1” आहे याचा पुरावा मानतं, म्हणजे प्रत्येक बारमध्ये एकदा बसणारे झटके तुमच्या डिपवर येतात. “ट्रिगर” ऑडिओच्या बीटचा विचार न करता, प्रत्येक डिपवर निवडलेल्या डिव्हाइसमधून थेट झटका देतं.</string>
+    <string name="dip_off">बंद</string>
+    <string name="dip_vote">डिप डाउनबीटसाठी मत देतात</string>
+    <string name="dip_fire">प्रत्येक डिपवर ट्रिगर करा</string>
+    <string name="dip_thr">डिप मानण्यासाठी लागणारी घसरण</string>
+    <string name="dip_coyote">डिपवर Coyote ट्रिगर होतं</string>
+    <string name="dip_opossum">डिपवर Opossum ट्रिगर होतं</string>
+    <string name="tab_cage">▣ चॉक केज</string>
+    <string name="sec_cage">चॉक केज · बॉक्सच्या आत राहा</string>
+    <string name="cage_hint">फोन ट्रायपॉडवर खेळाडूच्या दिशेने ठेवा, मग प्रिव्ह्यूवर त्या व्यक्तीभोवती बॉक्स काढा आणि तो लॉक करा. उभं राहणं, गुडघ्यांवर बसणं किंवा झोपणं, सगळं चालतं; अ‍ॅप शरीर शोधतं, चेहरा कधीच नाही. बॉक्सच्या बाहेर गेल्यास काउंटडाउन इशारा देतो; बाहेरच राहिल्यास Coyote झटका देतं. कॅमेऱ्यातलं काहीही साठवलं किंवा पाठवलं जात नाही.</string>
+    <string name="cage_lock">बॉक्स लॉक करा</string>
+    <string name="cage_unlock">बॉक्स बदला</string>
+    <string name="cage_pause">सगळं पॉज करा</string>
+    <string name="cage_resume">पुन्हा सुरू करा</string>
+    <string name="cage_flip">कॅमेरा फिरवा</string>
+    <string name="cage_st_draw">बॉक्स काढा, मग “बॉक्स लॉक करा”</string>
+    <string name="cage_st_paused">पॉज आहे — झटके नाहीत, व्हायब्रेशन नाही</string>
+    <string name="cage_st_nocam">कॅमेरा बंद (परवानगी?)</string>
+    <string name="cage_st_none">ओळखलं नाही</string>
+    <string name="cage_st_inside">ओळखलं · आत</string>
+    <string name="cage_st_outside">ओळखलं · बाहेर</string>
+    <string name="cage_st_warn">⚠ बाहेर — %1$.0f s मध्ये झटका</string>
+    <string name="cage_st_shock">⚡ झटका — %1$.0f s बाकी</string>
+    <string name="cage_level">झटक्याची लेव्हल (0 = Coyote चं MAX)</string>
+    <string name="cage_shock_s">झटक्याचा कालावधी</string>
+    <string name="cage_warn_s">झटक्याआधीचा इशारा</string>
+    <string name="cage_shock_mode">झटका सुरू असताना खेळाडू परत आल्यास</string>
+    <string name="cage_mode_full">प्रत्येक वेळी पूर्ण शिक्षा (ठरलेला कालावधी)</string>
+    <string name="cage_mode_early">आत परतताच झटका बंद करा</string>
+    <string name="cage_mode_until">आत परत येईपर्यंत झटका देत राहा</string>
+    <string name="cage_vib">Opossum व्हायब्रेट होतं</string>
+    <string name="cage_vib_off">बंद</string>
+    <string name="cage_vib_always">सतत</string>
+    <string name="cage_vib_inside">फक्त आत असताना (बाहेर गेल्यास थांबतं)</string>
+    <string name="cage_vib_outside">फक्त बाहेर असताना</string>
+    <string name="cage_outside_pct">शरीराचा किती भाग बाहेर असल्यास “बाहेर” मानायचं</string>
+    <string name="cage_min_area">ओळखलं जाण्यासाठी शरीराचा किमान आकार</string>
+    <string name="cage_notdet">ओळखलं नाही = बाहेर (बॉक्स लॉक झाल्यावर)</string>
+    <string name="cage_voice">बोलून सूचना</string>
+    <string name="say_outside">तुम्ही ठरलेल्या जागेबाहेर आहात</string>
+    <string name="say_returned">तुम्ही जागेवर परत आला आहात</string>
+    <string name="end_hand">◀ एक हात बाहेर पुरेसा</string>
+    <string name="end_body">बहुतेक शरीर बाहेर ▶</string>
+    <string name="end_small">◀ लहान / दूर</string>
+    <string name="end_big">मोठं / जवळ ▶</string>
+    <string name="cage_howto">बॉक्स जुळवणं: आकार बदलण्यासाठी कडा किंवा कोपऱ्याचं हँडल ओढा, हलवण्यासाठी बॉक्सच्या आत ओढा, किंवा नवीन बॉक्स काढण्यासाठी चित्राच्या रिकाम्या भागावर ओढा. खेळाडूभोवती थोडी जागा सोडा. बरोबर वाटल्यावर “बॉक्स लॉक करा” वर टॅप करा; “बॉक्स बदला” तो पुन्हा अनलॉक करतं. लॉक असताना बॉक्स जागेवरच राहतो, त्यामुळे पेज स्क्रोल केल्याने तो बदलू शकत नाही.</string>
+    <string name="cage_zoom">कॅमेरा झूम</string>
+    <string name="end_wide">◀ रुंद (जास्त जागा)</string>
+    <string name="end_tele">आणखी जवळ ▶</string>
+    <string name="cage_debug">डीबग: ओळखलेलं शरीर दाखवा</string>
+    <string name="x_cage_debug">डिटेक्टरला जे व्यक्ती वाटतं ते प्रिव्ह्यूवर पारदर्शक हिरव्या रंगाने रंगवतं, म्हणजे त्याला प्रत्येक स्थितीत खेळाडू दिसतोय का आणि ते फर्निचर किंवा सावल्यांना शरीर समजत नाही ना, हे तुम्ही तपासू शकता.</string>
+    <string name="cage_st_back">✓ परत आत, शिक्षा सुरूच आहे</string>
+    <string name="cage_dance_title">डान्स मोड</string>
+    <string name="cage_dance">नाचत नसल्यास झटका (स्थिर उभं राहिल्यास)</string>
+    <string name="x_cage_dance">हालचाल कॅमेऱ्यातून मोजली जाते: एका फ्रेमपासून दुसऱ्या फ्रेमपर्यंत खेळाडूची आकृती किती बदलते. सवलतीच्या वेळेपेक्षा जास्त वेळ स्थिर राहिल्यास, तुम्ही पुन्हा हलेपर्यंत Coyote झटका देतं. कोणत्याही स्थितीत चालतं; बॉक्सचा नियम त्याच वेळी लागू असतोच.</string>
+    <string name="cage_dance_grace">झटक्याआधी इतका वेळ स्थिर</string>
+    <string name="cage_dance_move">नाच मानण्यासाठी लागणारी हालचाल</string>
+    <string name="cage_dance_level">डान्स झटक्याची लेव्हल</string>
+    <string name="cage_same_level">वरच्यासारखीच</string>
+    <string name="cage_st_dance_shock">⚡ नाच थांबला — हला!</string>
+    <string name="cage_st_still">💃 स्थिर %1$.0f / %2$d s</string>
+    <string name="move_delay_random">रँडम मर्यादा (1 s पासून वरच्या मूल्यापर्यंत)</string>
+    <string name="x_move_delay_random">झटका लांबवणं प्रत्येक वेळी नव्याने सुरू होताना, मर्यादा 1 सेकंद आणि वरचं मूल्य यांच्या मध्ये रँडम निवडली जाते, आणि ती दाखवली जात नाही: उड्या मारणाऱ्या व्यक्तीला हालचाल किती वेळ सुरू आहे एवढंच दिसतं, किती वेळ उरला आहे हे कधीच नाही. बंद: मर्यादा नेहमी नेमकी वरच्या मूल्याइतकीच असते आणि काउंटडाउन ती दाखवतो.</string>
+    <string name="move_delay_show">निवडलेली मर्यादा दाखवा</string>
+    <string name="x_move_delay_show">चालू: स्टेटस आणि मिनी विंडोमध्ये गेलेल्या वेळेसोबत सध्याची रँडम मर्यादा दिसते, उदा. ⏳ 12/23s, म्हणजे उड्या मारणाऱ्या व्यक्तीला त्यानुसार खेळता येतं. बंद: फक्त गेलेला वेळ दिसतो आणि मर्यादा नियंत्रण करणाऱ्या व्यक्तीचं गुपित राहते.</string>
+    <string name="cage_full">फुल स्क्रीन कॅमेरा</string>
+    <string name="cage_exit_full">फुल स्क्रीनमधून बाहेर</string>
+    <string name="cage_tap_hint">कंट्रोलसाठी स्क्रीनवर टॅप करा · अनलॉक असताना बॉक्स पुन्हा काढण्यासाठी ओढा</string>
+    <string name="btn_arm_short">चालू करा</string>
+    <string name="ov_dancing">नाच सुरू</string>
+    <string name="ov_keep_dancing">⚠ नाचत राहा  %1$.0f/%2$.0fs</string>
+    <string name="ov_not_dancing">⚡ नाच थांबला — हला!</string>
+    <string name="ov_returned">✓ परत आत · झटका सुरूच %1$.0fs</string>
+    <string name="ov_moving">● हालचाल %1$.0f%%</string>
+    <string name="ov_still">○ स्थिर %1$.0f%%</string>
+    <string name="timer_pause_move">हालचाल टायमर थांबवते</string>
+    <string name="x_timer_pause_move">चालू: “हालचाल झटका लांबवते” मुळे Coyote रोखून धरलेलं असताना टायमरही थांबून राहतो, म्हणजे उड्या मारून टायमरविरुद्धही वेळ मिळतो. बंद: झटका लांबवलेला असताना टायमर मोजत राहतो आणि लांबवणं संपताच त्याची पल्स येते.</string>
+    <string name="remembered">लक्षात आहे</string>
+    <string name="waiting_dev">ते चालू होण्याची वाट पाहत आहे…</string>
+    <string name="paired">पेअर केलेलं</string>
+    <string name="btn_forget">विसरा</string>
+    <string name="ble_bond">डिव्हाइसशी पेअर करा (ती हा फोन लक्षात ठेवतील)</string>
+    <string name="x_ble_bond">चालू: कनेक्ट झाल्यावर अ‍ॅप Android मार्फत Coyote / Opossum शी पेअर करतं. पेअर केलेलं डिव्हाइस बंद करून चालू केल्यावरही हा फोन ओळखतं, आणि पुढच्या वेळी सुरू झाल्यावर अ‍ॅप त्याच्याशी आपोआप पुन्हा कनेक्ट होतं. बंद: Android चा Bluetooth पत्ता दर काही मिनिटांनी बदलतो, आणि DG-Lab डिव्हाइस फक्त त्याने शेवटी पाहिलेला पत्ताच स्वीकारतं, त्यामुळे प्रत्येक नव्या सेशनआधी त्याचं Bluetooth रीसेट करावं लागतं (Coyote: दोन्ही डायल 6 सेकंद दाबून ठेवा; Opossum: पॉवर बटण 5 वेळा).</string>
+    <string name="cage_follow_title">व्हिडिओ फॉलो करा</string>
+    <string name="cage_follow">पोझ व्हिडिओशी जुळली नाही तर झटका</string>
+    <string name="x_cage_follow">या फोनमधला एखादा डान्स व्हिडिओ निवडा. तो कॅमेऱ्याच्या शेजारी चालतो; अ‍ॅप तुमच्या शरीराच्या पोझची तुलना त्याच क्षणीच्या डान्सरच्या पोझशी करतं (हातापायांचे आठ कोन, त्यामुळे शरीराचा आकार आणि अंतर यांनी फरक पडत नाही). सवलतीच्या वेळेपेक्षा जास्त वेळ पोझ चुकलेली राहिल्यास, ती पुन्हा जुळेपर्यंत Coyote झटका देतं. व्हिडिओचं विश्लेषण फोनवर एकदाच होतं आणि साठवलं जातं; काहीही अपलोड होत नाही. स्ट्रीमिंग अ‍ॅप आणि DRM असलेले व्हिडिओ निवडता येत नाहीत, फक्त फोनमधल्या फाइल्स.</string>
+    <string name="cage_pick_video">व्हिडिओ निवडा</string>
+    <string name="cage_video_tap">पॉज करण्यासाठी / पुन्हा सुरू करण्यासाठी व्हिडिओवर टॅप करा. आउटपुट चालू असताना तो चालतो आणि लूप होतो.</string>
+    <string name="cage_follow_strict">पोझमधली सूट</string>
+    <string name="x_cage_follow_strict">हातापायांच्या कोनांमधला सरासरी फरक (अंशांमध्ये) जो अजूनही जुळणारा मानला जातो. टायमिंगमध्ये पुढे-मागे अर्ध्या सेकंदाची सूट आहे. लाइव्ह जुळणी % पाहा आणि सैल सेटिंगपासून सुरुवात करा.</string>
+    <string name="end_loose">सैल</string>
+    <string name="cage_follow_grace">झटक्याआधी इतका वेळ चुकीची पोझ</string>
+    <string name="cage_follow_mirror">व्हिडिओ मिरर करा (डान्सरची उजवी बाजू = तुमची डावी)</string>
+    <string name="x_cage_follow_mirror">तुम्ही स्क्रीनची आरशासारखी नक्कल करत असाल तेव्हा चालू. मागून चित्रित केलेल्या डान्सरला फॉलो करत असाल तेव्हा बंद.</string>
+    <string name="cage_follow_none">व्हिडिओ निवडलेला नाही</string>
+    <string name="cage_follow_analysing">व्हिडिओचं विश्लेषण सुरू आहे… %d%%</string>
+    <string name="cage_follow_ready">तयार: %2$d s मध्ये %1$d पोझ</string>
+    <string name="cage_follow_failed">व्हिडिओ वाचता आला नाही: %s</string>
+    <string name="cage_follow_match">जुळणी %d%%</string>
+    <string name="cage_follow_nojudge">तुलनेसाठी पोझ नाही (व्हिडिओ पॉज आहे किंवा शरीर दिसत नाही)</string>
+    <string name="cage_st_follow_shock">⚡ व्हिडिओ फॉलो करा!</string>
+    <string name="cage_video_show">▶ टॅप: दाखवा / लपवा\nपिंच: आकार बदला · ओढा: हलवा</string>
+    <string name="cage_video_preview">हाच व्हिडिओ आहे का? पॉज करण्यासाठी टॅप करा.</string>
+    <string name="cage_video_use">हाच व्हिडिओ वापरा</string>
+    <string name="cage_video_another">दुसरा निवडा</string>
+    <string name="dev_yokonex">YokoNex (ई-स्टिम)</string>
+    <string name="sec_yokonex">YokoNex ई-स्टिम</string>
+    <string name="help_yokonex">YokoNex: त्याचं ऑफिशियल अ‍ॅप बंद करा, डिव्हाइस चालू करा, मग “डिव्हाइस स्कॅन करा” वर टॅप करा.</string>
+    <string name="yk_hint">Coyote सोबतच ट्रिगर होतं: Coyote चा प्रत्येक ट्रिगर (बीट, टायमर, हालचाल, डिप, केज) YokoNex लाही चालवतो, Coyote कनेक्टेड असो वा नसो. इथल्या लेव्हल त्याच्या स्वतःच्या आहेत. Coyote वरचे 50 आणि YokoNex वरचे 50 सारखे जाणवत नाहीत, म्हणून अगदी खालपासून सुरू करा.</string>
+    <string name="yk_x_max">पक्की कमाल मर्यादा, जी हे अ‍ॅप प्रत्येक कमांडला लागू करतं. Coyote च्या उलट, YokoNex डिव्हाइसमध्ये कोणतीही मर्यादा साठवलेली नसते. स्थिर असताना, तुम्ही नक्की सहन करू शकाल अशा लेव्हलवर ती सेट करा आणि मग बदलू नका.</string>
+    <string name="yk_x_freq">डिव्हाइस आउटपुट देत असताना दर सेकंदाच्या पल्स. कमी मूल्यं संथ ठोक्यांसारखी वाटतात, जास्त मूल्यं जलद झिणझिण्यांसारखी.</string>
+    <string name="yk_width">पल्सची रुंदी</string>
+    <string name="yk_x_width">विजेची प्रत्येक पल्स किती वेळ टिकते. त्याच लेव्हलवर जास्त रुंद पल्स जास्त जोरदार जाणवते, म्हणून ही वाढवण्याआधी लेव्हल कमी करा.</string>
+    <string name="yk_x_burst">एक वार किती वेळ टिकतो. YokoNex दर 100 ms ला जास्तीत जास्त एकच कमांड घेतं, त्यामुळे 100 ms हा सर्वात छोटा कालावधी आहे.</string>
+    <string name="yk_cage_level">YokoNex झटक्याची लेव्हल (0 = YokoNex चं MAX)</string>
+    <string name="yk_dance_level">YokoNex डान्स झटक्याची लेव्हल</string>
+    <string name="say_move">हलत राहा</string>
+    <string name="ov_draw">केज काढा</string>
+    <string name="ov_shock">⚡ झटका %1$.0fs</string>
+    <string name="ov_inside">आत</string>
+    <string name="ov_outside">बाहेर</string>
+    <string name="md_sensors_off">सेन्सर बंद</string>
+    <string name="md_wait">सेन्सर चालू · हालचाल %1$.0f%% · म्युझिकची वाट पाहत आहे (खेळ फक्त म्युझिक सुरू असतानाच चालतो)</string>
+    <string name="md_run">सेन्सर चालू · हालचाल %1$.0f%% (हवी %2$d%%) · %3$s · लांबवलं %4$s s</string>
+    <string name="md_moving">हालचाल सुरू</string>
+    <string name="md_still">स्थिर</string>
+    <string name="md_held">Coyote रोखलेलं</string>
+    <string name="md_arm">सुरू करण्यासाठी आउटपुट चालू करा</string>
+    <string name="hud_shock">झटका %1$s · %2$d s</string>
+    <string name="hud_warn">इशारा %1$d s</string>
+    <string name="hud_vib">व्हायब्रेशन: %1$s</string>
+    <string name="hud_vib_always">सतत</string>
+    <string name="hud_vib_inside">आत</string>
+    <string name="hud_vib_outside">बाहेर</string>
+    <string name="hud_dance">डान्स ≥%1$d%% / %2$d s</string>
+    <string name="hud_paused">पॉज आहे</string>
+    <string name="hud_locked">लॉक आहे</string>
+    <string name="hud_editing">बदल सुरू</string>
+    <string name="hud_armed">आउटपुट चालू</string>
+    <string name="hud_not_armed">आउटपुट बंद</string>
+    <string name="hud_zoom">झूम %1$.1f×</string>
+
+    <!-- waveform names: wf_ + id in Waveforms.java -->
+    <string name="wf_simple">साधी पल्स</string>
+    <string name="wf_extrustion">आवळणं</string>
+    <string name="wf_bubble">बुडबुडा</string>
+    <string name="wf_rhythm">लय</string>
+    <string name="wf_air_waves">रेडिओ लहरी</string>
+    <string name="wf_dance">डान्स स्टेप</string>
+    <string name="wf_climb">चढण</string>
+    <string name="wf_shade">झाडाची सावली</string>
+    <string name="wf_pulse">पल्स</string>
+    <string name="wf_breathing">श्वास</string>
+    <string name="wf_tide">भरती-ओहोटी</string>
+    <string name="wf_pulsating">वारांवर वार</string>
+    <string name="wf_quick_rub">जलद मालिश</string>
+    <string name="wf_gradualrub">वाढती मालिश</string>
+    <string name="wf_heartbeat">हृदयाचे ठोके</string>
+    <string name="wf_compress">दाब</string>
+    <string name="wf_rhythmic">तालावर पावलं</string>
+    <string name="wf_grainy">खरखरीत घर्षण</string>
+    <string name="wf_bouncy">वाढत्या उड्या</string>
+    <string name="wf_ripple">तरंग</string>
+    <string name="wf_rainfall">पाऊसधारा</string>
+    <string name="wf_tempo_tap">बदलती थाप</string>
+    <string name="wf_signal">सिग्नल लाइट</string>
+    <string name="wf_tease_1">खोडी 1</string>
+    <string name="wf_tease_2">खोडी 2</string>
+    <string name="wf_alarm">अलार्म</string>
+    <string name="wf_pinpoint">अचूक वार</string>
+    <string name="wf_undertow">अंतःप्रवाह</string>
+    <string name="wf_soothe">निवांत</string>
+    <string name="wf_trapezoid">समलंब लहर</string>
+    <string name="wf_engine_wave">इंजिनाची घरघर</string>
+    <string name="wf_aftershock">आफ्टरशॉक</string>
+    <string name="wf_steady_hit">सततचा मारा</string>
+    <string name="wf_curve_press">वक्र दाब</string>
+    <string name="wf_beat">नाडी</string>
+    <string name="wf_loop_spread">पसरतं वलय</string>
+    <string name="wf_intermittent">थांबत-थांबत</string>
+    <string name="wf_surf_wave">लाटांवर स्वार</string>
+    <string name="wf_loop_push">फिरता रेटा</string>
+    <string name="wf_canopy">झाडाचा शेंडा</string>
+    <string name="wf_joy_climb">आनंदाची चढण</string>
+    <string name="wf_decel">मंदावता वेग</string>
+    <string name="wf_random">रँडम</string>
+    <string name="wf_pop_candy">पॉपिंग कँडी</string>
+    <string name="wf_phase_shift">फेज शिफ्ट</string>
+</resources>

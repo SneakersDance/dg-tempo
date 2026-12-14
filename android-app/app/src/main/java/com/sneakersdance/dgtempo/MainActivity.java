@@ -244,27 +244,25 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         });
         try {
             String ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            ((TextView) findViewById(R.id.tvVersion)).setText(getString(R.string.version_fmt, ver));
+            ((TextView) findViewById(R.id.tvVersion)).setText(Lang.str(this, R.string.version_fmt, ver));
         } catch (Exception ignored) {}
         requestPermissionsThenStart();
     }
 
     private void setupLanguageSpinner() {
         Spinner sp = findViewById(R.id.spLanguage);
-        String[] tags = {"en", "zh", "ja"};
-        ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
-                new String[]{getString(R.string.lang_en), getString(R.string.lang_zh), getString(R.string.lang_ja)});
+        String[] names = new String[Lang.ALL.length];
+        for (int i = 0; i < names.length; i++) names[i] = Lang.ALL[i][1];
+        ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         sp.setAdapter(ad);
-        String cur = AppCompatDelegate.getApplicationLocales().toLanguageTags();
-        if (cur.isEmpty()) cur = getResources().getConfiguration().getLocales().get(0).getLanguage();
-        int idx = cur.startsWith("zh") ? 1 : cur.startsWith("ja") ? 2 : 0;
+        int idx = Lang.indexOf(getString(R.string.lang_tag));
         sp.setSelection(idx, false);
         final int current = idx;
         sp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
                 if (pos == current) return;            // initial callback (or re-pick of the same language): nothing to do
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags[pos]));
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(Lang.ALL[pos][0]));
             }
             @Override public void onNothingSelected(AdapterView<?> p) {}
         });
@@ -426,10 +424,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     private void updatePip() {
         TempoTracker tr = svc.tracker;
-        String bpm = svc.cageMode() ? svc.cageNote()
+        String bpm = svc.cageMode() ? svc.cageNote(this)
                 : svc.gyroMode()
-                ? String.format("%.0f°", svc.motionSensors != null && svc.motionSensors.running ? svc.motionSensors.tiltDeg : 0)
-                : tr.locked() ? String.format("%.0f", tr.bpm()) : tr.bpm() > 0 ? String.format("~%.0f", tr.bpm()) : "—";
+                ? String.format(java.util.Locale.ROOT, "%.0f°", svc.motionSensors != null && svc.motionSensors.running ? svc.motionSensors.tiltDeg : 0)
+                : tr.locked() ? String.format(java.util.Locale.ROOT, "%.0f", tr.bpm()) : tr.bpm() > 0 ? String.format(java.util.Locale.ROOT, "~%.0f", tr.bpm()) : "—";
         BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
         Settings st = svc.settings;
         // left: just the cap. In the bar: while firing, the A/B level being sent; otherwise why not (silent / lock / range)
@@ -437,19 +435,19 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         String lvO = dop != null && dop.connected ? String.valueOf(st.vibFollowTempo ? st.chan("opossum", 0).max : st.chan("opossum", 0).manual) : "--";
         // firing: the A/B level being sent. Otherwise: the level the NEXT pulse would have, then why we wait / the countdown
         String nC = svc.readiness("coyote") >= 1 && dc != null
-                ? String.format("A %d  B %d", Math.max(0, dc.strength), st.channelB ? Math.max(0, dc.strengthB) : 0)
-                : (dc != null && dc.connected ? "→" + svc.nextLevel("coyote", 0) + (st.channelB && !st.coyoteLink ? "/" + svc.nextLevel("coyote", 1) : "") + "  " : "") + svc.readinessNote("coyote");
+                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dc.strength), st.channelB ? Math.max(0, dc.strengthB) : 0)
+                : (dc != null && dc.connected ? "→" + svc.nextLevel("coyote", 0) + (st.channelB && !st.coyoteLink ? "/" + svc.nextLevel("coyote", 1) : "") + "  " : "") + svc.readinessNote(this, "coyote");
         String nO = svc.readiness("opossum") >= 1 && dop != null
-                ? String.format("A %d  B %d", Math.max(0, dop.strength), st.vibBothMotors ? Math.max(0, dop.strengthB) : dop.actualB)
-                : (dop != null && dop.connected ? "→" + svc.nextLevel("opossum", 0) + (st.vibBothMotors && !st.vibLink ? "/" + svc.nextLevel("opossum", 1) : "") + "  " : "") + svc.readinessNote("opossum");
+                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dop.strength), st.vibBothMotors ? Math.max(0, dop.strengthB) : dop.actualB)
+                : (dop != null && dop.connected ? "→" + svc.nextLevel("opossum", 0) + (st.vibBothMotors && !st.vibLink ? "/" + svc.nextLevel("opossum", 1) : "") + "  " : "") + svc.readinessNote(this, "opossum");
         double nowP = java.lang.System.nanoTime() / 1e9;
         pipView.setMotion(svc.motionRunning, svc.motion.level, svc.motion.triggerLevel(), svc.motionRate(),
                 svc.lastMotionAt > 0 && nowP - svc.lastMotionAt < 0.15);
         BleDevice dy = svc.devices.get("yokonex");
         boolean yOn = dy != null && dy.connected;
         pipView.setYokonex(yOn, svc.readiness("yokonex"), !yOn ? "" : svc.readiness("yokonex") >= 1
-                ? String.format("A %d  B %d", Math.max(0, dy.strength), st.ykChannelB ? Math.max(0, dy.strengthB) : 0)
-                : "→" + svc.nextLevel("yokonex", 0) + (st.ykChannelB && !st.ykLink ? "/" + svc.nextLevel("yokonex", 1) : "") + "  " + svc.readinessNote("yokonex"),
+                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dy.strength), st.ykChannelB ? Math.max(0, dy.strengthB) : 0)
+                : "→" + svc.nextLevel("yokonex", 0) + (st.ykChannelB && !st.ykLink ? "/" + svc.nextLevel("yokonex", 1) : "") + "  " + svc.readinessNote(this, "yokonex"),
                 String.valueOf(st.chan("yokonex", 0).max));
         pipView.set(bpm, tr.locked(), svc.detector.soundPresent(),
                 svc.readiness("coyote"), nC, lvC,
@@ -774,7 +772,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         int zmin = 5, zmax = 80;
         if (svc.cage != null && svc.cage.running) { zmin = Math.round(svc.cage.zoomMin * 10); zmax = Math.round(svc.cage.zoomMax * 10); }
         addSeek(llCage, R.string.cage_zoom, 0, R.string.end_wide, R.string.end_tele, zmin, Math.max(zmin + 1, zmax),
-                Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format("%.1f×", v / 10.0), v -> svc.setCageZoom(v));
+                Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format(java.util.Locale.ROOT, "%.1f×", v / 10.0), v -> svc.setCageZoom(v));
         addSeek(llCage, R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageShockLevel),
                 v -> v == 0 ? "MAX" : String.valueOf(v), v -> { s.cageShockLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
         addSeek(llCage, R.string.yk_cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, Math.max(0, s.ykCageLevel),
@@ -847,17 +845,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         else if (s.cagePaused) { txt = getString(R.string.cage_st_paused); col = C_DANGER; }
         else if (!s.cageLocked) { txt = getString(R.string.cage_st_draw); col = C_ACCENT; }
         else if (o.state == CageLogic.SHOCK) {
-            txt = getString(R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + getString(R.string.cage_st_back) : "");
+            txt = Lang.str(this, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + getString(R.string.cage_st_back) : "");
             col = o.returnedDuringShock ? C_GO : C_POWER_COYOTE;
         }
-        else if (o.state == CageLogic.WARNING) { txt = getString(R.string.cage_st_warn, o.warnLeft); col = 0xFFFFB300; }
+        else if (o.state == CageLogic.WARNING) { txt = Lang.str(this, R.string.cage_st_warn, o.warnLeft); col = 0xFFFFB300; }
         else if (o.followShock) { txt = getString(R.string.cage_st_follow_shock); col = C_POWER_COYOTE; }
         else if (o.danceShock) { txt = getString(R.string.cage_st_dance_shock); col = C_POWER_COYOTE; }
         else if (!o.detected) { txt = getString(R.string.cage_st_none); col = C_MUTED; }
-        else if (s.cageDance && o.stillS > 0.5) { txt = getString(R.string.cage_st_still, o.stillS, s.cageDanceGraceS); col = 0xFFFFB300; }
+        else if (s.cageDance && o.stillS > 0.5) { txt = Lang.str(this, R.string.cage_st_still, o.stillS, s.cageDanceGraceS); col = 0xFFFFB300; }
         else { txt = getString(o.inside ? R.string.cage_st_inside : R.string.cage_st_outside); col = o.inside ? C_GO : C_DANGER; }
         int match = PoseMatch.matchPct(svc.followErr);
-        if (s.cageFollow && match >= 0 && o.state != CageLogic.SHOCK && o.state != CageLogic.WARNING) txt += "   " + getString(R.string.cage_follow_match, match);
+        if (s.cageFollow && match >= 0 && o.state != CageLogic.SHOCK && o.state != CageLogic.WARNING) txt += "   " + Lang.str(this, R.string.cage_follow_match, match);
         tvCageStatus.setText(txt);
         tvCageStatus.setTextColor(col);
         if (s.cageFollow) {
@@ -868,10 +866,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             }
             if (tvFollowStatus != null) {
                 String fs = s.cageVideoUri.isEmpty() ? getString(R.string.cage_follow_none)
-                        : svc.poseAnalysisPct >= 0 && svc.poseAnalysisPct < 100 ? getString(R.string.cage_follow_analysing, svc.poseAnalysisPct)
-                        : svc.poseRef != null ? getString(R.string.cage_follow_ready, svc.poseRef.judged(), svc.poseRef.durationMs / 1000)
-                        : svc.poseStatus.startsWith("error") ? getString(R.string.cage_follow_failed, svc.poseStatus.substring(6).trim()) : "…";
-                if (match >= 0) fs += "   " + getString(R.string.cage_follow_match, match);
+                        : svc.poseAnalysisPct >= 0 && svc.poseAnalysisPct < 100 ? Lang.str(this, R.string.cage_follow_analysing, svc.poseAnalysisPct)
+                        : svc.poseRef != null ? Lang.str(this, R.string.cage_follow_ready, svc.poseRef.judged(), svc.poseRef.durationMs / 1000)
+                        : svc.poseStatus.startsWith("error") ? Lang.str(this, R.string.cage_follow_failed, svc.poseStatus.substring(6).trim()) : "…";
+                if (match >= 0) fs += "   " + Lang.str(this, R.string.cage_follow_match, match);
                 else if (svc.poseRef != null && svc.armed) fs += "   " + getString(R.string.cage_follow_nojudge);
                 tvFollowStatus.setText(fs);
             }
@@ -890,21 +888,22 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             fullTL.setText(txt); fullTL.setTextColor(col);
             BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
             String lvl = s.cageShockLevel < 0 ? "MAX" : String.valueOf(s.cageShockLevel);
-            String[] vib = {"off", "always", "inside", "outside"};
+            int[] vib = {R.string.off, R.string.hud_vib_always, R.string.hud_vib_inside, R.string.hud_vib_outside};
             BleDevice dy = svc.devices.get("yokonex");
             String yk = dy != null && dy.connected ? "   Y " + Math.max(0, dy.strength) + (dy.strength > 0 ? "⚡" : "") : "";
-            fullBL.setText(String.format("C %s%s   O %s%s\nshock %s · %ds   warn %ds\nvib %s%s",
+            fullBL.setText(String.format(java.util.Locale.ROOT, "C %s%s   O %s%s\n%s\n%s\n%s%s",
                     dc != null && dc.connected ? String.valueOf(Math.max(0, dc.strength)) : "--", dc != null && dc.connected && dc.strength > 0 ? "⚡" : "",
                     dop != null && dop.connected ? String.valueOf(Math.max(0, dop.strength)) : "--", yk,
-                    lvl, s.cageShockS, s.cageWarnS, vib[Math.max(0, Math.min(3, s.cageVib))],
-                    s.cageDance ? String.format("   dance ≥%d%% / %ds", s.cageDanceMovePct, s.cageDanceGraceS) : ""));
-            String timers = o.state == CageLogic.SHOCK ? String.format("⚡ %.0f s", o.shockLeft)
-                    : o.state == CageLogic.WARNING ? String.format("⚠ %.0f s", o.warnLeft)
-                    : s.cageFollow && o.offS > 0.3 ? String.format("🎯 %.0f / %d s", o.offS, s.cageFollowGraceS)
-                    : s.cageDance && o.stillS > 0.5 ? String.format("💃 %.0f / %d s", o.stillS, s.cageDanceGraceS) : "";
-            if (s.cageFollow && match >= 0) timers = (timers.isEmpty() ? "" : timers + "  ") + getString(R.string.cage_follow_match, match);
-            fullBR.setText((timers.isEmpty() ? "" : timers + "\n") + (s.cagePaused ? "PAUSED\n" : "") + (s.cageLocked ? "locked" : "editing")
-                    + (svc.armed ? " · armed" : " · not armed") + String.format("\nzoom %.1f×", s.cageZoomX10 / 10.0));
+                    Lang.str(this, R.string.hud_shock, lvl, s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
+                    Lang.str(this, R.string.hud_vib, getString(vib[Math.max(0, Math.min(3, s.cageVib))])),
+                    s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.cageDanceMovePct, s.cageDanceGraceS) : ""));
+            String timers = o.state == CageLogic.SHOCK ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft)
+                    : o.state == CageLogic.WARNING ? String.format(java.util.Locale.ROOT, "⚠ %.0f s", o.warnLeft)
+                    : s.cageFollow && o.offS > 0.3 ? String.format(java.util.Locale.ROOT, "🎯 %.0f / %d s", o.offS, s.cageFollowGraceS)
+                    : s.cageDance && o.stillS > 0.5 ? String.format(java.util.Locale.ROOT, "💃 %.0f / %d s", o.stillS, s.cageDanceGraceS) : "";
+            if (s.cageFollow && match >= 0) timers = (timers.isEmpty() ? "" : timers + "  ") + Lang.str(this, R.string.cage_follow_match, match);
+            fullBR.setText((timers.isEmpty() ? "" : timers + "\n") + (s.cagePaused ? getString(R.string.hud_paused) + "\n" : "") + getString(s.cageLocked ? R.string.hud_locked : R.string.hud_editing)
+                    + "\n" + getString(svc.armed ? R.string.hud_armed : R.string.hud_not_armed) + "\n" + Lang.str(this, R.string.hud_zoom, s.cageZoomX10 / 10.0));
         }
     }
 
@@ -968,7 +967,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         hint(llCoyote, R.string.x_dip);
         llCoyote.addView(spDip);
         if (s.dipMode != 0)
-            addSeek(llCoyote, R.string.dip_thr, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.dipThrX10, v -> String.format("%.1f m/s²", v / 10.0), v -> { s.dipThrX10 = v; changed(); });
+            addSeek(llCoyote, R.string.dip_thr, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.dipThrX10, v -> String.format(java.util.Locale.ROOT, "%.1f m/s²", v / 10.0), v -> { s.dipThrX10 = v; changed(); });
         if (s.dipMode == 2) {
             addSwitch(llCoyote, R.string.dip_coyote, 0, s.dipCoyote, v -> { s.dipCoyote = v; changed(); });
             addSwitch(llCoyote, R.string.dip_opossum, 0, s.dipOpossum, v -> { s.dipOpossum = v; changed(); });
@@ -1094,9 +1093,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 v -> { s.tiltDeadDeg = v; if (s.tiltMaxDeg <= v) s.tiltMaxDeg = v + 5; changed(); });
         addSeek(llMotion, R.string.tilt_full, 0, R.string.end_flat, R.string.end_upright, 5, 90, s.tiltMaxDeg, v -> v + "°",
                 v -> { s.tiltMaxDeg = v; if (s.tiltDeadDeg >= v) s.tiltDeadDeg = Math.max(0, v - 5); changed(); });
-        addSeek(llMotion, R.string.move_full, 0, R.string.end_still, R.string.end_vigorous, 5, 150, s.moveFullX10, v -> String.format("%.1f m/s²", v / 10.0),
+        addSeek(llMotion, R.string.move_full, 0, R.string.end_still, R.string.end_vigorous, 5, 150, s.moveFullX10, v -> String.format(java.util.Locale.ROOT, "%.1f m/s²", v / 10.0),
                 v -> { s.moveFullX10 = v; changed(); });
-        addSeek(llMotion, R.string.gyro_full, 0, R.string.end_still, R.string.end_vigorous, 5, 100, s.gyroFullX10, v -> String.format("%.1f rad/s", v / 10.0),
+        addSeek(llMotion, R.string.gyro_full, 0, R.string.end_still, R.string.end_vigorous, 5, 100, s.gyroFullX10, v -> String.format(java.util.Locale.ROOT, "%.1f rad/s", v / 10.0),
                 v -> { s.gyroFullX10 = v; changed(); });
     }
 
@@ -1105,11 +1104,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         TextView tv = new TextView(this);
         tv.setTextColor(C_TEXT); tv.setTextSize(14); tv.setPadding(0, dp(10), 0, 0);
         tv.setText(getString(R.string.gyro_wave) + "  (" + getString(chanRes) + ")");
-        java.util.Locale loc = getResources().getConfiguration().getLocales().get(0);
         List<String> names = new ArrayList<>();
         names.add(getString(R.string.wave_same));
-        names.add(Waveforms.Waveform.simple(30).label(loc));
-        for (Waveforms.Waveform w : table) names.add(w.label(loc) + "  (" + String.format("%.1f", w.seconds()) + " s)");
+        names.add(Waveforms.Waveform.simple(30).label(this));
+        for (Waveforms.Waveform w : table) names.add(w.label(this) + "  (" + String.format(java.util.Locale.ROOT, "%.1f", w.seconds()) + " s)");
         Spinner sp = new Spinner(this);
         ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -1291,10 +1289,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     private void addWave(LinearLayout parent, Waveforms.Waveform[] table, String current, java.util.function.Consumer<String> onPick) {
-        java.util.Locale loc = getResources().getConfiguration().getLocales().get(0);
         List<String> names = new ArrayList<>();
-        names.add(Waveforms.Waveform.simple(30).label(loc));
-        for (Waveforms.Waveform w : table) names.add(w.label(loc) + "  (" + String.format("%.1f", w.seconds()) + " s)");
+        names.add(Waveforms.Waveform.simple(30).label(this));
+        for (Waveforms.Waveform w : table) names.add(w.label(this) + "  (" + String.format(java.util.Locale.ROOT, "%.1f", w.seconds()) + " s)");
         Spinner sp = new Spinner(this);
         ArrayAdapter<String> ad = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
         ad.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -1338,6 +1335,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         tvName.setText(label);
         tvName.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         TextView tv = new TextView(this);            // the value, tappable
+        tv.setTextDirection(View.TEXT_DIRECTION_LTR);   // "2 / 200", never "200 / 2"
         tv.setTextColor(accent != 0 ? accent : C_ACCENT);
         tv.setTextSize(accent != 0 ? 17 : 15);
         if (accent != 0) {
@@ -1607,35 +1605,35 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             if (Settings.estim(d.kind) && svc.settings.secondChannel(d.kind)) devs.append('/').append(Math.max(0, d.strengthB)).append('(').append(d.actualB).append(')');
             devs.append(' ');
         }
-        String bar = tr.barKnown() ? getString(R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);
-        tvStatus.setText(getString(R.string.status_fmt, state, devs, bar, svc.bursts)
+        String bar = tr.barKnown() ? Lang.str(this, R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);
+        tvStatus.setText(Lang.str(this, R.string.status_fmt, state, devs, bar, svc.bursts)
                 + (svc.audioRunning ? "" : "  " + getString(R.string.state_mic_off))
-                + String.format("\n%s ♪ %d   lock %.0f%%   %s %.0f dB (+%.0f over floor)", svc.detector.soundPresent() ? "♫" : "·",
+                + String.format(java.util.Locale.ROOT, "\n%s ♪ %d   lock %.0f%%   %s %.0f dB (+%.0f over floor)", svc.detector.soundPresent() ? "♫" : "·",
                 svc.onsetCount, tr.confidence * 100, "phone".equals(svc.audioSource) ? "in" : "mic",
                 svc.detector.levelDb, svc.detector.musicDb)
                 + "\n" + fireLine("C", "coyote") + "   " + fireLine("O", "opossum")
                 + (svc.timerNote.isEmpty() ? "" : "   ⏱ " + svc.timerNote)
                 + (svc.delayNote.isEmpty() ? "" : "   " + svc.delayNote)
                 + (svc.settings.dipMode != 0 && svc.motionSensors != null && svc.motionSensors.running
-                    ? String.format("   ⇣ %d (%.1f)", svc.motionSensors.dips, svc.motionSensors.vert) : "")
-                + (svc.motionRunning ? String.format("\n▦ motion %.1f (floor %.1f)  onsets %d  downbeat votes %d", svc.motion.level, svc.motion.floorLevel, svc.motion.onsets, tr.evidenceHits) : ""));
+                    ? String.format(java.util.Locale.ROOT, "   ⇣ %d (%.1f)", svc.motionSensors.dips, svc.motionSensors.vert) : "")
+                + (svc.motionRunning ? String.format(java.util.Locale.ROOT, "\n▦ motion %.1f (floor %.1f)  onsets %d  downbeat votes %d", svc.motion.level, svc.motion.floorLevel, svc.motion.onsets, tr.evidenceHits) : ""));
         // locked: orange number. Still deciding: grey "~" number with how periodic the beats are. Nothing: dash.
         double now = java.lang.System.nanoTime() / 1e9;
-        if (tvMoveDelay != null) tvMoveDelay.setText(svc.moveDelayReadout());
+        if (tvMoveDelay != null) tvMoveDelay.setText(svc.moveDelayReadout(this));
         if (svc.cageMode()) {
             updateCageStatus();
-            tvBpm.setText("▣ " + svc.cageNote());
+            tvBpm.setText("▣ " + svc.cageNote(this));
             tvBpm.setTextColor(svc.cageOut.state == CageLogic.SHOCK ? C_POWER_COYOTE : svc.cageOut.state == CageLogic.WARNING ? 0xFFFFB300 : svc.cageOut.inside ? C_GO : C_DIM);
         } else if (svc.gyroMode()) {
             updateMotionReadout();
             MotionSensors m = svc.motionSensors;
-            tvBpm.setText(String.format("%.0f°  ⟲%.0f%%", m != null && m.running ? m.tiltDeg : 0, svc.moveF * 100));
+            tvBpm.setText(String.format(java.util.Locale.ROOT, "%.0f°  ⟲%.0f%%", m != null && m.running ? m.tiltDeg : 0, svc.moveF * 100));
             tvBpm.setTextColor(svc.armed && (svc.drive("coyote") >= 0.05 || svc.drive("opossum") >= 0.05) ? C_ACCENT : C_DIM);
         } else if (tr.locked()) {
-            tvBpm.setText(String.format("%.1f BPM ●", tr.bpm()));
+            tvBpm.setText(String.format(java.util.Locale.ROOT, "%.1f BPM ●", tr.bpm()));
             tvBpm.setTextColor(now - svc.lastFlash < 0.12 ? 0xFFFFFFFF : C_ACCENT);
         } else if (tr.bpm() > 0) {
-            tvBpm.setText(String.format("~%.0f BPM ○ %.0f%%", tr.bpm(), tr.confidence * 100));
+            tvBpm.setText(String.format(java.util.Locale.ROOT, "~%.0f BPM ○ %.0f%%", tr.bpm(), tr.confidence * 100));
             tvBpm.setTextColor(C_DIM);
         } else {
             tvBpm.setText(getString(R.string.bpm_none));
@@ -1649,16 +1647,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
         boolean cOn = dc != null && dc.connected, oOn = dop != null && dop.connected;
         outCoyote.setData(svc.histCoyote, svc.histPos, svc.strengthNormCoyote, "Coyote",
-                cOn ? String.format("%d/%d  %3d%%", Math.max(0, dc.strength), svc.settings.chan("coyote", 0).max, svc.slotNowCoyote) : "--",
+                cOn ? String.format(java.util.Locale.ROOT, "%d/%d  %3d%%", Math.max(0, dc.strength), svc.settings.chan("coyote", 0).max, svc.slotNowCoyote) : "--",
                 C_COYOTE, cOn && svc.settings.coyoteEnabled);
         outOpossum.setData(svc.histOpossum, svc.histPos, svc.strengthNormOpossum, "Opossum",
-                oOn ? String.format("%d/200  %3d%%", Math.max(0, dop.strength), svc.slotNowOpossum) : "--",
+                oOn ? String.format(java.util.Locale.ROOT, "%d/200  %3d%%", Math.max(0, dop.strength), svc.slotNowOpossum) : "--",
                 C_OPOSSUM, oOn && svc.settings.opossumEnabled);
         BleDevice dy = svc.devices.get("yokonex");
         boolean yOn = dy != null && dy.connected;
         outYokonex.setVisibility(yOn ? View.VISIBLE : View.GONE);
         if (yOn) outYokonex.setData(svc.histYokonex, svc.histPos, svc.strengthNormYokonex, "YokoNex",
-                String.format("%d/%d", Math.max(0, dy.strength), svc.settings.chan("yokonex", 0).max), C_YOKONEX, svc.settings.ykEnabled);
+                String.format(java.util.Locale.ROOT, "%d/%d", Math.max(0, dy.strength), svc.settings.chan("yokonex", 0).max), C_YOKONEX, svc.settings.ykEnabled);
         btnArm.setText(svc.armed ? R.string.btn_stop : R.string.btn_arm);
         btnArm.setBackgroundResource(svc.armed ? R.drawable.bg_btn_danger : R.drawable.bg_btn_go);
         if (inFullCage) refreshFullArm();
