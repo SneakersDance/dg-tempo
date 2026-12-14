@@ -43,15 +43,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private BeatService svc;
     private TextView tvStatus, tvBpm, tvLog, tvSource;
     private ProgressBar meter;
-    private OutputView outCoyote, outOpossum;
+    private OutputView outCoyote, outOpossum, outYokonex;
     private PipView pipView;
     private MotionView motionView;
     private View mainRoot;
     private boolean inPip = false;
     private Button btnArm, btnAdvanced, btnMute, btnPhoneAudio, btnMic;
     private static final int C_TEXT = 0xFFE8EEF8, C_MUTED = 0xFF8B97AB, C_DIM = 0xFF5A6577, C_ACCENT = 0xFF00E5FF,
-            C_COYOTE = 0xFFFF3D7F, C_OPOSSUM = 0xFF00E5FF, C_GO = 0xFF4DFF88, C_DANGER = 0xFFFF3B5C, C_BG = 0xFF0A0C12;
-    private LinearLayout llDevices, llCoyote, llOpossum, llTiming, llAudio, llRate, llCoyoteOut, llOpossumOut, llMotion;
+            C_COYOTE = 0xFFFF3D7F, C_OPOSSUM = 0xFF00E5FF, C_YOKONEX = 0xFFB388FF, C_GO = 0xFF4DFF88, C_DANGER = 0xFFFF3B5C, C_BG = 0xFF0A0C12;
+    private LinearLayout llDevices, llCoyote, llOpossum, llTiming, llAudio, llRate, llCoyoteOut, llOpossumOut, llYokonexOut, llMotion;
     private View pageMusic, pageMotion, pageCage;
     private Button tabMusic, tabMotion, tabCage, btnCageLock, btnCagePause;
     private LinearLayout llCage;
@@ -103,6 +103,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         meter = findViewById(R.id.meter);
         outCoyote = findViewById(R.id.outCoyote);
         outOpossum = findViewById(R.id.outOpossum);
+        outYokonex = findViewById(R.id.outYokonex);
         pipView = findViewById(R.id.pipView);
         motionView = findViewById(R.id.motionView);
         mainRoot = findViewById(R.id.mainRoot);
@@ -118,6 +119,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         llRate = findViewById(R.id.llRate);
         llCoyoteOut = findViewById(R.id.llCoyoteOut);
         llOpossumOut = findViewById(R.id.llOpossumOut);
+        llYokonexOut = findViewById(R.id.llYokonexOut);
         llMotion = findViewById(R.id.llMotion);
         pageMusic = findViewById(R.id.pageMusic);
         pageMotion = findViewById(R.id.pageMotion);
@@ -443,6 +445,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         double nowP = java.lang.System.nanoTime() / 1e9;
         pipView.setMotion(svc.motionRunning, svc.motion.level, svc.motion.triggerLevel(), svc.motionRate(),
                 svc.lastMotionAt > 0 && nowP - svc.lastMotionAt < 0.15);
+        BleDevice dy = svc.devices.get("yokonex");
+        boolean yOn = dy != null && dy.connected;
+        pipView.setYokonex(yOn, svc.readiness("yokonex"), !yOn ? "" : svc.readiness("yokonex") >= 1
+                ? String.format("A %d  B %d", Math.max(0, dy.strength), st.ykChannelB ? Math.max(0, dy.strengthB) : 0)
+                : "→" + svc.nextLevel("yokonex", 0) + (st.ykChannelB && !st.ykLink ? "/" + svc.nextLevel("yokonex", 1) : "") + "  " + svc.readinessNote("yokonex"),
+                String.valueOf(st.chan("yokonex", 0).max));
         pipView.set(bpm, tr.locked(), svc.detector.soundPresent(),
                 svc.readiness("coyote"), nC, lvC,
                 svc.readiness("opossum"), nO, lvO);
@@ -769,6 +777,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format("%.1f×", v / 10.0), v -> svc.setCageZoom(v));
         addSeek(llCage, R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageShockLevel),
                 v -> v == 0 ? "MAX" : String.valueOf(v), v -> { s.cageShockLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
+        addSeek(llCage, R.string.yk_cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, Math.max(0, s.ykCageLevel),
+                v -> v == 0 ? "MAX" : String.valueOf(v), v -> { s.ykCageLevel = v == 0 ? -1 : v; changed(); }, C_POWER_YOKONEX);
         addSeek(llCage, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
         addSeek(llCage, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, 0, 30, s.cageWarnS, v -> v + " s", v -> { s.cageWarnS = v; changed(); });
         addChoice(llCage, R.string.cage_shock_mode, new int[]{R.string.cage_mode_full, R.string.cage_mode_early, R.string.cage_mode_until}, s.cageShockMode, v -> { s.cageShockMode = v; changed(); });
@@ -798,6 +808,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 addSeek(llCage, R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageDanceLevel),
                         v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { s.cageDanceLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
         }
+        if (s.cageDance || s.cageFollow)
+            addSeek(llCage, R.string.yk_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, Math.max(0, s.ykDanceLevel),
+                    v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { s.ykDanceLevel = v == 0 ? -1 : v; changed(); }, C_POWER_YOKONEX);
         subTitle(llCage, R.string.step4);
         addSwitch(llCage, R.string.cage_voice, 0, s.cageVoice, v -> { s.cageVoice = v; changed(); });
         addSwitch(llCage, R.string.cage_debug, R.string.x_cage_debug, s.cageDebug, v -> { s.cageDebug = v; changed(); });
@@ -878,9 +891,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
             String lvl = s.cageShockLevel < 0 ? "MAX" : String.valueOf(s.cageShockLevel);
             String[] vib = {"off", "always", "inside", "outside"};
-            fullBL.setText(String.format("C %s%s   O %s\nshock %s · %ds   warn %ds\nvib %s%s",
+            BleDevice dy = svc.devices.get("yokonex");
+            String yk = dy != null && dy.connected ? "   Y " + Math.max(0, dy.strength) + (dy.strength > 0 ? "⚡" : "") : "";
+            fullBL.setText(String.format("C %s%s   O %s%s\nshock %s · %ds   warn %ds\nvib %s%s",
                     dc != null && dc.connected ? String.valueOf(Math.max(0, dc.strength)) : "--", dc != null && dc.connected && dc.strength > 0 ? "⚡" : "",
-                    dop != null && dop.connected ? String.valueOf(Math.max(0, dop.strength)) : "--",
+                    dop != null && dop.connected ? String.valueOf(Math.max(0, dop.strength)) : "--", yk,
                     lvl, s.cageShockS, s.cageWarnS, vib[Math.max(0, Math.min(3, s.cageVib))],
                     s.cageDance ? String.format("   dance ≥%d%% / %ds", s.cageDanceMovePct, s.cageDanceGraceS) : ""));
             String timers = o.state == CageLogic.SHOCK ? String.format("⚡ %.0f s", o.shockLeft)
@@ -898,7 +913,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void buildControls() {
         Settings s = svc.settings;
         llCoyote.removeAllViews(); llOpossum.removeAllViews(); llTiming.removeAllViews();
-        llAudio.removeAllViews(); llRate.removeAllViews(); llCoyoteOut.removeAllViews(); llOpossumOut.removeAllViews();
+        llAudio.removeAllViews(); llRate.removeAllViews(); llCoyoteOut.removeAllViews(); llOpossumOut.removeAllViews(); llYokonexOut.removeAllViews();
         llMotion.removeAllViews();
         llCage.removeAllViews();
         showTab(s.mode);
@@ -921,6 +936,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         } else {
             coyoteChannelDials(llCoyoteOut, s.cA, R.string.chan_a);
             coyoteChannelDials(llCoyoteOut, s.cB, R.string.chan_b);
+        }
+        // YokoNex output dials: same shape as the Coyote's, on the YokoNex scale. Triggers are the Coyote's.
+        hint(llYokonexOut, R.string.yk_hint);
+        addSwitch(llYokonexOut, R.string.coy_channel_b, 0, s.ykChannelB, v -> { s.ykChannelB = v; changed(); buildControls(); });
+        if (s.ykChannelB) addSwitch(llYokonexOut, R.string.link_ab, R.string.x_link, s.ykLink, v -> { s.setLinked("yokonex", v); changed(); buildControls(); });
+        if (s.ykLink || !s.ykChannelB) {
+            yokonexChannelDials(llYokonexOut, s.yA, s.ykChannelB ? R.string.chan_ab : R.string.chan_a);
+        } else {
+            yokonexChannelDials(llYokonexOut, s.yA, R.string.chan_a);
+            yokonexChannelDials(llYokonexOut, s.yB, R.string.chan_b);
         }
         // Coyote music triggers
         addSwitch(llCoyote, R.string.coy_auto, R.string.x_auto, s.autoStrength, v -> { s.autoStrength = v; changed(); });
@@ -1150,6 +1175,20 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSeek(parent, R.string.timing_burst, R.string.x_burst, R.string.end_short, R.string.end_long, 25, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
     }
 
+    /** YokoNex output dials for one channel: levels 0-276, Hz and pulse width instead of DG-Lab waveforms. */
+    private void yokonexChannelDials(LinearLayout parent, Settings.ChannelCfg c, int titleRes) {
+        subTitle(parent, titleRes);
+        addSeek(parent, R.string.coy_max, R.string.yk_x_max, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, c.max, v -> v + " / " + YokonexProtocol.MAX_LEVEL,
+                v -> { c.max = v; if (c.min > v) c.min = v; changed(); }, C_POWER_YOKONEX);
+        addSeek(parent, R.string.coy_base, R.string.x_base, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, c.min, String::valueOf,
+                v -> { c.min = Math.min(v, c.max); changed(); }, C_POWER_YOKONEX);
+        addSwitch(parent, R.string.coy_random_level, R.string.x_random, c.randomLevel, v -> { c.randomLevel = v; changed(); });
+        addSwitch(parent, R.string.wave_mode_beat, R.string.x_wave_mode, !c.continuous, v -> { c.continuous = !v; changed(); });
+        addSeek(parent, R.string.coy_freq, R.string.yk_x_freq, R.string.end_throb, R.string.end_buzz, 1, YokonexProtocol.MAX_HZ, c.freq, v -> v + " Hz", v -> { c.freq = v; changed(); });
+        addSeek(parent, R.string.yk_width, R.string.yk_x_width, R.string.end_soft, R.string.end_strong, 0, YokonexProtocol.MAX_US, c.pulseUs, v -> v + " µs", v -> { c.pulseUs = v; changed(); });
+        addSeek(parent, R.string.timing_burst, R.string.yk_x_burst, R.string.end_short, R.string.end_long, 100, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
+    }
+
     /** Opossum output dials for one motor config. */
     private void opossumChannelDials(LinearLayout parent, Settings.ChannelCfg c, int titleRes) {
         Settings s = svc.settings;
@@ -1283,7 +1322,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSeek(parent, labelRes, hintRes, endLeftRes, endRightRes, min, max, value, fmt, onChange, 0);
     }
 
-    private static final int C_POWER_COYOTE = 0xFFFF2A4A, C_POWER_OPOSSUM = 0xFF39FF7A;
+    private static final int C_POWER_COYOTE = 0xFFFF2A4A, C_POWER_OPOSSUM = 0xFF39FF7A, C_POWER_YOKONEX = 0xFFA070FF;
 
     /** accent != 0: a POWER slider: track, thumb, value and steppers glow in the device colour so it stands out. */
     private void addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
@@ -1518,7 +1557,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             String state = !isThis ? "" : d.connected
                     ? "  ✓ " + getString(R.string.connected) + (d.battery >= 0 ? " " + d.battery + "%" : "") + (d.bonded() ? " · " + getString(R.string.paired) : "")
                     : d.waiting ? "  " + getString(R.string.waiting_dev) : "  " + getString(R.string.connecting);
-            tv.setText(getString("coyote".equals(f.kind) ? R.string.dev_coyote : R.string.dev_opossum)
+            tv.setText(getString("coyote".equals(f.kind) ? R.string.dev_coyote : "yokonex".equals(f.kind) ? R.string.dev_yokonex : R.string.dev_opossum)
                     + "\n" + f.name + (f.rssi != 0 ? "  " + f.rssi + " dBm" : remembered ? "  · " + getString(R.string.remembered) : "") + state);
             tv.setTextColor(isThis && d.connected ? C_GO : C_TEXT);
             Button b = ghostButton(isThis ? R.string.btn_disconnect : R.string.btn_connect);
@@ -1565,7 +1604,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         StringBuilder devs = new StringBuilder();
         for (BleDevice d : svc.devices.values()) if (d.connected) {
             devs.append(d.label.charAt(0)).append(':').append(Math.max(0, d.strength)).append('(').append(d.actualA).append(')');
-            if ("coyote".equals(d.kind) && svc.settings.channelB) devs.append('/').append(Math.max(0, d.strengthB)).append('(').append(d.actualB).append(')');
+            if (Settings.estim(d.kind) && svc.settings.secondChannel(d.kind)) devs.append('/').append(Math.max(0, d.strengthB)).append('(').append(d.actualB).append(')');
             devs.append(' ');
         }
         String bar = tr.barKnown() ? getString(R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);
@@ -1615,6 +1654,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         outOpossum.setData(svc.histOpossum, svc.histPos, svc.strengthNormOpossum, "Opossum",
                 oOn ? String.format("%d/200  %3d%%", Math.max(0, dop.strength), svc.slotNowOpossum) : "--",
                 C_OPOSSUM, oOn && svc.settings.opossumEnabled);
+        BleDevice dy = svc.devices.get("yokonex");
+        boolean yOn = dy != null && dy.connected;
+        outYokonex.setVisibility(yOn ? View.VISIBLE : View.GONE);
+        if (yOn) outYokonex.setData(svc.histYokonex, svc.histPos, svc.strengthNormYokonex, "YokoNex",
+                String.format("%d/%d", Math.max(0, dy.strength), svc.settings.chan("yokonex", 0).max), C_YOKONEX, svc.settings.ykEnabled);
         btnArm.setText(svc.armed ? R.string.btn_stop : R.string.btn_arm);
         btnArm.setBackgroundResource(svc.armed ? R.drawable.bg_btn_danger : R.drawable.bg_btn_go);
         if (inFullCage) refreshFullArm();

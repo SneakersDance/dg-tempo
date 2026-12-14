@@ -23,7 +23,7 @@
     <string name="src_hint">切换到视频 App 后，"手机内部音频"仍会持续工作；系统会请求允许录屏/录音。麦克风听不到手机自带扬声器的低音。</string>
 
     <string name="step2">第 2 步 · 连接设备</string>
-    <string name="btn_scan">搜索 郊狼 / 负鼠</string>
+    <string name="btn_scan">搜索设备</string>
     <string name="no_devices">还没有设备 — 点击"搜索"</string>
     <string name="scanning">搜索中…</string>
     <string name="dev_coyote">郊狼（电击）</string>
@@ -153,7 +153,7 @@
     <string name="src_share_note">系统询问共享内容时请选择"整个屏幕"，只共享单个应用往往不起作用。屏幕内容不会离开手机：画面只在内存中逐帧比较，从不保存或上传。源代码公开，你可以自己编译。</string>
     <string name="phone_audio_reoffer">安卓已停止手机内部音频（锁屏时会中断）。正在重新请求共享屏幕…</string>
     <string name="arm_no_device_title">尚未连接设备</string>
-    <string name="arm_no_device_msg">请先连接郊狼和/或负鼠（第 2 步）。关闭 DG-Lab 官方 App，然后搜索并点击各设备的"连接"。</string>
+    <string name="arm_no_device_msg">请先连接郊狼、负鼠或役次元（第 2 步）。关闭官方 App，然后搜索并点击各设备的"连接"。</string>
     <string name="link_ab">A、B 联动（两路使用同一组设置）</string>
     <string name="x_link">开：B 通道完全跟随 A 通道的所有设置。关：A 和 B 各自设置强度、波形、强度百分比和脉冲长度，例如 B 轻、A 重，或两侧不同图案。</string>
     <string name="chan_ab">A + B</string>
@@ -304,4 +304,15 @@
     <string name="cage_video_preview">就是这段视频吗？点按可暂停。</string>
     <string name="cage_video_use">使用这段视频</string>
     <string name="cage_video_another">换一个</string>
+    <string name="dev_yokonex">役次元（电击）</string>
+    <string name="sec_yokonex">役次元 电击</string>
+    <string name="help_yokonex">役次元：关闭官方 App，打开主机电源，然后点击"搜索"。</string>
+    <string name="yk_hint">与郊狼同步触发：郊狼的所有触发方式（节拍、定时、移动、下沉、围栏）同样驱动役次元，无论是否连接郊狼。这里的强度是役次元自己的刻度，郊狼的 50 与役次元的 50 感觉不同，请从最低开始。</string>
+    <string name="yk_x_max">硬上限，由本 App 在每条指令中强制执行。与郊狼不同，役次元主机内没有保存上限。请在静止时设到你肯定能承受的强度，然后不要再动。</string>
+    <string name="yk_x_freq">输出时每秒的脉冲数。低值像缓慢的搏动，高值像快速的震颤。</string>
+    <string name="yk_width">脉冲宽度</string>
+    <string name="yk_x_width">每个电脉冲的持续时间。强度相同时越宽感觉越强，调高之前请先降低强度。</string>
+    <string name="yk_x_burst">每次输出的时长。役次元最快每 100 毫秒接收一条指令，因此最短为 100 毫秒。</string>
+    <string name="yk_cage_level">役次元电击强度（0 = 役次元最大）</string>
+    <string name="yk_dance_level">役次元跳舞模式电击强度</string>
 </resources>

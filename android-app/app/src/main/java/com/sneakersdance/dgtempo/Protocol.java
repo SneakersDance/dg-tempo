@@ -18,11 +18,12 @@ public final class Protocol {
 
     private Protocol() {}
 
-    /** "coyote", "opossum" or null from an advertised name. */
+    /** "coyote", "opossum", "yokonex" or null from an advertised name. */
     public static String deviceKind(String name) {
         if (name == null) return null;
         if (name.startsWith(COYOTE_NAME.substring(0, 6))) return "coyote";
         if (name.startsWith(OPOSSUM_NAME.substring(0, 6))) return "opossum";
+        if (YokonexProtocol.isName(name)) return "yokonex";
         return null;
     }
 

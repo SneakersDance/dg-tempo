@@ -23,7 +23,7 @@
     <string name="src_hint">「スマホ内部音声」は動画アプリに切り替えても動き続けます。画面／音声キャプチャの許可を求められます。マイクではスマホ内蔵スピーカーの低音は拾えません。</string>
 
     <string name="step2">ステップ 2 · デバイスを接続</string>
-    <string name="btn_scan">Coyote / Opossum を検索</string>
+    <string name="btn_scan">デバイスを検索</string>
     <string name="no_devices">デバイスがありません — 「検索」をタップ</string>
     <string name="scanning">検索中…</string>
     <string name="dev_coyote">Coyote（電気刺激）</string>
@@ -153,7 +153,7 @@
     <string name="src_share_note">共有内容を聞かれたら「画面全体」を選んでください。アプリ単体の共有はうまく動かないことがあります。画面の内容は端末の外に出ません。メモリ上でフレーム間比較をするだけで、保存も送信もしません。ソースコードは公開されており、自分でビルドできます。</string>
     <string name="phone_audio_reoffer">Android がスマホ内部音声を停止しました（画面ロックで停止します）。画面共有を再度リクエストします…</string>
     <string name="arm_no_device_title">デバイス未接続</string>
-    <string name="arm_no_device_msg">先に Coyote や Opossum を接続してください（ステップ 2）。DG-Lab 公式アプリを終了し、検索して各デバイスの「接続」をタップ。</string>
+    <string name="arm_no_device_msg">先に Coyote、Opossum または YokoNex を接続してください（ステップ 2）。公式アプリを終了し、検索して各デバイスの「接続」をタップ。</string>
     <string name="link_ab">A と B を連動（同じ設定を両方に）</string>
     <string name="x_link">オン：B は A のすべての設定に追従。オフ：A と B に別々の強さ・波形・強度・パルス長を設定（B を弱く A を強く、左右で違うパターンなど）。</string>
     <string name="chan_ab">A + B</string>
@@ -304,4 +304,15 @@
     <string name="cage_video_preview">この動画でいいですか？タップで一時停止。</string>
     <string name="cage_video_use">この動画を使う</string>
     <string name="cage_video_another">別の動画を選ぶ</string>
+    <string name="dev_yokonex">YokoNex（電気刺激）</string>
+    <string name="sec_yokonex">YokoNex 電気刺激</string>
+    <string name="help_yokonex">YokoNex：公式アプリを終了し、本体の電源を入れてから「検索」をタップ。</string>
+    <string name="yk_hint">Coyote と同時に作動します。Coyote のすべてのトリガー（ビート、タイマー、動き、沈み込み、ケージ）が YokoNex も動かします（Coyote 未接続でも可）。強さは YokoNex 独自の目盛りです。Coyote の 50 と YokoNex の 50 は感じ方が違うので、一番下から始めてください。</string>
+    <string name="yk_x_max">絶対上限。すべてのコマンドで本アプリが制限します。Coyote と違い、YokoNex 本体には上限が保存されません。静止した状態で確実に耐えられる強さに設定し、そのままにしてください。</string>
+    <string name="yk_x_freq">出力中の 1 秒あたりのパルス数。低いとゆっくりした脈打ち、高いと速いビリビリ。</string>
+    <string name="yk_width">パルス幅</string>
+    <string name="yk_x_width">電気パルス 1 回の長さ。同じ強さでも広いほど強く感じるため、上げる前に強さを下げてください。</string>
+    <string name="yk_x_burst">1 回の出力の長さ。YokoNex は最短 100 ms ごとにしかコマンドを受け付けないため、最短は 100 ms です。</string>
+    <string name="yk_cage_level">YokoNex の刺激の強さ（0 = YokoNex 最大）</string>
+    <string name="yk_dance_level">YokoNex のダンスモードの強さ</string>
 </resources>

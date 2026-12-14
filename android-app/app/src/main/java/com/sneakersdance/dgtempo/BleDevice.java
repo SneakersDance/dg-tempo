@@ -15,7 +15,7 @@ import android.os.Build;
 import java.util.ArrayDeque;
 
 /**
- * One DG-Lab device over GATT. Writes go through a queue (Android allows one outstanding GATT op);
+ * One device over GATT (DG-Lab by default; other makes override the UUIDs). Writes go through a queue (Android allows one outstanding GATT op);
  * frames are written without response for lowest latency. Subclasses implement the per-device frames.
  */
 @SuppressLint("MissingPermission")
@@ -24,6 +24,8 @@ public abstract class BleDevice {
         void onLog(String msg);
         void onConnected(BleDevice d);
         void onDisconnected(BleDevice d);
+        /** Something shown in the device list changed (battery). */
+        default void onInfo(BleDevice d) {}
     }
 
     public final String kind, label;
@@ -58,6 +60,17 @@ public abstract class BleDevice {
     protected abstract void afterConnect(Settings s);
     protected abstract void onNotify(byte[] data);
     public boolean strengthChangeAllowed() { return true; }
+    protected java.util.UUID serviceUuid() { return Protocol.SERVICE; }
+    protected java.util.UUID writeUuid() { return Protocol.CHAR_WRITE; }
+    protected java.util.UUID notifyUuid() { return Protocol.CHAR_NOTIFY; }
+    protected boolean wantsBond() { return true; }
+    /** Output frames: the ones that may be dropped when the write queue backs up. */
+    protected boolean isFrame(byte[] d) { return (d[0] & 0xFF) == 0xB0; }
+    /** Last write before we close the link on purpose: output to zero. */
+    protected void sendOff() {
+        sendFrame(0, 0, true, new int[]{10, 10, 10, 10}, new int[4], new int[]{10, 10, 10, 10}, new int[4], settings);
+    }
+    protected void onLinkDown() {}
 
     private Settings settings;
     private Context ctx;
@@ -83,7 +96,7 @@ public abstract class BleDevice {
      *  phone after its Bluetooth address rotates - without that, DG-Lab boxes only accept the last address
      *  they saw and must be reset before every new session. */
     private void bondIfWanted() {
-        if (settings == null || !settings.bleBond) return;
+        if (settings == null || !settings.bleBond || !wantsBond()) return;
         int st = device.getBondState();
         if (st != BluetoothDevice.BOND_NONE) return;
         boolean ok = false;
@@ -118,7 +131,7 @@ public abstract class BleDevice {
             return;
         }
         if (connected) {
-            try { sendFrame(0, 0, true, new int[]{10, 10, 10, 10}, new int[4], new int[]{10, 10, 10, 10}, new int[4], settings); } catch (Exception ignored) {}
+            try { sendOff(); } catch (Exception ignored) {}
         }
         connected = false;
         new Thread(() -> {
@@ -131,7 +144,7 @@ public abstract class BleDevice {
     protected void enqueue(byte[] data) {
         synchronized (queue) {
             if (queue.size() >= 6) {
-                queue.removeIf(d -> (d[0] & 0xFF) == 0xB0);
+                queue.removeIf(this::isFrame);
                 dropped++;
             }
             queue.addLast(data);
@@ -171,6 +184,7 @@ public abstract class BleDevice {
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 boolean was = connected;
                 connected = false;
+                onLinkDown();
                 synchronized (queue) { queue.clear(); writing = false; }
                 try { g.close(); } catch (Exception ignored) {}
                 gatt = null; wChar = null;
@@ -199,14 +213,14 @@ public abstract class BleDevice {
 
         @Override
         public void onServicesDiscovered(BluetoothGatt g, int status) {
-            BluetoothGattService svc = g.getService(Protocol.SERVICE);
+            BluetoothGattService svc = g.getService(serviceUuid());
             if (svc == null) {
-                listener.onLog(label + ": service 0x180C not found");
+                listener.onLog(label + ": service " + serviceUuid().toString().substring(4, 8) + " not found");
                 g.disconnect();
                 return;
             }
-            wChar = svc.getCharacteristic(Protocol.CHAR_WRITE);
-            nChar = svc.getCharacteristic(Protocol.CHAR_NOTIFY);
+            wChar = svc.getCharacteristic(writeUuid());
+            nChar = svc.getCharacteristic(notifyUuid());
             BluetoothGattService bs = g.getService(Protocol.BATTERY_SERVICE);
             battChar = bs == null ? null : bs.getCharacteristic(Protocol.CHAR_BATTERY);
             if (wChar == null || nChar == null) {

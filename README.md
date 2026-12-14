@@ -64,6 +64,13 @@ downbeat and runs for "Pulse length", up to 3 s) or _continuous_ (loops like the
 while strength still follows tempo). Coyote max strength is a hard limit written into the box as
 its BF soft cap. Opossum strength is fixed or tempo-mapped.
 
+**YokoNex (役次元) e-stim, gen 1 and gen 2 — not yet tested on hardware.** Fires on the Coyote's triggers
+(beat, timer, movement, dips, cage) with its own dials: level 0-276, frequency 1-100 Hz, pulse width
+0-100 µs. The box stores no strength limit, so the app clamps every command to the MAX dial, and it
+sends OFF when frames stop. What the box does if the Bluetooth link drops mid-pulse is undocumented:
+check that off-body first. Gen 1 frames are only sent to a box named exactly `YYC-DJ`, because a gen 2
+box can read them as level 256+. Protocol: [YCY-YOKONEX-OpenSource](https://github.com/YCY-YOKONEX/YCY-YOKONEX-OpenSource).
+
 **Step 4 — timing (advanced).** Latency compensation, pulse length, every-beat vs downbeat,
 shift downbeat, kick sensitivity, BPM range for the strength map. Settings persist.
 

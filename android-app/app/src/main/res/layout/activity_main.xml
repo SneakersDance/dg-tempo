@@ -59,6 +59,8 @@
             android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp"/>
         <com.sneakersdance.dgtempo.OutputView android:id="@+id/outOpossum"
             android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
+        <com.sneakersdance.dgtempo.OutputView android:id="@+id/outYokonex" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
         <com.sneakersdance.dgtempo.MotionView android:id="@+id/motionView" android:visibility="gone"
             android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -89,10 +91,15 @@
                 <LinearLayout android:id="@+id/llDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
                 <TextView style="@style/Hint" android:text="@string/help_coyote"/>
                 <TextView style="@style/Hint" android:text="@string/help_opossum"/>
+                <TextView style="@style/Hint" android:text="@string/help_yokonex"/>
             </LinearLayout>
             <LinearLayout style="@style/Card">
                 <TextView style="@style/SectionTitle" android:textColor="@color/coyote" android:text="@string/sec_estim"/>
                 <LinearLayout android:id="@+id/llCoyoteOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+            </LinearLayout>
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/SectionTitle" android:textColor="@color/yokonex" android:text="@string/sec_yokonex"/>
+                <LinearLayout android:id="@+id/llYokonexOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
             </LinearLayout>
             <LinearLayout style="@style/Card">
                 <TextView style="@style/SectionTitle" android:textColor="@color/opossum" android:text="@string/sec_vib"/>

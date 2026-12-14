@@ -3,7 +3,7 @@ package com.sneakersdance.dgtempo;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-/** User settings, persisted. All strength values are device units (0-200). */
+/** User settings, persisted. All strength values are device units (DG-Lab 0-200, YokoNex 0-276). */
 public final class Settings {
     /**
      * Output-shaping dials of ONE channel (Coyote A/B electrodes, Opossum A/B motors). Trigger logic
@@ -13,7 +13,8 @@ public final class Settings {
         public int min, max;            // strength at slow tempo / at fast tempo (+ hard cap for the Coyote)
         public int manual;              // Opossum: fixed strength when not following tempo
         public int intensity = 100;     // waveform intensity 0-100
-        public int freq = 30;           // Coyote simple-pulse frequency byte 10-240
+        public int freq = 30;           // Coyote simple-pulse frequency byte 10-240; YokoNex: Hz 1-100
+        public int pulseUs = 50;        // YokoNex: pulse width 0-100 us
         public int burstMs;             // pulse length
         public String wave;             // waveform id (SIMPLE or a library id)
         public boolean continuous = false;
@@ -26,7 +27,7 @@ public final class Settings {
         }
         void copyFrom(ChannelCfg o) {
             min = o.min; max = o.max; manual = o.manual; intensity = o.intensity; freq = o.freq; burstMs = o.burstMs;
-            wave = o.wave; continuous = o.continuous; randomLevel = o.randomLevel; gyroWave = o.gyroWave;
+            wave = o.wave; continuous = o.continuous; randomLevel = o.randomLevel; pulseUs = o.pulseUs; gyroWave = o.gyroWave;
         }
         void load(SharedPreferences p, String sfx, ChannelCfg fallback) {
             min = p.getInt("coyoteMin" + sfx, fallback.min); max = p.getInt("coyoteMax" + sfx, fallback.max);
@@ -34,13 +35,14 @@ public final class Settings {
             freq = p.getInt("freq" + sfx, fallback.freq); burstMs = p.getInt("burstMs" + sfx, fallback.burstMs);
             wave = p.getString("wave" + sfx, fallback.wave); continuous = p.getBoolean("continuous" + sfx, fallback.continuous);
             randomLevel = p.getBoolean("randomLevel" + sfx, fallback.randomLevel);
+            pulseUs = p.getInt("pulseUs" + sfx, fallback.pulseUs);
             gyroWave = p.getString("gyroWave" + sfx, fallback.gyroWave);
         }
         void save(SharedPreferences.Editor e, String sfx) {
             e.putInt("coyoteMin" + sfx, min).putInt("coyoteMax" + sfx, max).putInt("manual" + sfx, manual)
              .putInt("intensity" + sfx, intensity).putInt("freq" + sfx, freq).putInt("burstMs" + sfx, burstMs)
              .putString("wave" + sfx, wave).putBoolean("continuous" + sfx, continuous).putBoolean("randomLevel" + sfx, randomLevel)
-             .putString("gyroWave" + sfx, gyroWave);
+             .putString("gyroWave" + sfx, gyroWave).putInt("pulseUs" + sfx, pulseUs);
         }
     }
 
@@ -50,6 +52,14 @@ public final class Settings {
     public final ChannelCfg oA = new ChannelCfg(200, 200, 200, 3000, "BEAT", false);
     public final ChannelCfg oB = new ChannelCfg(200, 200, 200, 3000, "BEAT", false);
     public boolean coyoteLink = true, vibLink = true;
+    // YokoNex e-stim: fires on the Coyote's triggers, with its own levels (0-276), frequency and pulse width
+    public final ChannelCfg yA = new ChannelCfg(1, 2, 0, 150, Waveforms.SIMPLE_ID, true);
+    public final ChannelCfg yB = new ChannelCfg(1, 2, 0, 150, Waveforms.SIMPLE_ID, true);
+    public boolean ykLink = true, ykChannelB = true, ykEnabled = true;
+    public int ykCageLevel = -1, ykDanceLevel = -1;         // cage shock level: -1 = channel MAX / same as the cage level
+    public String ykAddr = "", ykName = "";
+    /** E-stim devices (Coyote, YokoNex) share every trigger setting; the Opossum has its own. */
+    public static boolean estim(String kind) { return !"opossum".equals(kind); }
 
     // ---- input mode: 0 = music / ambient sound, 1 = gyroscope (tilt + movement)
     public int mode = 0;
@@ -88,8 +98,8 @@ public final class Settings {
     public int cageFollowDeg = 35, cageFollowGraceS = 2;
     public float cageVideoW = 0.45f, cageVideoX = 0.53f, cageVideoY = 0.08f;   // full-screen video pane: width + position as screen fractions
     public int cageDanceGraceS = 3, cageDanceMovePct = 15, cageDanceLevel = -1;   // -1 = same as the cage shock level                            // camera zoom ratio x10 (10 = 1.0x; <10 = ultra-wide if available)                       // % of "full movement" that counts as moving                            // gyro mode Opossum: 0 follow tilt/movement, 1 always on, 2 always off
-    public int tiltRel(String kind) { return "coyote".equals(kind) ? coyoteTiltRel : vibTiltRel; }
-    public int moveRel(String kind) { return "coyote".equals(kind) ? coyoteMoveRel : vibMoveRel; }
+    public int tiltRel(String kind) { return estim(kind) ? coyoteTiltRel : vibTiltRel; }
+    public int moveRel(String kind) { return estim(kind) ? coyoteMoveRel : vibMoveRel; }
 
     public boolean vibFollowTempo = true;
     public boolean autoStrength = true; // Coyote follows tempo; else base value
@@ -108,10 +118,11 @@ public final class Settings {
     public boolean micFallback = false;
     public String coyoteAddr = "", coyoteName = "", opossumAddr = "", opossumName = "";   // last connected devices
     public boolean bleBond = true;              // pair with the devices so they recognise this phone after a power cycle
-    public String addr(String kind) { return "coyote".equals(kind) ? coyoteAddr : opossumAddr; }
-    public String devName(String kind) { return "coyote".equals(kind) ? coyoteName : opossumName; }
+    public String addr(String kind) { return "coyote".equals(kind) ? coyoteAddr : "yokonex".equals(kind) ? ykAddr : opossumAddr; }
+    public String devName(String kind) { return "coyote".equals(kind) ? coyoteName : "yokonex".equals(kind) ? ykName : opossumName; }
     public void remember(String kind, String addr, String name) {
-        if ("coyote".equals(kind)) { coyoteAddr = addr; coyoteName = name; } else { opossumAddr = addr; opossumName = name; }
+        if ("coyote".equals(kind)) { coyoteAddr = addr; coyoteName = name; }
+        else if ("yokonex".equals(kind)) { ykAddr = addr; ykName = name; } else { opossumAddr = addr; opossumName = name; }
     }
     public boolean screenMotion = false;        // phone-audio mode: also detect screen movement
     public int motionSens = 5;                  // 1 strict .. 10 eager
@@ -153,6 +164,11 @@ public final class Settings {
         legacyO.continuous = p.getBoolean("opossumContinuous", false);
         s.oA.load(p, "_oA", legacyO);
         s.oB.load(p, "_oB", s.oA);
+        s.yA.load(p, "_yA", s.yA);
+        s.yB.load(p, "_yB", s.yA);
+        s.ykLink = p.getBoolean("ykLink", true); s.ykChannelB = p.getBoolean("ykChannelB", true); s.ykEnabled = p.getBoolean("ykEnabled", true);
+        s.ykCageLevel = p.getInt("ykCageLevel", -1); s.ykDanceLevel = p.getInt("ykDanceLevel", -1);
+        s.ykAddr = p.getString("ykAddr", ""); s.ykName = p.getString("ykName", "");
         s.coyoteLink = p.getBoolean("coyoteLink", true);
         s.mode = p.getInt("mode", 0);
         s.tiltDeadDeg = p.getInt("tiltDeadDeg", s.tiltDeadDeg); s.tiltMaxDeg = p.getInt("tiltMaxDeg", s.tiltMaxDeg);
@@ -221,26 +237,28 @@ public final class Settings {
 
     /** Effective dials for a device channel (0 = A, 1 = B). Linked -> B uses A's dials. */
     public ChannelCfg chan(String kind, int ch) {
+        if ("yokonex".equals(kind)) return ch == 0 || ykLink ? yA : yB;
         boolean coy = "coyote".equals(kind);
         if (ch == 0) return coy ? cA : oA;
         if (coy) return coyoteLink ? cA : cB;
         return vibLink ? oA : oB;
     }
-    public boolean linked(String kind) { return "coyote".equals(kind) ? coyoteLink : vibLink; }
+    public boolean linked(String kind) { return "coyote".equals(kind) ? coyoteLink : "yokonex".equals(kind) ? ykLink : vibLink; }
     public void setLinked(String kind, boolean v) {
         if ("coyote".equals(kind)) { coyoteLink = v; if (v) cB.copyFrom(cA); }
+        else if ("yokonex".equals(kind)) { ykLink = v; if (v) yB.copyFrom(yA); }
         else { vibLink = v; if (v) oB.copyFrom(oA); }
     }
 
-    public int bpmMin(String kind) { return "coyote".equals(kind) ? coyoteBpmMin : vibBpmMin; }
-    public int bpmMax(String kind) { return "coyote".equals(kind) ? coyoteBpmMax : vibBpmMax; }
+    public int bpmMin(String kind) { return estim(kind) ? coyoteBpmMin : vibBpmMin; }
+    public int bpmMax(String kind) { return estim(kind) ? coyoteBpmMax : vibBpmMax; }
     /** Is this tempo inside the device's trigger range? (60 and 220 are the "any" ends) */
     public boolean bpmAllowed(String kind, double bpm) { return bpm >= bpmMin(kind) - 0.5 && bpm <= bpmMax(kind) + 0.5; }
     /** Second channel on for this device? Coyote: channel B electrodes; Opossum: motor B. */
-    public boolean secondChannel(String kind) { return "coyote".equals(kind) ? channelB : vibBothMotors; }
-    public boolean motionFires(String kind) { return screenMotion && ("coyote".equals(kind) ? motionCoyote : motionOpossum); }
-    public int sens(String kind) { return "coyote".equals(kind) ? coyoteSens : vibSens; }
-    public int pulseRate(String kind) { return "coyote".equals(kind) ? coyotePulseRate : vibPulseRate; }
+    public boolean secondChannel(String kind) { return "coyote".equals(kind) ? channelB : "yokonex".equals(kind) ? ykChannelB : vibBothMotors; }
+    public boolean motionFires(String kind) { return screenMotion && (estim(kind) ? motionCoyote : motionOpossum); }
+    public int sens(String kind) { return estim(kind) ? coyoteSens : vibSens; }
+    public int pulseRate(String kind) { return estim(kind) ? coyotePulseRate : vibPulseRate; }
     /** Longest pulse of the device's active channels (for watchdogs / test pulse). */
     public int burstMs(String kind) {
         int a = chan(kind, 0).burstMs;
@@ -259,12 +277,14 @@ public final class Settings {
     /** Aligned beats needed before this level fires: 8 (strict) .. 4 (eager). */
     public static int lockHits(int level) { return 8 - (int) Math.round((level - 1) * 0.45); }
 
-    public boolean enabled(String kind) { return "coyote".equals(kind) ? coyoteEnabled : opossumEnabled; }
-    public void setEnabled(String kind, boolean v) { if ("coyote".equals(kind)) coyoteEnabled = v; else opossumEnabled = v; }
+    public boolean enabled(String kind) { return "coyote".equals(kind) ? coyoteEnabled : "yokonex".equals(kind) ? ykEnabled : opossumEnabled; }
+    public void setEnabled(String kind, boolean v) { if ("coyote".equals(kind)) coyoteEnabled = v; else if ("yokonex".equals(kind)) ykEnabled = v; else opossumEnabled = v; }
 
     public void save(Context c) {
         SharedPreferences.Editor e = c.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit();
-        cA.save(e, "_cA"); cB.save(e, "_cB"); oA.save(e, "_oA"); oB.save(e, "_oB");
+        cA.save(e, "_cA"); cB.save(e, "_cB"); oA.save(e, "_oA"); oB.save(e, "_oB"); yA.save(e, "_yA"); yB.save(e, "_yB");
+        e.putBoolean("ykLink", ykLink).putBoolean("ykChannelB", ykChannelB).putBoolean("ykEnabled", ykEnabled)
+                .putInt("ykCageLevel", ykCageLevel).putInt("ykDanceLevel", ykDanceLevel).putString("ykAddr", ykAddr).putString("ykName", ykName);
         e.putBoolean("coyoteLink", coyoteLink).putBoolean("vibLink", vibLink)
                 .putInt("mode", mode).putInt("tiltDeadDeg", tiltDeadDeg).putInt("tiltMaxDeg", tiltMaxDeg)
                 .putInt("moveFullX10", moveFullX10).putInt("gyroFullX10", gyroFullX10)

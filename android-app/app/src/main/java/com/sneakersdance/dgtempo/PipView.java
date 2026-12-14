@@ -11,18 +11,20 @@ import android.view.View;
  *   row 1: BPM (big, left)  |  sound ♫ + movement meter (right)
  *   row 2: C  cap  [readiness bar: level being sent / →next + why]
  *   row 3: O  cap  [readiness bar]
+ *   row 4: Y  (only while a YokoNex is connected; the rows shrink to fit)
  */
 public final class PipView extends View {
     private String bpm = "—";
     private boolean locked = false, sound = false;
     private double rC = 0, rO = 0;
     private String nC = "", nO = "", lvC = "", lvO = "";
+    private boolean yOn = false; private double rY = 0; private String nY = "", lvY = "";
     private boolean mRun, mFlash; private double mLevel, mTrig, mRate;
     private final Paint pText = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pBar = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pBg = new Paint();
     private static final int BG = 0xFF0A0C12, TRACK = 0xFF1C2231, TEXT = 0xFFE8EEF8, MUTED = 0xFF8B97AB,
-            COYOTE = 0xFFFF3D7F, OPOSSUM = 0xFF00E5FF, GO = 0xFF4DFF88, DIM = 0xFF5A6577;
+            COYOTE = 0xFFFF3D7F, OPOSSUM = 0xFF00E5FF, YOKONEX = 0xFFB388FF, GO = 0xFF4DFF88, DIM = 0xFF5A6577;
 
     public PipView(Context c) { super(c); init(); }
     public PipView(Context c, AttributeSet a) { super(c, a); init(); }
@@ -31,6 +33,9 @@ public final class PipView extends View {
     public void setMotion(boolean running, double level, double trigger, double rate, boolean flash) {
         mRun = running; mLevel = level; mTrig = trigger; mRate = rate; mFlash = flash;
     }
+
+    /** Call before set(), which redraws. */
+    public void setYokonex(boolean on, double r, String note, String cap) { yOn = on; rY = r; nY = note; lvY = cap; }
 
     public void set(String bpm, boolean locked, boolean sound, double rC, String nC, String lvC, double rO, String nO, String lvO) {
         this.bpm = bpm; this.locked = locked; this.sound = sound; this.rC = rC; this.nC = nC; this.lvC = lvC;
@@ -51,8 +56,8 @@ public final class PipView extends View {
         int w = getWidth(), h = getHeight();
         c.drawRect(0, 0, w, h, pBg);
         float pad = w * 0.035f;
-        float row1 = h * 0.36f, rowH = h * 0.20f;
-        float y2 = h * 0.45f, y3 = h * 0.72f;
+        float row1 = h * 0.36f, rowH = h * (yOn ? 0.155f : 0.20f);
+        float y2 = h * (yOn ? 0.43f : 0.45f), y3 = h * (yOn ? 0.62f : 0.72f), y4 = h * 0.81f;
 
         // row 1 left: BPM
         pText.setTextSize(h * 0.30f);
@@ -86,6 +91,7 @@ public final class PipView extends View {
 
         drawRow(c, "C", rC, nC, lvC, COYOTE, y2, w, rowH, pad);
         drawRow(c, "O", rO, nO, lvO, OPOSSUM, y3, w, rowH, pad);
+        if (yOn) drawRow(c, "Y", rY, nY, lvY, YOKONEX, y4, w, rowH, pad);
     }
 
     private void drawRow(Canvas c, String tag, double r, String note, String cap, int color, float y, int w, float rowH, float pad) {

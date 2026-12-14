@@ -23,7 +23,7 @@
     <string name="src_hint">Phone audio keeps working when you switch to a video app; Android will ask to allow screen/audio capture. The microphone cannot hear the bass of the phone\'s own speaker.</string>
 
     <string name="step2">Step 2 · Connect your devices</string>
-    <string name="btn_scan">SCAN FOR COYOTE / OPOSSUM</string>
+    <string name="btn_scan">SCAN FOR DEVICES</string>
     <string name="no_devices">No devices yet — tap SCAN</string>
     <string name="scanning">Scanning…</string>
     <string name="dev_coyote">Coyote (e-stim)</string>
@@ -154,7 +154,7 @@
     <string name="phone_audio_reoffer">Phone audio was stopped by Android (it ends when the phone locks). Asking to share the screen again…</string>
     <string name="version_fmt" translatable="false">DG Tempo v%1$s</string>
     <string name="arm_no_device_title">No device connected</string>
-    <string name="arm_no_device_msg">Connect the Coyote and/or the Opossum first (Step 2). Close the DG-Lab app, then scan and tap CONNECT on each device.</string>
+    <string name="arm_no_device_msg">Connect a Coyote, Opossum or YokoNex first (Step 2). Close the official app, then scan and tap CONNECT on each device.</string>
     <string name="link_ab">Link A and B (same dials for both)</string>
     <string name="x_link">On: channel B mirrors every dial of channel A. Off: A and B get their own strength, waveform, intensity and pulse length, e.g. a gentle B under a stronger A, or a different pattern on each side.</string>
     <string name="chan_ab">A + B</string>
@@ -305,4 +305,15 @@
     <string name="cage_video_preview">Is this the video? Tap to pause.</string>
     <string name="cage_video_use">USE THIS VIDEO</string>
     <string name="cage_video_another">PICK ANOTHER</string>
+    <string name="dev_yokonex">YokoNex (e-stim)</string>
+    <string name="sec_yokonex">YokoNex e-stim</string>
+    <string name="help_yokonex">YokoNex: close its official app, switch the box on, then SCAN.</string>
+    <string name="yk_hint">Fires together with the Coyote: every Coyote trigger (beat, timer, movement, dips, cage) also drives the YokoNex, with or without a Coyote connected. The levels here are its own. 50 on a Coyote does not feel like 50 on a YokoNex, so start from the bottom.</string>
+    <string name="yk_x_max">Hard ceiling, enforced by this app on every command. Unlike the Coyote, the YokoNex has no limit stored in the box. Set it while stationary at a level you can definitely take, then leave it.</string>
+    <string name="yk_x_freq">Pulses per second while the box is firing. Low values feel like a slow throb, high values like a fast buzz.</string>
+    <string name="yk_width">Pulse width</string>
+    <string name="yk_x_width">How long each electrical pulse lasts. Wider feels stronger at the same level, so lower the level before raising this.</string>
+    <string name="yk_x_burst">How long one hit lasts. The YokoNex takes at most one command every 100 ms, so 100 ms is the shortest.</string>
+    <string name="yk_cage_level">YokoNex shock level (0 = YokoNex MAX)</string>
+    <string name="yk_dance_level">YokoNex dance shock level</string>
 </resources>
