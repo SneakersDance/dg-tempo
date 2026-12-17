@@ -29,6 +29,7 @@ final class MirrorServer {
     private final AtomicInteger open = new AtomicInteger();
     private volatile ServerSocket server;
     private volatile boolean running;
+    private Thread accepting;
 
     MirrorServer(String code, String html, Supplier<String> frame) {
         this.code = code; this.page = html.getBytes(StandardCharsets.UTF_8); this.frame = frame;
@@ -46,7 +47,7 @@ final class MirrorServer {
         if (s == null) s = bind(addr, 0);
         if (s == null) throw new IOException("no free port");
         server = s; running = true;
-        thread("mirror-accept", this::acceptLoop);
+        accepting = thread("mirror-accept", this::acceptLoop);
         thread("mirror-send", this::sendLoop);
     }
 
@@ -60,6 +61,8 @@ final class MirrorServer {
         running = false;
         close(server);
         synchronized (sockets) { for (Socket s : sockets) close(s); }
+        // the port is only really free once the thread waiting on it has let go
+        if (accepting != null) try { accepting.join(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
     }
 
     int port() { return server.getLocalPort(); }
@@ -67,7 +70,7 @@ final class MirrorServer {
     String url() { return "http://" + server.getInetAddress().getHostAddress() + ":" + port() + "/" + code; }
 
     private static void close(Closeable c) { if (c != null) try { c.close(); } catch (IOException ignored) {} }
-    private static void thread(String name, Runnable r) { Thread t = new Thread(r, name); t.setDaemon(true); t.start(); }
+    private static Thread thread(String name, Runnable r) { Thread t = new Thread(r, name); t.setDaemon(true); t.start(); return t; }
 
     private void acceptLoop() {
         while (running) {
