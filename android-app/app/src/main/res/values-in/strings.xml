@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Hubungkan ponsel ini ke Wi-Fi atau nyalakan hotspot-nya.</string>
     <string name="mirror_viewers">Layar yang menonton: %d</string>
     <string name="mirror_lost">Koneksi terputus. Menyambung lagi…</string>
+    <string name="update_none">Anda memakai versi terbaru</string>
+    <string name="update_available">Versi %s tersedia. Unduh</string>
 </resources>

@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">இந்த ஃபோனை Wi-Fi-யுடன் இணைக்கவும் அல்லது அதன் ஹாட்ஸ்பாட்டை இயக்கவும்.</string>
     <string name="mirror_viewers">பார்க்கும் திரைகள்: %d</string>
     <string name="mirror_lost">இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைக்கிறது…</string>
+    <string name="update_none">உங்களிடம் சமீபத்திய பதிப்பு உள்ளது</string>
+    <string name="update_available">பதிப்பு %s கிடைக்கிறது. பதிவிறக்கு</string>
 </resources>

@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Bu telefonu Wi-Fi\'ya bağlayın veya hotspot\'unu açın.</string>
     <string name="mirror_viewers">İzleyen ekranlar: %d</string>
     <string name="mirror_lost">Bağlantı koptu. Yeniden bağlanıyor…</string>
+    <string name="update_none">En son sürümü kullanıyorsunuz</string>
+    <string name="update_available">%s sürümü çıktı. İndir</string>
 </resources>

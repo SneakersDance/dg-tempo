@@ -194,8 +194,11 @@
                     <Button android:id="@+id/btnQuit" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/btn_quit"/>
                 </LinearLayout>
                 <TextView android:id="@+id/tvVersion" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center" android:paddingTop="4dp" android:paddingBottom="16dp"
+                    android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp"
                     android:textSize="11sp" android:textColor="@color/muted" android:fontFamily="monospace"/>
+                <TextView android:id="@+id/tvUpToDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+                    android:gravity="center" android:paddingBottom="16dp" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/update_none"/>
+                <Button android:id="@+id/btnUpdate" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="16dp" android:visibility="gone"/>
             </LinearLayout>
 
             <!-- HOW IT WORKS -->

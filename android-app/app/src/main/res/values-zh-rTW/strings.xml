@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">請將本機連上 Wi-Fi 或開啟熱點。</string>
     <string name="mirror_viewers">正在觀看的螢幕：%d</string>
     <string name="mirror_lost">連線中斷，正在重新連線…</string>
+    <string name="update_none">已是最新版本</string>
+    <string name="update_available">新版本 %s 可用，前往下載</string>
 </resources>

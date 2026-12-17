@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">این گوشی را به Wi-Fi وصل کنید یا هات‌اسپات آن را روشن کنید.</string>
     <string name="mirror_viewers">صفحه‌های در حال تماشا: %d</string>
     <string name="mirror_lost">اتصال قطع شد. در حال اتصال دوباره…</string>
+    <string name="update_none">آخرین نسخه را دارید</string>
+    <string name="update_available">نسخهٔ %s موجود است. دانلود</string>
 </resources>

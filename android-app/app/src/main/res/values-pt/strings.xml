@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Conecte este celular ao Wi-Fi ou ative o hotspot dele.</string>
     <string name="mirror_viewers">Telas assistindo: %d</string>
     <string name="mirror_lost">Conexão perdida. Reconectando…</string>
+    <string name="update_none">Você tem a versão mais recente</string>
+    <string name="update_available">Versão %s disponível. Baixar</string>
 </resources>

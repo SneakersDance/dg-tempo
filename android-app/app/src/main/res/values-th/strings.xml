@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">เชื่อมต่อโทรศัพท์นี้กับ Wi-Fi หรือเปิดฮอตสปอต</string>
     <string name="mirror_viewers">หน้าจอที่กำลังดู: %d</string>
     <string name="mirror_lost">การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่…</string>
+    <string name="update_none">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
+    <string name="update_available">มีเวอร์ชัน %s แล้ว ดาวน์โหลด</string>
 </resources>

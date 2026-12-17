@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Conecta este móvil a una Wi-Fi o activa su punto de acceso.</string>
     <string name="mirror_viewers">Pantallas mirando: %d</string>
     <string name="mirror_lost">Conexión perdida. Reconectando…</string>
+    <string name="update_none">Tienes la última versión</string>
+    <string name="update_available">Versión %s disponible. Descargar</string>
 </resources>

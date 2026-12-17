@@ -257,8 +257,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     Uri.parse("package:" + getPackageName())));
         });
         try {
-            String ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            ((TextView) findViewById(R.id.tvVersion)).setText(Lang.str(this, R.string.version_fmt, ver));
+            myVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            ((TextView) findViewById(R.id.tvVersion)).setText(Lang.str(this, R.string.version_fmt, myVersion));
         } catch (Exception ignored) {}
         showPage(page);
         requestPermissionsThenStart();
@@ -542,8 +542,45 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         // the camera preview lost its surface while its page was hidden
         if (p == P_SOURCE && svc != null && svc.cageMode() && svc.cage != null && !inFullCage) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
         if (p == P_LOG) showLog();
+        if (p == P_SETTINGS) checkUpdate();
         android.widget.ScrollView sv = findViewById(R.id.scroll);
         if (moved) sv.post(() -> { if (page == P_LOG) sv.fullScroll(View.FOCUS_DOWN); else sv.scrollTo(0, 0); });
+    }
+
+    private String myVersion = "";
+    private static String latest;                  // what the site last answered; kept while the app runs
+    private static long latestAt;
+    private boolean checkingUpdate;
+
+    /** Under the version number: up to date, or a button to the download. Says nothing while offline. */
+    private void showUpdate() {
+        boolean known = latest != null && !myVersion.isEmpty(), old = known && UpdateCheck.newer(latest, myVersion);
+        TextView ok = findViewById(R.id.tvUpToDate);
+        ok.setVisibility(known && !old ? View.VISIBLE : View.GONE);
+        Button b = findViewById(R.id.btnUpdate);
+        b.setVisibility(old ? View.VISIBLE : View.GONE);
+        if (old) {
+            b.setText(Lang.str(this, R.string.update_available, latest));
+            b.setOnClickListener(v -> {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.SITE))); }
+                catch (android.content.ActivityNotFoundException e) { note(UpdateCheck.SITE); }
+            });
+        }
+    }
+
+    private void checkUpdate() {
+        showUpdate();
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (checkingUpdate || latest != null && now - latestAt < 60_000) return;
+        checkingUpdate = true;
+        new Thread(() -> {
+            String v = UpdateCheck.fetch();
+            runOnUiThread(() -> {
+                checkingUpdate = false;
+                if (v != null) { latest = v; latestAt = android.os.SystemClock.elapsedRealtime(); }
+                if (!isDestroyed()) showUpdate();
+            });
+        }, "update-check").start();
     }
 
     private void showLog() {

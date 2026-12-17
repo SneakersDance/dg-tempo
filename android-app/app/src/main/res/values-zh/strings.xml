@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">请将本机连接 Wi-Fi 或打开热点。</string>
     <string name="mirror_viewers">正在观看的屏幕：%d</string>
     <string name="mirror_lost">连接已断开，正在重连…</string>
+    <string name="update_none">已是最新版本</string>
+    <string name="update_available">新版本 %s 可用，去下载</string>
 </resources>

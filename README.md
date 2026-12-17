@@ -109,7 +109,10 @@ action. Tap _Allow background_ once so the phone does not kill the service off-s
 3. uploads it to Vercel Blob as `dg-tempo/dg-tempo-v<version>.apk` (fixed name, overwrite allowed);
 4. calls `POST https://sneakersdance.com/api/apk/ci` with a shared secret so the site swaps its
    homepage download link and deletes the previous blob (only one APK is ever stored);
-5. publishes a GitHub release `v<version>` with the APK attached (that is the version history).
+5. checks that <https://www.sneakersdance.com/dg-tempo/latest.txt> shows the new version. The site serves that
+   file from the record saved in step 4. The app reads it when Settings is opened and offers the download if it
+   is out of date. The request carries nothing about the phone or the app;
+6. publishes a GitHub release `v<version>` with the APK attached (that is the version history).
 
 **To ship a build:** push to `main`. Every run gets a new version from its run number, so nothing
 needs bumping by hand. Local builds are `1.0.0-dev`; the version shows at the bottom of the app.

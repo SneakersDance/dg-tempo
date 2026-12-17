@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Подключите этот телефон к Wi-Fi или включите на нём точку доступа.</string>
     <string name="mirror_viewers">Подключено экранов: %d</string>
     <string name="mirror_lost">Связь потеряна. Переподключение…</string>
+    <string name="update_none">У вас последняя версия</string>
+    <string name="update_available">Доступна версия %s. Скачать</string>
 </resources>

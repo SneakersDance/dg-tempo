@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Verbinde dieses Handy mit einem WLAN oder schalte seinen Hotspot ein.</string>
     <string name="mirror_viewers">Verbundene Bildschirme: %d</string>
     <string name="mirror_lost">Verbindung verloren. Verbinde neu…</string>
+    <string name="update_none">Du hast die neueste Version</string>
+    <string name="update_available">Version %s ist verfügbar. Herunterladen</string>
 </resources>

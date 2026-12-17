@@ -408,4 +408,6 @@
     <string name="mirror_no_wifi">Connect this phone to Wi-Fi or turn on its hotspot.</string>
     <string name="mirror_viewers">Screens watching: %d</string>
     <string name="mirror_lost">Connection lost. Reconnecting…</string>
+    <string name="update_none">You have the latest version</string>
+    <string name="update_available">Version %s is available. Download</string>
 </resources>
