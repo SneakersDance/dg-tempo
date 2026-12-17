@@ -409,4 +409,72 @@
     <string name="mirror_lost">Связь потеряна. Переподключение…</string>
     <string name="update_none">У вас последняя версия</string>
     <string name="update_available">Доступна версия %s. Скачать</string>
+    <string name="gest_title">Повторяй позы</string>
+    <string name="gest_switch">Разряд за неверную позу</string>
+    <string name="x_gest">Примите показанную позу, пока не вышло время. Не успели — разряды идут заданное время; каждый новый промах во время разрядов продлевает их, но не более чем до 60 секунд. В режиме танца ограничения нет: продолжайте танцевать и держите позу, пока она не будет распознана. Засчитывается и левая, и правая сторона. Выключает видео.</string>
+    <string name="gest_library">Библиотека поз</string>
+    <string name="gest_library_hint">Нажмите, чтобы выбрать. Созданную вами позу можно удалить долгим нажатием.</string>
+    <string name="gest_basic">Простые</string>
+    <string name="gest_playful">Игривые</string>
+    <string name="gest_hard">Сложные</string>
+    <string name="gest_discipline">Дисциплина</string>
+    <string name="gest_rule">Если поза пропущена</string>
+    <string name="gest_rule_timed">Разряд на заданное время, промахи суммируются</string>
+    <string name="gest_rule_fix">Разряд, пока поза не станет верной</string>
+    <string name="gest_hold">Держать каждую позу</string>
+    <string name="gest_fail">⚡ НЕВЕРНАЯ ПОЗА!</string>
+    <string name="gest_limit">Время на каждую позу</string>
+    <string name="gest_shock">Длительность разряда за промах</string>
+    <string name="gest_pause">Пауза перед следующей позой</string>
+    <string name="gest_make">Создать новую</string>
+    <string name="gest_none_left">Не нашлось новой позы, достаточно отличающейся от остальных. Удалите одну из созданных и попробуйте снова.</string>
+    <string name="gest_name">Поза %d</string>
+    <string name="gest_delete">Удалить «%s»?</string>
+    <string name="gest_warn">Выполните и следующую позу, иначе разряд продлится!</string>
+    <string name="gest_dance">Продолжайте танцевать и примите позу</string>
+    <string name="swipe_title">Руки вверх = следующее видео</string>
+    <string name="swipe_on">Смахивать вверх, когда обе руки над головой</string>
+    <string name="x_swipe">Подержите обе руки над головой, чтобы смахнуть вверх в открытом приложении, например TikTok или RedNote. Нужно разрешение Android на специальные возможности. DG Tempo только смахивает и не может читать ваш экран.</string>
+    <string name="swipe_allow">Разрешить смахивание</string>
+    <string name="swipe_steps">В настройках специальных возможностей Android откройте DG Tempo и включите его. Пункт серый? Откройте сведения о приложении, нажмите ⋮, выберите «Разрешить ограниченные настройки» и попробуйте снова.</string>
+    <string name="swipe_open">Открыть настройки</string>
+    <string name="swipe_app_info">О приложении</string>
+    <string name="mirror_sound">Нажмите, чтобы включить звук</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Руки вверх</item>
+        <item>Поза «Т»</item>
+        <item>Руки на пояс</item>
+        <item>Звезда</item>
+        <item>Кактус</item>
+        <item>Одна рука вверх</item>
+        <item>Руки скрещены</item>
+        <item>Наклон вбок</item>
+        <item>Поза модели</item>
+        <item>Руки за голову</item>
+        <item>Бедро в сторону</item>
+        <item>Воздушный поцелуй</item>
+        <item>Иди сюда</item>
+        <item>Сердце над головой</item>
+        <item>Шоугёрл</item>
+        <item>Обними себя</item>
+        <item>Диско</item>
+        <item>Дерево</item>
+        <item>Фламинго</item>
+        <item>Присед сумо</item>
+        <item>Удар ногой вбок</item>
+        <item>Выпад</item>
+        <item>Воин</item>
+        <item>Лучник</item>
+        <item>На коленях</item>
+        <item>На коленях, руки за спиной</item>
+        <item>Презентация</item>
+        <item>Сидя на пятках, руки на коленях</item>
+        <item>Сидя на пятках, руки за спиной</item>
+        <item>На коленях, руки в стороны</item>
+        <item>На коленях, руки вверх</item>
+        <item>На четвереньках (боком)</item>
+        <item>Щенок, лапки вверх</item>
+        <item>Присед, руки за головой</item>
+    </string-array>
 </resources>

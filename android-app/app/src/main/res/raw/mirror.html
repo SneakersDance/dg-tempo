@@ -9,7 +9,7 @@
 :root{--bg:#0A0C12;--card:#121620;--track:#1C2231;--text:#E8EEF8;--muted:#8B97AB;--accent:#00E5FF;--go:#4DFF88;--coyote:#FF3D7F;--yokonex:#B388FF;--opossum:#00E5FF}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:3vmin;-webkit-user-select:none;user-select:none}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+header{min-height:1.5em;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 #bpm{font:700 clamp(48px,20vmin,200px)/1 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
 #bpm.on{color:var(--accent)}
 #state{font-size:clamp(15px,4vmin,32px);color:var(--muted);text-align:end}
@@ -26,6 +26,17 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .fire .fill{opacity:1}.fire .note{color:var(--bg)}
 #empty{color:var(--muted);font-size:clamp(18px,5vmin,40px)}
 .stale #rows,.stale header{opacity:.35}
+#cage{display:grid;gap:3vmin;background:var(--card);border-radius:16px;padding:clamp(12px,3vmin,28px)}
+#say{white-space:pre-line;font-size:clamp(28px,9vmin,96px);font-weight:800;line-height:1.15;color:var(--t);overflow-wrap:anywhere}
+.t0{--t:var(--muted)}.t1{--t:var(--go)}.t2{--t:#FFB300}.t3{--t:#FF2A4A}.t4{--t:var(--accent)}
+#gest{display:grid;grid-template-columns:auto 1fr;gap:4vmin;align-items:center}
+#fig{width:min(46vw,52vh);aspect-ratio:1;background:var(--bg);border-radius:16px}
+#gname{font-size:clamp(22px,7vmin,72px);font-weight:700;overflow-wrap:anywhere}
+#gnum{font:700 clamp(34px,13vmin,160px)/1.1 ui-monospace,monospace}
+#time{height:clamp(14px,4vmin,32px);background:var(--track);border-radius:99px;overflow:hidden;direction:ltr}
+#time div{height:100%;background:var(--go);transform-origin:left;transform:scaleX(0)}
+#sound{font:600 clamp(16px,4vmin,30px)/1.2 system-ui,sans-serif;color:var(--accent);background:none;border:2px solid var(--accent);border-radius:12px;padding:12px 16px}
+.stale #cage{opacity:.35}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -33,6 +44,11 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 <div id="lost" role="status" hidden></div>
 <header><div id="bpm">—</div><div id="state"></div></header>
 <div id="empty" hidden></div>
+<button id="sound" hidden></button>
+<section id="cage" hidden>
+<div id="say" role="status"></div>
+<div id="gest" hidden><svg id="fig" viewBox="0 0 1 1" aria-hidden="true"></svg><div><div id="gname"></div><div id="gnum" dir="ltr"></div><div id="time"><div></div></div></div></div>
+</section>
 <main id="rows"></main>
 <script>
 "use strict";
@@ -62,6 +78,31 @@ function show(d){
   }
   for(const[t,x]of rows)if(!seen.has(t)){x.r.remove();rows.delete(t)}
 }
+// Browsers stay silent until the page is tapped once.
+let sound=false,said=-1;
+const canSpeak="speechSynthesis"in window;
+$("sound").textContent="🔊 "+{{SOUND}};
+function speak(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.documentElement.lang;speechSynthesis.speak(u)}
+$("sound").onclick=()=>{sound=true;$("sound").hidden=true;speak($("say").textContent)};
+function cage(d){
+  const c=d.cage;$("bpm").hidden=!!c;           // the command below says the same, in full
+  $("cage").hidden=!c;$("sound").hidden=!c||sound||!canSpeak;
+  if(sound&&c&&said>=0&&d.sayN!==said&&d.say)speak(d.say);
+  said=d.sayN;
+  if(!c)return;
+  $("say").textContent=c.text;$("cage").className="t"+c.tone;
+  const g=c.gesture;$("gest").hidden=!g;
+  if(!g)return;
+  $("gname").textContent=g.name;
+  $("gnum").textContent=g.recognised?"✓":g.left>0&&!g.ok?g.left:g.match>=0?g.match+"%":"–";
+  $("gnum").style.color=g.ok?"var(--go)":c.tone===3?"#FF2A4A":"#FFB300";
+  $("time").firstChild.style.transform="scaleX("+g.held+")";
+  const[h,...l]=g.figure,NS="http://www.w3.org/2000/svg";
+  const head=document.createElementNS(NS,"circle");head.setAttribute("cx",h[0]);head.setAttribute("cy",h[1]);head.setAttribute("r",h[2]);head.setAttribute("fill","currentColor");
+  const line=(p,fill,color,w)=>{const e=document.createElementNS(NS,"polyline");for(const[k,v]of Object.entries({points:p.join(" "),fill,stroke:color,"stroke-width":w,"stroke-linecap":"round","stroke-linejoin":"round"}))e.setAttribute(k,v);return e};
+  // torso, legs, then the arms with a dark edge so they show in front of the body
+  $("fig").replaceChildren(head,...l.flatMap((p,i)=>[...(i>2?[line(p,"none","#0A0C12",.085)]:[]),line(p,i?"none":"currentColor","currentColor",.045)]));
+}
 let ws,last=0,retry=0;
 function stale(on){document.body.classList.toggle("stale",on);$("lost").hidden=!on}
 function connect(){
@@ -69,7 +110,7 @@ function connect(){
   if(ws){ws.onclose=ws.onmessage=null;ws.close()}
   last=Date.now();
   ws=new WebSocket("ws://"+location.host+location.pathname.replace(/\/$/,"")+"/ws");
-  ws.onmessage=e=>{last=Date.now();stale(false);show(JSON.parse(e.data))};
+  ws.onmessage=e=>{last=Date.now();stale(false);const d=JSON.parse(e.data);show(d);cage(d)};
   ws.onclose=()=>{stale(true);retry=setTimeout(connect,1500)};
 }
 // Old numbers must never pass for live ones: dim them as soon as the phone goes quiet.

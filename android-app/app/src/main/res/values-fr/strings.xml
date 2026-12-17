@@ -409,4 +409,72 @@
     <string name="mirror_lost">Connexion perdue. Reconnexion…</string>
     <string name="update_none">Vous avez la dernière version</string>
     <string name="update_available">Version %s disponible. Télécharger</string>
+    <string name="gest_title">Imiter les gestes</string>
+    <string name="gest_switch">Choc si le geste est faux</string>
+    <string name="x_gest">Faites le geste affiché avant la fin du temps. Sinon, vous recevez des chocs pendant la durée réglée ; chaque nouvel échec pendant ce temps la prolonge, jusqu\'à 60 secondes. Avec le mode danse, pas de limite : continuez à danser et faites le geste jusqu\'à ce qu\'il soit reconnu. Gauche ou droite, les deux comptent. Désactive la vidéo.</string>
+    <string name="gest_library">Bibliothèque de gestes</string>
+    <string name="gest_library_hint">Touchez pour choisir. Appui long sur un geste créé par vous pour le supprimer.</string>
+    <string name="gest_basic">Simples</string>
+    <string name="gest_playful">Coquins</string>
+    <string name="gest_hard">Difficiles</string>
+    <string name="gest_discipline">Discipline</string>
+    <string name="gest_rule">Si un geste est manqué</string>
+    <string name="gest_rule_timed">Choc de durée fixe, les échecs s\'ajoutent</string>
+    <string name="gest_rule_fix">Choc jusqu\'à ce qu\'il soit juste</string>
+    <string name="gest_hold">Tenir chaque geste</string>
+    <string name="gest_fail">⚡ MAUVAIS GESTE !</string>
+    <string name="gest_limit">Temps pour chaque geste</string>
+    <string name="gest_shock">Choc pour un geste manqué</string>
+    <string name="gest_pause">Pause avant le geste suivant</string>
+    <string name="gest_make">En créer un nouveau</string>
+    <string name="gest_none_left">Aucun nouveau geste assez différent des autres. Supprimez un geste créé par vous et réessayez.</string>
+    <string name="gest_name">Geste %d</string>
+    <string name="gest_delete">Supprimer « %s » ?</string>
+    <string name="gest_warn">Faites aussi le geste suivant, sinon le choc durera plus longtemps !</string>
+    <string name="gest_dance">Continuez à danser et faites le geste</string>
+    <string name="swipe_title">Mains en l\'air = vidéo suivante</string>
+    <string name="swipe_on">Balayer vers le haut quand les deux mains sont au-dessus de la tête</string>
+    <string name="x_swipe">Gardez les deux mains au-dessus de la tête un instant pour balayer vers le haut dans l\'appli au premier plan, comme TikTok ou RedNote. Nécessite l\'autorisation d\'accessibilité d\'Android. DG Tempo ne fait que balayer et ne peut pas lire votre écran.</string>
+    <string name="swipe_allow">Autoriser le balayage</string>
+    <string name="swipe_steps">Dans les paramètres d\'accessibilité d\'Android, ouvrez DG Tempo et activez-le. Grisé ? Ouvrez Infos sur l\'appli, touchez ⋮, choisissez « Autoriser les paramètres restreints », puis réessayez.</string>
+    <string name="swipe_open">Ouvrir les paramètres</string>
+    <string name="swipe_app_info">Infos sur l\'appli</string>
+    <string name="mirror_sound">Toucher pour le son</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Mains en l\'air</item>
+        <item>Pose en T</item>
+        <item>Mains sur les hanches</item>
+        <item>Étoile</item>
+        <item>Cactus</item>
+        <item>Un bras levé</item>
+        <item>Bras croisés</item>
+        <item>Flexion latérale</item>
+        <item>Pose mannequin</item>
+        <item>Mains derrière la tête</item>
+        <item>Déhanché</item>
+        <item>Envoyer un baiser</item>
+        <item>Viens ici</item>
+        <item>Cœur au-dessus</item>
+        <item>Meneuse de revue</item>
+        <item>Câlin à soi</item>
+        <item>Disco</item>
+        <item>Arbre</item>
+        <item>Flamant rose</item>
+        <item>Squat sumo</item>
+        <item>Coup de pied latéral</item>
+        <item>Fente</item>
+        <item>Guerrier</item>
+        <item>Archer</item>
+        <item>À genoux</item>
+        <item>À genoux, mains dans le dos</item>
+        <item>Présentation</item>
+        <item>Sur les talons, mains sur les genoux</item>
+        <item>Sur les talons, mains dans le dos</item>
+        <item>À genoux, bras écartés</item>
+        <item>À genoux, bras en l\'air</item>
+        <item>À quatre pattes (de profil)</item>
+        <item>Chiot, pattes levées</item>
+        <item>Accroupi, mains derrière la tête</item>
+    </string-array>
 </resources>

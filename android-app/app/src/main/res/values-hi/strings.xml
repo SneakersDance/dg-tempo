@@ -409,4 +409,72 @@
     <string name="mirror_lost">कनेक्शन टूट गया। फिर से जुड़ रहा है…</string>
     <string name="update_none">आपके पास नवीनतम वर्शन है</string>
     <string name="update_available">वर्शन %s उपलब्ध है। डाउनलोड करें</string>
+    <string name="gest_title">पोज़ की नकल करें</string>
+    <string name="gest_switch">गलत पोज़ पर झटका</string>
+    <string name="x_gest">समय खत्म होने से पहले दिखाया गया पोज़ बनाएँ। चूकने पर तय समय तक झटके लगते हैं; उस दौरान हर नई चूक समय बढ़ाती है, ज़्यादा से ज़्यादा 60 सेकंड। डांस मोड भी चालू हो तो समय सीमा नहीं: नाचते रहें और पहचाने जाने तक पोज़ बनाएँ। बायाँ या दायाँ, दोनों चलेंगे। वीडियो बंद हो जाता है।</string>
+    <string name="gest_library">पोज़ लाइब्रेरी</string>
+    <string name="gest_library_hint">चुनने के लिए टैप करें। अपना बनाया पोज़ हटाने के लिए देर तक दबाएँ।</string>
+    <string name="gest_basic">आसान</string>
+    <string name="gest_playful">शरारती</string>
+    <string name="gest_hard">मुश्किल</string>
+    <string name="gest_discipline">अनुशासन</string>
+    <string name="gest_rule">पोज़ चूकने पर</string>
+    <string name="gest_rule_timed">तय समय तक झटका, हर चूक जुड़ती है</string>
+    <string name="gest_rule_fix">पोज़ सही होने तक झटका</string>
+    <string name="gest_hold">हर पोज़ इतनी देर रखें</string>
+    <string name="gest_fail">⚡ गलत पोज़!</string>
+    <string name="gest_limit">हर पोज़ का समय</string>
+    <string name="gest_shock">पोज़ चूकने पर झटके की अवधि</string>
+    <string name="gest_pause">अगले पोज़ से पहले विराम</string>
+    <string name="gest_make">नया बनाएँ</string>
+    <string name="gest_none_left">काफ़ी अलग नया पोज़ नहीं मिला। अपना बनाया एक पोज़ हटाकर फिर कोशिश करें।</string>
+    <string name="gest_name">पोज़ %d</string>
+    <string name="gest_delete">“%s” हटाएँ?</string>
+    <string name="gest_warn">अगला पोज़ भी बनाएँ, वरना झटका लंबा होगा!</string>
+    <string name="gest_dance">नाचते रहें और पोज़ बनाएँ</string>
+    <string name="swipe_title">हाथ ऊपर = अगला वीडियो</string>
+    <string name="swipe_on">दोनों हाथ सिर के ऊपर हों तो ऊपर स्वाइप करें</string>
+    <string name="x_swipe">सामने खुले ऐप, जैसे TikTok या RedNote, में ऊपर स्वाइप करने के लिए दोनों हाथ थोड़ी देर सिर के ऊपर रखें। Android की सुलभता अनुमति चाहिए। DG Tempo सिर्फ़ स्वाइप करता है; आपकी स्क्रीन नहीं पढ़ सकता।</string>
+    <string name="swipe_allow">स्वाइप की अनुमति दें</string>
+    <string name="swipe_steps">Android की सुलभता सेटिंग में DG Tempo खोलें और चालू करें। धूसर दिख रहा है? ऐप की जानकारी खोलें, ⋮ टैप करें, “पाबंदी वाली सेटिंग की अनुमति दें” चुनें, फिर कोशिश करें।</string>
+    <string name="swipe_open">सेटिंग खोलें</string>
+    <string name="swipe_app_info">ऐप की जानकारी</string>
+    <string name="mirror_sound">आवाज़ के लिए टैप करें</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>हाथ ऊपर</item>
+        <item>टी-पोज़</item>
+        <item>कमर पर हाथ</item>
+        <item>सितारा</item>
+        <item>कैक्टस</item>
+        <item>एक हाथ ऊपर</item>
+        <item>हाथ बाँधे</item>
+        <item>बगल में झुकना</item>
+        <item>मॉडल पोज़</item>
+        <item>सिर के पीछे हाथ</item>
+        <item>कूल्हा बाहर</item>
+        <item>हवाई चुंबन</item>
+        <item>इधर आओ</item>
+        <item>सिर पर दिल</item>
+        <item>शोगर्ल</item>
+        <item>खुद को गले लगाएँ</item>
+        <item>डिस्को</item>
+        <item>पेड़</item>
+        <item>फ्लेमिंगो</item>
+        <item>सूमो स्क्वाट</item>
+        <item>साइड किक</item>
+        <item>लंज</item>
+        <item>योद्धा</item>
+        <item>तीरंदाज़</item>
+        <item>घुटनों के बल</item>
+        <item>घुटनों के बल, हाथ पीठ पीछे</item>
+        <item>पेश होना</item>
+        <item>एड़ियों पर बैठें, हाथ घुटनों पर</item>
+        <item>एड़ियों पर बैठें, हाथ पीठ पीछे</item>
+        <item>घुटनों के बल, बाँहें फैलाएँ</item>
+        <item>घुटनों के बल, बाँहें ऊपर</item>
+        <item>हाथों और घुटनों पर (बगल से)</item>
+        <item>पपी, पंजे ऊपर</item>
+        <item>उकड़ूँ, हाथ सिर के पीछे</item>
+    </string-array>
 </resources>

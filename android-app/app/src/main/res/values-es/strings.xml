@@ -409,4 +409,72 @@
     <string name="mirror_lost">Conexión perdida. Reconectando…</string>
     <string name="update_none">Tienes la última versión</string>
     <string name="update_available">Versión %s disponible. Descargar</string>
+    <string name="gest_title">Imita los gestos</string>
+    <string name="gest_switch">Descarga si el gesto es incorrecto</string>
+    <string name="x_gest">Haz el gesto que se muestra antes de que se acabe el tiempo. Si fallas, recibes descargas durante el tiempo fijado; cada fallo más durante la descarga suma tiempo, hasta 60 segundos. Con el modo baile no hay límite: sigue bailando y haz el gesto hasta que se reconozca. Vale tanto el lado izquierdo como el derecho. Apaga el vídeo.</string>
+    <string name="gest_library">Biblioteca de gestos</string>
+    <string name="gest_library_hint">Toca para elegir. Mantén pulsado uno creado por ti para borrarlo.</string>
+    <string name="gest_basic">Básicos</string>
+    <string name="gest_playful">Juguetones</string>
+    <string name="gest_hard">Difíciles</string>
+    <string name="gest_discipline">Disciplina</string>
+    <string name="gest_rule">Si fallas un gesto</string>
+    <string name="gest_rule_timed">Descarga de duración fija, los fallos se suman</string>
+    <string name="gest_rule_fix">Descarga hasta que sea correcto</string>
+    <string name="gest_hold">Mantener cada gesto</string>
+    <string name="gest_fail">⚡ ¡GESTO INCORRECTO!</string>
+    <string name="gest_limit">Tiempo para cada gesto</string>
+    <string name="gest_shock">Descarga por gesto fallado</string>
+    <string name="gest_pause">Pausa antes del siguiente gesto</string>
+    <string name="gest_make">Crear uno nuevo</string>
+    <string name="gest_none_left">No se encontró un gesto nuevo lo bastante distinto. Borra uno creado por ti e inténtalo de nuevo.</string>
+    <string name="gest_name">Gesto %d</string>
+    <string name="gest_delete">¿Borrar «%s»?</string>
+    <string name="gest_warn">¡Haz también el siguiente gesto o la descarga durará más!</string>
+    <string name="gest_dance">Sigue bailando y haz el gesto</string>
+    <string name="swipe_title">Manos arriba = siguiente vídeo</string>
+    <string name="swipe_on">Deslizar hacia arriba con las dos manos sobre la cabeza</string>
+    <string name="x_swipe">Mantén las dos manos sobre la cabeza un momento para deslizar hacia arriba en la app que esté delante, como TikTok o RedNote. Necesita el permiso de accesibilidad de Android. DG Tempo solo desliza; no puede leer tu pantalla.</string>
+    <string name="swipe_allow">Permitir deslizar</string>
+    <string name="swipe_steps">En los ajustes de accesibilidad de Android, abre DG Tempo y actívalo. ¿Aparece en gris? Abre Información de la app, toca ⋮, elige «Permitir ajustes restringidos» e inténtalo de nuevo.</string>
+    <string name="swipe_open">Abrir ajustes</string>
+    <string name="swipe_app_info">Información de la app</string>
+    <string name="mirror_sound">Toca para activar el sonido</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Manos arriba</item>
+        <item>Pose en T</item>
+        <item>Manos en la cadera</item>
+        <item>Estrella</item>
+        <item>Cactus</item>
+        <item>Un brazo arriba</item>
+        <item>Brazos cruzados</item>
+        <item>Inclinación lateral</item>
+        <item>Pose de modelo</item>
+        <item>Manos tras la cabeza</item>
+        <item>Cadera afuera</item>
+        <item>Lanza un beso</item>
+        <item>Ven aquí</item>
+        <item>Corazón en alto</item>
+        <item>Vedete</item>
+        <item>Abrázate</item>
+        <item>Disco</item>
+        <item>Árbol</item>
+        <item>Flamenco</item>
+        <item>Sentadilla de sumo</item>
+        <item>Patada lateral</item>
+        <item>Zancada</item>
+        <item>Guerrero</item>
+        <item>Arquero</item>
+        <item>De rodillas</item>
+        <item>De rodillas, manos a la espalda</item>
+        <item>Presentarse</item>
+        <item>Sobre los talones, manos en las rodillas</item>
+        <item>Sobre los talones, manos a la espalda</item>
+        <item>De rodillas, brazos en cruz</item>
+        <item>De rodillas, brazos arriba</item>
+        <item>A cuatro patas (de lado)</item>
+        <item>Cachorro, patitas arriba</item>
+        <item>En cuclillas, manos tras la cabeza</item>
+    </string-array>
 </resources>

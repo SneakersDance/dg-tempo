@@ -35,9 +35,11 @@ final class MirrorServer {
         this.code = code; this.page = html.getBytes(StandardCharsets.UTF_8); this.frame = frame;
     }
 
-    /** Four digits: people type this, and the whole address stays on one keyboard layout. Wrong guesses are slowed down instead. */
+    /** 128 random bits: nobody finds it by trying. */
     static String newCode() {
-        return String.valueOf(1000 + new SecureRandom().nextInt(9000));
+        byte[] b = new byte[16];
+        new SecureRandom().nextBytes(b);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
     }
 
     /** Listen on this one address only (never on mobile data). Tries a few fixed ports first so the address stays short and familiar. */
@@ -110,9 +112,12 @@ final class MirrorServer {
         }
         if (req.length < 2 || !req[0].equals("GET")) { reply(out, "405 Method Not Allowed", new byte[0]); return; }
         String path = req[1];
-        if (path.equals("/" + code) || path.equals("/" + code + "/")) { reply(out, "200 OK", page); return; }
-        if (path.equals("/" + code + "/ws")) { webSocket(s, in, out, h); return; }
-        synchronized (guessing) { pause(GUESS_MS); }      // one wrong code a second for everyone together: trying them all takes hours
+        String rest = path.length() > code.length() ? path.substring(code.length() + 1) : "";
+        // compared in constant time, so the answer's timing gives nothing away about the code
+        boolean known = path.startsWith("/") && MessageDigest.isEqual(path.substring(1, path.length() - rest.length()).getBytes(StandardCharsets.UTF_8), code.getBytes(StandardCharsets.UTF_8));
+        if (known && (rest.isEmpty() || rest.equals("/"))) { reply(out, "200 OK", page); return; }
+        if (known && rest.equals("/ws")) { webSocket(s, in, out, h); return; }
+        synchronized (guessing) { pause(GUESS_MS); }      // one wrong code a second for everyone together
         reply(out, "404 Not Found", "404".getBytes(StandardCharsets.US_ASCII));
     }
 

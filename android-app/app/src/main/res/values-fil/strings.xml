@@ -409,4 +409,72 @@
     <string name="mirror_lost">Naputol ang koneksyon. Kumokonekta muli…</string>
     <string name="update_none">Nasa iyo ang pinakabagong bersyon</string>
     <string name="update_available">May bersyon %s na. I-download</string>
+    <string name="gest_title">Gayahin ang mga pose</string>
+    <string name="gest_switch">Kuryente kapag mali ang pose</string>
+    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, walang limitasyon sa oras: magpatuloy sa pagsayaw at gawin ang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video.</string>
+    <string name="gest_library">Koleksyon ng pose</string>
+    <string name="gest_library_hint">I-tap para pumili. Pindutin nang matagal ang gawa mo para burahin.</string>
+    <string name="gest_basic">Basic</string>
+    <string name="gest_playful">Malandi</string>
+    <string name="gest_hard">Mahirap</string>
+    <string name="gest_discipline">Disiplina</string>
+    <string name="gest_rule">Kapag pumalya sa pose</string>
+    <string name="gest_rule_timed">Kuryente sa takdang tagal, naiipon ang palya</string>
+    <string name="gest_rule_fix">Kuryente hanggang tumama ang pose</string>
+    <string name="gest_hold">Panatilihin ang bawat pose nang</string>
+    <string name="gest_fail">⚡ MALING POSE!</string>
+    <string name="gest_limit">Oras para sa bawat pose</string>
+    <string name="gest_shock">Tagal ng kuryente kapag pumalya</string>
+    <string name="gest_pause">Pahinga bago ang susunod na pose</string>
+    <string name="gest_make">Gumawa ng bago</string>
+    <string name="gest_none_left">Walang nahanap na bagong pose na sapat ang pagkakaiba. Magbura ng isang gawa mo at subukan ulit.</string>
+    <string name="gest_name">Pose %d</string>
+    <string name="gest_delete">Burahin ang “%s”?</string>
+    <string name="gest_warn">Gawin din ang susunod na pose, kung hindi hahaba ang kuryente!</string>
+    <string name="gest_dance">Magpatuloy sa pagsayaw at gawin ang pose</string>
+    <string name="swipe_title">Taas-kamay = susunod na video</string>
+    <string name="swipe_on">Mag-swipe pataas kapag nasa itaas ng ulo ang dalawang kamay</string>
+    <string name="x_swipe">Itaas sandali ang dalawang kamay sa ibabaw ng ulo para mag-swipe pataas sa app na nasa harap, gaya ng TikTok o RedNote. Kailangan ang pahintulot sa accessibility ng Android. Nagsa-swipe lang ang DG Tempo; hindi nito nababasa ang screen mo.</string>
+    <string name="swipe_allow">Payagan ang pag-swipe</string>
+    <string name="swipe_steps">Sa accessibility settings ng Android, buksan ang DG Tempo at i-on ito. Naka-gray? Buksan ang App info, i-tap ang ⋮, piliin ang “Allow restricted settings”, at subukan ulit.</string>
+    <string name="swipe_open">Buksan ang settings</string>
+    <string name="swipe_app_info">App info</string>
+    <string name="mirror_sound">I-tap para sa tunog</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Taas-kamay</item>
+        <item>T-pose</item>
+        <item>Kamay sa baywang</item>
+        <item>Bituin</item>
+        <item>Cactus</item>
+        <item>Isang braso pataas</item>
+        <item>Magkakrus ang braso</item>
+        <item>Liko sa gilid</item>
+        <item>Pose ng modelo</item>
+        <item>Kamay sa likod ng ulo</item>
+        <item>Balakang sa gilid</item>
+        <item>Flying kiss</item>
+        <item>Halika rito</item>
+        <item>Puso sa itaas ng ulo</item>
+        <item>Showgirl</item>
+        <item>Yakap sa sarili</item>
+        <item>Disco</item>
+        <item>Puno</item>
+        <item>Flamingo</item>
+        <item>Sumo squat</item>
+        <item>Sipa sa gilid</item>
+        <item>Lunge</item>
+        <item>Mandirigma</item>
+        <item>Mamamana</item>
+        <item>Lumuhod</item>
+        <item>Nakaluhod, kamay sa likod</item>
+        <item>Humarap</item>
+        <item>Upo sa sakong, kamay sa tuhod</item>
+        <item>Upo sa sakong, kamay sa likod</item>
+        <item>Nakaluhod, braso sa gilid</item>
+        <item>Nakaluhod, braso pataas</item>
+        <item>Nakagapang (patagilid)</item>
+        <item>Tuta, taas ang paa</item>
+        <item>Squat, kamay sa likod ng ulo</item>
+    </string-array>
 </resources>

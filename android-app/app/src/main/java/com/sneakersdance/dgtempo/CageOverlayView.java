@@ -25,6 +25,9 @@ public final class CageOverlayView extends View {
     public boolean danceMode = false, danceShock = false;  // dance rule on / currently shocking for stillness
     public double stillS = 0, graceS = 3;
     public float cx = -1, cy = -1;
+    Gesture gesture;                                      // follow-the-gestures: the one to copy now, null = none
+    String gestName = ""; double gestLeft = 0, gestShare = 0; int gestMatch = -1; boolean gestRight = false, gestDone = false, gestShock = false;
+    private final Paint pGest = new Paint(Paint.ANTI_ALIAS_FLAG);
     public android.graphics.Bitmap mask;                  // debug: translucent person mask
     private final Paint pMask = new Paint(Paint.FILTER_BITMAP_FLAG);
     public Listener listener;
@@ -185,6 +188,22 @@ public final class CageOverlayView extends View {
             fit(pText, badge, bw + 8, 26f);
             c.drawText(badge, bx, by + bh + 26, pText);
             pText.setTextSize(34f); pText.setColor(0xFFFFFFFF);
+        }
+        if (gesture != null) {
+            // top right: the figure, its name, and the time left; lower down when the dance meter and banner need the top
+            float z = Math.min(w * 0.40f, h * 0.36f), x = w - z - 14, y = showMotion ? h * 0.30f : 14;
+            int gc = gestRight ? 0xFF4DFF88 : gestShock ? 0xFFFF2A4A : 0xFFFFB300;
+            pGest.reset(); pGest.setAntiAlias(true); pGest.setColor(0xCC0A0C12);
+            c.drawRoundRect(x, y, x + z, y + z * 1.40f, 18, 18, pGest);
+            GestureFigure.draw(c, gesture.lm, x + z * .06f, y + z * .02f, z * .88f, 0xFFFFFFFF, pGest);
+            pGest.setAntiAlias(true); pGest.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); pGest.setTextAlign(Paint.Align.CENTER); pGest.setColor(gc);
+            fit(pGest, gestName, z * .92f, z * .12f);
+            c.drawText(gestName, x + z / 2, y + z * 1.04f, pGest);
+            pGest.setColor(0xFF1C2231); c.drawRoundRect(x + z * .06f, y + z * 1.27f, x + z * .94f, y + z * 1.34f, 9, 9, pGest);
+            pGest.setColor(gc); c.drawRoundRect(x + z * .06f, y + z * 1.27f, x + z * (.06f + .88f * (float) Math.max(.04, gestShare)), y + z * 1.34f, 9, 9, pGest);
+            String say = gestDone ? "✓" : gestLeft > 0 && !gestRight ? String.format(java.util.Locale.ROOT, "%.0f", Math.ceil(gestLeft)) : gestMatch >= 0 ? gestMatch + "%" : "";
+            pGest.setTextSize(z * .17f);
+            c.drawText(say, x + z / 2, y + z * 1.22f, pGest);
         }
         if (state == CageLogic.SHOCK && inside && detected) {
             // the player is back: say so loudly on screen while the punishment runs out

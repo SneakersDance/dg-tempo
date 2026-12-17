@@ -410,4 +410,72 @@
     <string name="mirror_lost">Connection lost. Reconnecting…</string>
     <string name="update_none">You have the latest version</string>
     <string name="update_available">Version %s is available. Download</string>
+    <string name="gest_title">Follow the gestures</string>
+    <string name="gest_switch">Shock when the gesture is wrong</string>
+    <string name="x_gest">Do the gesture shown before the time runs out. Miss it and you are shocked for the set time; every further miss during the shock adds more, up to 60 seconds. With dance mode on there is no time limit: keep dancing and do the gesture until it is recognised. Left or right side both count. Turns off the video.</string>
+    <string name="gest_library">Gesture library</string>
+    <string name="gest_library_hint">Tap to choose. Long-press one you made to delete it.</string>
+    <string name="gest_basic">Basic</string>
+    <string name="gest_playful">Playful</string>
+    <string name="gest_hard">Challenging</string>
+    <string name="gest_discipline">Discipline</string>
+    <string name="gest_rule">If a gesture is missed</string>
+    <string name="gest_rule_timed">Shock for a set time, misses add up</string>
+    <string name="gest_rule_fix">Shock until it is right</string>
+    <string name="gest_hold">Hold each gesture for</string>
+    <string name="gest_fail">⚡ WRONG GESTURE!</string>
+    <string name="gest_limit">Time to do each gesture</string>
+    <string name="gest_shock">Shock for a missed gesture</string>
+    <string name="gest_pause">Pause before the next gesture</string>
+    <string name="gest_make">Make a new one</string>
+    <string name="gest_none_left">No new gesture found that differs enough from the others. Delete one you made and try again.</string>
+    <string name="gest_name">Gesture %d</string>
+    <string name="gest_delete">Delete “%s”?</string>
+    <string name="gest_warn">Do the next gesture too, or the shock gets longer!</string>
+    <string name="gest_dance">Keep dancing and do the gesture</string>
+    <string name="swipe_title">Hands up = next video</string>
+    <string name="swipe_on">Swipe up when both hands are above the head</string>
+    <string name="x_swipe">Hold both hands above your head for a moment to swipe up in the app in front, such as TikTok or RedNote. Needs Android\'s accessibility permission. DG Tempo only swipes; it cannot read your screen.</string>
+    <string name="swipe_allow">Allow swiping</string>
+    <string name="swipe_steps">In Android\'s accessibility settings, open DG Tempo and switch it on. Greyed out? Open App info, tap ⋮, choose “Allow restricted settings”, then try again.</string>
+    <string name="swipe_open">Open settings</string>
+    <string name="swipe_app_info">App info</string>
+    <string name="mirror_sound">Tap for sound</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Hands up</item>
+        <item>T-pose</item>
+        <item>Hands on hips</item>
+        <item>Star</item>
+        <item>Cactus</item>
+        <item>One arm up</item>
+        <item>Arms crossed</item>
+        <item>Side bend</item>
+        <item>Model pose</item>
+        <item>Hands behind head</item>
+        <item>Hip pop</item>
+        <item>Blow a kiss</item>
+        <item>Come here</item>
+        <item>Heart overhead</item>
+        <item>Showgirl</item>
+        <item>Self-hug</item>
+        <item>Disco</item>
+        <item>Tree</item>
+        <item>Flamingo</item>
+        <item>Sumo squat</item>
+        <item>Side kick</item>
+        <item>Lunge</item>
+        <item>Warrior</item>
+        <item>Archer</item>
+        <item>Kneel</item>
+        <item>Kneel, hands behind back</item>
+        <item>Present</item>
+        <item>Sit on heels, hands on knees</item>
+        <item>Sit on heels, hands behind back</item>
+        <item>Kneel, arms out</item>
+        <item>Kneel, arms up</item>
+        <item>On all fours (side-on)</item>
+        <item>Puppy, paws up</item>
+        <item>Squat, hands behind head</item>
+    </string-array>
 </resources>

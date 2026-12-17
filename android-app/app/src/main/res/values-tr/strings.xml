@@ -409,4 +409,72 @@
     <string name="mirror_lost">Bağlantı koptu. Yeniden bağlanıyor…</string>
     <string name="update_none">En son sürümü kullanıyorsunuz</string>
     <string name="update_available">%s sürümü çıktı. İndir</string>
+    <string name="gest_title">Hareketleri taklit et</string>
+    <string name="gest_switch">Hareket yanlışsa şok</string>
+    <string name="x_gest">Gösterilen hareketi süre dolmadan yap. Yapamazsan ayarlanan süre boyunca şok gelir; bu sırada her yeni kaçırma süreyi en fazla 60 saniyeye kadar uzatır. Dans modu da açıksa süre sınırı yoktur: tanınana kadar dans etmeye devam et ve hareketi yap. Sol da sağ da geçerlidir. Videoyu kapatır.</string>
+    <string name="gest_library">Hareket kitaplığı</string>
+    <string name="gest_library_hint">Seçmek için dokun. Kendi oluşturduğunu silmek için uzun bas.</string>
+    <string name="gest_basic">Temel</string>
+    <string name="gest_playful">Cilveli</string>
+    <string name="gest_hard">Zor</string>
+    <string name="gest_discipline">Disiplin</string>
+    <string name="gest_rule">Hareket kaçırılırsa</string>
+    <string name="gest_rule_timed">Belirli süre şok, hatalar eklenir</string>
+    <string name="gest_rule_fix">Doğru olana kadar şok</string>
+    <string name="gest_hold">Her hareketi tutma süresi</string>
+    <string name="gest_fail">⚡ YANLIŞ HAREKET!</string>
+    <string name="gest_limit">Her hareket için süre</string>
+    <string name="gest_shock">Kaçırılan hareketin şok süresi</string>
+    <string name="gest_pause">Sonraki hareketten önce ara</string>
+    <string name="gest_make">Yeni oluştur</string>
+    <string name="gest_none_left">Diğerlerinden yeterince farklı yeni bir hareket bulunamadı. Oluşturduklarından birini silip tekrar dene.</string>
+    <string name="gest_name">Hareket %d</string>
+    <string name="gest_delete">“%s” silinsin mi?</string>
+    <string name="gest_warn">Sonraki hareketi de yap, yoksa şok uzar!</string>
+    <string name="gest_dance">Dans etmeye devam et ve hareketi yap</string>
+    <string name="swipe_title">Eller yukarı = sonraki video</string>
+    <string name="swipe_on">İki el başın üstündeyken yukarı kaydır</string>
+    <string name="x_swipe">TikTok veya RedNote gibi öndeki uygulamada yukarı kaydırmak için iki elini kısa süre başının üstünde tut. Android erişilebilirlik izni gerekir. DG Tempo yalnızca kaydırır, ekranını okuyamaz.</string>
+    <string name="swipe_allow">Kaydırmaya izin ver</string>
+    <string name="swipe_steps">Android erişilebilirlik ayarlarında DG Tempo\'yu aç ve etkinleştir. Gri mi görünüyor? Uygulama bilgilerini aç, ⋮ simgesine dokun, “Kısıtlanmış ayarlara izin ver”i seç ve tekrar dene.</string>
+    <string name="swipe_open">Ayarları aç</string>
+    <string name="swipe_app_info">Uygulama bilgileri</string>
+    <string name="mirror_sound">Ses için dokun</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Eller yukarı</item>
+        <item>T duruşu</item>
+        <item>Eller belde</item>
+        <item>Yıldız</item>
+        <item>Kaktüs</item>
+        <item>Tek kol yukarı</item>
+        <item>Kollar çapraz</item>
+        <item>Yana eğilme</item>
+        <item>Model pozu</item>
+        <item>Eller başın arkasında</item>
+        <item>Kalça yana</item>
+        <item>Öpücük gönder</item>
+        <item>Buraya gel</item>
+        <item>Baş üstünde kalp</item>
+        <item>Şov kızı</item>
+        <item>Kendine sarıl</item>
+        <item>Disko</item>
+        <item>Ağaç</item>
+        <item>Flamingo</item>
+        <item>Sumo çömelişi</item>
+        <item>Yan tekme</item>
+        <item>Hamle</item>
+        <item>Savaşçı</item>
+        <item>Okçu</item>
+        <item>Diz çök</item>
+        <item>Diz çök, eller arkada</item>
+        <item>Sunum</item>
+        <item>Topuklara otur, eller dizde</item>
+        <item>Topuklara otur, eller arkada</item>
+        <item>Diz çök, kollar yana</item>
+        <item>Diz çök, kollar yukarı</item>
+        <item>Dört ayak üstünde (yandan)</item>
+        <item>Yavru köpek, patiler yukarı</item>
+        <item>Çömel, eller başın arkasında</item>
+    </string-array>
 </resources>

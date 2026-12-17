@@ -89,11 +89,22 @@ _How it works_ (the app explained) and _Log_ (selectable text with a _Copy all_ 
 persist; updating from a version with one box per kind keeps that box and its dials.
 
 **Live data on another screen.** For scrolling without the mini window: Settings → _Show live data on
-another screen_ gives a QR code and a short address (like `192.168.1.23:8765/4827`) for any browser on the
+another screen_ gives a QR code and an address for any browser on the
 same Wi-Fi, or on the phone's hotspot. The page shows the BPM, each box's level, cap and countdown, pushed
 over a WebSocket ([MirrorServer.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/MirrorServer.java)).
-It is view only, off until switched on, and stops when the app quits. The four-digit code is new each time,
-and wrong guesses are limited to one per second. The connection is plain HTTP, so use a network you trust.
+It is view only, off until switched on, and stops when the app quits. The address ends in a 128-bit random code,
+new each time, and wrong guesses are limited to one per second. The connection is plain HTTP, so use a network you trust.
+In Chalk Cage the page also shows the current command, the gesture to copy with its countdown, and can speak
+them after one tap on _Tap for sound_. It does not show the camera picture.
+
+**Gestures and hands-up swipe (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
+playful, challenging, discipline). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses
+during the shock add to it, up to 60 s. With dance mode on as well there is no limit: the player keeps dancing until
+the gesture is recognised. Or choose _Shock until it is right_: hold each gesture, and being off it shocks until it is corrected. _Make a new one_ adds poses the judge can tell from every pose already there
+([GestureLib.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/GestureLib.java)). With _Hands up = next
+video_, both hands held above the head swipe up in the app in front. Android only allows that through an
+accessibility service; ours can make gestures and cannot read the screen
+([swipe_service.xml](android-app/app/src/main/res/xml/swipe_service.xml)).
 
 The notification shows live BPM, lock, per-device strength and audio level, and has a STOP
 action. Tap _Allow background_ once so the phone does not kill the service off-screen.

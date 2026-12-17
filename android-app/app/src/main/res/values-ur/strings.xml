@@ -409,4 +409,72 @@
     <string name="mirror_lost">رابطہ ٹوٹ گیا۔ دوبارہ جڑ رہا ہے…</string>
     <string name="update_none">آپ کے پاس تازہ ترین ورژن ہے</string>
     <string name="update_available">ورژن %s دستیاب ہے۔ ڈاؤن لوڈ کریں</string>
+    <string name="gest_title">پوز کی نقل کریں</string>
+    <string name="gest_switch">غلط پوز پر جھٹکا</string>
+    <string name="x_gest">وقت ختم ہونے سے پہلے دکھایا گیا پوز بنائیں۔ رہ جائے تو مقررہ وقت تک جھٹکے لگتے ہیں؛ اس دوران ہر نئی ناکامی وقت بڑھاتی ہے، زیادہ سے زیادہ 60 سیکنڈ۔ ڈانس موڈ بھی آن ہو تو وقت کی حد نہیں: ناچتے رہیں اور پہچانے جانے تک پوز بنائیں۔ بائیں یا دائیں، دونوں درست ہیں۔ ویڈیو بند ہو جاتی ہے۔</string>
+    <string name="gest_library">پوز لائبریری</string>
+    <string name="gest_library_hint">منتخب کرنے کے لیے ٹیپ کریں۔ اپنا بنایا ہوا پوز حذف کرنے کے لیے دیر تک دبائیں۔</string>
+    <string name="gest_basic">بنیادی</string>
+    <string name="gest_playful">شوخ</string>
+    <string name="gest_hard">مشکل</string>
+    <string name="gest_discipline">نظم و ضبط</string>
+    <string name="gest_rule">اگر پوز رہ جائے</string>
+    <string name="gest_rule_timed">مقررہ وقت کا جھٹکا، ناکامیاں جمع ہوتی ہیں</string>
+    <string name="gest_rule_fix">پوز درست ہونے تک جھٹکا</string>
+    <string name="gest_hold">ہر پوز برقرار رکھیں</string>
+    <string name="gest_fail">⚡ غلط پوز!</string>
+    <string name="gest_limit">ہر پوز کا وقت</string>
+    <string name="gest_shock">پوز رہ جانے پر جھٹکے کا دورانیہ</string>
+    <string name="gest_pause">اگلے پوز سے پہلے وقفہ</string>
+    <string name="gest_make">نیا بنائیں</string>
+    <string name="gest_none_left">کافی مختلف نیا پوز نہیں ملا۔ اپنا بنایا ہوا ایک حذف کر کے دوبارہ کوشش کریں۔</string>
+    <string name="gest_name">پوز %d</string>
+    <string name="gest_delete">”%s“ حذف کریں؟</string>
+    <string name="gest_warn">اگلا پوز بھی بنائیں، ورنہ جھٹکا لمبا ہو جائے گا!</string>
+    <string name="gest_dance">ناچتے رہیں اور پوز بنائیں</string>
+    <string name="swipe_title">ہاتھ اوپر = اگلی ویڈیو</string>
+    <string name="swipe_on">دونوں ہاتھ سر سے اوپر ہوں تو اوپر سوائپ کریں</string>
+    <string name="x_swipe">سامنے والی ایپ، جیسے TikTok یا RedNote، میں اوپر سوائپ کرنے کے لیے دونوں ہاتھ ذرا دیر سر سے اوپر رکھیں۔ Android کی ایکسیسبیلٹی اجازت درکار ہے۔ DG Tempo صرف سوائپ کرتا ہے؛ آپ کی اسکرین نہیں پڑھ سکتا۔</string>
+    <string name="swipe_allow">سوائپ کی اجازت دیں</string>
+    <string name="swipe_steps">Android کی ایکسیسبیلٹی ترتیبات میں DG Tempo کھولیں اور آن کریں۔ خاکستری ہے؟ ایپ کی معلومات کھولیں، ⋮ پر ٹیپ کریں، ”محدود ترتیبات کی اجازت دیں“ چنیں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="swipe_open">ترتیبات کھولیں</string>
+    <string name="swipe_app_info">ایپ کی معلومات</string>
+    <string name="mirror_sound">آواز کے لیے ٹیپ کریں</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>ہاتھ اوپر</item>
+        <item>ٹی پوز</item>
+        <item>ہاتھ کمر پر</item>
+        <item>ستارہ</item>
+        <item>کیکٹس</item>
+        <item>ایک بازو اوپر</item>
+        <item>بازو باندھے</item>
+        <item>پہلو کو جھکنا</item>
+        <item>ماڈل پوز</item>
+        <item>ہاتھ سر کے پیچھے</item>
+        <item>کولہا باہر</item>
+        <item>ہوائی بوسہ</item>
+        <item>ادھر آؤ</item>
+        <item>سر پر دل</item>
+        <item>شو گرل</item>
+        <item>خود کو گلے لگائیں</item>
+        <item>ڈسکو</item>
+        <item>درخت</item>
+        <item>فلیمنگو</item>
+        <item>سومو اسکواٹ</item>
+        <item>سائیڈ کِک</item>
+        <item>لنج</item>
+        <item>جنگجو</item>
+        <item>تیر انداز</item>
+        <item>گھٹنوں کے بل</item>
+        <item>گھٹنوں کے بل، ہاتھ پیٹھ پیچھے</item>
+        <item>پیش ہونا</item>
+        <item>ایڑیوں پر بیٹھیں، ہاتھ گھٹنوں پر</item>
+        <item>ایڑیوں پر بیٹھیں، ہاتھ پیٹھ پیچھے</item>
+        <item>گھٹنوں کے بل، بازو پھیلے</item>
+        <item>گھٹنوں کے بل، بازو اوپر</item>
+        <item>چاروں ہاتھ پاؤں پر (پہلو سے)</item>
+        <item>پپی، پنجے اوپر</item>
+        <item>اکڑوں، ہاتھ سر کے پیچھے</item>
+    </string-array>
 </resources>

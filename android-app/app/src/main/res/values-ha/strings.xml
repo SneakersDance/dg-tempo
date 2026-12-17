@@ -409,4 +409,72 @@
     <string name="mirror_lost">Haɗin ya katse. Ana sake haɗawa…</string>
     <string name="update_none">Kana da sabon siga</string>
     <string name="update_available">Akwai sigar %s. Sauke</string>
+    <string name="gest_title">Kwaikwayi matsayin jiki</string>
+    <string name="gest_switch">Girgiza idan matsayin ya yi kuskure</string>
+    <string name="x_gest">Yi matsayin da aka nuna kafin lokaci ya ƙare. Idan ka kasa, za a ba ka girgiza na tsawon lokacin da aka saita; kowace kasawa a lokacin girgizar tana ƙara lokaci, har zuwa daƙiƙa 60. Idan yanayin rawa ma yana kunne, babu iyakar lokaci: ci gaba da rawa ka yi matsayin har sai an gane shi. Hagu ko dama duka sun yi. Yana kashe bidiyo.</string>
+    <string name="gest_library">Tarin matsayi</string>
+    <string name="gest_library_hint">Taɓa don zaɓa. Danna ka riƙe wanda ka ƙirƙira don gogewa.</string>
+    <string name="gest_basic">Na asali</string>
+    <string name="gest_playful">Na wasa</string>
+    <string name="gest_hard">Masu wahala</string>
+    <string name="gest_discipline">Ladabtarwa</string>
+    <string name="gest_rule">Idan an kasa matsayi</string>
+    <string name="gest_rule_timed">Girgiza na ƙayyadadden lokaci, kasawa tana taruwa</string>
+    <string name="gest_rule_fix">Girgiza har sai ya yi daidai</string>
+    <string name="gest_hold">Riƙe kowane matsayi na</string>
+    <string name="gest_fail">⚡ MATSAYI BA DAIDAI BA!</string>
+    <string name="gest_limit">Lokacin kowane matsayi</string>
+    <string name="gest_shock">Tsawon girgiza idan an kasa</string>
+    <string name="gest_pause">Hutu kafin matsayi na gaba</string>
+    <string name="gest_make">Ƙirƙiri sabo</string>
+    <string name="gest_none_left">Ba a sami sabon matsayi da ya bambanta sosai ba. Goge ɗaya da ka ƙirƙira sannan ka sake gwadawa.</string>
+    <string name="gest_name">Matsayi %d</string>
+    <string name="gest_delete">A goge “%s”?</string>
+    <string name="gest_warn">Ka yi matsayi na gaba ma, in ba haka ba girgizar za ta ƙaru!</string>
+    <string name="gest_dance">Ci gaba da rawa ka yi matsayin</string>
+    <string name="swipe_title">Hannaye sama = bidiyo na gaba</string>
+    <string name="swipe_on">Goge sama idan hannaye biyu suna saman kai</string>
+    <string name="x_swipe">Riƙe hannaye biyu a saman kai na ɗan lokaci don goge sama a manhajar da ke gaba, kamar TikTok ko RedNote. Yana buƙatar izinin isa ga Android. DG Tempo yana gogewa kawai; ba ya iya karanta allonka.</string>
+    <string name="swipe_allow">Ba da izinin gogewa</string>
+    <string name="swipe_steps">A saitunan isa ga Android, buɗe DG Tempo ka kunna. Ya yi toka-toka? Buɗe Bayanan manhaja, taɓa ⋮, zaɓi “Allow restricted settings”, sannan ka sake gwadawa.</string>
+    <string name="swipe_open">Buɗe saituna</string>
+    <string name="swipe_app_info">Bayanan manhaja</string>
+    <string name="mirror_sound">Taɓa don sauti</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Hannaye sama</item>
+        <item>Matsayin T</item>
+        <item>Hannaye a kwankwaso</item>
+        <item>Tauraro</item>
+        <item>Kaktas</item>
+        <item>Hannu ɗaya sama</item>
+        <item>Hannaye a haɗe</item>
+        <item>Karkata gefe</item>
+        <item>Matsayin samfuri</item>
+        <item>Hannaye bayan kai</item>
+        <item>Kwankwaso gefe</item>
+        <item>Aika sumba</item>
+        <item>Zo nan</item>
+        <item>Zuciya saman kai</item>
+        <item>\'Yar wasan dandali</item>
+        <item>Rungumi kanka</item>
+        <item>Disko</item>
+        <item>Bishiya</item>
+        <item>Filamingo</item>
+        <item>Tsugunon sumo</item>
+        <item>Harbin gefe</item>
+        <item>Dogon taku</item>
+        <item>Jarumi</item>
+        <item>Maharbi</item>
+        <item>Durƙusa</item>
+        <item>Durƙusa, hannaye a baya</item>
+        <item>Gabatar da kai</item>
+        <item>Zauna a dugadugai, hannaye a gwiwa</item>
+        <item>Zauna a dugadugai, hannaye a baya</item>
+        <item>Durƙusa, buɗe hannaye</item>
+        <item>Durƙusa, hannaye sama</item>
+        <item>Rarrafe (ta gefe)</item>
+        <item>Ɗan kare, ƙafafu sama</item>
+        <item>Tsuguna, hannaye bayan kai</item>
+    </string-array>
 </resources>

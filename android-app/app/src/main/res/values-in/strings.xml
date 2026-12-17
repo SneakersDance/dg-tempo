@@ -409,4 +409,72 @@
     <string name="mirror_lost">Koneksi terputus. Menyambung lagi…</string>
     <string name="update_none">Anda memakai versi terbaru</string>
     <string name="update_available">Versi %s tersedia. Unduh</string>
+    <string name="gest_title">Tirukan pose</string>
+    <string name="gest_switch">Setrum jika pose salah</string>
+    <string name="x_gest">Lakukan pose yang ditampilkan sebelum waktu habis. Jika gagal, kamu disetrum selama waktu yang diatur; setiap kegagalan lagi saat disetrum menambah waktu, hingga 60 detik. Dengan mode dansa tidak ada batas waktu: terus berdansa dan lakukan pose sampai dikenali. Sisi kiri atau kanan sama-sama dihitung. Mematikan video.</string>
+    <string name="gest_library">Pustaka pose</string>
+    <string name="gest_library_hint">Ketuk untuk memilih. Tekan lama pose buatanmu untuk menghapusnya.</string>
+    <string name="gest_basic">Dasar</string>
+    <string name="gest_playful">Genit</string>
+    <string name="gest_hard">Menantang</string>
+    <string name="gest_discipline">Disiplin</string>
+    <string name="gest_rule">Jika pose gagal</string>
+    <string name="gest_rule_timed">Setrum selama waktu tetap, kegagalan dijumlahkan</string>
+    <string name="gest_rule_fix">Setrum sampai pose benar</string>
+    <string name="gest_hold">Tahan setiap pose selama</string>
+    <string name="gest_fail">⚡ POSE SALAH!</string>
+    <string name="gest_limit">Waktu untuk setiap pose</string>
+    <string name="gest_shock">Lama setrum jika gagal</string>
+    <string name="gest_pause">Jeda sebelum pose berikutnya</string>
+    <string name="gest_make">Buat pose baru</string>
+    <string name="gest_none_left">Tidak ada pose baru yang cukup berbeda. Hapus satu pose buatanmu lalu coba lagi.</string>
+    <string name="gest_name">Pose %d</string>
+    <string name="gest_delete">Hapus “%s”?</string>
+    <string name="gest_warn">Lakukan juga pose berikutnya, atau setrum makin lama!</string>
+    <string name="gest_dance">Terus berdansa dan lakukan pose</string>
+    <string name="swipe_title">Angkat tangan = video berikutnya</string>
+    <string name="swipe_on">Usap ke atas saat kedua tangan di atas kepala</string>
+    <string name="x_swipe">Tahan kedua tangan di atas kepala sebentar untuk mengusap ke atas di aplikasi yang terbuka, seperti TikTok atau RedNote. Perlu izin aksesibilitas Android. DG Tempo hanya mengusap; tidak bisa membaca layarmu.</string>
+    <string name="swipe_allow">Izinkan usapan</string>
+    <string name="swipe_steps">Di setelan aksesibilitas Android, buka DG Tempo dan aktifkan. Berwarna abu-abu? Buka Info aplikasi, ketuk ⋮, pilih “Izinkan setelan terbatas”, lalu coba lagi.</string>
+    <string name="swipe_open">Buka setelan</string>
+    <string name="swipe_app_info">Info aplikasi</string>
+    <string name="mirror_sound">Ketuk untuk suara</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Angkat tangan</item>
+        <item>Pose T</item>
+        <item>Tangan di pinggang</item>
+        <item>Bintang</item>
+        <item>Kaktus</item>
+        <item>Satu tangan ke atas</item>
+        <item>Silang lengan</item>
+        <item>Miring ke samping</item>
+        <item>Pose model</item>
+        <item>Tangan di belakang kepala</item>
+        <item>Goyang pinggul</item>
+        <item>Kiss bye</item>
+        <item>Sini dong</item>
+        <item>Hati di atas kepala</item>
+        <item>Gadis panggung</item>
+        <item>Peluk diri</item>
+        <item>Disko</item>
+        <item>Pohon</item>
+        <item>Flamingo</item>
+        <item>Jongkok sumo</item>
+        <item>Tendangan samping</item>
+        <item>Lunge</item>
+        <item>Kesatria</item>
+        <item>Pemanah</item>
+        <item>Berlutut</item>
+        <item>Berlutut, tangan di punggung</item>
+        <item>Menghadap</item>
+        <item>Duduk di tumit, tangan di lutut</item>
+        <item>Duduk di tumit, tangan di punggung</item>
+        <item>Berlutut, lengan terentang</item>
+        <item>Berlutut, lengan ke atas</item>
+        <item>Merangkak (menyamping)</item>
+        <item>Anak anjing, cakar ke atas</item>
+        <item>Jongkok, tangan di belakang kepala</item>
+    </string-array>
 </resources>

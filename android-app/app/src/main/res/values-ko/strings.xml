@@ -409,4 +409,72 @@
     <string name="mirror_lost">연결이 끊겼습니다. 다시 연결 중…</string>
     <string name="update_none">최신 버전입니다</string>
     <string name="update_available">새 버전 %s 사용 가능. 다운로드</string>
+    <string name="gest_title">동작 따라 하기</string>
+    <string name="gest_switch">동작이 틀리면 전기 자극</string>
+    <string name="x_gest">시간이 끝나기 전에 표시된 동작을 하세요. 못 하면 설정한 시간 동안 자극이 오고, 그동안 또 못 하면 최대 60초까지 늘어납니다. 댄스 모드도 켜면 시간 제한이 없습니다. 계속 춤추면서 인식될 때까지 동작을 하세요. 좌우가 바뀌어도 인정됩니다. 영상은 꺼집니다.</string>
+    <string name="gest_library">동작 모음</string>
+    <string name="gest_library_hint">탭하여 선택하세요. 직접 만든 동작은 길게 눌러 삭제합니다.</string>
+    <string name="gest_basic">기본</string>
+    <string name="gest_playful">장난스럽고 유혹적인</string>
+    <string name="gest_hard">어려운</string>
+    <string name="gest_discipline">훈육</string>
+    <string name="gest_rule">동작에 실패하면</string>
+    <string name="gest_rule_timed">정해진 시간 동안 자극, 실패할수록 추가</string>
+    <string name="gest_rule_fix">동작이 맞을 때까지 자극</string>
+    <string name="gest_hold">동작 유지 시간</string>
+    <string name="gest_fail">⚡ 동작이 틀렸어요!</string>
+    <string name="gest_limit">동작마다 제한 시간</string>
+    <string name="gest_shock">실패 시 자극 시간</string>
+    <string name="gest_pause">다음 동작까지 쉬는 시간</string>
+    <string name="gest_make">새로 만들기</string>
+    <string name="gest_none_left">기존 동작과 충분히 다른 새 동작을 찾지 못했습니다. 만든 동작을 하나 삭제하고 다시 시도하세요.</string>
+    <string name="gest_name">동작 %d</string>
+    <string name="gest_delete">“%s” 동작을 삭제할까요?</string>
+    <string name="gest_warn">다음 동작도 하지 않으면 자극이 길어집니다!</string>
+    <string name="gest_dance">계속 춤추면서 동작을 하세요</string>
+    <string name="swipe_title">손 들기 = 다음 영상</string>
+    <string name="swipe_on">두 손을 머리 위로 들면 위로 스와이프</string>
+    <string name="x_swipe">두 손을 머리 위로 잠깐 들고 있으면 TikTok, RedNote 등 앞에 있는 앱에서 위로 스와이프합니다. Android 접근성 권한이 필요합니다. DG Tempo는 스와이프만 하며 화면을 읽을 수 없습니다.</string>
+    <string name="swipe_allow">스와이프 허용</string>
+    <string name="swipe_steps">Android 접근성 설정에서 DG Tempo를 열고 켜세요. 회색으로 보이면 앱 정보에서 ⋮를 탭하고 “제한된 설정 허용”을 선택한 뒤 다시 시도하세요.</string>
+    <string name="swipe_open">설정 열기</string>
+    <string name="swipe_app_info">앱 정보</string>
+    <string name="mirror_sound">탭하여 소리 켜기</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>두 손 들기</item>
+        <item>T자 자세</item>
+        <item>허리에 손</item>
+        <item>별 모양</item>
+        <item>선인장</item>
+        <item>한 팔 들기</item>
+        <item>팔짱</item>
+        <item>옆으로 굽히기</item>
+        <item>모델 포즈</item>
+        <item>머리 뒤에 손</item>
+        <item>골반 튕기기</item>
+        <item>키스 날리기</item>
+        <item>이리 와</item>
+        <item>머리 위 하트</item>
+        <item>쇼걸</item>
+        <item>나를 안기</item>
+        <item>디스코</item>
+        <item>나무 자세</item>
+        <item>플라밍고</item>
+        <item>스모 스쿼트</item>
+        <item>옆차기</item>
+        <item>사이드 런지</item>
+        <item>전사 자세</item>
+        <item>활쏘기</item>
+        <item>무릎 꿇고 서기</item>
+        <item>무릎 꿇고 손 등 뒤로</item>
+        <item>프레젠트</item>
+        <item>꿇어앉아 손은 무릎에</item>
+        <item>꿇어앉아 손 등 뒤로</item>
+        <item>무릎 꿇고 팔 벌리기</item>
+        <item>무릎 꿇고 팔 들기</item>
+        <item>네발 자세 (옆으로)</item>
+        <item>강아지, 앞발 들기</item>
+        <item>쪼그려 머리 뒤에 손</item>
+    </string-array>
 </resources>
