@@ -9,22 +9,24 @@ import android.view.View;
 /**
  * Picture-in-picture readout. Layout (never overlapping, text is clipped to its slot):
  *   row 1: BPM (big, left)  |  sound ♫ + movement meter (right)
- *   row 2: C  cap  [readiness bar: level being sent / →next + why]
- *   row 3: O  cap  [readiness bar]
- *   row 4: Y  (only while a YokoNex is connected; the rows shrink to fit)
+ *   then one row per connected box: tag  cap  [readiness bar: level being sent / →next + why]
+ *   Up to 4 boxes share one column; more use two. Rows shrink to fit.
  */
 public final class PipView extends View {
     private String bpm = "—";
     private boolean locked = false, sound = false;
-    private double rC = 0, rO = 0;
-    private String nC = "", nO = "", lvC = "", lvO = "";
-    private boolean yOn = false; private double rY = 0; private String nY = "", lvY = "";
+    public static final class Row {
+        final String tag, note, cap; final double ready; final int color;
+        public Row(String tag, double ready, String note, String cap, int color) { this.tag = tag; this.ready = ready; this.note = note; this.cap = cap; this.color = color; }
+    }
+    private java.util.List<Row> rows = new java.util.ArrayList<>();
+    private String empty = "";
     private boolean mRun, mFlash; private double mLevel, mTrig, mRate;
     private final Paint pText = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pBar = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pBg = new Paint();
     private static final int BG = 0xFF0A0C12, TRACK = 0xFF1C2231, TEXT = 0xFFE8EEF8, MUTED = 0xFF8B97AB,
-            COYOTE = 0xFFFF3D7F, OPOSSUM = 0xFF00E5FF, YOKONEX = 0xFFB388FF, GO = 0xFF4DFF88, DIM = 0xFF5A6577;
+            ACCENT = 0xFF00E5FF, GO = 0xFF4DFF88, DIM = 0xFF5A6577;
 
     public PipView(Context c) { super(c); init(); }
     public PipView(Context c, AttributeSet a) { super(c, a); init(); }
@@ -34,12 +36,9 @@ public final class PipView extends View {
         mRun = running; mLevel = level; mTrig = trigger; mRate = rate; mFlash = flash;
     }
 
-    /** Call before set(), which redraws. */
-    public void setYokonex(boolean on, double r, String note, String cap) { yOn = on; rY = r; nY = note; lvY = cap; }
-
-    public void set(String bpm, boolean locked, boolean sound, double rC, String nC, String lvC, double rO, String nO, String lvO) {
-        this.bpm = bpm; this.locked = locked; this.sound = sound; this.rC = rC; this.nC = nC; this.lvC = lvC;
-        this.rO = rO; this.nO = nO; this.lvO = lvO;
+    /** empty: what to say while no box is connected. */
+    public void set(String bpm, boolean locked, boolean sound, java.util.List<Row> rows, String empty) {
+        this.bpm = bpm; this.locked = locked; this.sound = sound; this.rows = rows; this.empty = empty;
         invalidate();
     }
 
@@ -56,12 +55,11 @@ public final class PipView extends View {
         int w = getWidth(), h = getHeight();
         c.drawRect(0, 0, w, h, pBg);
         float pad = w * 0.035f;
-        float row1 = h * 0.36f, rowH = h * (yOn ? 0.155f : 0.20f);
-        float y2 = h * (yOn ? 0.43f : 0.45f), y3 = h * (yOn ? 0.62f : 0.72f), y4 = h * 0.81f;
+        float row1 = h * 0.36f;
 
         // row 1 left: BPM
         pText.setTextSize(h * 0.30f);
-        pText.setColor(locked ? OPOSSUM : DIM);
+        pText.setColor(locked ? ACCENT : DIM);
         pText.setFakeBoldText(true);
         String b = bpm + (locked ? "●" : "");
         clipped(c, b, pad, row1, w * 0.5f);
@@ -89,24 +87,35 @@ public final class PipView extends View {
             c.drawText(String.format(java.util.Locale.ROOT, "▦%.1f/s", mRate), bx0, by1 + h * 0.11f, pText);
         }
 
-        drawRow(c, "C", rC, nC, lvC, COYOTE, y2, w, rowH, pad);
-        drawRow(c, "O", rO, nO, lvO, OPOSSUM, y3, w, rowH, pad);
-        if (yOn) drawRow(c, "Y", rY, nY, lvY, YOKONEX, y4, w, rowH, pad);
+        if (rows.isEmpty()) {
+            pText.setTextSize(h * 0.12f);
+            pText.setColor(MUTED);
+            clipped(c, empty, pad, h * 0.65f, w - 2 * pad);
+            return;
+        }
+        int n = rows.size(), cols = n > 4 ? 2 : 1, per = (n + cols - 1) / cols;
+        float top = h * 0.42f, pitch = Math.min(h * 0.27f, (h * 0.97f - top) / per), rowH = pitch * 0.78f, colW = (w - pad) / (float) cols;
+        for (int i = 0; i < n; i++) {
+            float x0 = pad + (i / per) * colW;
+            drawRow(c, rows.get(i), x0, x0 + colW - pad, top + (i % per) * pitch, rowH, pad);
+        }
     }
 
-    private void drawRow(Canvas c, String tag, double r, String note, String cap, int color, float y, int w, float rowH, float pad) {
+    private void drawRow(Canvas c, Row row, float left, float right, float y, float rowH, float pad) {
+        double r = row.ready;
+        int color = row.color;
         float base = y + rowH * 0.74f;
         pText.setTextSize(rowH * 0.8f);
         pText.setFakeBoldText(true);
         pText.setColor(color);
-        c.drawText(tag, pad, base, pText);
+        c.drawText(row.tag, left, base, pText);
         pText.setFakeBoldText(false);
-        float x = pad + pText.measureText("C") + pad * 0.6f;
+        float x = left + pText.measureText("C1") + pad * 0.5f;
         pText.setTextSize(rowH * 0.55f);
         pText.setColor(MUTED);
         float capW = pText.measureText("200");
-        clipped(c, cap, x, base, capW);
-        float x0 = x + capW + pad * 0.6f, x1 = w - pad;
+        clipped(c, row.cap, x, base, capW);
+        float x0 = x + capW + pad * 0.6f, x1 = right;
         pBar.setColor(TRACK);
         c.drawRoundRect(x0, y, x1, y + rowH, rowH / 2, rowH / 2, pBar);
         pBar.setColor(r >= 1 ? color : (color & 0x00FFFFFF) | 0x66000000);
@@ -115,7 +124,7 @@ public final class PipView extends View {
         pText.setTextSize(rowH * 0.6f);
         pText.setColor(r >= 1 ? BG : TEXT);
         pText.setFakeBoldText(r >= 1);
-        clipped(c, note, x0 + rowH * 0.45f, base, x1 - x0 - rowH * 0.9f);
+        clipped(c, row.note, x0 + rowH * 0.45f, base, x1 - x0 - rowH * 0.9f);
         pText.setFakeBoldText(false);
     }
 }

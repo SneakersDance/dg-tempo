@@ -15,7 +15,7 @@
     <string name="btn_stop">DURDUR</string>
     <string name="btn_test">TEST\nDARBESİ</string>
 
-    <string name="step1">Adım 1 · Müzik nereden geliyor?</string>
+    <string name="step1">Adım 1 · Cihazlarını bağla</string>
     <string name="src_phone_btn">TELEFON SESİ\nbu telefonda çalan videolar &amp; müzik</string>
     <string name="src_mic_btn">MİKROFON\noda, hoparlörler, dans pisti</string>
     <string name="src_now_mic">Dinlenen kaynak: mikrofon</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Dinlemiyor</string>
     <string name="src_hint">Bir video uygulamasına geçtiğinde telefon sesi çalışmaya devam eder; Android ekran/ses kaydına izin vermeni ister. Mikrofon, telefonun kendi hoparlöründen çıkan bası duyamaz.</string>
 
-    <string name="step2">Adım 2 · Cihazlarını bağla</string>
+    <string name="step2">Adım 2 · Cihazlarını ne yönetsin?</string>
     <string name="btn_scan">CİHAZ ARA</string>
     <string name="no_devices">Henüz cihaz yok — CİHAZ ARA’ya dokun</string>
     <string name="scanning">Aranıyor…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Coyote bulunamıyor veya bağlanmıyor mu? DG-Lab uygulamasını kapat, sonra kutuyu yeniden başlat: KAPAT, AÇ ve kurt gözü ışığı 5 kez yanıp sönene kadar A ve B tekerleklerini zıt yönlere çevir — bu, eşleştirme modudur. Sonra CİHAZ ARA’ya dokun.</string>
     <string name="help_opossum">Opossum bulunamıyor mu? Bluetooth simgesi sarıya dönene kadar güç düğmesine 5 kez bas, sonra CİHAZ ARA’ya dokun.</string>
 
-    <string name="step3">Adım 3 · Ne kadar güçlü?</string>
-    <string name="sec_estim">Coyote e-stim</string>
+    <string name="step3">Adım 3 · Her cihazı kontrol et</string>
     <string name="coy_max">MAX güç (kesin üst sınır)</string>
     <string name="coy_base">Taban güç (yavaş tempo)</string>
     <string name="coy_auto">Daha hızlı müzik = daha güçlü</string>
     <string name="coy_intensity">Darbe yoğunluğu</string>
     <string name="coy_freq">Darbe frekansı</string>
     <string name="coy_channel_b">B kanalını da çalıştır</string>
-    <string name="sec_vib">Opossum titreşimi</string>
     <string name="vib_follow">Daha hızlı müzik = daha güçlü titreşim</string>
     <string name="vib_manual">Titreşim gücü (sabit)</string>
     <string name="vib_min">Yavaş tempoda titreşim</string>
     <string name="vib_max">Hızlı tempoda titreşim (üst sınır)</string>
 
-    <string name="step4">Adım 4 · Tam ritimde hisset (gelişmiş)</string>
-    <string name="btn_advanced_show">ZAMANLAMA AYARLARINI GÖSTER</string>
-    <string name="btn_advanced_hide">ZAMANLAMA AYARLARINI GİZLE</string>
+    <string name="step4">Tam ritimde hisset (gelişmiş)</string>
     <string name="timing_latency">Darbe zamanlaması</string>
     <string name="timing_burst">Darbe süresi</string>
-    <string name="timing_every">Her vuruşta darbe (kapalı = yalnızca her ölçünün ilk vuruşu)</string>
     <string name="btn_rotate">YANLIŞ VURUŞ MU? İLK VURUŞU BİR KAYDIR</string>
-    <string name="timing_sens">Kick hassasiyeti (düşük = daha çok algılar)</string>
     <string name="timing_bpm_lo">Yavaş tempo = bu BPM</string>
     <string name="timing_bpm_hi">Hızlı tempo = bu BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Darbeler AÇIK</string>
     <string name="dev_pulse_off">Darbeler KAPALI (bağlı kalır)</string>
     <string name="phone_audio_denied">Telefon sesini yakalamaya izin verilmedi — hâlâ mikrofon kullanılıyor.</string>
-    <string name="wave_pick">Dalga formu</string>
     <string name="wave_mode_beat">Dalga formu her vuruşta baştan başlar (kapalı = resmi uygulamadaki gibi kesintisiz döngü)</string>
     <string name="sens_level">Vuruş hassasiyeti</string>
-    <string name="sens_hint" formatted="false">Her cihazın kendi hassasiyeti vardır. Sol = katı: yalnızca güvenle kilitlenmiş, düzenli bir vuruşta ateşler (Coyote için bunu kullan). Sağ = istekli: daha erken ve daha gevşek vuruşlarda da ateşler (Opossum için uygundur). Üst bölümde ♪ algılanan kick’leri sayar, lock % bunların ne kadar düzenli olduğunu gösterir, C: / O: satırı ise her cihazın tetiklendiği tempo aralığını ve şu anda ateşleyip ateşlemediğini gösterir (▶ ateşliyor, ✗bpm aralığının dışında, ✗lock vuruş onun için yeterince sağlam değil, · vuruş yok).</string>
     <string name="pulse_rate">Darbe sıklığı</string>
     <string name="pulse_rate_downbeat">Ölçü başına bir kez (yalnızca ilk vuruş)</string>
     <string name="pulse_rate_beat">Her vuruş</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Android neyin paylaşılacağını sorduğunda “Tüm ekran”ı seç — tek bir uygulamayı paylaşmak çoğu zaman işe yaramaz. Ekranındaki hiçbir şey telefondan çıkmaz: görüntü yalnızca bellekte kare kare karşılaştırılır, asla kaydedilmez veya gönderilmez. Kaynak kodu açıktır; uygulamayı kendin derleyebilirsin.</string>
     <string name="phone_audio_reoffer">Telefon sesi Android tarafından durduruldu (telefon kilitlenince sona erer). Ekran paylaşımı yeniden isteniyor…</string>
     <string name="arm_no_device_title">Bağlı cihaz yok</string>
-    <string name="arm_no_device_msg">Önce bir Coyote, Opossum veya YokoNex bağla (Adım 2). Resmi uygulamayı kapat, sonra cihaz ara ve her cihazda BAĞLAN’a dokun.</string>
+    <string name="arm_no_device_msg">Önce bir Coyote, Opossum veya YokoNex bağla (Adım 1). Resmi uygulamayı kapat, sonra cihaz ara ve her cihazda BAĞLAN’a dokun.</string>
     <string name="link_ab">A ve B’yi birleştir (ikisi için aynı ayarlar)</string>
     <string name="x_link">Açık: B kanalı, A kanalının her ayarını aynen uygular. Kapalı: A ve B’nin gücü, dalga formu, yoğunluğu ve darbe süresi ayrı olur; örneğin daha güçlü bir A’nın altında hafif bir B ya da her tarafta farklı bir desen.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ hafif hareket yeter</string>
     <string name="end_vigorous">yalnızca sert hareket ▶</string>
     <string name="motion_now">Şu anki çıkış</string>
-    <string name="x_motion_mode">Jiroskop modu müziği tamamen yok sayar. Güç, aşağıdaki ilişkilere göre eğim ve hareketten gelir; yukarıdaki çıkış ayarlarında her kanal için belirlenen taban ile maksimum arasında kalır. Cihaz çalıştırıldığı sürece desenler kesintisiz döner.</string>
     <string name="gyro_wave">Jiroskop modunda dalga formu</string>
     <string name="wave_same">Müzik sekmesiyle aynı</string>
     <string name="vib_gyro_const">Jiroskop modunda Opossum</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">Her şey sıfırlansın mı?</string>
     <string name="reset_msg">Tüm ayarlar, dalga formları, ilişkiler, sınırlar ve mod yerleşik varsayılanlara döner. Çıkış durur. Bağlı cihazlar bağlı kalır. Bu işlem geri alınamaz.</string>
     <string name="reset_confirm">SIFIRLA</string>
-    <string name="move_delay_title">Müzik modunda jiroskop</string>
     <string name="move_delay">Hareket şoku geciktirir</string>
     <string name="x_move_delay">Müzik modundayken telefonun hareket sensörlerini kullanır. Oyun şöyle işler: oyuncu hareket etmeyi sürdürdükçe (zıplama, dans) Coyote bekletilir ve gizli bir sayaç işler. Oyuncu bir saniyeden uzun durursa sayaç sıfırlanır ve sonraki şok her zamanki gibi müzikten gelir. Sayaç sınıra ulaşana kadar hareket etmeyi sürdürürse aşağıdaki sınır şoku verilir. Yani zıplamayı sürdürüp sınırdan hemen önce duran oyuncu şoklardan istediği kadar uzun süre kaçınabilir, hiç durmayan ise MAX şoku alır. Kontrolü elinde tutan kişi sınırı gizli tutup zıplayanın bunu kendisinin çözmesini bekleyebilir ya da ona söyleyebilir. Hareket hassasiyeti, JİROSKOP sekmesindeki “Tam hareket” kaydırıcılarına uyar. Oyun yalnızca müzik çalarken işler: müzik yoksa bekletme de yok, sınır şoku da yok.</string>
     <string name="move_delay_max">En fazla bekletme süresi</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">BU VİDEOYU KULLAN</string>
     <string name="cage_video_another">BAŞKA SEÇ</string>
     <string name="dev_yokonex">YokoNex (e-stim)</string>
-    <string name="sec_yokonex">YokoNex e-stim</string>
     <string name="help_yokonex">YokoNex: resmi uygulamasını kapat, kutuyu aç, sonra CİHAZ ARA’ya dokun.</string>
     <string name="yk_hint">Coyote ile birlikte ateşler: Coyote’yi tetikleyen her şey (vuruş, zamanlayıcı, hareket, alçalma, kafes), bir Coyote bağlı olsun ya da olmasın YokoNex’i de çalıştırır. Buradaki seviyeler YokoNex’in kendi seviyeleridir. Coyote’de 50, YokoNex’te 50 gibi hissettirmez; bu yüzden en alttan başla.</string>
     <string name="yk_x_max">Kesin üst sınır; bu uygulama onu her komutta uygular. Coyote’den farklı olarak YokoNex’in kutusunda kayıtlı bir sınır yoktur. Hareketsiz dururken, kesinlikle dayanabileceğin bir seviyeye ayarla ve sonra ona dokunma.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">Rastgele</string>
     <string name="wf_pop_candy">Patlayan Şeker</string>
     <string name="wf_phase_shift">Faz Kayması</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Müzik nereden geliyor?</string>
+    <string name="nav_connect">Bağlan</string>
+    <string name="nav_source">Kaynak</string>
+    <string name="nav_control">Kontrol</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="grp_found">Yakında bulunanlar</string>
+    <string name="count_note">Bağlı: %1$d. Kaç tane bağlanabileceği telefona göre değişir; kulaklıklar ve saatler de sayılır.</string>
+    <string name="help_show">Cihaz görünmüyor mu?</string>
+    <string name="dev_name">Ad</string>
+    <string name="sec_strength">Güç</string>
+    <string name="sec_feel">His</string>
+    <string name="sec_fires">Ne zaman çalışır</string>
+    <string name="rules_estim">Bu kurallar tüm Coyote ve YokoNex cihazlarında ortaktır.</string>
+    <string name="rules_vib">Bu kurallar tüm Opossum cihazlarında ortaktır.</string>
+    <string name="copy_feel">%1$s hissini kopyala (gücü değil)</string>
+    <string name="how_title">Nasıl çalışır</string>
+    <string name="how_1">Cihazlarını aç ve ara. Aynı anda birkaç cihaz bağlayabilirsin, aynı türden birden fazla bile. Her birine ad ver ve hangisinin hangisi olduğunu test darbesiyle bul.</string>
+    <string name="how_2">Onları neyin yöneteceğini seç: bu telefondaki veya mikrofondaki müzik, telefonun hareketi ya da Kafes kamera oyunu.</string>
+    <string name="how_3">Tüm cihazlar birlikte çalışır, ama her birinin gücü ve hissi kendine aittir. Yeni bir e-stim cihazı en düşük seviyeden başlar: MAKS değerini yavaşça artır. Alttaki büyük düğme tüm cihazları başlatır ve durdurur.</string>
+    <string name="log_copy">Tümünü kopyala</string>
+    <string name="limit_hint">%1$s bağlanamadı. Açık olduğunu ve başka bir uygulamanın kullanmadığını kontrol et. Başka cihazlar bağlıysa telefon Bluetooth sınırına ulaşmış olabilir: birinin, kulaklığın veya saatin bağlantısını kesip tekrar dene.</string>
+    <string name="about_p1">Erkeklerin dansını sadece izleme — onları hisset. DG Tempo, DG-Lab cihazlarını o an ne çalıyorsan doğrudan ona bağlar: SneakersDance’i aç, birini seç ve onu hareket ettiren ritim Coyote 3.0 e-stim kutunu, Opossum vibratörünü ya da ikisini birden yönetsin. Burada, TikTok’ta, RedNote’ta veya kendi arşivinde gezinirken telefonunun sesini paylaş — ya da mikrofona geç, kontrolü bir ses sistemine veya koca bir dans pistine bırak.</string>
+    <string name="about_p2">Uygulama kick’in izini sürer, tempoya kilitlenir, ölçünün ilk vuruşunu bulur ve resmi DG-Lab dalga formu kütüphanesiyle tam ritmin üstünde ateşler — BPM yükseldikçe biraz daha sert vurur. Marcus hızlandığında sen de hızlanırsın. Opossum her kick’te keyifle titreşir; Coyote’ye ise naz yapmayı öğretebilirsin: ritim oturana kadar beklet, bir tempo aralığına hapset, ölçü başına tek vuruşa izin ver, tam drop’a denk gelen bir zamanlayıcıya bağla ya da alt sınırınla maksimumun arasında rastgele bir seviye ver ki hiçbir şok bir öncekine benzemesin. Telefon sesi açıkken videonun kendisini bile izleyip dansçıların hareketlerinde vurabilir.</string>
+    <string name="about_p3">Üstelik tasma hep senin elinde: kesin üst sınır doğrudan Coyote’nin içine yazılır, uygulama YokoNex’ini belirlediğin maksimumda tutar, her cihazın kendi açma/kapama düğmesi vardır ve müzik durduğu an çıkış da kesilir. Sen gezinmeye devam ederken küçük bir pencere içinde pencere; BPM’i, bir sonraki seviyeyi ve “şok geliyor” çubuğunu göz önünde tutar — yani ne geleceğini hep bilirsin. Eh… neredeyse.</string>
+    <string name="about_safety">YokoNex 1. ve 2. nesil desteği yeni ve deneyseldir: önce vücudunda değilken test et, sonra düşük seviyeden başla. Akımı göğsünden, boynundan ve başından uzak tut: akımın bir elden diğerine veya bir elden vücudunun başka herhangi bir yerine geçmesine asla izin verme. Kalp pili veya vücuduna yerleştirilmiş başka bir cihaz taşıyan ya da kalp rahatsızlığı olan hiç kimse kullanmamalıdır.</string>
 </resources>

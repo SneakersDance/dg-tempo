@@ -15,7 +15,7 @@
     <string name="btn_stop">DỪNG</string>
     <string name="btn_test">THỬ\nXUNG</string>
 
-    <string name="step1">Bước 1 · Nhạc phát từ đâu?</string>
+    <string name="step1">Bước 1 · Kết nối thiết bị</string>
     <string name="src_phone_btn">ÂM THANH ĐIỆN THOẠI\nvideo và nhạc đang phát trên máy này</string>
     <string name="src_mic_btn">MICRO\ntrong phòng, dàn loa, sàn nhảy</string>
     <string name="src_now_mic">Đang nghe bằng: micro</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Không nghe</string>
     <string name="src_hint">Âm thanh điện thoại vẫn hoạt động khi bạn chuyển sang ứng dụng video; Android sẽ hỏi quyền ghi màn hình/âm thanh. Micro không nghe được tiếng bass từ loa của chính điện thoại.</string>
 
-    <string name="step2">Bước 2 · Kết nối thiết bị</string>
+    <string name="step2">Bước 2 · Điều gì điều khiển thiết bị?</string>
     <string name="btn_scan">QUÉT TÌM THIẾT BỊ</string>
     <string name="no_devices">Chưa có thiết bị, hãy chạm QUÉT</string>
     <string name="scanning">Đang quét…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Không tìm thấy Coyote hoặc không kết nối được? Đóng ứng dụng DG-Lab, rồi khởi động lại hộp: TẮT máy, BẬT máy, và xoay hai núm A và B ngược chiều nhau cho đến khi đèn mắt sói nháy 5 lần, đó là chế độ ghép đôi. Sau đó chạm QUÉT.</string>
     <string name="help_opossum">Không tìm thấy Opossum? Nhấn nút nguồn 5 lần cho đến khi biểu tượng Bluetooth chuyển sang màu vàng, rồi chạm QUÉT.</string>
 
-    <string name="step3">Bước 3 · Mạnh cỡ nào?</string>
-    <string name="sec_estim">Kích thích điện Coyote</string>
+    <string name="step3">Bước 3 · Điều khiển từng thiết bị</string>
     <string name="coy_max">Cường độ MAX (giới hạn cứng, không thể vượt)</string>
     <string name="coy_base">Cường độ nền (tempo chậm)</string>
     <string name="coy_auto">Nhạc nhanh hơn = mạnh hơn</string>
     <string name="coy_intensity">Độ đậm của xung</string>
     <string name="coy_freq">Tần số xung</string>
     <string name="coy_channel_b">Phát cả kênh B</string>
-    <string name="sec_vib">Rung Opossum</string>
     <string name="vib_follow">Nhạc nhanh hơn = rung mạnh hơn</string>
     <string name="vib_manual">Cường độ rung (cố định)</string>
     <string name="vib_min">Mức rung ở tempo chậm</string>
     <string name="vib_max">Mức rung ở tempo nhanh (giới hạn)</string>
 
-    <string name="step4">Bước 4 · Cảm nhận đúng nhịp (nâng cao)</string>
-    <string name="btn_advanced_show">HIỆN CÀI ĐẶT THỜI ĐIỂM</string>
-    <string name="btn_advanced_hide">ẨN CÀI ĐẶT THỜI ĐIỂM</string>
+    <string name="step4">Cảm nhận đúng nhịp (nâng cao)</string>
     <string name="timing_latency">Thời điểm phát xung</string>
     <string name="timing_burst">Độ dài xung</string>
-    <string name="timing_every">Phát xung ở mọi nhịp (tắt = chỉ phách đầu của mỗi ô nhịp)</string>
     <string name="btn_rotate">SAI NHỊP? DỜI PHÁCH ĐẦU MỘT NHỊP</string>
-    <string name="timing_sens">Độ nhạy tiếng kick (thấp hơn = bắt được nhiều hơn)</string>
     <string name="timing_bpm_lo">Tempo chậm = BPM này</string>
     <string name="timing_bpm_hi">Tempo nhanh = BPM này</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Xung: BẬT</string>
     <string name="dev_pulse_off">Xung: TẮT (vẫn kết nối)</string>
     <string name="phone_audio_denied">Chưa được phép thu âm thanh điện thoại, vẫn đang dùng micro.</string>
-    <string name="wave_pick">Dạng sóng</string>
     <string name="wave_mode_beat">Dạng sóng chạy lại từ đầu ở mỗi nhịp (tắt = lặp liên tục, như ứng dụng chính thức)</string>
     <string name="sens_level">Độ nhạy nhịp</string>
-    <string name="sens_hint" formatted="false">Mỗi thiết bị có độ nhạy riêng. Trái = chặt: chỉ phát khi đã khóa chắc một nhịp đều (nên dùng cho Coyote). Phải = nhạy: phát sớm hơn và cả ở nhịp lỏng hơn (phù hợp với Opossum). Ở phần đầu màn hình, ♪ đếm số tiếng kick bắt được, lock % cho biết chúng đều đến mức nào, còn dòng C: / O: cho biết khoảng tempo kích phát của từng thiết bị và hiện có đang phát hay không (▶ đang phát, ✗bpm ngoài khoảng tempo, ✗lock nhịp chưa đủ chắc cho thiết bị đó, · không có nhịp).</string>
     <string name="pulse_rate">Tần suất phát xung</string>
     <string name="pulse_rate_downbeat">Mỗi ô nhịp một lần (chỉ phách đầu)</string>
     <string name="pulse_rate_beat">Mọi nhịp</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Khi Android hỏi muốn chia sẻ gì, hãy chọn “Toàn bộ màn hình”, vì chia sẻ một ứng dụng riêng lẻ thường không hoạt động. Không có gì trên màn hình rời khỏi điện thoại: hình ảnh chỉ được so sánh từng khung hình trong bộ nhớ, không bao giờ được lưu hay gửi đi. Mã nguồn mở; bạn có thể tự build ứng dụng.</string>
     <string name="phone_audio_reoffer">Android đã dừng âm thanh điện thoại (việc này xảy ra khi điện thoại khóa). Đang yêu cầu chia sẻ màn hình lại…</string>
     <string name="arm_no_device_title">Chưa kết nối thiết bị nào</string>
-    <string name="arm_no_device_msg">Hãy kết nối Coyote, Opossum hoặc YokoNex trước (Bước 2). Đóng ứng dụng chính thức, rồi quét và chạm KẾT NỐI ở từng thiết bị.</string>
+    <string name="arm_no_device_msg">Hãy kết nối Coyote, Opossum hoặc YokoNex trước (Bước 1). Đóng ứng dụng chính thức, rồi quét và chạm KẾT NỐI ở từng thiết bị.</string>
     <string name="link_ab">Liên kết A và B (dùng chung các nút chỉnh)</string>
     <string name="x_link">Bật: kênh B lặp lại mọi nút chỉnh của kênh A. Tắt: A và B có cường độ, dạng sóng, độ đậm và độ dài xung riêng, ví dụ B nhẹ đi cùng A mạnh hơn, hoặc mỗi bên một kiểu khác nhau.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ cử động nhẹ cũng tính</string>
     <string name="end_vigorous">chỉ tính cử động mạnh ▶</string>
     <string name="motion_now">Đầu ra hiện tại</string>
-    <string name="x_motion_mode">Chế độ gyro hoàn toàn bỏ qua nhạc. Cường độ đến từ độ nghiêng và chuyển động theo các quan hệ bên dưới, nằm giữa mức nền và mức tối đa của từng kênh ở các nút chỉnh đầu ra phía trên. Kiểu sóng lặp liên tục khi thiết bị đang được điều khiển.</string>
     <string name="gyro_wave">Dạng sóng ở chế độ gyro</string>
     <string name="wave_same">Giống tab nhạc</string>
     <string name="vib_gyro_const">Opossum ở chế độ gyro</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">Đặt lại tất cả?</string>
     <string name="reset_msg">Mọi nút chỉnh, dạng sóng, quan hệ, giới hạn và chế độ sẽ trở về mặc định có sẵn. Đầu ra dừng lại. Thiết bị đang kết nối vẫn giữ kết nối. Không thể hoàn tác thao tác này.</string>
     <string name="reset_confirm">ĐẶT LẠI</string>
-    <string name="move_delay_title">Gyro trong chế độ nhạc</string>
     <string name="move_delay">Chuyển động hoãn cú giật</string>
     <string name="x_move_delay">Dùng cảm biến chuyển động của điện thoại trong chế độ nhạc. Cách chơi: khi người chơi còn tiếp tục chuyển động (nhún nhảy, khiêu vũ), Coyote bị hoãn lại và một đồng hồ ẩn chạy. Nếu dừng hơn một giây, đồng hồ trở về 0 và cú giật tiếp theo đến từ nhạc như bình thường. Nếu tiếp tục chuyển động cho đến khi đồng hồ chạm giới hạn, cú giật giới hạn bên dưới sẽ được phát. Vì vậy, người chơi nhảy liên tục và dừng ngay trước giới hạn có thể tránh bị giật bao lâu tùy thích, còn ai không bao giờ dừng sẽ nhận cú giật MAX. Người điều khiển có thể giữ bí mật giới hạn để người nhảy tự đoán ra, hoặc nói cho họ biết. Độ nhạy chuyển động theo các thanh trượt “chuyển động tối đa” trong tab GYRO. Trò chơi chỉ chạy khi nhạc đang phát: không có nhạc thì không hoãn và không có cú giật giới hạn.</string>
     <string name="move_delay_max">Hoãn tối đa</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">DÙNG VIDEO NÀY</string>
     <string name="cage_video_another">CHỌN VIDEO KHÁC</string>
     <string name="dev_yokonex">YokoNex (kích thích điện)</string>
-    <string name="sec_yokonex">Kích thích điện YokoNex</string>
     <string name="help_yokonex">YokoNex: đóng ứng dụng chính thức của nó, bật hộp lên, rồi chạm QUÉT.</string>
     <string name="yk_hint">Phát cùng lúc với Coyote: mọi thứ kích phát Coyote (nhịp, hẹn giờ, chuyển động, cú nhún, lồng) cũng điều khiển YokoNex, dù có kết nối Coyote hay không. Các mức ở đây là của riêng YokoNex. Mức 50 trên Coyote không cho cảm giác giống mức 50 trên YokoNex, nên hãy bắt đầu từ mức thấp nhất.</string>
     <string name="yk_x_max">Giới hạn cứng, không thể vượt, được ứng dụng này áp dụng cho mọi lệnh. Khác với Coyote, YokoNex không lưu giới hạn nào trong hộp. Hãy đặt khi đang đứng yên, ở mức bạn chắc chắn chịu được, rồi để nguyên.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">Ngẫu nhiên</string>
     <string name="wf_pop_candy">Kẹo nổ</string>
     <string name="wf_phase_shift">Lệch pha</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Nhạc phát từ đâu?</string>
+    <string name="nav_connect">Kết nối</string>
+    <string name="nav_source">Nguồn</string>
+    <string name="nav_control">Điều khiển</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="grp_found">Tìm thấy ở gần</string>
+    <string name="count_note">Đã kết nối: %1$d. Số lượng tối đa tùy vào điện thoại; tai nghe và đồng hồ cũng được tính.</string>
+    <string name="help_show">Không thấy thiết bị?</string>
+    <string name="dev_name">Tên</string>
+    <string name="sec_strength">Độ mạnh</string>
+    <string name="sec_feel">Cảm giác</string>
+    <string name="sec_fires">Khi nào kích hoạt</string>
+    <string name="rules_estim">Mọi Coyote và YokoNex dùng chung các quy tắc này.</string>
+    <string name="rules_vib">Mọi Opossum dùng chung các quy tắc này.</string>
+    <string name="copy_feel">Sao chép cảm giác từ %1$s (không gồm độ mạnh)</string>
+    <string name="how_title">Cách hoạt động</string>
+    <string name="how_1">Bật thiết bị rồi quét. Bạn có thể kết nối nhiều thiết bị cùng lúc, kể cả nhiều chiếc cùng loại. Đặt tên cho từng chiếc và dùng xung thử để biết chiếc nào là chiếc nào.</string>
+    <string name="how_2">Chọn thứ điều khiển chúng: nhạc từ điện thoại này hoặc micrô, chuyển động của điện thoại, hoặc trò chơi camera Lồng phấn.</string>
+    <string name="how_3">Tất cả kích hoạt cùng lúc, nhưng mỗi chiếc có độ mạnh và cảm giác riêng. Thiết bị kích thích điện mới bắt đầu ở mức thấp nhất: hãy tăng mức tối đa của nó từ từ. Nút lớn ở dưới cùng bật và dừng mọi thiết bị.</string>
+    <string name="log_copy">Sao chép tất cả</string>
+    <string name="limit_hint">%1$s không kết nối được. Hãy kiểm tra xem nó đã bật và không bị ứng dụng khác dùng. Nếu đang kết nối thiết bị khác, điện thoại có thể đã đạt giới hạn Bluetooth: hãy ngắt một thiết bị, tai nghe hoặc đồng hồ rồi thử lại.</string>
+    <string name="about_p1">Đừng chỉ ngắm các chàng trai nhảy, hãy cảm nhận họ. DG Tempo nối thẳng đồ chơi DG-Lab của bạn với bất cứ thứ gì đang phát: mở SneakersDance, chọn một chàng, rồi để chính nhịp beat anh ấy đang nhún theo điều khiển hộp kích thích điện Coyote 3.0, máy rung Opossum, hoặc cả hai cùng lúc. Chia sẻ âm thanh từ điện thoại trong lúc bạn lướt, dù là ở đây, TikTok, RedNote hay thư viện nhạc của bạn, hoặc chuyển sang micro và trao quyền điều khiển cho dàn loa hay cả sàn nhảy.</string>
+    <string name="about_p2">Ứng dụng săn tìm tiếng kick, bắt chặt tempo, dò ra phách đầu rồi phóng đúng vào nhịp bằng thư viện dạng sóng chính thức của DG-Lab, và mạnh thêm một chút mỗi khi BPM leo lên. Marcus tăng tốc thì bạn cũng phải tăng tốc theo. Opossum thì cứ vui vẻ rung theo từng tiếng kick, còn Coyote lại biết làm giá: nín lại đến khi nhịp thật chắc, chỉ chạy trong một khoảng tempo, mỗi ô nhịp chỉ được một cú, hẹn giờ để rơi trúng ngay cú drop, hoặc chọn mức ngẫu nhiên giữa mức nền và mức tối đa để không có hai cú giật nào giống nhau. Khi bật âm thanh điện thoại, ứng dụng còn có thể tự xem video và ra đòn theo từng động tác của vũ công.</string>
+    <string name="about_p3">Và người cầm dây xích vẫn luôn là bạn: giới hạn cứng được ghi thẳng vào chính Coyote, ứng dụng giữ YokoNex trong mức tối đa bạn đặt, thiết bị nào cũng có công tắc bật/tắt riêng, và nguồn phát tắt ngay khoảnh khắc nhạc dừng. Một cửa sổ nhỏ dạng hình trong hình luôn hiển thị BPM, mức tiếp theo và thanh “sắp giật” trong lúc bạn lướt tiếp, để bạn luôn biết điều gì sắp đến. Ừm… gần như luôn.</string>
+    <string name="about_safety">Tính năng hỗ trợ YokoNex thế hệ 1 và 2 còn mới và đang thử nghiệm: hãy thử khi chưa gắn lên cơ thể trước, sau đó bắt đầu ở mức thấp. Giữ dòng điện tránh xa ngực, cổ và đầu: tuyệt đối không để dòng điện chạy từ tay này sang tay kia, hoặc từ tay đến bất kỳ bộ phận nào khác trên cơ thể. Không dành cho người mang máy tạo nhịp tim, thiết bị cấy ghép khác hoặc có bệnh tim.</string>
 </resources>

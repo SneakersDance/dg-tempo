@@ -8,8 +8,13 @@ import android.view.View;
 
 /** Live gyroscope readout: tilt and movement bars, then the resulting drive per device. */
 public final class MotionReadoutView extends View {
-    private double tilt, tiltF, move, moveF, dC, dO;
-    private int sC, sO;
+    /** One connected box: its tag, the level it gets, its colour. */
+    public static final class Row {
+        final String tag; final int level, color; final double drive;
+        public Row(String tag, int level, double drive, int color) { this.tag = tag; this.level = level; this.drive = drive; this.color = color; }
+    }
+    private double tilt, tiltF, move, moveF;
+    private java.util.List<Row> rows = new java.util.ArrayList<>();
     private boolean running;
     private final Paint pBg = new Paint(), pBar = new Paint(Paint.ANTI_ALIAS_FLAG), pText = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -17,9 +22,10 @@ public final class MotionReadoutView extends View {
     public MotionReadoutView(Context c, AttributeSet a) { super(c, a); init(); }
     private void init() { pBg.setColor(0xFF0E1118); pText.setTypeface(android.graphics.Typeface.MONOSPACE); }
 
-    public void set(boolean running, double tiltDeg, double tiltF, double move, double moveF, double dC, int sC, double dO, int sO) {
-        this.running = running; this.tilt = tiltDeg; this.tiltF = tiltF; this.move = move; this.moveF = moveF;
-        this.dC = dC; this.sC = sC; this.dO = dO; this.sO = sO;
+    public void set(boolean running, double tiltDeg, double tiltF, double move, double moveF, java.util.List<Row> rows) {
+        this.running = running; this.tilt = tiltDeg; this.tiltF = tiltF; this.move = move; this.moveF = moveF; this.rows = rows;
+        int want = Math.round((16 + 32 * (2 + rows.size())) * getResources().getDisplayMetrics().density);
+        if (getLayoutParams() != null && getLayoutParams().height != want) { getLayoutParams().height = want; requestLayout(); }
         invalidate();
     }
 
@@ -28,18 +34,20 @@ public final class MotionReadoutView extends View {
         int w = getWidth(), h = getHeight();
         c.drawRoundRect(0, 0, w, h, 24, 24, pBg);
         if (!running) {
-            pText.setTextSize(h * 0.14f); pText.setColor(0xFF5A6577);
+            pText.setTextSize(14 * getResources().getDisplayMetrics().density); pText.setColor(0xFF5A6577);
             c.drawText("sensors off", 24, h * 0.55f, pText);
             return;
         }
         row(c, 0, "TILT", String.format(java.util.Locale.ROOT, "%3.0f°", tilt), tiltF, 0xFF00E5FF, w, h);
         row(c, 1, "MOVE", String.format(java.util.Locale.ROOT, "%4.1f", move), moveF, 0xFF00E5FF, w, h);
-        row(c, 2, "C", sC > 0 ? String.valueOf(sC) : "off", dC, 0xFFFF3D7F, w, h);
-        row(c, 3, "O", sO > 0 ? String.valueOf(sO) : "off", dO, 0xFF00E5FF, w, h);
+        for (int i = 0; i < rows.size(); i++) {
+            Row r = rows.get(i);
+            row(c, 2 + i, r.tag, r.level > 0 ? String.valueOf(r.level) : "off", r.drive, r.color, w, h);
+        }
     }
 
     private void row(Canvas c, int i, String tag, String val, double f, int color, int w, int h) {
-        float rowH = h / 4.6f, y = 14 + i * rowH, barH = rowH * 0.55f;
+        float rowH = (h - 28) / (2f + rows.size()), y = 14 + i * rowH, barH = rowH * 0.55f;
         pText.setTextSize(rowH * 0.5f);
         pText.setColor(0xFFE8EEF8);
         c.drawText(tag, 24, y + barH * 0.85f, pText);

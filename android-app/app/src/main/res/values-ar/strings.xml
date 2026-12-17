@@ -15,7 +15,7 @@
     <string name="btn_stop">إيقاف</string>
     <string name="btn_test">نبضة\nاختبار</string>
 
-    <string name="step1">الخطوة 1 · من أين تأتي الموسيقى؟</string>
+    <string name="step1">الخطوة 1 · صِل أجهزتك</string>
     <string name="src_phone_btn">صوت الهاتف\nالفيديو والموسيقى على هذا الهاتف</string>
     <string name="src_mic_btn">الميكروفون\nالغرفة، مكبّرات الصوت، حلبة الرقص</string>
     <string name="src_now_mic">الاستماع عبر: الميكروفون</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">لا يوجد استماع</string>
     <string name="src_hint">يستمر التقاط صوت الهاتف عند الانتقال إلى تطبيق فيديو؛ سيطلب Android السماح بالتقاط الشاشة والصوت. لا يستطيع الميكروفون سماع الباص الصادر من مكبّر صوت الهاتف نفسه.</string>
 
-    <string name="step2">الخطوة 2 · صِل أجهزتك</string>
+    <string name="step2">الخطوة 2 · ما الذي يحرّك أجهزتك؟</string>
     <string name="btn_scan">البحث عن الأجهزة</string>
     <string name="no_devices">لا توجد أجهزة بعد — اضغط «البحث عن الأجهزة»</string>
     <string name="scanning">جارٍ البحث…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">لم يُعثر على Coyote أو يتعذّر الاتصال به؟ أغلق تطبيق DG-Lab، ثم أعد تشغيل الجهاز: أطفئه، ثم شغّله، وأدر العجلتين A وB في اتجاهين متعاكسين حتى يومض ضوء «عين الذئب» 5 مرات — هذا هو وضع الاقتران. ثم اضغط «البحث عن الأجهزة».</string>
     <string name="help_opossum">لم يُعثر على Opossum؟ اضغط زر الطاقة فيه 5 مرات حتى يتحول رمز Bluetooth إلى الأصفر، ثم اضغط «البحث عن الأجهزة».</string>
 
-    <string name="step3">الخطوة 3 · ما مقدار القوة؟</string>
-    <string name="sec_estim">التحفيز الكهربائي في Coyote</string>
+    <string name="step3">الخطوة 3 · تحكّم في كل جهاز</string>
     <string name="coy_max">القوة القصوى MAX (حد صارم لا يمكن تجاوزه)</string>
     <string name="coy_base">القوة الأساسية (إيقاع بطيء)</string>
     <string name="coy_auto">موسيقى أسرع = قوة أكبر</string>
     <string name="coy_intensity">شدة النبضة</string>
     <string name="coy_freq">تردد النبضة</string>
     <string name="coy_channel_b">تشغيل القناة B أيضًا</string>
-    <string name="sec_vib">اهتزاز Opossum</string>
     <string name="vib_follow">موسيقى أسرع = اهتزاز أقوى</string>
     <string name="vib_manual">قوة الاهتزاز (ثابتة)</string>
     <string name="vib_min">الاهتزاز عند الإيقاع البطيء</string>
     <string name="vib_max">الاهتزاز عند الإيقاع السريع (الحد الأقصى)</string>
 
-    <string name="step4">الخطوة 4 · اضبطه على الإيقاع (متقدم)</string>
-    <string name="btn_advanced_show">إظهار إعدادات التوقيت</string>
-    <string name="btn_advanced_hide">إخفاء إعدادات التوقيت</string>
+    <string name="step4">اضبطه على الإيقاع (متقدم)</string>
     <string name="timing_latency">توقيت النبضة</string>
     <string name="timing_burst">مدة النبضة</string>
-    <string name="timing_every">نبضة مع كل ضربة إيقاع (عند التعطيل: مع الضربة الأولى فقط من كل مازورة)</string>
     <string name="btn_rotate">الضربة خاطئة؟ أزِح الضربة الأولى بمقدار واحدة</string>
-    <string name="timing_sens">حساسية ضربة الطبل (أقل = يلتقط أكثر)</string>
     <string name="timing_bpm_lo">الإيقاع البطيء = هذا الـ BPM</string>
     <string name="timing_bpm_hi">الإيقاع السريع = هذا الـ BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">النبضات مشغّلة</string>
     <string name="dev_pulse_off">النبضات معطّلة (يبقى متصلًا)</string>
     <string name="phone_audio_denied">لم يُسمح بالتقاط صوت الهاتف — ما زال الميكروفون مستخدمًا.</string>
-    <string name="wave_pick">شكل الموجة</string>
     <string name="wave_mode_beat">تبدأ الموجة من جديد مع كل ضربة إيقاع (عند التعطيل: تكرار متواصل كما في التطبيق الرسمي)</string>
     <string name="sens_level">حساسية الإيقاع</string>
-    <string name="sens_hint" formatted="false">لكل جهاز حساسيته الخاصة. اليمين = صارم: لا يعمل إلا عند التقاط إيقاع ثابت بثقة عالية (استخدمه مع Coyote). اليسار = متساهل: يعمل أسرع ومع إيقاعات أقل ثباتًا (مناسب لجهاز Opossum). في الشريط العلوي، يعرض ♪ عدد ضربات الطبل الملتقطة، ويعرض lock % مدى انتظامها، ويعرض سطر C: / O: نطاق السرعة الذي يعمل عنده كل جهاز وهل يعمل الآن (▶ يعمل، ✗bpm السرعة خارج نطاقه، ✗lock الإيقاع غير ثابت بما يكفي له، · لا إيقاع).</string>
     <string name="pulse_rate">معدل تكرار النبضات</string>
     <string name="pulse_rate_downbeat">مرة في كل مازورة (الضربة الأولى فقط)</string>
     <string name="pulse_rate_beat">مع كل ضربة إيقاع</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">عندما يسألك Android عمّا تريد مشاركته، اختر «الشاشة بأكملها» — فمشاركة تطبيق واحد لا تنجح غالبًا. لا يغادر هاتفك أي شيء من شاشتك: تُقارن الصورة إطارًا بإطار في الذاكرة فقط، ولا تُخزَّن ولا تُرسَل أبدًا. الشيفرة المصدرية مفتوحة، ويمكنك بناء التطبيق بنفسك.</string>
     <string name="phone_audio_reoffer">أوقف Android صوت الهاتف (ينتهي عند قفل الهاتف). جارٍ طلب مشاركة الشاشة من جديد…</string>
     <string name="arm_no_device_title">لا يوجد جهاز متصل</string>
-    <string name="arm_no_device_msg">صِل أولًا جهاز Coyote أو Opossum أو YokoNex (الخطوة 2). أغلق التطبيق الرسمي، ثم ابحث واضغط «اتصال» عند كل جهاز.</string>
+    <string name="arm_no_device_msg">صِل أولًا جهاز Coyote أو Opossum أو YokoNex (الخطوة 1). أغلق التطبيق الرسمي، ثم ابحث واضغط «اتصال» عند كل جهاز.</string>
     <string name="link_ab">ربط A وB (الإعدادات نفسها لكليهما)</string>
     <string name="x_link">عند التشغيل: تنسخ القناة B كل إعدادات القناة A. عند التعطيل: لكل من A وB قوتها وموجتها وشدتها ومدة نبضتها، مثل B لطيفة مع A أقوى، أو نمط مختلف على كل جانب.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">▶ تُحتسب الحركات الخفيفة</string>
     <string name="end_vigorous">الحركات القوية فقط ◀</string>
     <string name="motion_now">الخرج الآن</string>
-    <string name="x_motion_mode">يتجاهل وضع الجيرو الموسيقى تمامًا. تأتي القوة من الميل والحركة وفق العلاقات أدناه، بين القوة الأساسية والقصوى لكل قناة في إعدادات الخرج أعلاه. تتكرر الأنماط باستمرار ما دام الجهاز يعمل.</string>
     <string name="gyro_wave">الموجة في وضع الجيرو</string>
     <string name="wave_same">كما في تبويب الموسيقى</string>
     <string name="vib_gyro_const">جهاز Opossum في وضع الجيرو</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">إعادة ضبط كل شيء؟</string>
     <string name="reset_msg">تعود كل الإعدادات والموجات والعلاقات والحدود والوضع إلى القيم الافتراضية المدمجة. يتوقف الخرج. تبقى الأجهزة المتصلة متصلة. لا يمكن التراجع عن ذلك.</string>
     <string name="reset_confirm">إعادة الضبط</string>
-    <string name="move_delay_title">الجيرو في وضع الموسيقى</string>
     <string name="move_delay">الحركة تؤجّل الصعقة</string>
     <string name="x_move_delay">يستخدم حساسات الحركة في الهاتف أثناء وضع الموسيقى. طريقة اللعب: ما دام من يلعب يواصل الحركة (القفز أو الرقص) تُؤجَّل صعقة Coyote ويعمل عدّاد خفي. إذا توقف أكثر من ثانية واحدة، يعود العدّاد إلى الصفر وتأتي الصعقة التالية من الموسيقى كالمعتاد. وإذا واصل الحركة حتى بلغ العدّاد الحد، تُوجَّه صعقة الحد المبيّنة أدناه. أي إن من يواصل القفز ويتوقف قبل الحد مباشرةً يستطيع تفادي الصعقات ما شاء من الوقت، ومن لا يتوقف أبدًا يتلقى صعقة MAX. يمكن لمن يتحكم أن يُبقي الحد سرًّا ويترك من يقفز يكتشفه، أو أن يخبره به. تتبع حساسية الحركة شريطي «الحركة الكاملة» في تبويب «الجيرو». لا تعمل اللعبة إلا أثناء تشغيل الموسيقى: لا موسيقى، لا تأجيل، لا صعقة حد.</string>
     <string name="move_delay_max">أقصى مدة للتأجيل</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">استخدام هذا الفيديو</string>
     <string name="cage_video_another">اختيار فيديو آخر</string>
     <string name="dev_yokonex">YokoNex (تحفيز كهربائي)</string>
-    <string name="sec_yokonex">التحفيز الكهربائي في YokoNex</string>
     <string name="help_yokonex">لتوصيل YokoNex: أغلق تطبيقه الرسمي، وشغّل الجهاز، ثم اضغط «البحث عن الأجهزة».</string>
     <string name="yk_hint">يعمل مع Coyote في الوقت نفسه: كل ما يُطلق Coyote (الإيقاع، المؤقّت، الحركة، الهبوط، القفص) يُطلق YokoNex أيضًا، سواء كان جهاز Coyote متصلًا أم لا. المستويات هنا خاصة به وحده. الإحساس بقيمة 50 على Coyote ليس كالإحساس بقيمة 50 على YokoNex، لذا ابدأ من أدنى مستوى.</string>
     <string name="yk_x_max">سقف صارم لا يمكن تجاوزه، يفرضه هذا التطبيق على كل أمر. بخلاف Coyote، لا يوجد في YokoNex حد مخزَّن داخل الجهاز. اضبطه وأنت ثابت في مكانك على مستوى تستطيع تحمّله بكل تأكيد، ثم اتركه كما هو.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">عشوائي</string>
     <string name="wf_pop_candy">حلوى فرقعة</string>
     <string name="wf_phase_shift">إزاحة الطور</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">من أين تأتي الموسيقى؟</string>
+    <string name="nav_connect">الاتصال</string>
+    <string name="nav_source">المصدر</string>
+    <string name="nav_control">التحكم</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="grp_found">أجهزة قريبة</string>
+    <string name="count_note">المتصلة: %1$d. العدد الأقصى يعتمد على الهاتف، والسماعات والساعات محسوبة أيضًا.</string>
+    <string name="help_show">الجهاز لا يظهر؟</string>
+    <string name="dev_name">الاسم</string>
+    <string name="sec_strength">القوة</string>
+    <string name="sec_feel">الإحساس</string>
+    <string name="sec_fires">متى يعمل</string>
+    <string name="rules_estim">هذه القواعد مشتركة بين كل أجهزة Coyote وYokoNex.</string>
+    <string name="rules_vib">هذه القواعد مشتركة بين كل أجهزة Opossum.</string>
+    <string name="copy_feel">انسخ الإحساس من %1$s (دون القوة)</string>
+    <string name="how_title">كيف يعمل التطبيق</string>
+    <string name="how_1">شغّل أجهزتك ثم ابحث عنها. يمكنك وصل عدة أجهزة معًا، حتى أكثر من جهاز من النوع نفسه. أعطِ كل جهاز اسمًا، واستخدم نبضة الاختبار لتعرف أيها هو.</string>
+    <string name="how_2">اختر ما يحرّكها: الموسيقى من هذا الهاتف أو من الميكروفون، أو حركة الهاتف، أو لعبة الكاميرا «القفص».</string>
+    <string name="how_3">تعمل كل الأجهزة معًا، لكن لكل جهاز قوته وإحساسه الخاص. يبدأ جهاز التحفيز الكهربائي الجديد من أدنى مستوى: ارفع حدّه الأقصى ببطء. الزر الكبير في الأسفل يشغّل كل الأجهزة ويوقفها.</string>
+    <string name="log_copy">نسخ الكل</string>
+    <string name="limit_hint">تعذّر الاتصال بـ %1$s. تأكد من أنه يعمل وأن تطبيقًا آخر لا يستخدمه. إذا كانت هناك أجهزة أخرى متصلة، فربما بلغ الهاتف حدّ البلوتوث: افصل أحدها، أو السماعات أو الساعة، ثم حاول مجددًا.</string>
+    <string name="about_p1">لا تكتفِ بمشاهدة الشباب وهم يرقصون، بل اشعر بهم. يوصل DG Tempo أجهزة DG-Lab لديك مباشرةً بما تشغّله: افتح SneakersDance، واختر شابًا يعجبك، ودع الإيقاع الذي يتمايل عليه يقود جهاز التحفيز الكهربائي Coyote 3.0 أو الهزّاز Opossum أو كليهما معًا. شارك صوت هاتفك نفسه وأنت تتصفّح، هنا أو على TikTok أو RedNote أو من مكتبتك الخاصة، أو انتقل إلى الميكروفون وسلّم زمام التحكم لمكبّرات الصوت أو لحلبة الرقص.</string>
+    <string name="about_p2">يتعقّب التطبيق ضربة الطبل، ويلتقط سرعة الإيقاع، ويكتشف النبضة الأولى في المازورة، ثم يطلق شحنته على الإيقاع تمامًا بمكتبة الموجات الرسمية من DG-Lab، وتشتدّ ضرباته قليلًا كلما ارتفع عدد BPM. حين يسرّع Marcus، تسرّع معه. يهتزّ Opossum بكل سرور مع كل ضربة طبل، أما Coyote فيمكنك أن تجعله يتدلّل عليك: يتمنّع حتى يثبت الإيقاع، أو يلتزم بنطاق سرعة محدد، أو لا يُسمح له إلا بضربة واحدة في كل مازورة، أو يعمل بمؤقّت يصيب لحظة الدروب بالضبط، أو يأخذ مستوى عشوائيًا بين الحد الأساسي والحد الأقصى لديك فلا تتشابه صعقتان أبدًا. ومع تشغيل صوت الهاتف، يمكنه حتى أن يشاهد الفيديو بنفسه ويضرب مع حركات الراقصين.</string>
+    <string name="about_p3">ومع ذلك يبقى الزمام في يدك: حدٌّ أقصى صارم مكتوب في Coyote نفسه، والتطبيق يُلزم YokoNex بالحد الأقصى الذي تضبطه، ولكل جهاز مفتاح تشغيل وإيقاف خاص به، ويتوقف الخرج لحظة توقف الموسيقى. وتُبقي نافذة صغيرة عائمة عدد BPM والمستوى التالي وشريط «صعقة قادمة» أمام عينيك وأنت تواصل التصفّح، فتعرف دائمًا ما ينتظرك. حسنًا… تقريبًا.</string>
+    <string name="about_safety">دعم الجيلين 1 و2 من YokoNex جديد وتجريبي: اختبره أولًا بعيدًا عن جسمك، ثم ابدأ بمستوى منخفض. أبقِ التيار بعيدًا عن صدرك وعنقك ورأسك: لا تدعه يسري أبدًا من يد إلى الأخرى، ولا من اليد إلى أي مكان آخر في جسمك. لا يُستخدم من قِبل أي شخص لديه جهاز لتنظيم ضربات القلب أو أي جهاز مزروع آخر أو يعاني من مرض في القلب.</string>
 </resources>

@@ -41,85 +41,81 @@
 
 <LinearLayout android:id="@+id/mainRoot"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:fitsSystemWindows="true">
+    android:orientation="vertical" android:fitsSystemWindows="true" android:focusableInTouchMode="true">
 
-    <!-- sticky header -->
+    <!-- always visible: tempo, state, one chip per connected box -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"
-        android:paddingTop="10dp" android:paddingBottom="10dp" android:background="@color/panel">
-        <!-- live readout: numbers and symbols, left to right in every language -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr"
-            android:orientation="horizontal" android:gravity="center_vertical">
-            <TextView android:id="@+id/tvBpm" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:layout_marginEnd="8dp"
-                android:maxLines="1" android:gravity="center_vertical|left" android:textSize="38sp"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp" app:autoSizeMaxTextSize="38sp" app:autoSizeStepGranularity="1sp" android:textStyle="bold" android:fontFamily="monospace"
+        android:paddingTop="8dp" android:paddingBottom="8dp" android:background="@color/panel">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+            <!-- live readout: numbers and symbols, left to right in every language -->
+            <TextView android:id="@+id/tvBpm" android:layoutDirection="ltr" android:textDirection="ltr" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp" android:layout_marginEnd="8dp"
+                android:maxLines="1" android:gravity="center_vertical|left" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp" app:autoSizeMaxTextSize="30sp" app:autoSizeStepGranularity="1sp" android:textStyle="bold" android:fontFamily="monospace"
                 android:textColor="@color/dim" android:text="@string/bpm_none"/>
-            <Spinner android:id="@+id/spLanguage" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btnMute" style="@style/BtnGhost" android:layout_width="76dp" android:layout_height="48dp" android:maxLines="2" android:breakStrategy="simple"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:text="@string/btn_mute"/>
+            <Button android:id="@+id/btnPip" style="@style/BtnGhost" android:layout_width="76dp" android:layout_height="48dp" android:maxLines="2" android:breakStrategy="simple"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="6dp" android:text="@string/btn_pip_now"/>
         </LinearLayout>
-        <TextView android:id="@+id/tvStatus" android:layoutDirection="ltr" android:textDirection="ltr" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textSize="12sp" android:textColor="@color/muted" android:fontFamily="monospace" android:text="…"/>
+        <TextView android:id="@+id/tvState" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2"
+            android:textSize="13sp" android:textColor="@color/muted" android:text="…"/>
         <ProgressBar android:id="@+id/meter" style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="6dp"
             android:max="100" android:progress="0" android:progressTint="@color/accent" android:progressBackgroundTint="@color/track"/>
-        <com.sneakersdance.dgtempo.OutputView android:id="@+id/outCoyote"
-            android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp"/>
-        <com.sneakersdance.dgtempo.OutputView android:id="@+id/outOpossum"
-            android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
-        <com.sneakersdance.dgtempo.OutputView android:id="@+id/outYokonex" android:visibility="gone"
-            android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
-        <com.sneakersdance.dgtempo.MotionView android:id="@+id/motionView" android:visibility="gone"
-            android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginTop="10dp" android:baselineAligned="false" android:gravity="center_vertical">
-            <Button android:id="@+id/btnArm" style="@style/BtnAccent" android:layout_width="0dp" android:layout_height="60dp" android:maxLines="2" android:breakStrategy="simple"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="10sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp"
-                android:layout_weight="2" android:textSize="16sp" android:text="@string/btn_arm"/>
-            <Button android:id="@+id/btnTest" style="@style/BtnGhost" android:layout_width="0dp" android:layout_height="60dp" android:maxLines="2" android:breakStrategy="simple"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp"
-                android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/btn_test"/>
-            <Button android:id="@+id/btnMute" style="@style/BtnGhost" android:layout_width="0dp" android:layout_height="60dp" android:maxLines="2" android:breakStrategy="simple"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp"
-                android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/btn_mute"/>
-            <Button android:id="@+id/btnPip" style="@style/BtnGhost" android:layout_width="0dp" android:layout_height="60dp" android:maxLines="2" android:breakStrategy="simple"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp"
-                android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/btn_pip_now"/>
-        </LinearLayout>
+        <LinearLayout android:id="@+id/llChips" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
     </LinearLayout>
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="12dp">
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
 
-            <!-- common: devices + output dials -->
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:text="@string/step2"/>
-                <Button android:id="@+id/btnScan" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/btn_scan"/>
-                <LinearLayout android:id="@+id/llDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-                <TextView style="@style/Hint" android:text="@string/help_coyote"/>
-                <TextView style="@style/Hint" android:text="@string/help_opossum"/>
-                <TextView style="@style/Hint" android:text="@string/help_yokonex"/>
-            </LinearLayout>
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:textColor="@color/coyote" android:text="@string/sec_estim"/>
-                <LinearLayout android:id="@+id/llCoyoteOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-            </LinearLayout>
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:textColor="@color/yokonex" android:text="@string/sec_yokonex"/>
-                <LinearLayout android:id="@+id/llYokonexOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-            </LinearLayout>
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:textColor="@color/opossum" android:text="@string/sec_vib"/>
-                <LinearLayout android:id="@+id/llOpossumOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+            <!-- 1 CONNECT -->
+            <LinearLayout android:id="@+id/pageConnect" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/PageTitle" android:text="@string/step1"/>
+                <Button android:id="@+id/btnScan" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/btn_scan"/>
+                <LinearLayout android:id="@+id/llDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+                <TextView android:id="@+id/tvCount" style="@style/Hint"/>
+                <TextView android:id="@+id/tvLimit" style="@style/Hint" android:textColor="@color/danger" android:visibility="gone"/>
+                <Button android:id="@+id/btnHelp" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/help_show"/>
+                <LinearLayout android:id="@+id/llHelp" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <TextView style="@style/Hint" android:text="@string/help_coyote"/>
+                    <TextView style="@style/Hint" android:text="@string/help_yokonex"/>
+                    <TextView style="@style/Hint" android:text="@string/help_opossum"/>
+                </LinearLayout>
+                <Button android:id="@+id/btnHow1" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/how_title"/>
             </LinearLayout>
 
-            <!-- tabs -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginBottom="12dp">
-                <Button android:id="@+id/tabMusic" style="@style/BtnAccent" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
-                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:text="@string/tab_music"/>
+            <!-- 2 SOURCE -->
+            <LinearLayout android:id="@+id/pageSource" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PageTitle" android:text="@string/step2"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginBottom="12dp">
+                <Button android:id="@+id/tabMusic" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:text="@string/tab_music"/>
                 <Button android:id="@+id/tabMotion" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
-                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_motion"/>
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_motion"/>
                 <Button android:id="@+id/tabCage" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
-                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="13sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_cage"/>
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_cage"/>
+                </LinearLayout>
+
+            <LinearLayout android:id="@+id/pageMusic" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/SectionTitle" android:text="@string/music_where"/>
+                    <TextView android:id="@+id/tvSource" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/go" android:textSize="13sp" android:text="@string/src_now_mic"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                        <Button android:id="@+id/btnPhoneAudio" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:text="@string/src_phone_btn"/>
+                        <Button android:id="@+id/btnMic" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="8dp" android:text="@string/src_mic_btn"/>
+                    </LinearLayout>
+                    <TextView style="@style/Hint" android:text="@string/src_hint"/>
+                    <TextView style="@style/Hint" android:textColor="@color/text" android:text="@string/src_share_note"/>
+                    <LinearLayout android:id="@+id/llAudio" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                </LinearLayout>
+                <LinearLayout style="@style/Card">
+                    <!-- detector details: numbers and symbols, left to right in every language -->
+                    <TextView android:id="@+id/tvStatus" android:layoutDirection="ltr" android:textDirection="ltr" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textSize="12sp" android:textColor="@color/muted" android:fontFamily="monospace" android:text="…"/>
+                    <com.sneakersdance.dgtempo.MotionView android:id="@+id/motionView" android:visibility="gone"
+                        android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp"/>
+                </LinearLayout>
             </LinearLayout>
 
             <!-- CHALK CAGE tab -->
@@ -150,65 +146,119 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- MUSIC tab -->
-            <LinearLayout android:id="@+id/pageMusic" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-                <LinearLayout style="@style/Card">
-                    <TextView style="@style/SectionTitle" android:text="@string/step1"/>
-                    <TextView android:id="@+id/tvSource" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:textColor="@color/go" android:textSize="13sp" android:text="@string/src_now_mic"/>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                        <Button android:id="@+id/btnPhoneAudio" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/src_phone_btn"/>
-                        <Button android:id="@+id/btnMic" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/src_mic_btn"/>
-                    </LinearLayout>
-                    <TextView style="@style/Hint" android:text="@string/src_hint"/>
-                    <TextView style="@style/Hint" android:textColor="@color/text" android:text="@string/src_share_note"/>
-                    <LinearLayout android:id="@+id/llAudio" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-                </LinearLayout>
-                <LinearLayout style="@style/Card">
-                    <TextView style="@style/SectionTitle" android:textColor="@color/coyote" android:text="@string/sec_estim"/>
-                    <LinearLayout android:id="@+id/llCoyote" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-                </LinearLayout>
-                <LinearLayout style="@style/Card">
-                    <TextView style="@style/SectionTitle" android:textColor="@color/opossum" android:text="@string/sec_vib"/>
-                    <LinearLayout android:id="@+id/llOpossum" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-                </LinearLayout>
-                <LinearLayout style="@style/Card">
-                    <TextView style="@style/SectionTitle" android:text="@string/step4"/>
-                    <Button android:id="@+id/btnAdvanced" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/btn_advanced_show"/>
-                    <LinearLayout android:id="@+id/llTiming" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"/>
-                    <LinearLayout android:id="@+id/llRate" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-                </LinearLayout>
-            </LinearLayout>
 
-            <!-- GYRO tab -->
             <LinearLayout android:id="@+id/pageMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/SectionTitle" android:text="@string/sec_motion"/>
                     <TextView style="@style/Hint" android:text="@string/motion_hint"/>
                     <TextView style="@style/SubTitle" android:text="@string/motion_now"/>
                     <com.sneakersdance.dgtempo.MotionReadoutView android:id="@+id/motionReadout"
-                        android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="6dp"/>
+                        android:layout_width="match_parent" android:layout_height="120dp" android:layout_marginTop="6dp"/>
                     <LinearLayout android:id="@+id/llMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
                 </LinearLayout>
             </LinearLayout>
-
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:text="@string/sec_background"/>
-                <Button android:id="@+id/btnBattery" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/btn_battery"/>
-                <Button android:id="@+id/btnReset" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/danger" android:text="@string/btn_reset"/>
-                <Button android:id="@+id/btnQuit" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/btn_quit"/>
             </LinearLayout>
 
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/SectionTitle" android:text="@string/sec_log"/>
-                <TextView android:id="@+id/tvLog" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:fontFamily="monospace" android:textSize="11sp" android:textColor="@color/muted"/>
+            <!-- 3 CONTROL: built in code for the selected box -->
+            <LinearLayout android:id="@+id/pageControl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PageTitle" android:text="@string/step3"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+                <Button android:id="@+id/tabCoyote" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:text="Coyote"/>
+                <Button android:id="@+id/tabYokonex" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="YokoNex"/>
+                <Button android:id="@+id/tabOpossum" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="Opossum"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/llPicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <LinearLayout android:id="@+id/llControl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
             </LinearLayout>
 
-            <TextView android:id="@+id/tvVersion" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:gravity="center" android:paddingTop="4dp" android:paddingBottom="16dp"
-                android:textSize="11sp" android:textColor="@color/dim" android:fontFamily="monospace"/>
+            <!-- GENERAL SETTINGS -->
+            <LinearLayout android:id="@+id/pageSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PageTitle" android:text="@string/nav_settings"/>
+                <Spinner android:id="@+id/spLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"/>
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/SectionTitle" android:text="@string/step4"/>
+                    <LinearLayout android:id="@+id/llTiming" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                </LinearLayout>
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/SectionTitle" android:text="@string/sec_background"/>
+                    <LinearLayout android:id="@+id/llApp" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                    <Button android:id="@+id/btnBattery" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/btn_battery"/>
+                </LinearLayout>
+                <LinearLayout style="@style/Card">
+                    <Button android:id="@+id/btnHow" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/how_title"/>
+                    <Button android:id="@+id/btnLog" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/sec_log"/>
+                    <Button android:id="@+id/btnReset" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/danger" android:text="@string/btn_reset"/>
+                    <Button android:id="@+id/btnQuit" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/btn_quit"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tvVersion" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:paddingTop="4dp" android:paddingBottom="16dp"
+                    android:textSize="11sp" android:textColor="@color/muted" android:fontFamily="monospace"/>
+            </LinearLayout>
+
+            <!-- HOW IT WORKS -->
+            <LinearLayout android:id="@+id/pageHow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PageTitle" android:text="@string/how_title"/>
+                <TextView style="@style/Body" android:text="@string/about_p1"/>
+                <TextView style="@style/SectionTitle" android:layout_marginTop="18dp" android:text="@string/step1"/>
+                <TextView style="@style/Body" android:text="@string/how_1"/>
+                <TextView style="@style/SectionTitle" android:layout_marginTop="18dp" android:text="@string/step2"/>
+                <TextView style="@style/Body" android:text="@string/how_2"/>
+                <TextView style="@style/SectionTitle" android:layout_marginTop="18dp" android:text="@string/step3"/>
+                <TextView style="@style/Body" android:text="@string/how_3"/>
+                <TextView style="@style/Body" android:layout_marginTop="18dp" android:text="@string/about_p2"/>
+                <TextView style="@style/Body" android:layout_marginTop="12dp" android:text="@string/about_p3"/>
+                <LinearLayout style="@style/Card" android:layout_marginTop="18dp">
+                    <TextView style="@style/Body" android:text="@string/about_safety"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- LOG: selectable, with copy-all -->
+            <LinearLayout android:id="@+id/pageLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/PageTitle" android:text="@string/sec_log"/>
+                <Button android:id="@+id/btnLogCopy" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/log_copy"/>
+                <TextView android:id="@+id/tvLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layoutDirection="ltr" android:textDirection="ltr"
+                    android:textIsSelectable="true" android:fontFamily="monospace" android:textSize="11sp" android:textColor="@color/muted"/>
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- always visible: start / stop everything, and the steps -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/panel" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp">
+        <Button android:id="@+id/btnArm" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="56dp" android:maxLines="2" android:breakStrategy="simple"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="10sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/btn_arm"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/navConnect" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navConnectNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="1"/>
+            <TextView android:id="@+id/navConnectText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_connect"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSource" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navSourceNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="2"/>
+            <TextView android:id="@+id/navSourceText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_source"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navControl" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navControlNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="3"/>
+            <TextView android:id="@+id/navControlText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_control"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navSettingsNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="⚙"/>
+            <TextView android:id="@+id/navSettingsText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_settings"/>
+        </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>
 </FrameLayout>

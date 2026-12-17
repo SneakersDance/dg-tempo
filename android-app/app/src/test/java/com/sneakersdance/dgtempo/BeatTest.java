@@ -336,28 +336,28 @@ public class BeatTest {
     }
 
     @Test public void channelLinkAndSplit() {
-        Settings s = new Settings();
-        // linked (default): B resolves to A's dials for both devices
-        assertTrue(s.coyoteLink && s.vibLink);
-        assertSame(s.cA, s.chan("coyote", 1));
-        assertSame(s.oA, s.chan("opossum", 1));
+        DeviceCfg c = new DeviceCfg("coyote", "AA");
+        // linked (default): B resolves to A's dials
+        assertTrue(c.link);
+        assertSame(c.a, c.chan(1));
         // unlink: B gets its own dials, changing them leaves A alone
-        s.setLinked("coyote", false);
-        assertSame(s.cB, s.chan("coyote", 1));
-        s.cB.max = 77; s.cB.wave = "BREATHING";
-        assertEquals(2, s.cA.max);
-        assertEquals("PULSATING", s.cA.wave);
+        c.setLinked(false);
+        assertSame(c.b, c.chan(1));
+        c.b.max = 77; c.b.wave = "BREATHING";
+        assertEquals(2, c.a.max);
+        assertEquals("PULSATING", c.a.wave);
         // relink copies A over B so the pair is identical again
-        s.cA.max = 33;
-        s.setLinked("coyote", true);
-        assertEquals(33, s.cB.max);
-        assertEquals("PULSATING", s.cB.wave);
-        // burstMs(kind) reports the longest active channel
-        s.setLinked("opossum", false);
-        s.oA.burstMs = 200; s.oB.burstMs = 900; s.vibBothMotors = true;
-        assertEquals(900, s.burstMs("opossum"));
-        s.vibBothMotors = false;
-        assertEquals(200, s.burstMs("opossum"));
+        c.a.max = 33;
+        c.setLinked(true);
+        assertEquals(33, c.b.max);
+        assertEquals("PULSATING", c.b.wave);
+        // burstMs reports the longest active channel
+        DeviceCfg o = new DeviceCfg("opossum", "BB");
+        o.setLinked(false);
+        o.a.burstMs = 200; o.b.burstMs = 900; o.second = true;
+        assertEquals(900, o.burstMs());
+        o.second = false;
+        assertEquals(200, o.burstMs());
     }
 
     @Test public void motionMapping() {

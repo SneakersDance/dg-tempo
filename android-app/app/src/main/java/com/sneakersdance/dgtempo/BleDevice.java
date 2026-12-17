@@ -26,9 +26,11 @@ public abstract class BleDevice {
         void onDisconnected(BleDevice d);
         /** Something shown in the device list changed (battery). */
         default void onInfo(BleDevice d) {}
+        /** Every retry failed: the box is busy, off, or the phone has no Bluetooth connection left to give. */
+        default void onConnectFailed(BleDevice d) {}
     }
 
-    public final String kind, label;
+    public final String kind;
     public final BluetoothDevice device;
     public String name = "";
     protected final Listener listener;
@@ -46,18 +48,42 @@ public abstract class BleDevice {
     /** Link lost (or never up) and Android is waiting in the background for the device to advertise again. */
     public volatile boolean waiting = false;
 
-    protected BleDevice(String kind, String label, BluetoothDevice device, Listener listener) {
-        this.kind = kind; this.label = label; this.device = device; this.listener = listener;
+    /** Link was up since the last onDisconnected: only then does losing it matter to the session. */
+    public volatile boolean wasUp = false;
+
+    /** This box's own name, strength and feel. Replaced when the settings are reset. */
+    public volatile DeviceCfg cfg;
+    public final String label;
+
+    // ---- live output of this box, written by the frame loop, read by the UI
+    public static final int HIST_SLOTS = 120;                // 3 s of 25 ms slots, 0..1 of the cap
+    public final float[] hist = new float[HIST_SLOTS];
+    public volatile float strengthNorm = 0;
+    public volatile int slotNow = 0;
+    public volatile double testUntil = 0;                    // end of a test pulse on this box
+    // random level per channel, drawn one pulse ahead so the preview can show it
+    final double[] randX = {-1, -1}, nextRandAt = {0, 0};
+
+    protected BleDevice(DeviceCfg cfg, BluetoothDevice device, Listener listener) {
+        this.kind = cfg.kind; this.cfg = cfg; this.label = cfg.label(); this.device = device; this.listener = listener;
+    }
+
+    public void useSettings(Settings s, DeviceCfg c) { settings = s; cfg = c; }
+
+    void record(int histPos, int level, int cap, int[] inten) {
+        float sn = cap <= 0 ? 0 : Math.min(1f, level / (float) cap);
+        for (int j = 0; j < 4; j++) hist[(histPos + j) % HIST_SLOTS] = sn * inten[j] / 100f;
+        strengthNorm = sn; slotNow = inten[3];
     }
 
     public String address() { return device.getAddress(); }
 
     public abstract int cap();
     /** Strength for one channel given the 0..1 tempo/random position and that channel's dials. */
-    public abstract int targetStrength(double x, int offset, Settings s, Settings.ChannelCfg c);
+    public abstract int targetStrength(double x, int offset, Settings.ChannelCfg c);
     /** One 100 ms frame: per-slot frequency + intensity for A and B. */
-    public abstract void sendFrame(int sa, int sb, boolean setStrength, int[] fa, int[] ia, int[] fb, int[] ib, Settings s);
-    protected abstract void afterConnect(Settings s);
+    public abstract void sendFrame(int sa, int sb, boolean setStrength, int[] fa, int[] ia, int[] fb, int[] ib);
+    protected abstract void afterConnect();
     protected abstract void onNotify(byte[] data);
     public boolean strengthChangeAllowed() { return true; }
     protected java.util.UUID serviceUuid() { return Protocol.SERVICE; }
@@ -68,11 +94,11 @@ public abstract class BleDevice {
     protected boolean isFrame(byte[] d) { return (d[0] & 0xFF) == 0xB0; }
     /** Last write before we close the link on purpose: output to zero. */
     protected void sendOff() {
-        sendFrame(0, 0, true, new int[]{10, 10, 10, 10}, new int[4], new int[]{10, 10, 10, 10}, new int[4], settings);
+        sendFrame(0, 0, true, new int[]{10, 10, 10, 10}, new int[4], new int[]{10, 10, 10, 10}, new int[4]);
     }
     protected void onLinkDown() {}
 
-    private Settings settings;
+    private volatile Settings settings;
     private Context ctx;
     private int retries = 0;
     private volatile boolean userDisconnect = false;
@@ -207,6 +233,7 @@ public abstract class BleDevice {
                     return;
                 }
                 listener.onDisconnected(BleDevice.this);
+                if (!was && !userDisconnect) listener.onConnectFailed(BleDevice.this);
                 if (!was && status != 0) listener.onLog(label + ": connect failed - power-cycle the box, make sure nothing else (app / laptop) holds it, then tap CONNECT");
             }
         }
@@ -270,9 +297,10 @@ public abstract class BleDevice {
             retries = 0;
             waiting = false;
             connected = true;
+            wasUp = true;
             bondIfWanted();
             strength = -1;
-            afterConnect(settings);
+            afterConnect();
             listener.onLog(label + ": connected, battery " + (battery < 0 ? "?" : battery + "%")
                     + (writeType == BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE ? ", write-no-rsp" : ", write-rsp"));
             listener.onConnected(BleDevice.this);

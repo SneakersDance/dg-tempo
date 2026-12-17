@@ -15,7 +15,7 @@
     <string name="btn_stop">STOPP</string>
     <string name="btn_test">TEST-\nIMPULS</string>
 
-    <string name="step1">Schritt 1 · Woher kommt die Musik?</string>
+    <string name="step1">Schritt 1 · Geräte verbinden</string>
     <string name="src_phone_btn">HANDY-TON\nVideos &amp; Musik, die auf diesem Handy laufen</string>
     <string name="src_mic_btn">MIKROFON\nRaum, Lautsprecher, Tanzfläche</string>
     <string name="src_now_mic">Hört zu über: Mikrofon</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Hört nicht zu</string>
     <string name="src_hint">Der Handy-Ton funktioniert weiter, wenn du zu einer Video-App wechselst; Android fragt nach der Erlaubnis für die Bildschirm-/Audioaufnahme. Das Mikrofon kann den Bass des handyeigenen Lautsprechers nicht hören.</string>
 
-    <string name="step2">Schritt 2 · Geräte verbinden</string>
+    <string name="step2">Schritt 2 · Was steuert deine Geräte?</string>
     <string name="btn_scan">GERÄTE SUCHEN</string>
     <string name="no_devices">Noch keine Geräte – tippe auf GERÄTE SUCHEN</string>
     <string name="scanning">Suche läuft…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Coyote nicht gefunden oder keine Verbindung? Schließe die DG-Lab-App und starte dann die Box neu: AUSSCHALTEN, EINSCHALTEN und die Räder A und B in entgegengesetzte Richtungen drehen, bis das Wolfsauge (die Leuchte) 5-mal blinkt – das ist der Kopplungsmodus. Dann GERÄTE SUCHEN.</string>
     <string name="help_opossum">Opossum nicht gefunden? Drücke 5-mal die Einschalttaste, bis das Bluetooth-Symbol gelb wird, dann GERÄTE SUCHEN.</string>
 
-    <string name="step3">Schritt 3 · Wie stark?</string>
-    <string name="sec_estim">Coyote E-Stim</string>
+    <string name="step3">Schritt 3 · Jedes Gerät steuern</string>
     <string name="coy_max">MAX-Stärke (feste Obergrenze)</string>
     <string name="coy_base">Basisstärke (langsames Tempo)</string>
     <string name="coy_auto">Schnellere Musik = stärker</string>
     <string name="coy_intensity">Impulsintensität</string>
     <string name="coy_freq">Impulsfrequenz</string>
     <string name="coy_channel_b">Auch Kanal B ansteuern</string>
-    <string name="sec_vib">Opossum-Vibration</string>
     <string name="vib_follow">Schnellere Musik = stärkere Vibration</string>
     <string name="vib_manual">Vibrationsstärke (fest)</string>
     <string name="vib_min">Vibration bei langsamem Tempo</string>
     <string name="vib_max">Vibration bei schnellem Tempo (Obergrenze)</string>
 
-    <string name="step4">Schritt 4 · Genau auf den Beat (erweitert)</string>
-    <string name="btn_advanced_show">TIMING-EINSTELLUNGEN ZEIGEN</string>
-    <string name="btn_advanced_hide">TIMING-EINSTELLUNGEN AUSBLENDEN</string>
+    <string name="step4">Genau auf den Beat (erweitert)</string>
     <string name="timing_latency">Impuls-Timing</string>
     <string name="timing_burst">Impulslänge</string>
-    <string name="timing_every">Impuls auf jeden Beat (aus = nur auf den ersten Beat jedes Takts)</string>
     <string name="btn_rotate">FALSCHER BEAT? EINS UM EINEN VERSCHIEBEN</string>
-    <string name="timing_sens">Kick-Empfindlichkeit (niedriger = erkennt mehr)</string>
     <string name="timing_bpm_lo">Langsames Tempo = diese BPM</string>
     <string name="timing_bpm_hi">Schnelles Tempo = diese BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Impulse AN</string>
     <string name="dev_pulse_off">Impulse AUS (bleibt verbunden)</string>
     <string name="phone_audio_denied">Die Aufnahme des Handy-Tons wurde nicht erlaubt – es wird weiter das Mikrofon benutzt.</string>
-    <string name="wave_pick">Wellenform</string>
     <string name="wave_mode_beat">Wellenform startet bei jedem Beat neu (aus = Endlosschleife wie in der offiziellen App)</string>
     <string name="sens_level">Beat-Empfindlichkeit</string>
-    <string name="sens_hint" formatted="false">Jedes Gerät hat seine eigene Empfindlichkeit. Links = streng: feuert nur bei einem sicher erkannten, gleichmäßigen Beat (für den Coyote verwenden). Rechts = eifrig: feuert früher und auch bei lockereren Beats (für den Opossum in Ordnung). In der Kopfzeile zählt ♪ die erkannten Kicks, lock % gibt an, wie regelmäßig sie sind, und die Zeile C: / O: zeigt für jedes Gerät den Tempobereich, in dem es auslöst, und ob es gerade feuert (▶ feuert, ✗bpm außerhalb seines Bereichs, ✗lock Beat dafür nicht sicher genug, · kein Beat).</string>
     <string name="pulse_rate">Wie oft ein Impuls kommt</string>
     <string name="pulse_rate_downbeat">Einmal pro Takt (nur erster Beat)</string>
     <string name="pulse_rate_beat">Jeder Beat</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Wenn Android fragt, was geteilt werden soll, wähle „Gesamter Bildschirm“ – das Teilen einer einzelnen App funktioniert oft nicht. Nichts von deinem Bildschirm verlässt das Handy: Das Bild wird nur im Arbeitsspeicher von Bild zu Bild verglichen, nie gespeichert oder gesendet. Der Quellcode ist offen; du kannst die App selbst bauen.</string>
     <string name="phone_audio_reoffer">Android hat den Handy-Ton beendet (das passiert, wenn das Handy gesperrt wird). Es wird erneut nach der Bildschirmfreigabe gefragt…</string>
     <string name="arm_no_device_title">Kein Gerät verbunden</string>
-    <string name="arm_no_device_msg">Verbinde zuerst einen Coyote, Opossum oder YokoNex (Schritt 2). Schließe die offizielle App, starte dann die Suche und tippe bei jedem Gerät auf VERBINDEN.</string>
+    <string name="arm_no_device_msg">Verbinde zuerst einen Coyote, Opossum oder YokoNex (Schritt 1). Schließe die offizielle App, starte dann die Suche und tippe bei jedem Gerät auf VERBINDEN.</string>
     <string name="link_ab">A und B koppeln (gleiche Regler für beide)</string>
     <string name="x_link">An: Kanal B übernimmt jeden Regler von Kanal A. Aus: A und B bekommen je eigene Stärke, Wellenform, Intensität und Impulslänge, z. B. ein sanftes B unter einem stärkeren A oder ein anderes Muster auf jeder Seite.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ sanfte Bewegung zählt</string>
     <string name="end_vigorous">nur kräftige Bewegung ▶</string>
     <string name="motion_now">Ausgabe jetzt</string>
-    <string name="x_motion_mode">Der Gyro-Modus ignoriert die Musik vollständig. Die Stärke ergibt sich aus Neigung und Bewegung nach den Regeln unten und liegt zwischen Basis und Maximum des jeweiligen Kanals aus den Ausgabereglern oben. Muster laufen in Endlosschleife, solange ein Gerät angesteuert wird.</string>
     <string name="gyro_wave">Wellenform im Gyro-Modus</string>
     <string name="wave_same">Wie im Musik-Tab</string>
     <string name="vib_gyro_const">Opossum im Gyro-Modus</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">Alles zurücksetzen?</string>
     <string name="reset_msg">Alle Regler, Wellenformen, Regeln, Grenzwerte und der Modus werden auf die eingebauten Standardwerte zurückgesetzt. Die Ausgabe stoppt. Verbundene Geräte bleiben verbunden. Das lässt sich nicht rückgängig machen.</string>
     <string name="reset_confirm">ZURÜCKSETZEN</string>
-    <string name="move_delay_title">Gyro im Musikmodus</string>
     <string name="move_delay">Bewegung verzögert den Stromstoß</string>
     <string name="x_move_delay">Nutzt im Musikmodus die Bewegungssensoren des Handys. So funktioniert das Spiel: Solange die spielende Person in Bewegung bleibt (springt, tanzt), wird der Coyote zurückgehalten und eine verborgene Uhr läuft. Hält sie länger als eine Sekunde an, springt die Uhr auf null zurück und der nächste Stromstoß kommt ganz normal durch die Musik. Bewegt sie sich weiter, bis die Uhr das Limit erreicht, wird der unten eingestellte Limit-Stromstoß ausgelöst. Wer also weiterspringt und kurz vor dem Limit anhält, kann Stromstöße beliebig lange vermeiden, und wer nie anhält, bekommt den MAX-Stromstoß. Wer die Kontrolle hat, kann das Limit geheim halten und die springende Person selbst dahinterkommen lassen oder es ihr verraten. Die Bewegungsempfindlichkeit richtet sich nach den Reglern „Volle Bewegung“ im Tab GYRO. Das Spiel läuft nur, während Musik spielt: keine Musik, kein Zurückhalten, kein Limit-Stromstoß.</string>
     <string name="move_delay_max">Höchstens zurückhalten für</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">DIESES VIDEO NEHMEN</string>
     <string name="cage_video_another">ANDERES WÄHLEN</string>
     <string name="dev_yokonex">YokoNex (E-Stim)</string>
-    <string name="sec_yokonex">YokoNex E-Stim</string>
     <string name="help_yokonex">YokoNex: Schließe die offizielle App, schalte die Box ein, dann GERÄTE SUCHEN.</string>
     <string name="yk_hint">Feuert zusammen mit dem Coyote: Jeder Auslöser des Coyote (Beat, Timer, Bewegung, Runtergehen, Käfig) steuert auch den YokoNex an, egal ob ein Coyote verbunden ist oder nicht. Die Stärken hier gelten nur für den YokoNex. 50 auf einem Coyote fühlt sich nicht an wie 50 auf einem YokoNex, fang also ganz unten an.</string>
     <string name="yk_x_max">Feste Obergrenze, die diese App bei jedem Befehl durchsetzt. Anders als beim Coyote ist beim YokoNex kein Grenzwert in der Box gespeichert. Stelle sie ein, während du dich nicht bewegst, auf einen Wert, den du ganz sicher aushältst, und lass sie dann so.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">Zufall</string>
     <string name="wf_pop_candy">Knisterbrause</string>
     <string name="wf_phase_shift">Phasenverschiebung</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Woher kommt die Musik?</string>
+    <string name="nav_connect">Verbinden</string>
+    <string name="nav_source">Quelle</string>
+    <string name="nav_control">Steuern</string>
+    <string name="nav_settings">Optionen</string>
+    <string name="grp_found">In der Nähe gefunden</string>
+    <string name="count_note">Verbunden: %1$d. Wie viele möglich sind, hängt vom Handy ab; auch Ohrhörer und Uhren zählen mit.</string>
+    <string name="help_show">Gerät wird nicht angezeigt?</string>
+    <string name="dev_name">Name</string>
+    <string name="sec_strength">Stärke</string>
+    <string name="sec_feel">Gefühl</string>
+    <string name="sec_fires">Wann es auslöst</string>
+    <string name="rules_estim">Diese Regeln gelten gemeinsam für alle Coyote und YokoNex.</string>
+    <string name="rules_vib">Diese Regeln gelten gemeinsam für alle Opossum.</string>
+    <string name="copy_feel">Gefühl von %1$s übernehmen (nicht die Stärke)</string>
+    <string name="how_title">So funktioniert’s</string>
+    <string name="how_1">Schalte deine Geräte ein und starte die Suche. Du kannst mehrere gleichzeitig verbinden, auch mehrere derselben Art. Gib jedem einen Namen und finde mit dem Testimpuls heraus, welches welches ist.</string>
+    <string name="how_2">Wähle, was sie steuert: Musik von diesem Handy oder vom Mikrofon, die Bewegung des Handys oder das Kamera-Spiel „Käfig“.</string>
+    <string name="how_3">Alle Geräte lösen gemeinsam aus, aber jedes hat seine eigene Stärke und sein eigenes Gefühl. Ein neues Reizstromgerät beginnt auf der niedrigsten Stufe: Erhöhe sein MAX langsam. Die große Taste unten startet und stoppt alle Geräte.</string>
+    <string name="log_copy">Alles kopieren</string>
+    <string name="limit_hint">%1$s konnte nicht verbunden werden. Prüfe, ob es eingeschaltet ist und keine andere App es benutzt. Wenn andere Geräte verbunden sind, hat das Handy vielleicht sein Bluetooth-Limit erreicht: Trenne eines davon, oder Ohrhörer oder eine Uhr, und versuche es erneut.</string>
+    <string name="about_p1">Schau den Jungs nicht nur beim Tanzen zu – spür sie. DG Tempo hängt dein DG-Lab-Equipment direkt an das, was du gerade abspielst: Öffne SneakersDance, such dir einen Kerl aus und lass den Beat, zu dem er sich bewegt, deine E-Stim-Box Coyote 3.0 steuern, deinen Vibrator Opossum oder gleich beide. Teile den Ton deines Handys, während du scrollst – hier, auf TikTok, auf RedNote oder in deiner eigenen Mediathek –, oder schalte aufs Mikrofon um und überlass einer Anlage oder einer ganzen Tanzfläche die Kontrolle.</string>
+    <string name="about_p2">Die App spürt die Kick auf, rastet aufs Tempo ein, findet die Eins und feuert genau auf den Beat, mit der offiziellen Wellenform-Bibliothek von DG-Lab und immer ein bisschen härter, je höher die BPM klettern. Wenn Marcus das Tempo anzieht, ziehst du mit. Der Opossum summt fröhlich bei jeder Kick mit, während der Coyote sich auch gern mal ziert: Er wartet, bis der Beat sicher sitzt, bleibt in einem festgelegten Tempobereich, darf nur einmal pro Takt zuschlagen, läuft auf einem Timer, der exakt auf dem Drop landet, oder bekommt ein zufälliges Level zwischen deinem Basiswert und deinem Maximum, damit sich kein Stromstoß anfühlt wie der andere. Mit aktiviertem Handy-Ton kann die App sogar selbst das Video beobachten und bei den Moves der Tänzer zuschlagen.</string>
+    <string name="about_p3">Und die Leine hältst immer noch du: Eine feste Obergrenze ist direkt im Coyote gespeichert, die App hält deinen YokoNex unter dem Maximum, das du einstellst, jedes Gerät hat seinen eigenen Ein/Aus-Schalter, und sobald die Musik stoppt, ist sofort Schluss mit Strom. Ein kleines Bild-in-Bild-Fenster zeigt dir die BPM, das nächste Level und einen „Stromstoß kommt“-Balken, während du weiterscrollst. So weißt du immer, was kommt. Na ja… fast.</string>
+    <string name="about_safety">Die Unterstützung für YokoNex Gen 1 und 2 ist neu und experimentell: Teste sie zuerst abseits deines Körpers und fang dann niedrig an. Halte den Strom von Brust, Hals und Kopf fern: Lass ihn niemals von einer Hand zur anderen fließen und auch nie von einer Hand zu irgendeiner anderen Stelle deines Körpers. Nicht geeignet für Personen mit Herzschrittmacher, einem anderen implantierten Gerät oder einer Herzerkrankung.</string>
 </resources>

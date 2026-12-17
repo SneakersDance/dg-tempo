@@ -357,24 +357,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (cage != null) cage.poseOn = settings.cageFollow;
         double e = liveFollowError(now);
         followErr = Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
-        CageLogic.Out o = cageLogic.step(now, cageConfig(), armed && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
+        CageLogic.Out o = cageLogic.step(now, cageConfig(), live() && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
         if (o.announce != null) { log("cage: " + o.announce); say(o.announce); }
         cageOut = o;
-    }
-
-    /** Strength a device gets in cage mode (Coyote: configured shock level; Opossum: its channel max). */
-    private int cageStrength(String kind, Settings.ChannelCfg c) {
-        if ("yokonex".equals(kind)) {                                  // own scale (0-276), own cage dials
-            int y = cageOut.danceShock && !cageOut.shock && settings.ykDanceLevel >= 0 ? settings.ykDanceLevel : settings.ykCageLevel;
-            return Math.max(0, Math.min(c.max, y < 0 ? c.max : y));
-        }
-        if ("coyote".equals(kind)) {
-            CageLogic.Out o = cageOut;
-            int lvl = settings.cageShockLevel;
-            if (o.danceShock && !o.shock) lvl = settings.cageDanceLevel < 0 ? settings.cageShockLevel : settings.cageDanceLevel;
-            return Math.max(0, Math.min(c.max, lvl < 0 ? c.max : lvl));
-        }
-        return settings.vibFollowTempo ? c.max : c.manual;
     }
 
     /** Switch input mode: 0 = music, 1 = gyro. Sensors run only in gyro mode. */
@@ -538,7 +523,29 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public volatile boolean scanning = false;
     public volatile double lastFlash = 0;
     public final Map<String, Found> found = new LinkedHashMap<>();       // by address
-    public final Map<String, BleDevice> devices = new LinkedHashMap<>(); // by kind
+    /** Linked boxes (connected, connecting or waited for) by address. Copy-on-write: the frame loop walks it while boxes come and go. */
+    public volatile Map<String, BleDevice> devices = java.util.Collections.emptyMap();
+    /** Label of the last box that could not be connected, for the hint on the Connect page ("" = none). */
+    public volatile String connectFailed = "";
+
+    private synchronized void setDevice(String addr, BleDevice d) {
+        Map<String, BleDevice> m = new LinkedHashMap<>(devices);
+        if (d == null) m.remove(addr); else m.put(addr, d);
+        devices = m;
+    }
+
+    /** Connected boxes in the order of their profiles: C1, C2, Y1, O1 ... */
+    public java.util.List<BleDevice> connected() {
+        java.util.List<BleDevice> out = new java.util.ArrayList<>();
+        for (BleDevice d : devices.values()) if (d.connected) out.add(d);
+        out.sort(java.util.Comparator.comparingInt((BleDevice d) -> Settings.KINDS.indexOf(d.kind)).thenComparingInt(d -> d.cfg.num));
+        return out;
+    }
+    /** Armed for real, not just for the length of a test pulse. */
+    private boolean live() {
+        boolean before = testArmed;                        // read on both sides of `armed`: another thread may be switching the pair
+        return armed && !before && !testArmed;
+    }
     private final Map<String, String> seenAll = new LinkedHashMap<>();
 
     private AudioRecord record;
@@ -574,7 +581,6 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private ScheduledExecutorService sched;
     private double nextTick = 0;
     private int tickCount = 0;
-    private volatile double testBurstUntil = 0;
     private volatile double armedAt = 0;               // anchor for continuous-mode waveforms
     private volatile double lastCoyoteFire = 0;        // last frame in which the Coyote actually output something
     private volatile double coyoteForceUntil = 0;      // forced burst train: end time
@@ -588,22 +594,18 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private int randLoUsed = -1, randHiUsed = -1;
     private final java.util.Random rng = new java.util.Random();
     public volatile String timerNote = "";
-    // random level per Coyote pulse: drawn one pulse ahead so the preview can show it
-    private final double[] randLevelX = {-1, -1, -1, -1};      // Coyote A, B, YokoNex A, B (B follows A when linked)
-    private final double[] nextRandDrawAt = {0, 0, 0, 0};
-    private static int randIdx(String kind, int ch) { return ("yokonex".equals(kind) ? 2 : 0) + ch; }
-
     /** Time-based redraw, independent of beats / bursts / tempo: a fresh level every pulse length + 0.25 s (0.5..3 s). */
     private void randLevelTick(double now) {
-        for (int ch = 0; ch < 4; ch++) {
-            String kind = ch < 2 ? "coyote" : "yokonex";
-            Settings.ChannelCfg c = settings.chan(kind, ch % 2);
-            if (!c.randomLevel) { nextRandDrawAt[ch] = 0; continue; }
-            if (ch % 2 == 1 && settings.linked(kind)) { randLevelX[ch] = randLevelX[ch - 1]; continue; }
-            if (now >= nextRandDrawAt[ch]) {
-                randLevelX[ch] = drawLevelX(ch);
-                double hold = Math.max(0.5, Math.min(3.0, c.burstMs / 1000.0 + 0.25));
-                nextRandDrawAt[ch] = now + hold;
+        for (BleDevice d : devices.values()) {
+            if (!d.connected || !Settings.estim(d.kind)) continue;
+            for (int ch = 0; ch < 2; ch++) {
+                Settings.ChannelCfg c = d.cfg.chan(ch);
+                if (!c.randomLevel) { d.nextRandAt[ch] = 0; continue; }
+                if (ch == 1 && d.cfg.link) { d.randX[1] = d.randX[0]; continue; }
+                if (now >= d.nextRandAt[ch]) {
+                    d.randX[ch] = drawLevelX(d.randX[ch]);
+                    d.nextRandAt[ch] = now + Math.max(0.5, Math.min(3.0, c.burstMs / 1000.0 + 0.25));
+                }
             }
         }
     }
@@ -613,30 +615,27 @@ public final class BeatService extends Service implements BleDevice.Listener, an
      * but reaching everywhere), 15% are uniform in the top quarter so the high side keeps showing up.
      * Never repeats within 8% of the previous level so consecutive pulses feel different.
      */
-    private double drawLevelX(int ch) {
+    private double drawLevelX(double last) {
         for (int i = 0; i < 6; i++) {
             double x = rng.nextDouble() < 0.15 ? 0.75 + 0.25 * rng.nextDouble() : Math.pow(rng.nextDouble(), 1.8);
-            if (randLevelX[ch] < 0 || Math.abs(x - randLevelX[ch]) > 0.08) return x;
+            if (last < 0 || Math.abs(x - last) > 0.08) return x;
         }
         return rng.nextDouble();
     }
 
-    private double randLevelX(String kind, int channel) {
-        int ch = randIdx(kind, settings.linked(kind) ? 0 : channel);
-        if (randLevelX[ch] < 0) randLevelX[ch] = drawLevelX(ch);
-        return randLevelX[ch];
+    private double randLevelX(BleDevice d, int channel) {
+        int ch = d.cfg.link ? 0 : channel;
+        if (d.randX[ch] < 0) d.randX[ch] = drawLevelX(-1);
+        return d.randX[ch];
     }
 
-    private boolean estimReady(String kind) {
-        BleDevice d = devices.get(kind);
-        return d != null && d.connected && settings.enabled(kind);
-    }
+    private static boolean estimReady(BleDevice d) { return Settings.estim(d.kind) && d.connected && d.cfg.enabled; }
 
     /** Queue a train of `count` Coyote / YokoNex pulses, spaced by pulse length + 250 ms. */
     private void forceCoyote(int count, boolean atMax, String why) {
         double now = System.nanoTime() / 1e9;
-        double blen = 0;                                   // the train lasts as long as the slower e-stim box needs
-        for (String k : new String[]{"coyote", "yokonex"}) if (estimReady(k)) blen = Math.max(blen, settings.chan(k, 0).burstMs / 1000.0);
+        double blen = 0;                                   // the train lasts as long as the slowest e-stim box needs
+        for (BleDevice d : devices.values()) if (estimReady(d)) blen = Math.max(blen, d.cfg.a.burstMs / 1000.0);
         coyoteForceCount = count;
         coyoteForceMax = atMax;
         coyoteForceFrom = now + Protocol.FRAME_S;
@@ -647,7 +646,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     /** Timer engine (Coyote): every-X-at-peak with accumulation, or random interval. */
     private void timerTick(double now) {
-        boolean ready = settings.coyoteTimerMode != 0 && armed && (estimReady("coyote") || estimReady("yokonex"));
+        boolean ready = settings.coyoteTimerMode != 0 && live() && devices.values().stream().anyMatch(BeatService::estimReady);
         if (!ready) { winStart = 0; winMaxBpm = 0; owed = 0; nextRandomAt = 0; timerNote = ""; return; }
         boolean sound = timerGate(now);                     // timers run only while music / media plays
         double dt = lastTimerTick == 0 ? 0 : Math.min(0.5, now - lastTimerTick);
@@ -809,9 +808,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (cageMode()) sb.append("cage: ").append(cageNote(Lang.localized(this)));
         else if (gyroMode()) sb.append(String.format(java.util.Locale.ROOT, "tilt %.0f° move %.0f%%", motionSensors == null ? 0 : motionSensors.tiltDeg, moveF * 100));
         else sb.append(tracker.locked() ? String.format(java.util.Locale.ROOT, "%.0f BPM ●", tracker.bpm()) : "… BPM");
-        for (BleDevice d : devices.values()) if (d.connected)
-            sb.append("  ").append(d.label.charAt(0)).append(':').append(Math.max(0, d.strength))
-              .append(settings.secondChannel(d.kind) && !settings.linked(d.kind) ? "/" + Math.max(0, d.strengthB) : "");
+        for (BleDevice d : connected())
+            sb.append("  ").append(d.cfg.tag()).append(':').append(Math.max(0, d.strength))
+              .append(d.cfg.second && !d.cfg.link ? "/" + Math.max(0, d.strengthB) : "");
         if (!gyroMode() && !cageMode()) sb.append("  ").append(audioLabel()).append(String.format(java.util.Locale.ROOT, " %.0f dB", detector.levelDb));
         return sb.toString();
     }
@@ -875,7 +874,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public void log(String msg) {
         synchronized (logLines) {
             logLines.addLast(msg);
-            while (logLines.size() > 40) logLines.pollFirst();
+            while (logLines.size() > 400) logLines.pollFirst();
         }
         UiListener l = ui;
         if (l != null) main.post(() -> l.onLog(msg));
@@ -1093,9 +1092,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     /** Recent screen-motion onset for this device (within its pulse length)? */
-    private boolean motionActive(String kind, double now) {
-        return settings.motionFires(kind) && motionRunning && lastMotionAt > 0
-                && now - lastMotionAt < settings.burstMs(kind) / 1000.0 + 0.2;
+    private boolean motionActive(BleDevice d, double now) {
+        return settings.motionFires(d.kind) && motionRunning && lastMotionAt > 0
+                && now - lastMotionAt < d.cfg.burstMs() / 1000.0 + 0.2;
     }
 
     /** Phone audio unavailable: mic only if the user allowed it, otherwise stay silent and stop output. */
@@ -1173,9 +1172,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     /** 0..1 how close this device is to firing (1 = firing now). Used by the picture-in-picture readout. */
-    public double readiness(String kind) {
+    public double readiness(BleDevice d) {
+        String kind = d.kind;
         if (!armed) return 0;
-        if (deviceActive(kind)) return 1;
+        if (deviceActive(d)) return 1;
         if (gyroMode()) return Math.min(0.99, drive(kind));
         if (cageMode()) return cageOut.state == CageLogic.WARNING ? Math.min(0.99, 1 - cageOut.warnLeft / Math.max(1, settings.cageWarnS)) : 0;
         if (Settings.estim(kind) && settings.coyoteTimerMode == 2 && nextRandomAt > 0) {
@@ -1195,20 +1195,18 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     /** Strength the NEXT pulse of this device would use right now (tempo-mapped, or max for a 3-owed timer train). */
-    public int nextLevel(String kind) { return nextLevel(kind, 0); }
-
-    public int nextLevel(String kind, int ch) {
-        BleDevice d = devices.get(kind);
-        if (d == null || !d.connected) return 0;
-        boolean coy = Settings.estim(kind);
-        Settings.ChannelCfg c = settings.chan(kind, ch);
+    public int nextLevel(BleDevice d, int ch) {
+        if (!d.connected) return 0;
+        boolean coy = Settings.estim(d.kind);
+        Settings.ChannelCfg c = d.cfg.chan(ch);
         double x;
-        if (gyroMode()) x = drive(kind);
+        if (gyroMode()) x = drive(d.kind);
+        else if (cageMode()) return d.cfg.cageStrength(c, cageOut.danceShock && !cageOut.shock);
         else if (coy && settings.coyoteTimerMode == 1 && owed >= 3) x = 1;
-        else if (coy && c.randomLevel) x = randLevelX(kind, ch);
+        else if (coy && c.randomLevel) x = randLevelX(d, ch);
         else if (tracker.locked()) x = Math.max(0, Math.min(1, (tracker.bpm() - settings.bpmLo) / Math.max(1.0, settings.bpmHi - settings.bpmLo)));
         else x = 0;
-        return d.targetStrength(x, "coyote".equals(kind) ? offset : 0, settings, c);
+        return d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, c);
     }
 
     public String cageNote(Context ui) {
@@ -1223,9 +1221,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     /** Short reason text for the PiP view. */
-    public String readinessNote(Context ui, String kind) {
+    public String readinessNote(Context ui, BleDevice d) {
+        String kind = d.kind;
         if (!armed) return ui.getString(R.string.off);
-        if (deviceActive(kind)) return "▶";
+        if (deviceActive(d)) return "▶";
         if (gyroMode()) return String.format(java.util.Locale.ROOT, "%.0f%%", drive(kind) * 100);
         if (cageMode()) return cageNote(ui);
         if (Settings.estim(kind) && !delayNote.isEmpty() && musicOn) return delayNote;
@@ -1265,17 +1264,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         sched.scheduleAtFixedRate(this::tick, 0, 100, TimeUnit.MILLISECONDS);
     }
 
-    private double tempoX() { return tempoX("opossum"); }
-
-    private double tempoX(String kind) { return tempoX(kind, 0); }
-
-    private double tempoX(String kind, int ch) {
-        if (!deviceActive(kind)) return -1;
-        if (gyroMode() && System.nanoTime() / 1e9 >= testBurstUntil) return drive(kind);
-        if (cageMode() && System.nanoTime() / 1e9 >= testBurstUntil) return 1;   // cage: absolute level set in the tick
-        if (Settings.estim(kind) && System.nanoTime() / 1e9 < maxShockUntil) return 1;   // max shock window
-        if (Settings.estim(kind) && coyoteForceMax && System.nanoTime() / 1e9 < coyoteForceUntil) return 1;   // timer: 3 owed -> max
-        if (Settings.estim(kind) && settings.chan(kind, ch).randomLevel) return randLevelX(kind, ch);                 // random level per pulse
+    /** Where between its base and MAX this channel plays now (0..1), or -1 = silent. */
+    private double tempoX(BleDevice d, int ch) {
+        if (!deviceActive(d)) return -1;
+        double now = System.nanoTime() / 1e9;
+        boolean testing = now < d.testUntil, estim = Settings.estim(d.kind);
+        if (gyroMode() && !testing) return drive(d.kind);
+        if (cageMode() && !testing) return 1;                          // cage: absolute level set in the tick
+        if (estim && now < maxShockUntil) return 1;                    // max shock window
+        if (estim && coyoteForceMax && now < coyoteForceUntil) return 1;   // timer: 3 owed -> max
+        if (estim && d.cfg.chan(ch).randomLevel) return randLevelX(d, ch); // random level per pulse
         if (!tracker.locked()) return 0;          // no beat (any-music mode / test pulse): use the "slow tempo" strength
         double x = (tracker.bpm() - settings.bpmLo) / Math.max(1.0, settings.bpmHi - settings.bpmLo);
         return Math.max(0, Math.min(1, x));
@@ -1312,19 +1310,22 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             if (!gyroMode() && !cageMode()) { timerTick(now); randLevelTick(now); } else { timerNote = ""; }
             for (BleDevice d : devices.values()) {
                 if (!d.connected) continue;
+                DeviceCfg dc = d.cfg;
+                double testBurstUntil = d.testUntil;             // a test pulse plays on one box only
                 boolean coy = Settings.estim(d.kind);           // Coyote or YokoNex: same triggers
-                boolean en = settings.enabled(d.kind);
-                boolean active = deviceActive(d.kind);
-                boolean second = settings.secondChannel(d.kind);
+                boolean en = dc.enabled;
+                boolean active = deviceActive(d);
+                boolean second = dc.second;
                 int rate = settings.pulseRate(d.kind);
                 int[] sa = new int[2];                       // strength per channel
                 int[][] fq = new int[2][], in = new int[2][]; // slots per channel
                 boolean anySet = false;
                 for (int ch = 0; ch < 2; ch++) {
                     boolean chOn = en && (ch == 0 || second);
-                    Settings.ChannelCfg c = settings.chan(d.kind, ch);
-                    double x = tempoX(d.kind, ch);
-                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? cageStrength(d.kind, c) : d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, settings, c);
+                    Settings.ChannelCfg c = dc.chan(ch);
+                    double x = tempoX(d, ch);
+                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? dc.cageStrength(c, cageOut.danceShock && !cageOut.shock)
+                            : d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, c);
                     int prev = ch == 0 ? d.strength : d.strengthB;
                     if (target != prev && d.strengthChangeAllowed()) { anySet = true; }
                     sa[ch] = target;
@@ -1382,12 +1383,12 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                                 settings.latencyMs / 1000.0, blen, rate >= 1, testBurstUntil, Settings.subdiv(rate));
                     }
                     // screen movement: one burst per motion onset, on the devices that opted in
-                    if (settings.motionFires(d.kind) && motionRunning && armed && musicOn) synchronized (recentMotion) {
+                    if (settings.motionFires(d.kind) && motionRunning && live() && musicOn) synchronized (recentMotion) {
                         for (double mt : recentMotion)
                             if (mt + blen > tick && mt < tick + Protocol.FRAME_S) use.add(new double[]{mt, mt + blen});
                     }
                     // phone dips: one burst per dip, on the devices that opted in
-                    if (dipFires(d.kind) && armed && musicOn) synchronized (recentDips) {
+                    if (dipFires(d.kind) && live() && musicOn) synchronized (recentDips) {
                         for (double dt2 : recentDips)
                             if (dt2 + blen > tick && dt2 < tick + Protocol.FRAME_S) use.add(new double[]{dt2, dt2 + blen});
                     }
@@ -1401,20 +1402,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                 if (set) log(d.label + " strength -> A " + sa[0] + (second ? " B " + sa[1] : ""));
                 int strengthA = set ? sa[0] : Math.max(0, d.strength);
                 int strengthB = set ? sa[1] : Math.max(0, d.strengthB);
-                d.sendFrame(strengthA, strengthB, set, fq[0], in[0], fq[1], in[1], settings);
-                recordOutput(d.kind, strengthA, coy ? settings.chan(d.kind, 0).max : 200, in[0]);
+                d.sendFrame(strengthA, strengthB, set, fq[0], in[0], fq[1], in[1]);
+                d.record(histPos, strengthA, coy ? dc.a.max : 200, in[0]);
                 if (coy && (strengthA > 0 || strengthB > 0) && (in[0][0] + in[0][1] + in[0][2] + in[0][3] + in[1][0] + in[1][1] + in[1][2] + in[1][3]) > 0) lastCoyoteFire = now;
             }
-            for (String k : new String[]{"coyote", "opossum", "yokonex"}) {
-                BleDevice d = devices.get(k);
-                if (d == null || !d.connected) recordOutput(k, 0, 1, new int[4]);
-            }
-            histPos = (histPos + 4) % HIST_SLOTS;
+            histPos = (histPos + 4) % BleDevice.HIST_SLOTS;
             if (anyBurst) {
                 if (now - lastFlash > 0.15) bursts++;
                 lastFlash = now;
             }
-            if (testArmed && now > testBurstUntil + 0.3) { testArmed = false; armed = false; log("test pulse done (still STOPPED)"); }
+            if (testArmed && devices.values().stream().noneMatch(d -> now <= d.testUntil + 0.3)) { armed = false; testArmed = false; log("test pulse done (still STOPPED)"); }
             UiListener l = ui;
             if (l != null) main.post(l::onState);
             if (tickCount % 10 == 0) main.post(this::updateNotification);
@@ -1427,6 +1424,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     public void arm() {
         if (devices.values().stream().noneMatch(d -> d.connected)) { log("nothing connected"); return; }
+        testArmed = false;
         armed = true;
         armedAt = System.nanoTime() / 1e9;
         log(">> ARMED");
@@ -1436,21 +1434,24 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public void stopOutput(String reason) {
         if (!armed) return;
         armed = false;
+        testArmed = false;
+        for (BleDevice d : devices.values()) d.testUntil = 0;
         log("!! STOP: " + reason);
         updateNotification();
     }
 
     public void toggleArm() { if (armed) stopOutput("user"); else arm(); }
 
-    /** Pipeline check without music: min strength on every enabled connected device, one burst. */
-    private volatile boolean testArmed = false;   // armed only for the test pulse; disarm again afterwards
+    private volatile boolean testArmed = false;   // armed only for a test pulse; disarm again afterwards
 
-    public void testPulse() {
-        if (devices.values().stream().noneMatch(d -> d.connected)) { log("test pulse: nothing connected"); return; }
-        if (!armed) { armed = true; testArmed = true; armedAt = System.nanoTime() / 1e9; }
-        testBurstUntil = System.nanoTime() / 1e9 + 2 * Protocol.FRAME_S + Math.max(settings.burstMs("yokonex"), Math.max(settings.burstMs("coyote"), settings.burstMs("opossum"))) / 1000.0;
-        log("test pulse: " + devices.values().stream().filter(d -> d.connected && settings.enabled(d.kind))
-                .map(d -> d.label).reduce((a, b) -> a + " + " + b).orElse("none enabled"));
+    /** One pulse on one box, without music: finds out which box is which. The others stay as they are. */
+    public void testPulse(BleDevice d) {
+        if (d == null || !d.connected) { log("test pulse: not connected"); return; }
+        if (!d.cfg.enabled) { log("test pulse: " + d.label + " has its pulses switched off"); return; }
+        double now = System.nanoTime() / 1e9;
+        d.testUntil = now + 2 * Protocol.FRAME_S + d.cfg.burstMs() / 1000.0;
+        if (!armed) { testArmed = true; armed = true; armedAt = now; }
+        log("test pulse: " + d.label);
     }
 
     public void settingsChanged() {
@@ -1472,18 +1473,20 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     /** Is the beat solid enough for THIS device's sensitivity? (tracker itself runs at the eager level) */
-    public boolean deviceActive(String kind) {
+    public boolean deviceActive(BleDevice d) {
         if (!armed) return false;
+        String kind = d.kind;
         double now = System.nanoTime() / 1e9;
-        if (now < testBurstUntil) return true;                 // test pulse: every connected device fires
+        if (now < d.testUntil) return true;                    // test pulse on this box
+        if (!live()) return false;                             // ... and on no other
         if (gyroMode()) return drive(kind) >= 0.05;            // gyro: tilt/movement decide, music ignored
         if (cageMode()) return Settings.estim(kind) ? (cageOut.shock || cageOut.danceShock) : cageOut.vib;
         if (Settings.estim(kind) && now < maxShockUntil && musicOn) return true;      // movement-delay max shock (music playing)
         if (Settings.estim(kind) && coyoteHeld()) return false;             // movement holds the Coyote off
         if (Settings.estim(kind) && now < coyoteForceUntil) return true;   // timer pulse train in progress
         if (Settings.estim(kind) && settings.coyoteTimerMode != 0) return false;   // timer mode: ONLY the timer fires the Coyote
-        if (musicOn && motionActive(kind, now)) return true;   // screen movement fires this device (while music plays)
-        if (musicOn && dipFires(kind) && lastDipAt > 0 && now - lastDipAt < settings.burstMs(kind) / 1000.0 + 0.2) return true;   // a dip fires it
+        if (musicOn && motionActive(d, now)) return true;   // screen movement fires this device (while music plays)
+        if (musicOn && dipFires(kind) && lastDipAt > 0 && now - lastDipAt < d.cfg.burstMs() / 1000.0 + 0.2) return true;   // a dip fires it
         if (!musicOn) return false;                            // needs >= 1 s of sound to start; stops at once when it ends
         if ("opossum".equals(kind) && settings.vibAnyMusic) return "phone".equals(audioSource) || musicPresent(now);   // phone audio: any playing media
         if (!tracker.locked()) return false;
@@ -1551,22 +1554,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** Real music for the timers: sustained sound AND a beat lock that has held for 2 s (no momentary speech locks). */
     public boolean musicStable(double now) { return musicOn && lockedSince >= 0 && now - lockedSince >= LOCK_STABLE_S; }
 
-    /** Output history per device kind, one value per 25 ms slot (0..1 of the device cap), 3 s ring. */
-    public static final int HIST_SLOTS = 120;
-    public final float[] histCoyote = new float[HIST_SLOTS], histOpossum = new float[HIST_SLOTS], histYokonex = new float[HIST_SLOTS];
-    public volatile int histPos = 0;
-    public volatile float strengthNormCoyote = 0, strengthNormOpossum = 0, strengthNormYokonex = 0;
-    public volatile int slotNowCoyote = 0, slotNowOpossum = 0, slotNowYokonex = 0;
-
-    private void recordOutput(String kind, int strength, int cap, int[] inten) {
-        float[] h = "coyote".equals(kind) ? histCoyote : "yokonex".equals(kind) ? histYokonex : histOpossum;
-        float sn = cap <= 0 ? 0 : Math.min(1f, strength / (float) cap);
-        int p = histPos;
-        for (int j = 0; j < 4; j++) h[(p + j) % HIST_SLOTS] = sn * inten[j] / 100f;
-        if ("coyote".equals(kind)) { strengthNormCoyote = sn; slotNowCoyote = inten[3]; }
-        else if ("yokonex".equals(kind)) { strengthNormYokonex = sn; slotNowYokonex = inten[3]; }
-        else { strengthNormOpossum = sn; slotNowOpossum = inten[3]; }
-    }
+    public volatile int histPos = 0;                 // write position of every box's output history
 
     public void applyMotionSensitivity() {
         motion.sensitivity = 3.0 - (settings.motionSens - 1) * 0.2;
@@ -1576,20 +1564,22 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** Reset every setting to the defaults (caps are rewritten to the Coyote on the next frame). */
     public void resetSettings() {
         boolean wasGyro = gyroMode();
-        settings = Settings.reset(this);
+        stopOutput("settings reset");                       // before the dials change under a running box
+        Settings fresh = settings.reset(this);
+        for (BleDevice d : devices.values()) d.useSettings(fresh, fresh.device(d.kind, d.address(), d.name));
+        settings = fresh;
         applySensitivity();
         if (wasGyro != gyroMode()) setMode(settings.mode);
         ensureSensors();
-        stopOutput("settings reset");
         log("all settings reset to defaults");
         UiListener l = ui;
         if (l != null) main.post(l::onDevices);
     }
 
-    public void setDeviceEnabled(String kind, boolean on) {
-        settings.setEnabled(kind, on);
+    public void setDeviceEnabled(DeviceCfg c, boolean on) {
+        c.enabled = on;
         settings.save(this);
-        log(("coyote".equals(kind) ? "Coyote" : "yokonex".equals(kind) ? "YokoNex" : "Opossum") + " pulses " + (on ? "ON" : "OFF"));
+        log(c.label() + " pulses " + (on ? "ON" : "OFF"));
         postDevices();
     }
 
@@ -1706,16 +1696,27 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     public void connect(String address, boolean auto) {
         Found f = found.get(address);
-        if (f == null) return;
+        DeviceCfg c = settings.find(address);
+        if (f == null && c == null) return;
+        BluetoothDevice dev = f != null ? f.device : adapterDevice(address);
+        if (dev == null) return;
         stopScan();                                   // connecting during a scan is the #1 cause of GATT 133
-        BleDevice old = devices.get(f.kind);
+        if (!auto) connectFailed = "";
+        BleDevice old = devices.get(address);
         if (old != null) old.disconnect();
-        BleDevice d = "coyote".equals(f.kind) ? new CoyoteDevice(f.device, this)
-                : "yokonex".equals(f.kind) ? new YokonexDevice(f.device, this, f.name) : new OpossumDevice(f.device, this);
-        d.name = f.name;
-        devices.put(f.kind, d);
-        main.postDelayed(() -> d.connect(this, settings, auto), 300);
+        if (c == null) c = settings.device(f.kind, address, f.name);
+        String name = f != null ? f.name : c.btName;
+        BleDevice d = "coyote".equals(c.kind) ? new CoyoteDevice(c, dev, this)
+                : "yokonex".equals(c.kind) ? new YokonexDevice(c, dev, this, name) : new OpossumDevice(c, dev, this);
+        d.name = name;
+        setDevice(address, d);
+        main.postDelayed(() -> { if (devices.get(address) == d) d.connect(this, settings, auto); }, 300);
         postDevices();
+    }
+
+    private BluetoothDevice adapterDevice(String address) {
+        try { return getSystemService(BluetoothManager.class).getAdapter().getRemoteDevice(address); }
+        catch (Exception e) { log("bluetooth: " + e.getMessage()); return null; }
     }
 
     /** Put the last connected devices in the list (no scan needed) and wait for them in the background. */
@@ -1725,37 +1726,25 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         BluetoothManager bm = getSystemService(BluetoothManager.class);
         BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
         if (ad == null || !ad.isEnabled()) return;
-        for (String kind : new String[]{"coyote", "opossum", "yokonex"}) {
-            String addr = settings.addr(kind);
-            if (addr.isEmpty() || devices.containsKey(kind)) continue;
-            try {
-                BluetoothDevice dev = ad.getRemoteDevice(addr);
-                if (!found.containsKey(addr)) found.put(addr, new Found(dev, settings.devName(kind), kind, 0));
-                if (autoConnect) connect(addr, true);
-            } catch (Exception e) { log("remembered " + kind + ": " + e.getMessage()); }
-        }
+        for (DeviceCfg c : settings.known())
+            if (autoConnect && !devices.containsKey(c.addr)) connect(c.addr, true);
         postDevices();
     }
 
-    /** Drop a remembered device: forget its address and remove the Android pairing. */
-    public void forget(String kind) {
-        BleDevice d = devices.get(kind);
-        if (d != null) d.disconnect();
-        String addr = settings.addr(kind);
-        if (!addr.isEmpty()) {
-            Found f = found.get(addr);
-            if (f != null && f.rssi == 0) found.remove(addr);
-            try {
-                BluetoothDevice dev = getSystemService(BluetoothManager.class).getAdapter().getRemoteDevice(addr);
-                if (dev.getBondState() != BluetoothDevice.BOND_NONE) {
-                    Object r = BluetoothDevice.class.getMethod("removeBond").invoke(dev);
-                    log(kind + ": pairing removed" + (Boolean.TRUE.equals(r) ? "" : " (if it is still listed under Android Bluetooth settings, forget it there)"));
-                }
-            } catch (Exception e) { log(kind + ": could not remove the pairing here - forget it under Android Bluetooth settings"); }
-        }
-        settings.remember(kind, "", "");
-        settings.save(this);
-        log(kind + ": forgotten");
+    /** Drop a remembered box: forget its profile and remove the Android pairing. */
+    public void forget(DeviceCfg c) {
+        String what = c.label(), addr = c.addr;
+        BleDevice d = devices.get(addr);
+        if (d != null) { d.disconnect(); setDevice(addr, null); }
+        try {
+            BluetoothDevice dev = adapterDevice(addr);
+            if (dev != null && dev.getBondState() != BluetoothDevice.BOND_NONE) {
+                Object r = BluetoothDevice.class.getMethod("removeBond").invoke(dev);
+                log(what + ": pairing removed" + (Boolean.TRUE.equals(r) ? "" : " (if it is still listed under Android Bluetooth settings, forget it there)"));
+            }
+        } catch (Exception e) { log(what + ": could not remove the pairing here - forget it under Android Bluetooth settings"); }
+        settings.drop(this, addr);
+        log(what + ": forgotten");
         postDevices();
     }
 
@@ -1772,9 +1761,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         }
     };
 
-    public void disconnect(String kind) {
-        BleDevice d = devices.get(kind);
-        if (d != null) d.disconnect();
+    public void disconnect(String address) {
+        BleDevice d = devices.get(address);
+        if (d == null) return;
+        boolean up = d.connected;
+        d.disconnect();
+        if (!up && devices.get(address) == d) {              // cancelled before the link was made
+            setDevice(address, null);
+            if (!d.cfg.known) settings.drop(address);
+            postDevices();
+        }
     }
 
     @Override public void onLog(String msg) { log(msg); }
@@ -1783,21 +1779,28 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     @Override
     public void onConnected(BleDevice d) {
         armed = false;
-        if (!d.address().equals(settings.addr(d.kind)) || !d.name.equals(settings.devName(d.kind))) {
-            settings.remember(d.kind, d.address(), d.name);
-            settings.save(this);
-        }
+        connectFailed = "";
+        if (!d.cfg.known) { d.cfg.known = true; settings.save(this); }
         log(">> " + d.label + " ready. Press ARM.");
         postDevices();
         main.post(this::updateNotification);
     }
 
+    @Override public void onConnectFailed(BleDevice d) { connectFailed = d.label; postDevices(); }
+
     @Override
     public void onDisconnected(BleDevice d) {
-        boolean wasArmed = armed;
-        armed = false;
-        if (devices.get(d.kind) == d && !d.waiting) devices.remove(d.kind);
-        if (wasArmed) log("!! output stopped: " + d.label + " link lost" + (d.waiting ? " - waiting for it to come back" : ""));
+        boolean was = d.wasUp;
+        d.wasUp = false;
+        if (devices.get(d.address()) == d && !d.waiting) {
+            setDevice(d.address(), null);
+            if (!d.cfg.known) settings.drop(d.address());       // never got through: do not keep a number for it
+        }
+        if (was && armed) {                                     // a live box is gone: everything stops
+            armed = false;
+            testArmed = false;
+            log("!! output stopped: " + d.label + " link lost" + (d.waiting ? " - waiting for it to come back" : ""));
+        }
         postDevices();
         main.post(this::updateNotification);
     }

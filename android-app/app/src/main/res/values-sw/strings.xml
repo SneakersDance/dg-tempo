@@ -15,7 +15,7 @@
     <string name="btn_stop">SIMAMISHA</string>
     <string name="btn_test">JARIBU\nMPIGO</string>
 
-    <string name="step1">Hatua ya 1 · Muziki uko wapi?</string>
+    <string name="step1">Hatua ya 1 · Unganisha vifaa vyako</string>
     <string name="src_phone_btn">SAUTI YA SIMU\nvideo &amp; muziki unaocheza kwenye simu hii</string>
     <string name="src_mic_btn">MAIKROFONI\nchumba, spika, ukumbi wa dansi</string>
     <string name="src_now_mic">Inasikiliza kupitia: maikrofoni</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Haisikilizi</string>
     <string name="src_hint">Sauti ya simu huendelea kufanya kazi unapohamia kwenye programu ya video; Android itakuomba uruhusu kunasa skrini/sauti. Maikrofoni haiwezi kusikia besi ya spika ya simu yenyewe.</string>
 
-    <string name="step2">Hatua ya 2 · Unganisha vifaa vyako</string>
+    <string name="step2">Hatua ya 2 · Nini kitaendesha vifaa vyako?</string>
     <string name="btn_scan">TAFUTA VIFAA</string>
     <string name="no_devices">Bado hakuna vifaa — gusa TAFUTA VIFAA</string>
     <string name="scanning">Inatafuta…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Coyote haipatikani au haiunganishwi? Funga programu ya DG-Lab, kisha zima na uwashe kifaa upya: KIZIME, KIWASHE, halafu zungusha magurudumu ya A na B kuelekea pande zinazopingana hadi taa ya jicho la mbwa mwitu imulike mara 5 — hiyo ndiyo hali ya kuoanisha. Kisha gusa TAFUTA VIFAA.</string>
     <string name="help_opossum">Opossum haipatikani? Bonyeza kitufe chake cha kuwasha mara 5 hadi ikoni ya Bluetooth iwe ya njano, kisha gusa TAFUTA VIFAA.</string>
 
-    <string name="step3">Hatua ya 3 · Kwa nguvu kiasi gani?</string>
-    <string name="sec_estim">E-stim ya Coyote</string>
+    <string name="step3">Hatua ya 3 · Dhibiti kila kifaa</string>
     <string name="coy_max">Nguvu ya MAX (kikomo kisichovukika)</string>
     <string name="coy_base">Nguvu ya msingi (tempo ya polepole)</string>
     <string name="coy_auto">Muziki wa kasi zaidi = nguvu zaidi</string>
     <string name="coy_intensity">Ukali wa mpigo</string>
     <string name="coy_freq">Masafa ya mpigo</string>
     <string name="coy_channel_b">Endesha pia chaneli B</string>
-    <string name="sec_vib">Mtetemo wa Opossum</string>
     <string name="vib_follow">Muziki wa kasi zaidi = mtetemo wenye nguvu zaidi</string>
     <string name="vib_manual">Nguvu ya mtetemo (isiyobadilika)</string>
     <string name="vib_min">Mtetemo kwenye tempo ya polepole</string>
     <string name="vib_max">Mtetemo kwenye tempo ya kasi (kikomo)</string>
 
-    <string name="step4">Hatua ya 4 · Uhisi kwenye mdundo (ya kina)</string>
-    <string name="btn_advanced_show">ONYESHA MIPANGILIO YA MUDA</string>
-    <string name="btn_advanced_hide">FICHA MIPANGILIO YA MUDA</string>
+    <string name="step4">Uhisi kwenye mdundo (ya kina)</string>
     <string name="timing_latency">Wakati wa mpigo</string>
     <string name="timing_burst">Urefu wa mpigo</string>
-    <string name="timing_every">Mpigo kwenye kila mdundo (ikizimwa = mdundo wa kwanza tu wa kila baa)</string>
     <string name="btn_rotate">MDUNDO SI SAHIHI? SOGEZA MDUNDO WA KWANZA KWA MMOJA</string>
-    <string name="timing_sens">Usikivu wa kick (chini = hugundua zaidi)</string>
     <string name="timing_bpm_lo">Tempo ya polepole = BPM hii</string>
     <string name="timing_bpm_hi">Tempo ya kasi = BPM hii</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Mipigo IMEWASHWA</string>
     <string name="dev_pulse_off">Mipigo IMEZIMWA (kifaa kinabaki kimeunganishwa)</string>
     <string name="phone_audio_denied">Kunasa sauti ya simu hakukuruhusiwa — bado inatumia maikrofoni.</string>
-    <string name="wave_pick">Wimbi</string>
     <string name="wave_mode_beat">Wimbi huanza upya kwenye kila mdundo (ikizimwa = hurudia mfululizo, kama programu rasmi)</string>
     <string name="sens_level">Usikivu wa mdundo</string>
-    <string name="sens_hint" formatted="false">Kila kifaa kina usikivu wake. Kushoto = makini: hufyatua tu kwenye mdundo thabiti ulioshikwa kwa uhakika (tumia kwa Coyote). Kulia = mwepesi: hufyatua mapema na hata kwenye midundo isiyo thabiti sana (inafaa kwa Opossum). Juu ya skrini, ♪ huhesabu kick zilizogunduliwa, asilimia (%) ya kushika huonyesha jinsi zinavyojirudia kwa mpangilio, na mstari wa C: / O: huonyesha kiwango cha tempo ambacho kila kifaa hufyatua na kama kinafyatua sasa (▶ kinafyatua, ✗bpm nje ya kiwango chake, ✗lock mdundo si thabiti vya kutosha kwa kifaa hicho, · hakuna mdundo).</string>
     <string name="pulse_rate">Mipigo ije mara ngapi</string>
     <string name="pulse_rate_downbeat">Mara moja kwa baa (mdundo wa kwanza tu)</string>
     <string name="pulse_rate_beat">Kila mdundo</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Android ikiuliza ushiriki nini, chagua “Skrini nzima” — kushiriki programu moja mara nyingi hakufanyi kazi. Hakuna chochote kwenye skrini yako kinachotoka kwenye simu: picha hulinganishwa tu fremu kwa fremu kwenye kumbukumbu ya muda, kamwe haihifadhiwi wala kutumwa. Msimbo chanzo uko wazi; unaweza kuijenga programu mwenyewe.</string>
     <string name="phone_audio_reoffer">Sauti ya simu ilisimamishwa na Android (huisha simu inapofungwa). Inaomba tena kushiriki skrini…</string>
     <string name="arm_no_device_title">Hakuna kifaa kilichounganishwa</string>
-    <string name="arm_no_device_msg">Unganisha kwanza Coyote, Opossum au YokoNex (Hatua ya 2). Funga programu rasmi, kisha tafuta vifaa na uguse UNGANISHA kwenye kila kifaa.</string>
+    <string name="arm_no_device_msg">Unganisha kwanza Coyote, Opossum au YokoNex (Hatua ya 1). Funga programu rasmi, kisha tafuta vifaa na uguse UNGANISHA kwenye kila kifaa.</string>
     <string name="link_ab">Unganisha A na B (vidhibiti vilevile kwa zote mbili)</string>
     <string name="x_link">Ikiwashwa: chaneli B huiga kila kidhibiti cha chaneli A. Ikizimwa: A na B hupata kila moja nguvu, wimbi, ukali na urefu wake wa mpigo, k.m. B ya upole chini ya A yenye nguvu zaidi, au muundo tofauti kila upande.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ hata mwendo mdogo</string>
     <string name="end_vigorous">mwendo wa nguvu tu ▶</string>
     <string name="motion_now">Nguvu inayotolewa sasa</string>
-    <string name="x_motion_mode">Hali ya gyro hupuuza muziki kabisa. Nguvu hutokana na mwinamo na mwendo kupitia uhusiano ulio hapa chini, kati ya msingi na kiwango cha juu cha kila chaneli kwenye vidhibiti vya nguvu vilivyo hapo juu. Miundo hujirudia mfululizo wakati kifaa kinaendeshwa.</string>
     <string name="gyro_wave">Wimbi katika hali ya gyro</string>
     <string name="wave_same">Sawa na kichupo cha muziki</string>
     <string name="vib_gyro_const">Opossum katika hali ya gyro</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">Urudishe kila kitu mwanzo?</string>
     <string name="reset_msg">Vidhibiti vyote, mawimbi, uhusiano, vikomo na hali hurudi kwenye mipangilio ya mwanzo ya programu. Umeme na mtetemo husimama. Vifaa vilivyounganishwa hubaki vimeunganishwa. Hatua hii haiwezi kutenduliwa.</string>
     <string name="reset_confirm">RUDISHA</string>
-    <string name="move_delay_title">Gyro katika hali ya muziki</string>
     <string name="move_delay">Mwendo huchelewesha mshtuko</string>
     <string name="x_move_delay">Hutumia vitambuzi vya mwendo vya simu ukiwa katika hali ya muziki. Jinsi mchezo unavyofanya kazi: mchezaji anapoendelea kusogea (kuruka, kucheza dansi) Coyote huzuiliwa na saa iliyofichwa huhesabu. Akisimama kwa zaidi ya sekunde moja, saa hurudi sifuri na mshtuko unaofuata hutoka kwenye muziki kama kawaida. Akiendelea kusogea hadi saa ifikie kikomo, mshtuko wa kikomo ulio hapa chini hutolewa. Kwa hiyo mchezaji anayeendelea kuruka na kusimama kabla tu ya kikomo anaweza kuepuka mishtuko kwa muda wowote apendao, na asiyesimama kabisa hupata mshtuko wa MAX. Anayedhibiti anaweza kuficha kikomo na kumwacha anayeruka akigundue mwenyewe, au amwambie. Usikivu wa mwendo hufuata vitelezi vya “mwendo kamili” kwenye kichupo cha GYRO. Mchezo hufanya kazi tu wakati muziki unacheza: hakuna muziki, hakuna ucheleweshaji, hakuna mshtuko wa kikomo.</string>
     <string name="move_delay_max">Chelewesha kwa muda usiozidi</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">TUMIA VIDEO HII</string>
     <string name="cage_video_another">CHAGUA NYINGINE</string>
     <string name="dev_yokonex">YokoNex (e-stim)</string>
-    <string name="sec_yokonex">E-stim ya YokoNex</string>
     <string name="help_yokonex">YokoNex: funga programu yake rasmi, washa kifaa, kisha gusa TAFUTA VIFAA.</string>
     <string name="yk_hint">Hufyatua pamoja na Coyote: kila kinachofyatua Coyote (mdundo, kipima muda, mwendo, mishuko, kizimba) huendesha YokoNex pia, iwe Coyote imeunganishwa au la. Viwango vilivyo hapa ni vyake yenyewe. 50 kwenye Coyote haihisiki kama 50 kwenye YokoNex, kwa hiyo anza kutoka chini kabisa.</string>
     <string name="yk_x_max">Kikomo cha juu kabisa kisichovukika, kinachotekelezwa na programu hii kwenye kila amri. Tofauti na Coyote, YokoNex haina kikomo kilichohifadhiwa ndani ya kifaa. Kiweke ukiwa umetulia bila kusogea, kwenye kiwango ambacho una uhakika kabisa unaweza kukistahimili, kisha usikiguse tena.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">Kubahatisha</string>
     <string name="wf_pop_candy">Peremende za Kulipuka</string>
     <string name="wf_phase_shift">Mhamo wa Awamu</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Muziki uko wapi?</string>
+    <string name="nav_connect">Unganisha</string>
+    <string name="nav_source">Chanzo</string>
+    <string name="nav_control">Dhibiti</string>
+    <string name="nav_settings">Mipangilio</string>
+    <string name="grp_found">Vilivyopatikana karibu</string>
+    <string name="count_note">Vilivyounganishwa: %1$d. Idadi ya juu hutegemea simu; vipokea sauti na saa pia huhesabiwa.</string>
+    <string name="help_show">Kifaa hakionekani?</string>
+    <string name="dev_name">Jina</string>
+    <string name="sec_strength">Nguvu</string>
+    <string name="sec_feel">Hisia</string>
+    <string name="sec_fires">Wakati wa kufanya kazi</string>
+    <string name="rules_estim">Kanuni hizi ni za pamoja kwa Coyote na YokoNex zote.</string>
+    <string name="rules_vib">Kanuni hizi ni za pamoja kwa Opossum zote.</string>
+    <string name="copy_feel">Nakili hisia kutoka %1$s (si nguvu)</string>
+    <string name="how_title">Jinsi inavyofanya kazi</string>
+    <string name="how_1">Washa vifaa vyako kisha utafute. Unaweza kuunganisha kadhaa kwa pamoja, hata zaidi ya kimoja cha aina ileile. Kipe kila kimoja jina, na utumie mpigo wa jaribio kujua kipi ni kipi.</string>
+    <string name="how_2">Chagua kinachoviendesha: muziki wa simu hii au maikrofoni, mwendo wa simu, au mchezo wa kamera wa Kizimba.</string>
+    <string name="how_3">Vifaa vyote hufanya kazi pamoja, lakini kila kimoja kina nguvu na hisia yake. Kifaa kipya cha e-stim huanza kiwango cha chini kabisa: ongeza kiwango chake cha juu polepole. Kitufe kikubwa cha chini huanzisha na kusimamisha vifaa vyote.</string>
+    <string name="log_copy">Nakili vyote</string>
+    <string name="limit_hint">%1$s haikuunganishwa. Hakikisha imewashwa na haitumiwi na programu nyingine. Ikiwa vifaa vingine vimeunganishwa, huenda simu imefikia kikomo cha Bluetooth: tenganisha kimoja, au vipokea sauti au saa, kisha ujaribu tena.</string>
+    <string name="about_p1">Usiwatazame tu wanaume hao wakicheza — wahisi. DG Tempo inaunganisha vifaa vyako vya DG-Lab moja kwa moja na chochote unachocheza: fungua SneakersDance, chagua mwanaume wako, kisha uache mdundo anaouchezea uendeshe kisanduku chako cha e-stim cha Coyote 3.0, vibrata yako ya Opossum, au vyote viwili kwa pamoja. Shiriki sauti ya simu yako huku ukiperuzi — hapa, TikTok, RedNote, maktaba yako mwenyewe — au hamia kwenye maikrofoni na ukabidhi usukani kwa spika kubwa au ukumbi wa dansi.</string>
+    <string name="about_p2">Programu huiwinda kick, hushikilia tempo, hugundua pigo la kwanza la kila baa, na kufyatua papo hapo kwenye mdundo kwa maktaba rasmi ya mawimbi ya DG-Lab — ikigonga kwa nguvu kidogo zaidi kadiri BPM inavyopanda. Marcus akiongeza kasi, nawe pia. Opossum hutetema kwa furaha kwa kila kick, ilhali Coyote unaweza kuifanya ijivunge kidogo: izuiliwe hadi mdundo utulie, ifungiwe ndani ya kiwango fulani cha tempo, iruhusiwe pigo moja tu kwa kila baa, iwekewe kipima muda kinachotua hasa kwenye drop, au ipewe kiwango cha kubahatisha kati ya kiwango chako cha chini na cha juu ili pasiwe na mishtuko miwili inayohisika sawa. Sauti ya simu ikiwa imewashwa, inaweza hata kutazama video yenyewe na kugonga kulingana na miondoko ya wachezaji.</string>
+    <string name="about_p3">Na bado wewe ndiye unayeshika hatamu: kikomo kisichovukika kimeandikwa ndani ya Coyote yenyewe, programu huizuia YokoNex yako isipite kiwango cha juu ulichoweka, kila kifaa kina swichi yake ya kuwasha na kuzima, na umeme hukatika papo hapo muziki unaposimama. Kidirisha kidogo cha picha-ndani-ya-picha hukuonyesha BPM, kiwango kinachofuata na mstari wa “mshtuko unakuja” huku ukiendelea kuperuzi — kwa hiyo kila wakati unajua kinachokuja. Naam… karibu kila wakati.</string>
+    <string name="about_safety">Matumizi ya YokoNex kizazi cha 1 na cha 2 ni mapya na ya majaribio: jaribu kifaa kwanza kikiwa hakijagusa mwili wako, kisha anza na kiwango cha chini. Weka mkondo wa umeme mbali na kifua, shingo na kichwa chako: usiuache kamwe upite kutoka mkono mmoja hadi mwingine, au kutoka mkononi hadi sehemu nyingine yoyote ya mwili wako. Hakifai kwa mtu yeyote mwenye kidhibiti mapigo ya moyo (pacemaker), kifaa kingine kilichopandikizwa mwilini au tatizo la moyo.</string>
 </resources>

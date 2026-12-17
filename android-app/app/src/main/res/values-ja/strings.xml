@@ -15,7 +15,7 @@
     <string name="btn_stop">停止</string>
     <string name="btn_test">テスト\nパルス</string>
 
-    <string name="step1">ステップ 1 · 音楽はどこから？</string>
+    <string name="step1">ステップ 1 · デバイスを接続</string>
     <string name="src_phone_btn">スマホ内部音声\nこの端末で再生中の動画・音楽</string>
     <string name="src_mic_btn">マイク\n部屋・スピーカー・ダンスフロア</string>
     <string name="src_now_mic">入力：マイク</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">入力なし</string>
     <string name="src_hint">「スマホ内部音声」は動画アプリに切り替えても動き続けます。画面／音声キャプチャの許可を求められます。マイクではスマホ内蔵スピーカーの低音は拾えません。</string>
 
-    <string name="step2">ステップ 2 · デバイスを接続</string>
+    <string name="step2">ステップ 2 · 何でデバイスを動かしますか？</string>
     <string name="btn_scan">デバイスを検索</string>
     <string name="no_devices">デバイスがありません — 「検索」をタップ</string>
     <string name="scanning">検索中…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Coyote が見つからない／接続できない場合：まず DG-Lab 公式アプリを終了し、本体を再起動します。電源を切り、入れ直し、A と B のダイヤルを逆方向に回して、オオカミの目が 5 回点滅したらペアリングモードです。その後「検索」をタップ。</string>
     <string name="help_opossum">Opossum が見つからない場合：電源ボタンを 5 回押して Bluetooth アイコンが黄色になったら「検索」をタップ。</string>
 
-    <string name="step3">ステップ 3 · 強さ</string>
-    <string name="sec_estim">Coyote 電気刺激</string>
+    <string name="step3">ステップ 3 · デバイスごとに操作</string>
     <string name="coy_max">最大強度（絶対上限）</string>
     <string name="coy_base">基本の強さ（遅いテンポ）</string>
     <string name="coy_auto">速い曲ほど強く</string>
     <string name="coy_intensity">パルスの強さ</string>
     <string name="coy_freq">パルスの周波数</string>
     <string name="coy_channel_b">B チャンネルも出力</string>
-    <string name="sec_vib">Opossum 振動</string>
     <string name="vib_follow">速い曲ほど強く振動</string>
     <string name="vib_manual">振動の強さ（固定）</string>
     <string name="vib_min">遅いテンポでの振動</string>
     <string name="vib_max">速いテンポでの振動（上限）</string>
 
-    <string name="step4">ステップ 4 · ビートに合わせる（詳細）</string>
-    <string name="btn_advanced_show">タイミング設定を表示</string>
-    <string name="btn_advanced_hide">タイミング設定を隠す</string>
+    <string name="step4">ビートに合わせる（詳細）</string>
     <string name="timing_latency">パルスのタイミング</string>
     <string name="timing_burst">パルスの長さ</string>
-    <string name="timing_every">毎拍で出力（オフ = 各小節の 1 拍目のみ）</string>
     <string name="btn_rotate">拍がずれている？ 強拍を 1 拍ずらす</string>
-    <string name="timing_sens">キック検出の感度（低いほど敏感）</string>
     <string name="timing_bpm_lo">遅いテンポ = この BPM</string>
     <string name="timing_bpm_hi">速いテンポ = この BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">パルス ON</string>
     <string name="dev_pulse_off">パルス OFF（接続は維持）</string>
     <string name="phone_audio_denied">スマホ内部音声のキャプチャが許可されませんでした — マイクを使用します。</string>
-    <string name="wave_pick">波形</string>
     <string name="wave_mode_beat">波形を拍ごとに再スタート（オフ＝公式アプリのような連続ループ）</string>
     <string name="sens_level">ビート感度</string>
-    <string name="sens_hint" formatted="false">デバイスごとに感度を設定できます。左 = 厳格：確実にロックした安定ビートでのみ出力（Coyote 向け）。右 = 敏感：早めに、緩いビートでも出力（Opossum 向け）。ヘッダーの ♪ は検出キック数、ロック % は周期性、C: / O: の行は各デバイスの出力テンポ範囲と現在の状態（▶ 出力中、✗bpm 範囲外、✗lock ビートが不安定、· ビートなし）。</string>
     <string name="pulse_rate">パルスの頻度</string>
     <string name="pulse_rate_downbeat">小節ごと（1 拍目のみ）</string>
     <string name="pulse_rate_beat">毎拍</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">共有内容を聞かれたら「画面全体」を選んでください。アプリ単体の共有はうまく動かないことがあります。画面の内容は端末の外に出ません。メモリ上でフレーム間比較をするだけで、保存も送信もしません。ソースコードは公開されており、自分でビルドできます。</string>
     <string name="phone_audio_reoffer">Android がスマホ内部音声を停止しました（画面ロックで停止します）。画面共有を再度リクエストします…</string>
     <string name="arm_no_device_title">デバイス未接続</string>
-    <string name="arm_no_device_msg">先に Coyote、Opossum または YokoNex を接続してください（ステップ 2）。公式アプリを終了し、検索して各デバイスの「接続」をタップ。</string>
+    <string name="arm_no_device_msg">先に Coyote、Opossum または YokoNex を接続してください（ステップ 1）。公式アプリを終了し、検索して各デバイスの「接続」をタップ。</string>
     <string name="link_ab">A と B を連動（同じ設定を両方に）</string>
     <string name="x_link">オン：B は A のすべての設定に追従。オフ：A と B に別々の強さ・波形・強度・パルス長を設定（B を弱く A を強く、左右で違うパターンなど）。</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ 軽い動きも反応</string>
     <string name="end_vigorous">激しい動きのみ ▶</string>
     <string name="motion_now">現在の出力</string>
-    <string name="x_motion_mode">ジャイロモードでは音楽を完全に無視します。強さは下の関係に従って傾きと動きから決まり、範囲は上の出力設定の各チャンネルの基本〜最大です。駆動中はパターンが連続ループします。</string>
     <string name="gyro_wave">ジャイロモードの波形</string>
     <string name="wave_same">音楽タブと同じ</string>
     <string name="vib_gyro_const">ジャイロモードの Opossum</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">すべて初期化しますか？</string>
     <string name="reset_msg">すべてのダイヤル、波形、関係、上限、モードが初期値に戻ります。出力は停止します。接続中のデバイスはそのままです。元に戻せません。</string>
     <string name="reset_confirm">初期化</string>
-    <string name="move_delay_title">音楽モードのジャイロ</string>
     <string name="move_delay">動きで電気刺激を遅らせる</string>
     <string name="x_move_delay">音楽モード中にスマホのモーションセンサーを使用。ゲームの仕組み：プレイヤーが動き続ける（ジャンプ、ダンス）間は Coyote が止められ、隠れたタイマーが進みます。1 秒以上止まるとタイマーはゼロに戻り、次の刺激は通常どおり音楽から来ます。タイマーが上限に達するまで動き続けると、下で設定した上限刺激が入ります。つまり、跳び続けて上限の直前で止まるプレイヤーはいつまでも刺激を避けられ、止まらないプレイヤーは最大刺激を受けます。コントローラーは上限を秘密にして跳ぶ側に探らせても、教えてもかまいません。動きの感度は「ジャイロ」タブの「全動き」スライダーに従います。 このゲームは音楽が流れている間だけ動作します。音楽がなければ保留も上限刺激もありません。</string>
     <string name="move_delay_max">保留は最長</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">この動画を使う</string>
     <string name="cage_video_another">別の動画を選ぶ</string>
     <string name="dev_yokonex">YokoNex（電気刺激）</string>
-    <string name="sec_yokonex">YokoNex 電気刺激</string>
     <string name="help_yokonex">YokoNex：公式アプリを終了し、本体の電源を入れてから「検索」をタップ。</string>
     <string name="yk_hint">Coyote と同時に作動します。Coyote のすべてのトリガー（ビート、タイマー、動き、沈み込み、ケージ）が YokoNex も動かします（Coyote 未接続でも可）。強さは YokoNex 独自の目盛りです。Coyote の 50 と YokoNex の 50 は感じ方が違うので、一番下から始めてください。</string>
     <string name="yk_x_max">絶対上限。すべてのコマンドで本アプリが制限します。Coyote と違い、YokoNex 本体には上限が保存されません。静止した状態で確実に耐えられる強さに設定し、そのままにしてください。</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">ランダム</string>
     <string name="wf_pop_candy">パチパチキャンディ</string>
     <string name="wf_phase_shift">位相シフト</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">音楽はどこから？</string>
+    <string name="nav_connect">接続</string>
+    <string name="nav_source">ソース</string>
+    <string name="nav_control">操作</string>
+    <string name="nav_settings">設定</string>
+    <string name="grp_found">近くのデバイス</string>
+    <string name="count_note">接続中：%1$d 台。接続できる台数はスマートフォンによって異なり、イヤホンや時計も数に含まれます。</string>
+    <string name="help_show">デバイスが見つからないときは</string>
+    <string name="dev_name">名前</string>
+    <string name="sec_strength">強さ</string>
+    <string name="sec_feel">感触</string>
+    <string name="sec_fires">作動のタイミング</string>
+    <string name="rules_estim">この設定は、すべての Coyote と YokoNex に共通です。</string>
+    <string name="rules_vib">この設定は、すべての Opossum に共通です。</string>
+    <string name="copy_feel">%1$s の感触をコピー（強さは除く）</string>
+    <string name="how_title">使い方</string>
+    <string name="how_1">デバイスの電源を入れて検索します。同じ種類を含めて、複数台を同時に接続できます。それぞれに名前を付け、テストパルスでどれがどれかを確認してください。</string>
+    <string name="how_2">何で動かすかを選びます。このスマートフォンやマイクの音楽、スマートフォンの動き、またはカメラを使うゲーム「結界」です。</string>
+    <string name="how_3">すべてのデバイスは一緒に作動しますが、強さと感触は 1 台ごとに設定できます。新しい電気刺激デバイスは最も弱いレベルから始まります。最大値はゆっくり上げてください。下の大きなボタンで、すべてのデバイスを開始・停止します。</string>
+    <string name="log_copy">すべてコピー</string>
+    <string name="limit_hint">%1$s に接続できませんでした。電源が入っていて、ほかのアプリで使われていないか確認してください。ほかのデバイスを接続中の場合は、Bluetooth の接続数が上限に達している可能性があります。どれか 1 台、またはイヤホンや時計の接続を切って、もう一度お試しください。</string>
+    <string name="about_p1">踊る彼らを、見ているだけじゃもったいない。体で感じて。DG Tempoは、再生中の音楽とあなたのDG-Labデバイスを直結するアプリ。SneakersDanceを開いて、お気に入りの彼を選んだら、彼を踊らせているそのビートに、電気刺激ボックスのCoyote 3.0も、バイブのOpossumも、なんなら両方まとめてゆだねてしまいましょう。ここでも、TikTokでも、RedNoteでも、手持ちの曲でも、スマホの音声を共有したままスクロールするだけ。マイクに切り替えれば、主導権はスピーカーやダンスフロアのもの。</string>
+    <string name="about_p2">アプリがキックを探り当て、テンポをつかみ、小節の頭を見極めて、DG-Lab公式の波形ライブラリでビートぴったりに刺激を放ちます。BPMが上がるほど、少しずつ強く。Marcusがペースを上げれば、あなたも道連れ。Opossumはキックのたびにご機嫌に震え、Coyoteのほうはじらし上手にもなれます。ビートが安定するまでおあずけ、決めたテンポの範囲だけ、1小節に1発だけ、ドロップの瞬間に落ちるタイマー、ベースと最大値のあいだでランダムな強さ。同じショックは二度と来ません。スマホの音声を使っているときは、映像そのものを見て、ダンサーの動きに合わせて打つことだってできます。</string>
+    <string name="about_p3">それでも、リードを握っているのはいつもあなた。Coyoteには本体そのものに絶対的な上限が書き込まれ、YokoNexはあなたが決めた最大値をアプリが守ります。デバイスごとにオン／オフのスイッチがあり、音楽が止まれば出力もその瞬間に止まります。小さなピクチャーインピクチャーの窓には、BPMと次の強さ、そして「ショック接近中」のバー。スクロールを続けていても、次に何が来るかはいつでもお見通し。まあ……だいたいは。</string>
+    <string name="about_safety">YokoNex第1世代・第2世代への対応は、追加されたばかりの実験的な機能です。必ず最初に体から外した状態でテストし、その後、弱い出力から始めてください。胸、首、頭には電流を近づけないでください。片方の手からもう片方の手へ、または手から体の他のどの部位へも、絶対に電流を流さないでください。ペースメーカーやその他の植込み型機器を使用している方、心臓に疾患のある方は使用できません。</string>
 </resources>

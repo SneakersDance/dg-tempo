@@ -31,7 +31,6 @@ public final class OutputView extends View {
         pBg.setColor(0xFF202028);
         pLine.setStrokeWidth(3f);
         pText.setColor(0xFFDDDDDD);
-        pText.setTextSize(30f);
         pText.setTypeface(android.graphics.Typeface.MONOSPACE);
     }
 
@@ -45,12 +44,12 @@ public final class OutputView extends View {
     protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight();
         c.drawRect(0, 0, w, h, pBg);
-        float left = 150f;
+        float dp = getResources().getDisplayMetrics().density, left = 84 * dp;
         pText.setColor(enabled ? 0xFFDDDDDD : 0xFF777777);
-        c.drawText(label, 12, h * 0.42f, pText);
-        pText.setTextSize(24f);
-        c.drawText(value, 12, h * 0.85f, pText);
-        pText.setTextSize(30f);
+        pText.setTextSize(12 * dp);
+        c.drawText(label, 6 * dp, h * 0.42f, pText);
+        pText.setTextSize(10 * dp);
+        c.drawText(value, 6 * dp, h * 0.85f, pText);
         int n = hist.length;
         if (n == 0) return;
         float bw = (w - left) / n;
