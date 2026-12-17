@@ -409,4 +409,61 @@
     <string name="mirror_lost">接続が切れました。再接続中…</string>
     <string name="update_none">最新バージョンです</string>
     <string name="update_available">新しいバージョン %s があります。ダウンロード</string>
+    <string name="gest_title">ポーズをまねる</string>
+    <string name="gest_switch">ポーズが違うと電撃</string>
+    <string name="x_gest">時間内に表示されたポーズをします。できないと設定した時間だけ電撃が続き、電撃中にまた失敗すると最大60秒まで延びます。ダンスモードもオンのときは時間制限がなく、踊り続けながら認識されるまでポーズをします。左右逆でも正解です。動画はオフになります。</string>
+    <string name="gest_library">ポーズ集</string>
+    <string name="gest_library_hint">タップで選択。自分で作ったものは長押しで削除できます。</string>
+    <string name="gest_basic">基本</string>
+    <string name="gest_playful">お茶目・セクシー</string>
+    <string name="gest_hard">難しい</string>
+    <string name="gest_rule">ポーズに失敗したら</string>
+    <string name="gest_rule_timed">一定時間の電撃、失敗ごとに延長</string>
+    <string name="gest_rule_fix">正しいポーズになるまで電撃</string>
+    <string name="gest_hold">ポーズを保つ時間</string>
+    <string name="gest_fail">⚡ ポーズが違う！</string>
+    <string name="gest_limit">1ポーズの制限時間</string>
+    <string name="gest_shock">失敗したときの電撃時間</string>
+    <string name="gest_pause">次のポーズまでの休み</string>
+    <string name="gest_make">新しく作る</string>
+    <string name="gest_none_left">今あるものと十分に違うポーズが見つかりません。自分で作ったものを削除してやり直してください。</string>
+    <string name="gest_name">ポーズ %d</string>
+    <string name="gest_delete">「%s」を削除しますか？</string>
+    <string name="gest_warn">次のポーズもしないと電撃が延びます！</string>
+    <string name="gest_dance">踊り続けながらポーズをする</string>
+    <string name="swipe_title">手を上げる = 次の動画</string>
+    <string name="swipe_on">両手を頭の上に上げたら上にスワイプ</string>
+    <string name="x_swipe">両手を頭の上で少し止めると、TikTok や RedNote など前面のアプリで上にスワイプします。Android のユーザー補助の許可が必要です。DG Tempo はスワイプするだけで、画面は読み取れません。</string>
+    <string name="swipe_allow">スワイプを許可</string>
+    <string name="swipe_steps">Android のユーザー補助設定で DG Tempo を開き、オンにします。グレー表示の場合は、アプリ情報で ⋮ をタップし「制限付き設定を許可」を選んでからやり直してください。</string>
+    <string name="swipe_open">設定を開く</string>
+    <string name="swipe_app_info">アプリ情報</string>
+    <string name="mirror_sound">タップで音を出す</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>両手を上に</item>
+        <item>T字ポーズ</item>
+        <item>腰に手</item>
+        <item>大の字</item>
+        <item>サボテン</item>
+        <item>片手を上に</item>
+        <item>腕組み</item>
+        <item>横曲げ</item>
+        <item>モデル立ち</item>
+        <item>頭の後ろに手</item>
+        <item>腰を突き出す</item>
+        <item>投げキス</item>
+        <item>こっちおいで</item>
+        <item>頭上でハート</item>
+        <item>ショーガール</item>
+        <item>自分をハグ</item>
+        <item>ディスコ</item>
+        <item>木のポーズ</item>
+        <item>フラミンゴ</item>
+        <item>相撲スクワット</item>
+        <item>横蹴り</item>
+        <item>サイドランジ</item>
+        <item>戦士のポーズ</item>
+        <item>弓を引く</item>
+    </string-array>
 </resources>

@@ -409,4 +409,61 @@
     <string name="mirror_lost">Muunganisho umekatika. Inaunganisha tena…</string>
     <string name="update_none">Una toleo jipya zaidi</string>
     <string name="update_available">Toleo %s linapatikana. Pakua</string>
+    <string name="gest_title">Iga mikao</string>
+    <string name="gest_switch">Shoti mkao ukikosewa</string>
+    <string name="x_gest">Fanya mkao unaoonyeshwa kabla muda kuisha. Ukikosa, unapigwa shoti kwa muda uliowekwa; kila kosa jingine wakati huo huongeza muda, hadi sekunde 60. Hali ya dansi ikiwa imewashwa hakuna kikomo cha muda: endelea kucheza na ufanye mkao hadi utambuliwe. Upande wa kushoto au kulia vyote vinakubalika. Huzima video.</string>
+    <string name="gest_library">Maktaba ya mikao</string>
+    <string name="gest_library_hint">Gusa ili kuchagua. Bonyeza kwa muda mkao uliotengeneza ili kuufuta.</string>
+    <string name="gest_basic">Msingi</string>
+    <string name="gest_playful">Ya kuchezea</string>
+    <string name="gest_hard">Migumu</string>
+    <string name="gest_rule">Ukikosa mkao</string>
+    <string name="gest_rule_timed">Shoti kwa muda maalum, makosa hujumlishwa</string>
+    <string name="gest_rule_fix">Shoti hadi mkao uwe sahihi</string>
+    <string name="gest_hold">Shikilia kila mkao kwa</string>
+    <string name="gest_fail">⚡ MKAO SI SAHIHI!</string>
+    <string name="gest_limit">Muda wa kila mkao</string>
+    <string name="gest_shock">Muda wa shoti ukikosa mkao</string>
+    <string name="gest_pause">Pumziko kabla ya mkao unaofuata</string>
+    <string name="gest_make">Tengeneza mpya</string>
+    <string name="gest_none_left">Hakuna mkao mpya ulio tofauti vya kutosha. Futa mmoja uliotengeneza kisha ujaribu tena.</string>
+    <string name="gest_name">Mkao %d</string>
+    <string name="gest_delete">Futa “%s”?</string>
+    <string name="gest_warn">Fanya mkao unaofuata pia, la sivyo shoti itaongezeka!</string>
+    <string name="gest_dance">Endelea kucheza na ufanye mkao</string>
+    <string name="swipe_title">Mikono juu = video inayofuata</string>
+    <string name="swipe_on">Telezesha juu mikono yote ikiwa juu ya kichwa</string>
+    <string name="x_swipe">Shikilia mikono yote juu ya kichwa kwa muda mfupi ili kutelezesha juu katika programu iliyo mbele, kama TikTok au RedNote. Inahitaji ruhusa ya ufikivu ya Android. DG Tempo hutelezesha tu; haiwezi kusoma skrini yako.</string>
+    <string name="swipe_allow">Ruhusu kutelezesha</string>
+    <string name="swipe_steps">Katika mipangilio ya ufikivu ya Android, fungua DG Tempo na uiwashe. Ni ya kijivu? Fungua Maelezo ya programu, gusa ⋮, chagua “Ruhusu mipangilio yenye mipaka”, kisha ujaribu tena.</string>
+    <string name="swipe_open">Fungua mipangilio</string>
+    <string name="swipe_app_info">Maelezo ya programu</string>
+    <string name="mirror_sound">Gusa kwa sauti</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Mikono juu</item>
+        <item>Mkao wa T</item>
+        <item>Mikono kiunoni</item>
+        <item>Nyota</item>
+        <item>Dungusi kakati</item>
+        <item>Mkono mmoja juu</item>
+        <item>Mikono kukunjwa</item>
+        <item>Kuinama upande</item>
+        <item>Mkao wa mwanamitindo</item>
+        <item>Mikono nyuma ya kichwa</item>
+        <item>Nyonga upande</item>
+        <item>Tuma busu</item>
+        <item>Njoo hapa</item>
+        <item>Moyo juu ya kichwa</item>
+        <item>Mcheza shoo</item>
+        <item>Jikumbatie</item>
+        <item>Disko</item>
+        <item>Mti</item>
+        <item>Flamingo</item>
+        <item>Kuchuchumaa sumo</item>
+        <item>Teke la upande</item>
+        <item>Hatua ndefu</item>
+        <item>Shujaa</item>
+        <item>Mpiga mishale</item>
+    </string-array>
 </resources>

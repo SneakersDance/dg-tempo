@@ -381,7 +381,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     protected void onStop() {
         super.onStop();
+        onScreen = false;
+        showPreview();
         if (svc != null) svc.setSelfWindow(false, null);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        onScreen = true;
+        showPreview();
     }
 
     /** Tell the service where this app is on the shared screen so its own pixels are ignored. */
@@ -425,6 +434,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         pipTimer.removeCallbacks(pipTick);
         if (isInPip) pipTimer.post(pipTick);        // own refresh loop: independent of service callbacks while paused
         reportSelfWindow();
+        showPreview();
         if (!isInPip) mainRoot.post(this::refitHeaderButtons);   // after the expand animation has settled
     }
 
@@ -539,8 +549,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             if (i == P_SETTINGS) num.setTextSize(20);
             text.setTextColor(on ? C_ACCENT : C_MUTED);
         }
-        // the camera preview lost its surface while its page was hidden
-        if (p == P_SOURCE && svc != null && svc.cageMode() && svc.cage != null && !inFullCage) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
+        pageNow = p;
+        showPreview();
         if (p == P_LOG) showLog();
         if (p == P_SETTINGS) checkUpdate();
         android.widget.ScrollView sv = findViewById(R.id.scroll);
@@ -611,7 +621,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             tabs[i].setBackgroundResource(mode == i ? R.drawable.bg_btn_accent : R.drawable.bg_btn_ghost);
             tabs[i].setTextColor(mode == i ? C_BG : C_TEXT);
         }
-        if (mode == 2 && svc != null && svc.cage != null) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
+        showPreview();
         // camera game: never let the screen dim or lock while this tab is active
         if (mode == 2) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -629,7 +639,6 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         }
         svc.setMode(2);
         showTab(2);
-        if (svc.cage != null) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
         new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> { if (svc != null && svc.cageMode()) buildControls(); }, 1500);   // zoom range known
     }
 
@@ -797,7 +806,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         androidx.core.view.WindowInsetsControllerCompat ic = androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         ic.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         ic.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
-        svc.cage.attachPreview(fullPreview.getSurfaceProvider());
+        showPreview();
         refreshCageButtons();
         updateCageStatus();
     }
@@ -810,7 +819,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (hasVideo()) { fullVideoBox.setVisibility(View.GONE); cageVideoBox.setVisibility(View.VISIBLE); moveVideoTo(cageVideoBox); cageVideo.setVisibility(View.VISIBLE); }
         androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
                 .show(androidx.core.view.WindowInsetsCompat.Type.systemBars());
-        if (svc != null && svc.cage != null) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
+        showPreview();
+    }
+
+    private int pageNow = 0;
+    private boolean onScreen = false;
+
+    /** The camera feeds the preview that is visible, or none: a hidden one would hold up the pictures the game is judged by. */
+    private void showPreview() {
+        if (svc == null || svc.cage == null || !svc.cageMode()) return;
+        svc.cage.attachPreview(!onScreen || inPip ? null : inFullCage ? fullPreview.getSurfaceProvider() : pageNow == P_SOURCE ? cagePreview.getSurfaceProvider() : null);
     }
 
     /** ARM/STOP in the full-screen bar mirrors the header button (same colours). */
@@ -855,7 +873,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addSeek(llCage, R.string.cage_dance_move, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.cageDanceMovePct, v -> v + " %", v -> { s.cageDanceMovePct = v; changed(); });
         }
         subTitle(llCage, R.string.cage_follow_title);
-        addSwitch(llCage, R.string.cage_follow, R.string.x_cage_follow, s.cageFollow, v -> { s.cageFollow = v; changed(); if (v) svc.loadVideoPoses(false); loadVideo(); buildControls(); });
+        addSwitch(llCage, R.string.cage_follow, R.string.x_cage_follow, s.cageFollow, v -> { s.cageFollow = v; if (v) s.cageGest = false; changed(); if (v) svc.loadVideoPoses(false); loadVideo(); buildControls(); });
         if (s.cageFollow) {
             Button pick = ghostButton(R.string.cage_pick_video);
             pick.setOnClickListener(v -> pickVideo());
@@ -868,12 +886,154 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addSeek(llCage, R.string.cage_follow_grace, 0, R.string.end_sooner, R.string.end_rarer, 1, 15, s.cageFollowGraceS, v -> v + " s", v -> { s.cageFollowGraceS = v; changed(); });
             addSwitch(llCage, R.string.cage_follow_mirror, R.string.x_cage_follow_mirror, s.cageFollowMirror, v -> { s.cageFollowMirror = v; changed(); });
         }
+        subTitle(llCage, R.string.gest_title);
+        addSwitch(llCage, R.string.gest_switch, R.string.x_gest, s.cageGest, v -> {
+            s.cageGest = v;
+            if (v) { s.cageFollow = false; loadVideo(); }      // one set of poses at a time; dancing goes with either
+            changed(); buildControls();
+        });
+        Button lib = ghostButton(R.string.gest_library);
+        lib.setText(getString(R.string.gest_library) + "  ·  " + GestureLib.chosen(s.gestMine, s.gestPicked).size() + "/" + GestureLib.all(s.gestMine).size());
+        lib.setOnClickListener(v -> showGestures());
+        llCage.addView(lib);
+        if (s.cageGest) {
+            if (!s.cageDance) {                        // with dance mode there is no limit, so nothing to miss
+                addChoice(llCage, R.string.gest_rule, new int[]{R.string.gest_rule_timed, R.string.gest_rule_fix}, s.gestRule, v -> { s.gestRule = v; changed(); buildControls(); });
+                addSeek(llCage, R.string.gest_limit, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestLimitS, v -> v + " s", v -> { s.gestLimitS = v; changed(); });
+                if (s.gestRule == GestureGame.UNTIL_RIGHT)
+                    addSeek(llCage, R.string.gest_hold, 0, R.string.end_short, R.string.end_long, 1, 20, s.gestHoldS, v -> v + " s", v -> { s.gestHoldS = v; changed(); });
+                else addSeek(llCage, R.string.gest_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestShockS, v -> v + " s", v -> { s.gestShockS = v; changed(); });
+            }
+            addSeek(llCage, R.string.gest_pause, 0, R.string.end_short, R.string.end_long, 0, 30, s.gestPauseS, v -> v + " s", v -> { s.gestPauseS = v; changed(); });
+            addSeek(llCage, R.string.cage_follow_strict, 0, R.string.end_strict, R.string.end_loose, 15, 45, s.gestDeg, v -> v + "°", v -> { s.gestDeg = v; changed(); });
+        }
+        subTitle(llCage, R.string.swipe_title);
+        addSwitch(llCage, R.string.swipe_on, R.string.x_swipe, s.cageSwipe, v -> { s.cageSwipe = v; changed(); buildControls(); if (v && !SwipeService.allowed()) askSwipe(); });
+        btnSwipe = null;
+        if (s.cageSwipe) {
+            btnSwipe = ghostButton(R.string.swipe_allow);
+            btnSwipe.setTextColor(0xFFFFB300);
+            btnSwipe.setOnClickListener(v -> askSwipe());
+            btnSwipe.setVisibility(SwipeService.allowed() ? View.GONE : View.VISIBLE);
+            llCage.addView(btnSwipe);
+        }
         subTitle(llCage, R.string.step4);
         addSwitch(llCage, R.string.cage_voice, 0, s.cageVoice, v -> { s.cageVoice = v; changed(); });
         addSwitch(llCage, R.string.cage_debug, R.string.x_cage_debug, s.cageDebug, v -> { s.cageDebug = v; changed(); });
         addSwitch(llCage, R.string.cage_notdet, 0, s.cageNotDetOut, v -> { s.cageNotDetOut = v; changed(); });
         addSeek(llCage, R.string.cage_outside_pct, 0, R.string.end_hand, R.string.end_body, 5, 80, s.cageOutsidePct, v -> v + " %", v -> { s.cageOutsidePct = v; changed(); });
         addSeek(llCage, R.string.cage_min_area, 0, R.string.end_small, R.string.end_big, 1, 30, s.cageMinAreaPct, v -> v + " %", v -> { s.cageMinAreaPct = v; changed(); });
+    }
+
+    private Button btnSwipe;           // shown while Android's permission for swiping is missing
+
+    private void askSwipe() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.swipe_allow)
+                .setMessage(R.string.swipe_steps)
+                .setPositiveButton(R.string.swipe_open, (d, w) -> {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)); } catch (Exception e) { note("accessibility settings: " + e.getMessage()); }
+                })
+                .setNeutralButton(R.string.swipe_app_info, (d, w) -> startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    // ---- gesture library -------------------------------------------------------------------------------
+
+    private void showGestures() {
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(dp(16), dp(8), dp(16), dp(8));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(body);
+        fillGestures(body);
+        new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.gest_library).setView(sv)
+                .setPositiveButton(android.R.string.ok, null).setOnDismissListener(d -> { if (svc != null) buildControls(); }).show();
+    }
+
+    private void fillGestures(LinearLayout body) {
+        Settings s = svc.settings;
+        body.removeAllViews();
+        hint(body, R.string.gest_library_hint);
+        java.util.List<Gesture> all = GestureLib.all(s.gestMine);
+        java.util.Set<String> picked = GestureLib.ids(s.gestPicked);
+        int[] titles = {R.string.gest_basic, R.string.gest_playful, R.string.gest_hard};
+        int cols = Math.max(3, Math.min(6, getResources().getConfiguration().screenWidthDp / 120));
+        for (int k = 0; k < Gesture.KINDS; k++) {
+            final int kind = k;
+            subTitle(body, titles[k]);
+            LinearLayout row = null;
+            int n = 0;
+            for (Gesture g : all) {
+                if (g.kind != kind) continue;
+                if (n++ % cols == 0) { row = new LinearLayout(this); body.addView(row); }
+                row.addView(gestureCard(g, picked, body), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            }
+            for (; row != null && n % cols != 0; n++) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            Button make = ghostButton(R.string.gest_make);
+            make.setOnClickListener(v -> {
+                java.util.List<Gesture> now = GestureLib.all(s.gestMine);
+                Gesture g = now.size() - GestureLib.BUILT_IN.length >= GestureLib.MAX_MINE ? null : GestureLib.make(kind, now, new java.util.Random());
+                if (g == null) { android.widget.Toast.makeText(this, R.string.gest_none_left, android.widget.Toast.LENGTH_LONG).show(); return; }
+                now.add(g);
+                s.gestMine = GestureLib.saveMine(now);
+                s.gestPicked += (s.gestPicked.isEmpty() ? "" : ",") + g.id;
+                changed(); fillGestures(body);
+            });
+            body.addView(make);
+        }
+    }
+
+    private View gestureCard(Gesture g, java.util.Set<String> picked, LinearLayout body) {
+        Settings s = svc.settings;
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        card.setPadding(dp(4), dp(6), dp(4), dp(6));
+        View fig = new View(this) {
+            private final android.graphics.Paint p = new android.graphics.Paint();
+            @Override protected void onDraw(android.graphics.Canvas c) {
+                float z = Math.min(getWidth(), getHeight());
+                GestureFigure.draw(c, g.lm, (getWidth() - z) / 2, (getHeight() - z) / 2, z, card.isSelected() ? C_ACCENT : C_MUTED, p);
+            }
+        };
+        card.addView(fig, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(84)));
+        TextView name = new TextView(this);
+        name.setText(svc.gestureName(this, g)); name.setTextSize(12); name.setGravity(android.view.Gravity.CENTER); name.setMinLines(2);
+        card.addView(name);
+        Runnable look = () -> {
+            boolean on = card.isSelected();
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(10)); bg.setColor(on ? 0x2200E5FF : 0); bg.setStroke(dp(on ? 2 : 1), on ? C_ACCENT : 0xFF2A3142);
+            card.setBackground(new android.graphics.drawable.InsetDrawable(bg, dp(3)));
+            name.setTextColor(on ? C_TEXT : C_MUTED);
+            name.setText((on ? "✓ " : "") + svc.gestureName(this, g));
+            fig.invalidate();
+        };
+        card.setSelected(picked.contains(g.id));
+        look.run();
+        card.setOnClickListener(v -> {
+            java.util.Set<String> ids = GestureLib.ids(s.gestPicked);
+            if (!ids.remove(g.id)) ids.add(g.id);
+            s.gestPicked = String.join(",", ids);
+            card.setSelected(ids.contains(g.id));
+            look.run(); changed();
+        });
+        if (g.mine()) card.setOnLongClickListener(v -> {
+            new androidx.appcompat.app.AlertDialog.Builder(this).setMessage(Lang.str(this, R.string.gest_delete, svc.gestureName(this, g)))
+                    .setPositiveButton(android.R.string.ok, (d, w) -> {
+                        java.util.List<Gesture> now = GestureLib.all(s.gestMine);
+                        now.removeIf(x -> x.id.equals(g.id));
+                        s.gestMine = GestureLib.saveMine(now);
+                        java.util.Set<String> ids = GestureLib.ids(s.gestPicked);
+                        ids.remove(g.id);
+                        s.gestPicked = String.join(",", ids);
+                        changed(); fillGestures(body);
+                    }).setNegativeButton(android.R.string.cancel, null).show();
+            return true;
+        });
+        return card;
     }
 
     private void addChoice(LinearLayout parent, int labelRes, int[] optionRes, int current, IntConsumer onPick) {
@@ -899,20 +1059,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         Settings s = svc.settings;
         CageLogic.Out o = svc.cageOut;
         boolean cam = svc.cage != null && svc.cage.running;
-        String txt; int col;
-        if (!cam) { txt = getString(R.string.cage_st_nocam); col = C_DIM; }
-        else if (s.cagePaused) { txt = getString(R.string.cage_st_paused); col = C_DANGER; }
-        else if (!s.cageLocked) { txt = getString(R.string.cage_st_draw); col = C_ACCENT; }
-        else if (o.state == CageLogic.SHOCK) {
-            txt = Lang.str(this, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + getString(R.string.cage_st_back) : "");
-            col = o.returnedDuringShock ? C_GO : C_POWER_COYOTE;
-        }
-        else if (o.state == CageLogic.WARNING) { txt = Lang.str(this, R.string.cage_st_warn, o.warnLeft); col = 0xFFFFB300; }
-        else if (o.followShock) { txt = getString(R.string.cage_st_follow_shock); col = C_POWER_COYOTE; }
-        else if (o.danceShock) { txt = getString(R.string.cage_st_dance_shock); col = C_POWER_COYOTE; }
-        else if (!o.detected) { txt = getString(R.string.cage_st_none); col = C_MUTED; }
-        else if (s.cageDance && o.stillS > 0.5) { txt = Lang.str(this, R.string.cage_st_still, o.stillS, s.cageDanceGraceS); col = 0xFFFFB300; }
-        else { txt = getString(o.inside ? R.string.cage_st_inside : R.string.cage_st_outside); col = o.inside ? C_GO : C_DANGER; }
+        BeatService.CageLine line = svc.cageLine(this);
+        String txt = line.text;
+        int col = new int[]{C_MUTED, C_GO, 0xFFFFB300, C_POWER_COYOTE, C_ACCENT}[line.tone];
+        Gesture gest = s.cageGest ? svc.gestures.now() : null;
         int match = PoseMatch.matchPct(svc.followErr);
         if (s.cageFollow && match >= 0 && o.state != CageLogic.SHOCK && o.state != CageLogic.WARNING) txt += "   " + Lang.str(this, R.string.cage_follow_match, match);
         tvCageStatus.setText(txt);
@@ -933,11 +1083,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 tvFollowStatus.setText(fs);
             }
         }
+        if (btnSwipe != null) btnSwipe.setVisibility(SwipeService.allowed() ? View.GONE : View.VISIBLE);
         for (CageOverlayView ov : new CageOverlayView[]{cageOverlay, fullOverlay}) {
             ov.state = o.state; ov.detected = o.detected; ov.inside = o.inside; ov.shockLeft = o.shockLeft;
             ov.cx = svc.cageCx; ov.cy = svc.cageCy;
             ov.mask = s.cageDebug && svc.cage != null ? svc.cage.maskBitmap : null;
-            ov.showMotion = cam && s.cageLocked;
+            ov.showMotion = cam && s.cageLocked && (s.cageDance || !s.cageGest);
+            ov.gesture = gest; ov.gestName = gest == null ? "" : svc.gestureName(this, gest);
+            ov.gestLeft = svc.gestures.left; ov.gestShare = svc.gestures.share(); ov.gestDone = svc.gestures.recognised(); ov.gestShock = svc.gestures.shocking(); ov.gestRight = svc.gestures.right; ov.gestMatch = PoseMatch.matchPct(svc.gestures.off);
             ov.motion = svc.cageMotion; ov.motionMin = s.cageDanceMovePct / 100.0;
             ov.danceMode = s.cageDance; ov.danceShock = o.danceShock; ov.stillS = o.stillS; ov.graceS = s.cageDanceGraceS;
             ov.invalidate();
@@ -1041,12 +1194,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 d.setFilterBitmap(false);          // keep the squares sharp
                 iv.setImageDrawable(d);
                 iv.setContentDescription(url);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(200), dp(200));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(250), dp(250));   // the long code makes a denser picture
                 lp.topMargin = dp(10);
                 llMirror.addView(iv, lp);
             }
             TextView tv = new TextView(this);
-            tv.setText(url.replace("http://", "")); tv.setTextColor(C_ACCENT); tv.setTextSize(20); tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+            tv.setText(url.replace("http://", "")); tv.setTextColor(C_ACCENT); tv.setTextSize(15); tv.setTypeface(android.graphics.Typeface.MONOSPACE);
             tv.setTextIsSelectable(true); tv.setTextDirection(View.TEXT_DIRECTION_LTR); tv.setGravity(android.view.Gravity.CENTER);
             tv.setPadding(0, dp(10), 0, dp(4));
             llMirror.addView(tv);
@@ -1202,7 +1355,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             boolean yk = "yokonex".equals(c.kind);
             addSeek(p, yk ? R.string.yk_cage_level : R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.cageLevel),
                     v -> v == 0 ? "MAX" : String.valueOf(v), v -> { c.cageLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
-            if (s.cageDance || s.cageFollow)
+            if (s.cageDance || s.cageFollow || s.cageGest)
                 addSeek(p, yk ? R.string.yk_dance_level : R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.danceLevel),
                         v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { c.danceLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
         }

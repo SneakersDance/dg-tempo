@@ -116,7 +116,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         cage.listener = (area, share, cx, cy, motion) -> { cageArea = area; cageOutsideShare = share; cageCx = cx; cageCy = cy; cageMotion = motion; };
         cage.setZoom(settings.cageZoomX10 / 10f);
         cage.debugMask = settings.cageDebug;
-        cage.poseOn = settings.cageFollow;
+        cage.poseOn = wantPose();
         if (!cage.running) cage.start(settings.cageFront);
         if (settings.cageFollow) loadVideoPoses(false);
         if (tone == null) try { tone = new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 90); } catch (Exception ignored) {}
@@ -166,6 +166,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
      * languages use the phone's own speech engine, and the English clip if it has no voice for them.
      */
     private void say(String what) {
+        spoken = Lang.str(this, "outside".equals(what) ? R.string.say_outside : "returned".equals(what) ? R.string.say_returned : R.string.say_move);
+        spokenN++;
         if (!settings.cageVoice) return;
         try { if (tone != null) tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 200); } catch (Exception ignored) {}
         String tag = Lang.tag(this), clip = clipFor(tag);
@@ -194,6 +196,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         }, SAY_AFTER_BEEP_MS);
     }
 
+    private volatile String spoken = ""; private volatile int spokenN = 0;     // latest announcement, for the second screen to repeat
+
+    /** Says something there is no clip for; silent when the phone has no voice for the language. */
+    private void speak(String text) {
+        spoken = text; spokenN++;
+        if (!settings.cageVoice) return;
+        startSpeech();
+        if (ttsReady && ttsHasVoice(Lang.tag(this))) tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "gesture");
+    }
+
     /** Suffix of the bundled clips for a language, null if it has none. Cantonese is not Mandarin, so zh-HK has none. */
     static String clipFor(String tag) {
         switch (tag) {
@@ -206,7 +218,11 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     /** Start the speech engine if the app language needs it: it takes a moment, so not on the first announcement. */
     private void prepareSpeech() {
-        if (tts != null || clipFor(Lang.tag(this)) != null) return;
+        if (clipFor(Lang.tag(this)) == null) startSpeech();
+    }
+
+    private void startSpeech() {
+        if (tts != null) return;
         tts = new android.speech.tts.TextToSpeech(this, status -> {
             ttsReady = status == android.speech.tts.TextToSpeech.SUCCESS;
             if (!ttsReady) log("voice: no speech engine, using the English clips");
@@ -238,6 +254,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         c.notDetectedIsOutside = settings.cageNotDetOut; c.paused = settings.cagePaused; c.locked = settings.cageLocked;
         c.dance = settings.cageDance; c.danceGraceS = settings.cageDanceGraceS; c.danceMoveMin = settings.cageDanceMovePct / 100.0;
         c.follow = settings.cageFollow && poseRef != null; c.followGraceS = settings.cageFollowGraceS; c.followMaxErr = settings.cageFollowDeg;
+        if (settings.cageGest) { c.follow = true; c.followGraceS = 0; c.followMaxErr = 90; }
         return c;
     }
 
@@ -354,12 +371,115 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     private void cageTick(double now) {
         boolean camOk = cage != null && cage.running;
-        if (cage != null) cage.poseOn = settings.cageFollow;
-        double e = liveFollowError(now);
-        followErr = Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
+        if (cage != null) cage.poseOn = wantPose();
+        swipeTick(now);
+        double e = settings.cageGest ? gestureTick(now, camOk) : liveFollowError(now);
+        followErr = settings.cageGest ? e : Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
         CageLogic.Out o = cageLogic.step(now, cageConfig(), live() && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
-        if (o.announce != null) { log("cage: " + o.announce); say(o.announce); }
         cageOut = o;
+        if (o.announce != null) {
+            log("cage: " + o.announce);
+            if (!settings.cageGest || !o.followShock || !"move".equals(o.announce)) say(o.announce);       // a missed gesture has its own words
+        }
+    }
+
+    // ---- follow the gestures, and hands up = next video ------------------------------------------------
+
+    final GestureGame gestures = new GestureGame(new java.util.Random());
+    private final HandsUp handsUp = new HandsUp();
+    private java.util.List<Gesture> gestChosen = new java.util.ArrayList<>();
+    private String gestChosenFor = "";
+    private boolean wantPose() { return settings.cageFollow || settings.cageGest || settings.cageSwipe; }
+
+    /** The player's landmarks if the camera saw them just now, else null. */
+    private float[] freshPose(double now) {
+        CageDetector c = cage;
+        float[] lm = c == null ? null : c.pose;
+        return lm != null && now - c.poseAt / 1e9 <= 0.6 ? lm : null;
+    }
+
+    /** @return 180 while a missed gesture is being punished, else NaN: CageLogic turns it into the shock */
+    private double gestureTick(double now, boolean camOk) {
+        String key = settings.gestPicked + "|" + settings.gestMine;
+        if (!key.equals(gestChosenFor)) { gestChosen = GestureLib.chosen(settings.gestMine, settings.gestPicked); gestChosenFor = key; }
+        float[] lm = freshPose(now);
+        int before = gestures.shown;
+        boolean shocked = gestures.shocking();
+        boolean on = live() && !testArmed && camOk && settings.cageLocked && !settings.cagePaused;
+        gestures.step(now, on, cageOut.detected && cageOut.inside && cageOut.state != CageLogic.SHOCK && cageOut.state != CageLogic.WARNING, gestChosen,
+                lm == null ? null : PoseMatch.features(lm, cage.poseAspect), settings.gestDeg, settings.gestLimitS, settings.gestPauseS, settings.gestShockS, settings.gestHoldS,
+                settings.cageDance ? GestureGame.DANCE : settings.gestRule);
+        if (gestures.now() != null && (gestures.shown != before || !shocked && gestures.shocking())) sayGesture(!shocked && gestures.shockLeft > 0);
+        return gestures.shocking() ? 180 : Double.NaN;
+    }
+
+    String gestureName(Context ui, Gesture g) {
+        if (g.mine()) return Lang.str(ui, R.string.gest_name, Integer.parseInt(g.id.substring(1)));
+        String[] names = ui.getResources().getStringArray(R.array.gestures);
+        for (int i = 0; i < names.length; i++) if (GestureLib.BUILT_IN[i].id.equals(g.id)) return names[i];
+        return g.id;
+    }
+
+    /** @param warn the shock starts now: say once that the next gesture counts too */
+    private void sayGesture(boolean warn) {
+        Context ui = Lang.localized(this);
+        speak((warn ? ui.getString(R.string.gest_warn) + " " : "") + gestureName(ui, gestures.now()));
+    }
+
+    private void swipeTick(double now) {
+        if (!settings.cageSwipe) return;
+        float[] lm = freshPose(now);
+        Gesture g = settings.cageGest ? gestures.now() : null;
+        if (g != null && HandsUp.up(g.lm)) lm = null;          // the game itself is asking for hands up right now
+        if (!handsUp.step(now, lm)) return;
+        if (selfFullscreen) { log("hands up seen (no swipe: this app is in front)"); return; }
+        log(SwipeService.next(selfRect) ? "hands up: next video" : "hands up: the swipe permission is off");
+    }
+
+    /** What the player has to know right now, worded the same on the phone and on the second screen. tone: 0 plain, 1 good, 2 careful, 3 bad, 4 hint. */
+    static final class CageLine {
+        final String text; final int tone;
+        CageLine(String text, int tone) { this.text = text; this.tone = tone; }
+    }
+
+    CageLine cageLine(Context ui) {
+        CageLogic.Out o = cageOut;
+        Settings s = settings;
+        if (cage == null || !cage.running) return new CageLine(ui.getString(R.string.cage_st_nocam), 0);
+        if (s.cagePaused) return new CageLine(ui.getString(R.string.cage_st_paused), 3);
+        if (!s.cageLocked) return new CageLine(ui.getString(R.string.cage_st_draw), 4);
+        if (o.state == CageLogic.SHOCK)
+            return new CageLine(Lang.str(ui, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
+        if (o.state == CageLogic.WARNING) return new CageLine(Lang.str(ui, R.string.cage_st_warn, o.warnLeft), 2);
+        if (s.cageGest && gestures.shockLeft > 0)
+            return new CageLine(Lang.str(ui, R.string.cage_st_shock, Math.ceil(gestures.shockLeft)) + "\n" + ui.getString(R.string.gest_warn), 3);
+        if (s.cageGest && gestures.shocking()) return new CageLine(ui.getString(R.string.gest_fail), 3);
+        if (o.followShock) return new CageLine(ui.getString(R.string.cage_st_follow_shock), 3);
+        if (o.danceShock) return new CageLine(ui.getString(R.string.cage_st_dance_shock), 3);
+        if (!o.detected) return new CageLine(ui.getString(R.string.cage_st_none), 0);
+        if (s.cageDance && o.stillS > 0.5) return new CageLine(Lang.str(ui, R.string.cage_st_still, o.stillS, s.cageDanceGraceS), 2);
+        if (s.cageDance && s.cageGest && o.inside && gestures.now() != null) return new CageLine(ui.getString(R.string.gest_dance), 1);
+        return new CageLine(ui.getString(o.inside ? R.string.cage_st_inside : R.string.cage_st_outside), o.inside ? 1 : 3);
+    }
+
+    private String cageJson(Context ui) {
+        CageLine l = cageLine(ui);
+        StringBuilder sb = new StringBuilder(",\"cage\":{\"text\":").append(MirrorServer.quote(l.text)).append(",\"tone\":").append(l.tone);
+        Gesture g = settings.cageGest ? gestures.now() : null;
+        if (g != null) {
+            int pct = PoseMatch.matchPct(gestures.off);
+            sb.append(",\"gesture\":{\"name\":").append(MirrorServer.quote(gestureName(ui, g))).append(",\"left\":").append((int) Math.ceil(gestures.left))
+                    .append(",\"held\":").append(String.format(java.util.Locale.ROOT, "%.2f", gestures.share()))
+                    .append(",\"ok\":").append(gestures.right).append(",\"recognised\":").append(gestures.recognised()).append(",\"match\":").append(pct).append(",\"done\":").append(gestures.done).append(",\"figure\":[");
+            float[][] lines = GestureFigure.lines(g.lm);
+            for (int i = 0; i < lines.length; i++) {
+                sb.append(i == 0 ? "[" : ",[");
+                for (int k = 0; k < lines[i].length; k++) sb.append(k == 0 ? "" : ",").append(String.format(java.util.Locale.ROOT, "%.3f", lines[i][k]));
+                sb.append(']');
+            }
+            sb.append("]}");
+        }
+        return sb.append('}').toString();
     }
 
     /** Switch input mode: 0 = music, 1 = gyro. Sensors run only in gyro mode. */
@@ -1244,7 +1364,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                 .append(",\"empty\":").append(MirrorServer.quote(ui.getString(R.string.state_no_device))).append(",\"rows\":[");
         String sep = "";
         for (LiveRow r : liveRows(ui)) { sb.append(sep).append(r.json()); sep = ","; }
-        return sb.append("]}").toString();
+        sb.append("],\"say\":").append(MirrorServer.quote(spoken)).append(",\"sayN\":").append(spokenN);
+        if (cageMode()) sb.append(cageJson(ui));
+        return sb.append('}').toString();
     }
 
     private ScheduledExecutorService mirrorExec;      // one thread for opening and closing, so a quick off-on keeps its order
@@ -1298,7 +1420,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Context ui = Lang.localized(this);
         boolean rtl = ui.getResources().getConfiguration().getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
         return b.toString("UTF-8").replace("{{LANG}}", ui.getString(R.string.lang_tag)).replace("{{RTL}}", String.valueOf(rtl))
-                .replace("{{LOST}}", MirrorServer.quote(ui.getString(R.string.mirror_lost)));
+                .replace("{{SOUND}}", MirrorServer.quote(ui.getString(R.string.mirror_sound))).replace("{{LOST}}", MirrorServer.quote(ui.getString(R.string.mirror_lost)));
     }
 
     public String cageNote(Context ui) {
@@ -1306,6 +1428,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (settings.cagePaused) return ui.getString(R.string.hud_paused);
         if (!settings.cageLocked) return ui.getString(R.string.ov_draw);
         if (o.state == CageLogic.SHOCK) return String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft);
+        if (settings.cageGest && gestures.shockLeft > 0) return String.format(java.util.Locale.ROOT, "⚡%.0fs", Math.ceil(gestures.shockLeft));
+        if (settings.cageGest && gestures.shocking()) return "⚡";
         if (o.danceShock) return "⚡ 💃";
         if (settings.cageDance && o.stillS > 0) return ui.getString(R.string.md_still) + String.format(java.util.Locale.ROOT, " %.0fs", o.stillS);
         if (o.state == CageLogic.WARNING) return String.format(java.util.Locale.ROOT, "⚠%.0fs", o.warnLeft);

@@ -409,4 +409,61 @@
     <string name="mirror_lost">اتصال قطع شد. در حال اتصال دوباره…</string>
     <string name="update_none">آخرین نسخه را دارید</string>
     <string name="update_available">نسخهٔ %s موجود است. دانلود</string>
+    <string name="gest_title">تقلید ژست‌ها</string>
+    <string name="gest_switch">شوک هنگام ژست اشتباه</string>
+    <string name="x_gest">پیش از تمام شدن زمان، ژست نشان‌داده‌شده را بگیرید. اگر نتوانید، به مدت تعیین‌شده شوک می‌گیرید و هر خطای دیگر در این مدت زمان را تا ۶۰ ثانیه بیشتر می‌کند. با روشن بودن حالت رقص محدودیت زمانی نیست: به رقصیدن ادامه دهید و ژست را بگیرید تا شناسایی شود. سمت چپ یا راست هر دو قبول است. ویدیو را خاموش می‌کند.</string>
+    <string name="gest_library">مجموعه ژست‌ها</string>
+    <string name="gest_library_hint">برای انتخاب ضربه بزنید. برای حذف ژستی که ساخته‌اید، آن را نگه دارید.</string>
+    <string name="gest_basic">ساده</string>
+    <string name="gest_playful">شیطنت‌آمیز</string>
+    <string name="gest_hard">دشوار</string>
+    <string name="gest_rule">اگر ژست از دست برود</string>
+    <string name="gest_rule_timed">شوک با مدت ثابت، خطاها جمع می‌شوند</string>
+    <string name="gest_rule_fix">شوک تا وقتی ژست درست شود</string>
+    <string name="gest_hold">نگه داشتن هر ژست</string>
+    <string name="gest_fail">⚡ ژست اشتباه!</string>
+    <string name="gest_limit">زمان هر ژست</string>
+    <string name="gest_shock">مدت شوک برای ژست ازدست‌رفته</string>
+    <string name="gest_pause">مکث پیش از ژست بعدی</string>
+    <string name="gest_make">ساخت ژست جدید</string>
+    <string name="gest_none_left">ژست جدیدی که به اندازه کافی متفاوت باشد پیدا نشد. یکی از ساخته‌های خود را حذف و دوباره امتحان کنید.</string>
+    <string name="gest_name">ژست %d</string>
+    <string name="gest_delete">«%s» حذف شود؟</string>
+    <string name="gest_warn">ژست بعدی را هم بگیرید وگرنه شوک طولانی‌تر می‌شود!</string>
+    <string name="gest_dance">به رقصیدن ادامه دهید و ژست را بگیرید</string>
+    <string name="swipe_title">دست‌ها بالا = ویدیوی بعدی</string>
+    <string name="swipe_on">کشیدن به بالا وقتی هر دو دست بالای سر است</string>
+    <string name="x_swipe">هر دو دست را لحظه‌ای بالای سر نگه دارید تا در برنامه جلویی مانند TikTok یا RedNote به بالا کشیده شود. به مجوز دسترس‌پذیری Android نیاز دارد. DG Tempo فقط می‌کشد و نمی‌تواند صفحه شما را بخواند.</string>
+    <string name="swipe_allow">اجازه کشیدن</string>
+    <string name="swipe_steps">در تنظیمات دسترس‌پذیری Android، DG Tempo را باز و روشن کنید. خاکستری است؟ اطلاعات برنامه را باز کنید، روی ⋮ بزنید، «اجازه دادن به تنظیمات محدودشده» را انتخاب و دوباره امتحان کنید.</string>
+    <string name="swipe_open">باز کردن تنظیمات</string>
+    <string name="swipe_app_info">اطلاعات برنامه</string>
+    <string name="mirror_sound">برای صدا ضربه بزنید</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>دست‌ها بالا</item>
+        <item>ژست T</item>
+        <item>دست به کمر</item>
+        <item>ستاره</item>
+        <item>کاکتوس</item>
+        <item>یک دست بالا</item>
+        <item>دست به سینه</item>
+        <item>خم شدن به پهلو</item>
+        <item>ژست مدل</item>
+        <item>دست‌ها پشت سر</item>
+        <item>لگن به پهلو</item>
+        <item>بوس هوایی</item>
+        <item>بیا اینجا</item>
+        <item>قلب بالای سر</item>
+        <item>رقصنده نمایش</item>
+        <item>بغل کردن خود</item>
+        <item>دیسکو</item>
+        <item>درخت</item>
+        <item>فلامینگو</item>
+        <item>اسکات سومو</item>
+        <item>لگد به پهلو</item>
+        <item>لانج</item>
+        <item>جنگجو</item>
+        <item>کماندار</item>
+    </string-array>
 </resources>

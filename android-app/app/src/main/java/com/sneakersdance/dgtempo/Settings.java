@@ -128,6 +128,10 @@ public final class Settings {
     public int cageFollowDeg = 35, cageFollowGraceS = 2;
     public float cageVideoW = 0.45f, cageVideoX = 0.53f, cageVideoY = 0.08f;   // full-screen video pane: width + position as screen fractions
     public int cageDanceGraceS = 3, cageDanceMovePct = 15;
+    public boolean cageGest = false;                        // follow-the-gestures (instead of follow-the-video)
+    public String gestPicked = GestureLib.defaults(), gestMine = "";   // chosen ids; gestures made on this phone
+    public int gestLimitS = 3, gestPauseS = 2, gestShockS = 5, gestHoldS = 3, gestRule = GestureGame.TIMED, gestDeg = (int) GestureLib.SAME;
+    public boolean cageSwipe = false;                       // both hands up = swipe to the next video
     public int tiltRel(String kind) { return estim(kind) ? coyoteTiltRel : vibTiltRel; }
     public int moveRel(String kind) { return estim(kind) ? coyoteMoveRel : vibMoveRel; }
 
@@ -179,9 +183,10 @@ public final class Settings {
         return s;
     }
 
-    /** Factory defaults, but the boxes stay known under their names and numbers (with default dials). */
+    /** Factory defaults, but the boxes stay known under their names and numbers (with default dials), and gestures made here are kept. */
     Settings fresh() {
         Settings s = new Settings();
+        s.gestMine = gestMine;
         synchronized (devs) {
             for (DeviceCfg o : devs.values()) {
                 DeviceCfg d = new DeviceCfg(o.kind, o.addr);
@@ -233,6 +238,10 @@ public final class Settings {
         s.cageDanceMovePct = p.getInt("cageDanceMovePct", 15);
         s.cageFollow = p.getBoolean("cageFollow", false); s.cageFollowMirror = p.getBoolean("cageFollowMirror", true);
         s.cageVideoUri = p.getString("cageVideoUri", ""); s.cageVideoLocal = p.getString("cageVideoLocal", ""); s.cageFollowDeg = p.getInt("cageFollowDeg", 35); s.cageFollowGraceS = p.getInt("cageFollowGraceS", 2);
+        s.cageGest = p.getBoolean("cageGest", false); s.gestPicked = p.getString("gestPicked", s.gestPicked); s.gestMine = p.getString("gestMine", "");
+        s.gestLimitS = p.getInt("gestLimitS", s.gestLimitS); s.gestPauseS = p.getInt("gestPauseS", s.gestPauseS); s.gestShockS = p.getInt("gestShockS", s.gestShockS);
+        s.gestHoldS = p.getInt("gestHoldS", s.gestHoldS); s.gestRule = p.getInt("gestRule", s.gestRule); s.gestDeg = p.getInt("gestDeg", s.gestDeg);
+        s.cageSwipe = p.getBoolean("cageSwipe", false);
         s.cageVideoW = p.getFloat("cageVideoW", 0.45f); s.cageVideoX = p.getFloat("cageVideoX", 0.53f); s.cageVideoY = p.getFloat("cageVideoY", 0.08f);
 
         s.bpmLo = p.getFloat("bpmLo", (float) s.bpmLo);
@@ -308,6 +317,8 @@ public final class Settings {
                 .putInt("cageShockS", cageShockS).putInt("cageWarnS", cageWarnS)
                 .putInt("cageShockMode", cageShockMode).putInt("cageVib", cageVib).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
                 .putBoolean("cageDance", cageDance).putInt("cageDanceGraceS", cageDanceGraceS).putInt("cageDanceMovePct", cageDanceMovePct)
+                .putBoolean("cageGest", cageGest).putString("gestPicked", gestPicked).putString("gestMine", gestMine)
+                .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestDeg", gestDeg).putBoolean("cageSwipe", cageSwipe)
                 .putBoolean("cageFollow", cageFollow).putBoolean("cageFollowMirror", cageFollowMirror).putString("cageVideoUri", cageVideoUri).putString("cageVideoLocal", cageVideoLocal).putInt("cageFollowDeg", cageFollowDeg).putInt("cageFollowGraceS", cageFollowGraceS).putFloat("cageVideoW", cageVideoW).putFloat("cageVideoX", cageVideoX).putFloat("cageVideoY", cageVideoY)
                 .putFloat("bpmLo", (float) bpmLo).putFloat("bpmHi", (float) bpmHi)
                 .putInt("latencyMs", latencyMs).putBoolean("everyBeat", everyBeat)

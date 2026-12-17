@@ -409,4 +409,61 @@
     <string name="mirror_lost">Conexão perdida. Reconectando…</string>
     <string name="update_none">Você tem a versão mais recente</string>
     <string name="update_available">Versão %s disponível. Baixar</string>
+    <string name="gest_title">Imitar os gestos</string>
+    <string name="gest_switch">Choque se o gesto estiver errado</string>
+    <string name="x_gest">Faça o gesto mostrado antes de o tempo acabar. Se falhar, leva choques pelo tempo definido; cada nova falha durante o choque acrescenta tempo, até 60 segundos. Com o modo dança não há limite: continue dançando e faça o gesto até ser reconhecido. Vale tanto o lado esquerdo como o direito. Desliga o vídeo.</string>
+    <string name="gest_library">Biblioteca de gestos</string>
+    <string name="gest_library_hint">Toque para escolher. Mantenha pressionado um criado por você para apagar.</string>
+    <string name="gest_basic">Básicos</string>
+    <string name="gest_playful">Provocantes</string>
+    <string name="gest_hard">Difíceis</string>
+    <string name="gest_rule">Se perder um gesto</string>
+    <string name="gest_rule_timed">Choque por tempo fixo, as falhas somam</string>
+    <string name="gest_rule_fix">Choque até ficar certo</string>
+    <string name="gest_hold">Manter cada gesto por</string>
+    <string name="gest_fail">⚡ GESTO ERRADO!</string>
+    <string name="gest_limit">Tempo para cada gesto</string>
+    <string name="gest_shock">Choque por gesto perdido</string>
+    <string name="gest_pause">Pausa antes do próximo gesto</string>
+    <string name="gest_make">Criar um novo</string>
+    <string name="gest_none_left">Nenhum gesto novo diferente o bastante dos outros. Apague um criado por você e tente de novo.</string>
+    <string name="gest_name">Gesto %d</string>
+    <string name="gest_delete">Apagar “%s”?</string>
+    <string name="gest_warn">Faça também o próximo gesto, ou o choque vai durar mais!</string>
+    <string name="gest_dance">Continue dançando e faça o gesto</string>
+    <string name="swipe_title">Mãos ao alto = próximo vídeo</string>
+    <string name="swipe_on">Deslizar para cima com as duas mãos acima da cabeça</string>
+    <string name="x_swipe">Mantenha as duas mãos acima da cabeça por um momento para deslizar para cima no app em primeiro plano, como TikTok ou RedNote. Precisa da permissão de acessibilidade do Android. O DG Tempo só desliza; não consegue ler a sua tela.</string>
+    <string name="swipe_allow">Permitir deslizar</string>
+    <string name="swipe_steps">Nas configurações de acessibilidade do Android, abra DG Tempo e ative. Está cinza? Abra Informações do app, toque em ⋮, escolha “Permitir configurações restritas” e tente de novo.</string>
+    <string name="swipe_open">Abrir configurações</string>
+    <string name="swipe_app_info">Informações do app</string>
+    <string name="mirror_sound">Toque para ouvir o som</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Mãos ao alto</item>
+        <item>Pose em T</item>
+        <item>Mãos na cintura</item>
+        <item>Estrela</item>
+        <item>Cacto</item>
+        <item>Um braço para cima</item>
+        <item>Braços cruzados</item>
+        <item>Inclinação lateral</item>
+        <item>Pose de modelo</item>
+        <item>Mãos atrás da cabeça</item>
+        <item>Quadril para o lado</item>
+        <item>Mandar um beijo</item>
+        <item>Vem cá</item>
+        <item>Coração no alto</item>
+        <item>Vedete</item>
+        <item>Abraço em si</item>
+        <item>Disco</item>
+        <item>Árvore</item>
+        <item>Flamingo</item>
+        <item>Agachamento sumô</item>
+        <item>Chute lateral</item>
+        <item>Afundo</item>
+        <item>Guerreiro</item>
+        <item>Arqueiro</item>
+    </string-array>
 </resources>

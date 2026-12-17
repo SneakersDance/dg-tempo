@@ -409,4 +409,61 @@
     <string name="mirror_lost">இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் இணைக்கிறது…</string>
     <string name="update_none">உங்களிடம் சமீபத்திய பதிப்பு உள்ளது</string>
     <string name="update_available">பதிப்பு %s கிடைக்கிறது. பதிவிறக்கு</string>
+    <string name="gest_title">போஸைப் பின்பற்று</string>
+    <string name="gest_switch">தவறான போஸுக்கு ஷாக்</string>
+    <string name="x_gest">நேரம் முடிவதற்குள் காட்டப்படும் போஸைச் செய்யுங்கள். தவறினால் அமைத்த நேரம் வரை ஷாக் தரும்; அப்போது ஒவ்வொரு புதிய தவறும் நேரத்தைக் கூட்டும், அதிகபட்சம் 60 வினாடிகள். நடன முறையும் இயக்கத்தில் இருந்தால் நேர வரம்பு இல்லை: தொடர்ந்து நடனமாடி, கண்டறியப்படும் வரை போஸ் செய்யுங்கள். இடது, வலது இரண்டும் சரி. வீடியோ அணைக்கப்படும்.</string>
+    <string name="gest_library">போஸ் தொகுப்பு</string>
+    <string name="gest_library_hint">தேர்ந்தெடுக்கத் தட்டவும். நீங்கள் உருவாக்கியதை நீக்க நீண்ட நேரம் அழுத்தவும்.</string>
+    <string name="gest_basic">எளியவை</string>
+    <string name="gest_playful">குறும்பானவை</string>
+    <string name="gest_hard">கடினமானவை</string>
+    <string name="gest_rule">போஸ் தவறினால்</string>
+    <string name="gest_rule_timed">குறித்த நேர ஷாக், தவறுகள் சேரும்</string>
+    <string name="gest_rule_fix">போஸ் சரியாகும் வரை ஷாக்</string>
+    <string name="gest_hold">ஒவ்வொரு போஸையும் பிடிக்கும் நேரம்</string>
+    <string name="gest_fail">⚡ தவறான போஸ்!</string>
+    <string name="gest_limit">ஒவ்வொரு போஸுக்கும் நேரம்</string>
+    <string name="gest_shock">தவறிய போஸுக்கு ஷாக் நேரம்</string>
+    <string name="gest_pause">அடுத்த போஸுக்கு முன் இடைவெளி</string>
+    <string name="gest_make">புதிதாக உருவாக்கு</string>
+    <string name="gest_none_left">போதுமான அளவு வேறுபட்ட புதிய போஸ் கிடைக்கவில்லை. நீங்கள் உருவாக்கிய ஒன்றை நீக்கி மீண்டும் முயலவும்.</string>
+    <string name="gest_name">போஸ் %d</string>
+    <string name="gest_delete">“%s” நீக்கவா?</string>
+    <string name="gest_warn">அடுத்த போஸையும் செய்யுங்கள், இல்லையெனில் ஷாக் நீளும்!</string>
+    <string name="gest_dance">தொடர்ந்து நடனமாடி போஸ் செய்யுங்கள்</string>
+    <string name="swipe_title">கைகள் மேலே = அடுத்த வீடியோ</string>
+    <string name="swipe_on">இரு கைகளும் தலைக்கு மேல் இருந்தால் மேலே ஸ்வைப்</string>
+    <string name="x_swipe">முன்னால் உள்ள ஆப்பில் (TikTok, RedNote போன்றவை) மேலே ஸ்வைப் செய்ய இரு கைகளையும் சிறிது நேரம் தலைக்கு மேல் வைத்திருங்கள். Android அணுகல்தன்மை அனுமதி தேவை. DG Tempo ஸ்வைப் மட்டுமே செய்யும்; உங்கள் திரையைப் படிக்க முடியாது.</string>
+    <string name="swipe_allow">ஸ்வைப்பை அனுமதி</string>
+    <string name="swipe_steps">Android அணுகல்தன்மை அமைப்புகளில் DG Tempo-வைத் திறந்து இயக்கவும். சாம்பல் நிறமா? ஆப்ஸ் தகவலைத் திறந்து, ⋮ தட்டி, “கட்டுப்படுத்தப்பட்ட அமைப்புகளை அனுமதி” என்பதைத் தேர்ந்தெடுத்து மீண்டும் முயலவும்.</string>
+    <string name="swipe_open">அமைப்புகளைத் திற</string>
+    <string name="swipe_app_info">ஆப்ஸ் தகவல்</string>
+    <string name="mirror_sound">ஒலிக்குத் தட்டவும்</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>கைகள் மேலே</item>
+        <item>டி-போஸ்</item>
+        <item>இடுப்பில் கைகள்</item>
+        <item>நட்சத்திரம்</item>
+        <item>கள்ளி</item>
+        <item>ஒரு கை மேலே</item>
+        <item>கைகட்டி நில்</item>
+        <item>பக்கவாட்டில் வளை</item>
+        <item>மாடல் போஸ்</item>
+        <item>தலைக்குப் பின் கைகள்</item>
+        <item>இடுப்பு ஒருபுறம்</item>
+        <item>பறக்கும் முத்தம்</item>
+        <item>இங்கே வா</item>
+        <item>தலைக்கு மேல் இதயம்</item>
+        <item>ஷோகேர்ள்</item>
+        <item>உன்னை அணை</item>
+        <item>டிஸ்கோ</item>
+        <item>மரம்</item>
+        <item>ஃபிளமிங்கோ</item>
+        <item>சுமோ ஸ்குவாட்</item>
+        <item>பக்க உதை</item>
+        <item>லஞ்ச்</item>
+        <item>போர்வீரர்</item>
+        <item>வில்லாளி</item>
+    </string-array>
 </resources>

@@ -409,4 +409,61 @@
     <string name="mirror_lost">ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਮੁੜ ਜੁੜ ਰਿਹਾ ਹੈ…</string>
     <string name="update_none">ਤੁਹਾਡੇ ਕੋਲ ਨਵੀਨਤਮ ਵਰਜਨ ਹੈ</string>
     <string name="update_available">ਵਰਜਨ %s ਉਪਲਬਧ ਹੈ। ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="gest_title">ਪੋਜ਼ ਦੀ ਨਕਲ ਕਰੋ</string>
+    <string name="gest_switch">ਗਲਤ ਪੋਜ਼ \'ਤੇ ਝਟਕਾ</string>
+    <string name="x_gest">ਸਮਾਂ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਦਿਖਾਇਆ ਪੋਜ਼ ਬਣਾਓ। ਖੁੰਝਣ \'ਤੇ ਤੈਅ ਸਮੇਂ ਤੱਕ ਝਟਕੇ ਲੱਗਦੇ ਹਨ; ਉਸ ਦੌਰਾਨ ਹਰ ਨਵੀਂ ਗਲਤੀ ਸਮਾਂ ਵਧਾਉਂਦੀ ਹੈ, ਵੱਧ ਤੋਂ ਵੱਧ 60 ਸਕਿੰਟ। ਡਾਂਸ ਮੋਡ ਵੀ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਸਮਾਂ ਸੀਮਾ ਨਹੀਂ: ਨੱਚਦੇ ਰਹੋ ਅਤੇ ਪਛਾਣੇ ਜਾਣ ਤੱਕ ਪੋਜ਼ ਬਣਾਓ। ਖੱਬਾ ਜਾਂ ਸੱਜਾ, ਦੋਵੇਂ ਚੱਲਦੇ ਹਨ। ਵੀਡੀਓ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="gest_library">ਪੋਜ਼ ਲਾਇਬ੍ਰੇਰੀ</string>
+    <string name="gest_library_hint">ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ। ਆਪਣਾ ਬਣਾਇਆ ਪੋਜ਼ ਮਿਟਾਉਣ ਲਈ ਦੇਰ ਤੱਕ ਦਬਾਓ।</string>
+    <string name="gest_basic">ਸੌਖੇ</string>
+    <string name="gest_playful">ਸ਼ਰਾਰਤੀ</string>
+    <string name="gest_hard">ਔਖੇ</string>
+    <string name="gest_rule">ਪੋਜ਼ ਖੁੰਝਣ \'ਤੇ</string>
+    <string name="gest_rule_timed">ਤੈਅ ਸਮੇਂ ਦਾ ਝਟਕਾ, ਗਲਤੀਆਂ ਜੁੜਦੀਆਂ ਹਨ</string>
+    <string name="gest_rule_fix">ਪੋਜ਼ ਸਹੀ ਹੋਣ ਤੱਕ ਝਟਕਾ</string>
+    <string name="gest_hold">ਹਰ ਪੋਜ਼ ਇੰਨੀ ਦੇਰ ਰੱਖੋ</string>
+    <string name="gest_fail">⚡ ਗਲਤ ਪੋਜ਼!</string>
+    <string name="gest_limit">ਹਰ ਪੋਜ਼ ਦਾ ਸਮਾਂ</string>
+    <string name="gest_shock">ਪੋਜ਼ ਖੁੰਝਣ \'ਤੇ ਝਟਕੇ ਦਾ ਸਮਾਂ</string>
+    <string name="gest_pause">ਅਗਲੇ ਪੋਜ਼ ਤੋਂ ਪਹਿਲਾਂ ਵਿਰਾਮ</string>
+    <string name="gest_make">ਨਵਾਂ ਬਣਾਓ</string>
+    <string name="gest_none_left">ਕਾਫ਼ੀ ਵੱਖਰਾ ਨਵਾਂ ਪੋਜ਼ ਨਹੀਂ ਮਿਲਿਆ। ਆਪਣਾ ਬਣਾਇਆ ਇੱਕ ਮਿਟਾ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gest_name">ਪੋਜ਼ %d</string>
+    <string name="gest_delete">“%s” ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="gest_warn">ਅਗਲਾ ਪੋਜ਼ ਵੀ ਬਣਾਓ, ਨਹੀਂ ਤਾਂ ਝਟਕਾ ਲੰਮਾ ਹੋਵੇਗਾ!</string>
+    <string name="gest_dance">ਨੱਚਦੇ ਰਹੋ ਅਤੇ ਪੋਜ਼ ਬਣਾਓ</string>
+    <string name="swipe_title">ਹੱਥ ਉੱਪਰ = ਅਗਲੀ ਵੀਡੀਓ</string>
+    <string name="swipe_on">ਦੋਵੇਂ ਹੱਥ ਸਿਰ ਤੋਂ ਉੱਪਰ ਹੋਣ \'ਤੇ ਉੱਪਰ ਸਵਾਈਪ ਕਰੋ</string>
+    <string name="x_swipe">ਸਾਹਮਣੇ ਖੁੱਲ੍ਹੀ ਐਪ, ਜਿਵੇਂ TikTok ਜਾਂ RedNote, ਵਿੱਚ ਉੱਪਰ ਸਵਾਈਪ ਕਰਨ ਲਈ ਦੋਵੇਂ ਹੱਥ ਥੋੜ੍ਹੀ ਦੇਰ ਸਿਰ ਤੋਂ ਉੱਪਰ ਰੱਖੋ। Android ਦੀ ਪਹੁੰਚਯੋਗਤਾ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ। DG Tempo ਸਿਰਫ਼ ਸਵਾਈਪ ਕਰਦੀ ਹੈ; ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਨਹੀਂ ਪੜ੍ਹ ਸਕਦੀ।</string>
+    <string name="swipe_allow">ਸਵਾਈਪ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="swipe_steps">Android ਦੀਆਂ ਪਹੁੰਚਯੋਗਤਾ ਸੈਟਿੰਗਾਂ ਵਿੱਚ DG Tempo ਖੋਲ੍ਹੋ ਅਤੇ ਚਾਲੂ ਕਰੋ। ਸਲੇਟੀ ਹੈ? ਐਪ ਜਾਣਕਾਰੀ ਖੋਲ੍ਹੋ, ⋮ ਟੈਪ ਕਰੋ, “ਪ੍ਰਤਿਬੰਧਿਤ ਸੈਟਿੰਗਾਂ ਦੀ ਆਗਿਆ ਦਿਓ” ਚੁਣੋ, ਫਿਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="swipe_open">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="swipe_app_info">ਐਪ ਜਾਣਕਾਰੀ</string>
+    <string name="mirror_sound">ਆਵਾਜ਼ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>ਹੱਥ ਉੱਪਰ</item>
+        <item>ਟੀ-ਪੋਜ਼</item>
+        <item>ਲੱਕ \'ਤੇ ਹੱਥ</item>
+        <item>ਤਾਰਾ</item>
+        <item>ਕੈਕਟਸ</item>
+        <item>ਇੱਕ ਬਾਂਹ ਉੱਪਰ</item>
+        <item>ਬਾਂਹਾਂ ਬੰਨ੍ਹੀਆਂ</item>
+        <item>ਪਾਸੇ ਝੁਕਣਾ</item>
+        <item>ਮਾਡਲ ਪੋਜ਼</item>
+        <item>ਸਿਰ ਪਿੱਛੇ ਹੱਥ</item>
+        <item>ਲੱਕ ਬਾਹਰ</item>
+        <item>ਹਵਾਈ ਚੁੰਮੀ</item>
+        <item>ਇੱਧਰ ਆਓ</item>
+        <item>ਸਿਰ ਉੱਤੇ ਦਿਲ</item>
+        <item>ਸ਼ੋਅਗਰਲ</item>
+        <item>ਆਪਣੇ ਆਪ ਨੂੰ ਜੱਫੀ</item>
+        <item>ਡਿਸਕੋ</item>
+        <item>ਰੁੱਖ</item>
+        <item>ਫਲੇਮਿੰਗੋ</item>
+        <item>ਸੂਮੋ ਸਕੁਐਟ</item>
+        <item>ਸਾਈਡ ਕਿੱਕ</item>
+        <item>ਲੰਜ</item>
+        <item>ਯੋਧਾ</item>
+        <item>ਤੀਰਅੰਦਾਜ਼</item>
+    </string-array>
 </resources>

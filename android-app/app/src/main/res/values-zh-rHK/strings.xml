@@ -409,4 +409,61 @@
     <string name="mirror_lost">連線中斷，正在重新連線…</string>
     <string name="update_none">已是最新版本</string>
     <string name="update_available">新版本 %s 可用，前往下載</string>
+    <string name="gest_title">跟住做姿勢</string>
+    <string name="gest_switch">姿勢唔啱就電擊</string>
+    <string name="x_gest">喺夠鐘之前做到顯示嘅姿勢。做唔到就按設定時長電擊；電擊期間再做唔到會繼續加時，最多 60 秒。同時開咗跳舞模式就冇時限：一路跳舞一路做姿勢，直到認到為止。左右調轉都算啱。會關閉影片跟跳。</string>
+    <string name="gest_library">姿勢庫</string>
+    <string name="gest_library_hint">撳一下揀選。長按自己整嘅姿勢可以刪除。</string>
+    <string name="gest_basic">基本</string>
+    <string name="gest_playful">鬼馬撩人</string>
+    <string name="gest_hard">高難度</string>
+    <string name="gest_rule">做唔到姿勢時</string>
+    <string name="gest_rule_timed">電擊固定時長，再失敗會累加</string>
+    <string name="gest_rule_fix">電擊到姿勢啱為止</string>
+    <string name="gest_hold">每個姿勢維持</string>
+    <string name="gest_fail">⚡ 姿勢唔啱！</string>
+    <string name="gest_limit">每個姿勢嘅限時</string>
+    <string name="gest_shock">做唔到時嘅電擊時長</string>
+    <string name="gest_pause">下一個姿勢前嘅間隔</string>
+    <string name="gest_make">整一個新姿勢</string>
+    <string name="gest_none_left">搵唔到同現有姿勢夠唔同嘅新姿勢。請刪除一個自己整嘅再試。</string>
+    <string name="gest_name">姿勢 %d</string>
+    <string name="gest_delete">刪除「%s」？</string>
+    <string name="gest_warn">下一個姿勢都要做到，唔係電擊會加時！</string>
+    <string name="gest_dance">繼續跳舞，同時做姿勢</string>
+    <string name="swipe_title">舉手 = 下一條片</string>
+    <string name="swipe_on">雙手舉過頭頂時向上掃</string>
+    <string name="x_swipe">雙手舉過頭頂停一停，就會喺目前嘅 App（例如 TikTok、小紅書）向上掃。需要 Android 嘅無障礙權限。DG Tempo 只會掃動，睇唔到你個螢幕。</string>
+    <string name="swipe_allow">允許掃動</string>
+    <string name="swipe_steps">喺 Android 嘅無障礙設定開啟 DG Tempo 並啟用。選項係灰色？開啟應用程式資料，撳 ⋮，揀「允許受限制的設定」，再試一次。</string>
+    <string name="swipe_open">開啟設定</string>
+    <string name="swipe_app_info">應用程式資料</string>
+    <string name="mirror_sound">撳一下開聲</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>雙手舉高</item>
+        <item>T 字企姿</item>
+        <item>雙手叉腰</item>
+        <item>大字形</item>
+        <item>仙人掌</item>
+        <item>單手舉高</item>
+        <item>雙手交叉</item>
+        <item>側彎腰</item>
+        <item>模特兒企姿</item>
+        <item>雙手抱頭</item>
+        <item>頂胯</item>
+        <item>飛吻</item>
+        <item>過嚟啦</item>
+        <item>頭頂心心</item>
+        <item>歌舞女郎</item>
+        <item>攬住自己</item>
+        <item>的士高</item>
+        <item>樹式</item>
+        <item>紅鶴</item>
+        <item>相撲蹲</item>
+        <item>側踢</item>
+        <item>側弓步</item>
+        <item>戰士式</item>
+        <item>弓箭手</item>
+    </string-array>
 </resources>

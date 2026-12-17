@@ -409,4 +409,61 @@
     <string name="mirror_lost">Verbindung verloren. Verbinde neu…</string>
     <string name="update_none">Du hast die neueste Version</string>
     <string name="update_available">Version %s ist verfügbar. Herunterladen</string>
+    <string name="gest_title">Posen nachmachen</string>
+    <string name="gest_switch">Schock bei falscher Pose</string>
+    <string name="x_gest">Mach die gezeigte Pose, bevor die Zeit abläuft. Sonst gibt es Schocks für die eingestellte Dauer; jede weitere verpasste Pose währenddessen verlängert sie, bis höchstens 60 Sekunden. Mit Tanzmodus gibt es kein Zeitlimit: Tanz weiter und mach die Pose, bis sie erkannt wird. Links oder rechts zählt beides. Schaltet das Video aus.</string>
+    <string name="gest_library">Posen-Bibliothek</string>
+    <string name="gest_library_hint">Zum Auswählen tippen. Selbst erzeugte lange drücken, um sie zu löschen.</string>
+    <string name="gest_basic">Einfach</string>
+    <string name="gest_playful">Verspielt</string>
+    <string name="gest_hard">Schwierig</string>
+    <string name="gest_rule">Bei verpasster Pose</string>
+    <string name="gest_rule_timed">Schock für feste Dauer, Fehler addieren sich</string>
+    <string name="gest_rule_fix">Schock, bis die Pose stimmt</string>
+    <string name="gest_hold">Jede Pose halten für</string>
+    <string name="gest_fail">⚡ FALSCHE POSE!</string>
+    <string name="gest_limit">Zeit für jede Pose</string>
+    <string name="gest_shock">Schockdauer bei verpasster Pose</string>
+    <string name="gest_pause">Pause vor der nächsten Pose</string>
+    <string name="gest_make">Neue erzeugen</string>
+    <string name="gest_none_left">Keine neue Pose gefunden, die sich genug unterscheidet. Lösche eine selbst erzeugte und versuche es erneut.</string>
+    <string name="gest_name">Pose %d</string>
+    <string name="gest_delete">„%s“ löschen?</string>
+    <string name="gest_warn">Mach auch die nächste Pose, sonst dauert der Schock länger!</string>
+    <string name="gest_dance">Tanz weiter und mach die Pose</string>
+    <string name="swipe_title">Hände hoch = nächstes Video</string>
+    <string name="swipe_on">Nach oben wischen, wenn beide Hände über dem Kopf sind</string>
+    <string name="x_swipe">Halte beide Hände kurz über den Kopf, um in der App im Vordergrund nach oben zu wischen, z. B. TikTok oder RedNote. Braucht die Android-Berechtigung für Bedienungshilfen. DG Tempo wischt nur und kann deinen Bildschirm nicht lesen.</string>
+    <string name="swipe_allow">Wischen erlauben</string>
+    <string name="swipe_steps">Öffne in den Android-Bedienungshilfen DG Tempo und schalte es ein. Ausgegraut? Öffne die App-Info, tippe auf ⋮, wähle „Eingeschränkte Einstellungen zulassen“ und versuche es erneut.</string>
+    <string name="swipe_open">Einstellungen öffnen</string>
+    <string name="swipe_app_info">App-Info</string>
+    <string name="mirror_sound">Für Ton tippen</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Hände hoch</item>
+        <item>T-Pose</item>
+        <item>Hände in die Hüften</item>
+        <item>Stern</item>
+        <item>Kaktus</item>
+        <item>Ein Arm hoch</item>
+        <item>Arme verschränkt</item>
+        <item>Seitbeuge</item>
+        <item>Model-Pose</item>
+        <item>Hände hinter den Kopf</item>
+        <item>Hüfte raus</item>
+        <item>Kusshand</item>
+        <item>Komm her</item>
+        <item>Herz über dem Kopf</item>
+        <item>Showgirl</item>
+        <item>Selbstumarmung</item>
+        <item>Disco</item>
+        <item>Baum</item>
+        <item>Flamingo</item>
+        <item>Sumo-Hocke</item>
+        <item>Seitkick</item>
+        <item>Ausfallschritt</item>
+        <item>Krieger</item>
+        <item>Bogenschütze</item>
+    </string-array>
 </resources>

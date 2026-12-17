@@ -409,4 +409,61 @@
     <string name="mirror_lost">Connessione persa. Riconnessione…</string>
     <string name="update_none">Hai l\'ultima versione</string>
     <string name="update_available">È disponibile la versione %s. Scarica</string>
+    <string name="gest_title">Imita i gesti</string>
+    <string name="gest_switch">Scossa se il gesto è sbagliato</string>
+    <string name="x_gest">Fai il gesto mostrato prima che scada il tempo. Se sbagli, ricevi scosse per la durata impostata; ogni altro errore nel frattempo la allunga, fino a 60 secondi. Con la modalità ballo non c\'è limite: continua a ballare e fai il gesto finché non viene riconosciuto. Vale sia a destra sia a sinistra. Disattiva il video.</string>
+    <string name="gest_library">Raccolta di gesti</string>
+    <string name="gest_library_hint">Tocca per scegliere. Tieni premuto un gesto creato da te per eliminarlo.</string>
+    <string name="gest_basic">Semplici</string>
+    <string name="gest_playful">Maliziosi</string>
+    <string name="gest_hard">Difficili</string>
+    <string name="gest_rule">Se manchi un gesto</string>
+    <string name="gest_rule_timed">Scossa di durata fissa, gli errori si sommano</string>
+    <string name="gest_rule_fix">Scossa finché non è giusto</string>
+    <string name="gest_hold">Mantieni ogni gesto per</string>
+    <string name="gest_fail">⚡ GESTO SBAGLIATO!</string>
+    <string name="gest_limit">Tempo per ogni gesto</string>
+    <string name="gest_shock">Scossa per un gesto mancato</string>
+    <string name="gest_pause">Pausa prima del gesto successivo</string>
+    <string name="gest_make">Creane uno nuovo</string>
+    <string name="gest_none_left">Nessun gesto nuovo abbastanza diverso dagli altri. Elimina uno creato da te e riprova.</string>
+    <string name="gest_name">Gesto %d</string>
+    <string name="gest_delete">Eliminare “%s”?</string>
+    <string name="gest_warn">Fai anche il prossimo gesto o la scossa durerà di più!</string>
+    <string name="gest_dance">Continua a ballare e fai il gesto</string>
+    <string name="swipe_title">Mani in alto = video successivo</string>
+    <string name="swipe_on">Scorri in su con entrambe le mani sopra la testa</string>
+    <string name="x_swipe">Tieni entrambe le mani sopra la testa per un momento per scorrere in su nell\'app in primo piano, come TikTok o RedNote. Serve l\'autorizzazione di accessibilità di Android. DG Tempo scorre soltanto; non può leggere lo schermo.</string>
+    <string name="swipe_allow">Consenti lo scorrimento</string>
+    <string name="swipe_steps">Nelle impostazioni di accessibilità di Android apri DG Tempo e attivalo. È in grigio? Apri Informazioni app, tocca ⋮, scegli “Consenti impostazioni con limitazioni” e riprova.</string>
+    <string name="swipe_open">Apri impostazioni</string>
+    <string name="swipe_app_info">Informazioni app</string>
+    <string name="mirror_sound">Tocca per l\'audio</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>Mani in alto</item>
+        <item>Posa a T</item>
+        <item>Mani sui fianchi</item>
+        <item>Stella</item>
+        <item>Cactus</item>
+        <item>Un braccio in alto</item>
+        <item>Braccia incrociate</item>
+        <item>Flessione laterale</item>
+        <item>Posa da modella</item>
+        <item>Mani dietro la testa</item>
+        <item>Colpo d\'anca</item>
+        <item>Manda un bacio</item>
+        <item>Vieni qui</item>
+        <item>Cuore in alto</item>
+        <item>Showgirl</item>
+        <item>Abbracciati</item>
+        <item>Disco</item>
+        <item>Albero</item>
+        <item>Fenicottero</item>
+        <item>Squat sumo</item>
+        <item>Calcio laterale</item>
+        <item>Affondo</item>
+        <item>Guerriero</item>
+        <item>Arciere</item>
+    </string-array>
 </resources>

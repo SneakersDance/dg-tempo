@@ -70,4 +70,17 @@ public class LanguagesTest {
         for (Waveforms.Waveform[] table : new Waveforms.Waveform[][]{Waveforms.COYOTE, Waveforms.OPOSSUM})
             for (Waveforms.Waveform w : table) assertTrue(w.id, names.contains("wf_" + w.id.toLowerCase(Locale.ROOT)));
     }
+
+    @Test public void everyGestureHasANameInEveryLanguage() throws Exception {
+        for (File d : Objects.requireNonNull(RES.listFiles())) {
+            File f = new File(d, "strings.xml");
+            if (!f.exists()) continue;
+            assertEquals(d.getName(), 1, read(f, "string-array").getLength());
+            Set<String> names = new HashSet<>();
+            NodeList l = read(f, "item");
+            for (int i = 0; i < l.getLength(); i++) names.add(l.item(i).getTextContent().trim());
+            assertFalse(d.getName(), names.contains(""));
+            assertEquals(d.getName(), GestureLib.BUILT_IN.length, names.size());
+        }
+    }
 }

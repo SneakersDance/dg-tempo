@@ -409,4 +409,61 @@
     <string name="mirror_lost">కనెక్షన్ పోయింది. మళ్లీ కనెక్ట్ అవుతోంది…</string>
     <string name="update_none">మీ వద్ద తాజా వెర్షన్ ఉంది</string>
     <string name="update_available">వెర్షన్ %s అందుబాటులో ఉంది. డౌన్‌లోడ్ చేయండి</string>
+    <string name="gest_title">పోజ్‌ను అనుకరించండి</string>
+    <string name="gest_switch">తప్పు పోజ్‌కు షాక్</string>
+    <string name="x_gest">సమయం ముగిసేలోపు చూపిన పోజ్ చేయండి. తప్పితే సెట్ చేసిన సమయం వరకు షాక్ ఇస్తుంది; ఆ సమయంలో ప్రతి కొత్త తప్పు సమయాన్ని పెంచుతుంది, గరిష్ఠంగా 60 సెకన్లు. డాన్స్ మోడ్ కూడా ఆన్‌లో ఉంటే సమయ పరిమితి లేదు: డాన్స్ చేస్తూనే, గుర్తించే వరకు పోజ్ చేయండి. ఎడమ లేదా కుడి, రెండూ సరే. వీడియో ఆఫ్ అవుతుంది.</string>
+    <string name="gest_library">పోజ్‌ల సేకరణ</string>
+    <string name="gest_library_hint">ఎంచుకోవడానికి నొక్కండి. మీరు చేసినదాన్ని తొలగించడానికి ఎక్కువసేపు నొక్కండి.</string>
+    <string name="gest_basic">సులభం</string>
+    <string name="gest_playful">చిలిపి</string>
+    <string name="gest_hard">కష్టం</string>
+    <string name="gest_rule">పోజ్ తప్పితే</string>
+    <string name="gest_rule_timed">నిర్ణీత సమయం షాక్, తప్పులు కలుస్తాయి</string>
+    <string name="gest_rule_fix">పోజ్ సరైనది అయ్యే వరకు షాక్</string>
+    <string name="gest_hold">ప్రతి పోజ్‌ను పట్టి ఉంచాల్సిన సమయం</string>
+    <string name="gest_fail">⚡ తప్పు పోజ్!</string>
+    <string name="gest_limit">ప్రతి పోజ్‌కు సమయం</string>
+    <string name="gest_shock">పోజ్ తప్పితే షాక్ సమయం</string>
+    <string name="gest_pause">తదుపరి పోజ్ ముందు విరామం</string>
+    <string name="gest_make">కొత్తది సృష్టించండి</string>
+    <string name="gest_none_left">తగినంత భిన్నమైన కొత్త పోజ్ దొరకలేదు. మీరు చేసిన ఒకదాన్ని తొలగించి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gest_name">పోజ్ %d</string>
+    <string name="gest_delete">“%s” తొలగించాలా?</string>
+    <string name="gest_warn">తదుపరి పోజ్ కూడా చేయండి, లేదంటే షాక్ పెరుగుతుంది!</string>
+    <string name="gest_dance">డాన్స్ చేస్తూనే పోజ్ చేయండి</string>
+    <string name="swipe_title">చేతులు పైకి = తదుపరి వీడియో</string>
+    <string name="swipe_on">రెండు చేతులు తలపైన ఉన్నప్పుడు పైకి స్వైప్ చేయండి</string>
+    <string name="x_swipe">ముందున్న యాప్‌లో (TikTok, RedNote వంటివి) పైకి స్వైప్ చేయడానికి రెండు చేతులను కాసేపు తలపైన ఉంచండి. Android యాక్సెసిబిలిటీ అనుమతి అవసరం. DG Tempo స్వైప్ మాత్రమే చేస్తుంది; మీ స్క్రీన్‌ను చదవలేదు.</string>
+    <string name="swipe_allow">స్వైప్‌ను అనుమతించండి</string>
+    <string name="swipe_steps">Android యాక్సెసిబిలిటీ సెట్టింగ్‌లలో DG Tempo తెరిచి ఆన్ చేయండి. బూడిద రంగులో ఉందా? యాప్ సమాచారం తెరిచి, ⋮ నొక్కి, “పరిమితం చేసిన సెట్టింగ్‌లను అనుమతించండి” ఎంచుకుని మళ్లీ ప్రయత్నించండి.</string>
+    <string name="swipe_open">సెట్టింగ్‌లు తెరవండి</string>
+    <string name="swipe_app_info">యాప్ సమాచారం</string>
+    <string name="mirror_sound">శబ్దం కోసం నొక్కండి</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>చేతులు పైకి</item>
+        <item>టీ-పోజ్</item>
+        <item>నడుంపై చేతులు</item>
+        <item>నక్షత్రం</item>
+        <item>కాక్టస్</item>
+        <item>ఒక చేయి పైకి</item>
+        <item>చేతులు కట్టుకో</item>
+        <item>పక్కకు వంగు</item>
+        <item>మోడల్ పోజ్</item>
+        <item>తల వెనుక చేతులు</item>
+        <item>నడుము పక్కకు</item>
+        <item>గాలి ముద్దు</item>
+        <item>ఇటు రా</item>
+        <item>తలపై హృదయం</item>
+        <item>షోగర్ల్</item>
+        <item>నిన్ను నువ్వు హత్తుకో</item>
+        <item>డిస్కో</item>
+        <item>చెట్టు</item>
+        <item>ఫ్లెమింగో</item>
+        <item>సుమో స్క్వాట్</item>
+        <item>సైడ్ కిక్</item>
+        <item>లంజ్</item>
+        <item>యోధుడు</item>
+        <item>విలుకాడు</item>
+    </string-array>
 </resources>

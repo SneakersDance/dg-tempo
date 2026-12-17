@@ -409,4 +409,61 @@
     <string name="mirror_lost">การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่…</string>
     <string name="update_none">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
     <string name="update_available">มีเวอร์ชัน %s แล้ว ดาวน์โหลด</string>
+    <string name="gest_title">ทำท่าตาม</string>
+    <string name="gest_switch">ช็อตเมื่อท่าผิด</string>
+    <string name="x_gest">ทำท่าที่แสดงก่อนหมดเวลา ถ้าไม่ทันจะถูกช็อตตามเวลาที่ตั้งไว้ และทุกท่าที่พลาดระหว่างนั้นจะเพิ่มเวลา สูงสุด 60 วินาที ถ้าเปิดโหมดเต้นด้วยจะไม่จำกัดเวลา ให้เต้นต่อไปและทำท่าจนกว่าจะจับได้ ทำข้างซ้ายหรือขวาก็ได้ วิดีโอจะถูกปิด</string>
+    <string name="gest_library">คลังท่า</string>
+    <string name="gest_library_hint">แตะเพื่อเลือก กดค้างที่ท่าที่คุณสร้างเพื่อลบ</string>
+    <string name="gest_basic">พื้นฐาน</string>
+    <string name="gest_playful">ขี้เล่นเย้ายวน</string>
+    <string name="gest_hard">ท้าทาย</string>
+    <string name="gest_rule">ถ้าพลาดท่า</string>
+    <string name="gest_rule_timed">ช็อตตามเวลาที่ตั้ง พลาดอีกเวลาจะเพิ่ม</string>
+    <string name="gest_rule_fix">ช็อตจนกว่าท่าจะถูก</string>
+    <string name="gest_hold">ค้างแต่ละท่าไว้</string>
+    <string name="gest_fail">⚡ ท่าผิด!</string>
+    <string name="gest_limit">เวลาสำหรับแต่ละท่า</string>
+    <string name="gest_shock">เวลาช็อตเมื่อพลาดท่า</string>
+    <string name="gest_pause">พักก่อนท่าถัดไป</string>
+    <string name="gest_make">สร้างท่าใหม่</string>
+    <string name="gest_none_left">หาท่าใหม่ที่ต่างพอไม่ได้ ลองลบท่าที่คุณสร้างหนึ่งท่าแล้วลองอีกครั้ง</string>
+    <string name="gest_name">ท่า %d</string>
+    <string name="gest_delete">ลบ “%s” หรือไม่</string>
+    <string name="gest_warn">ทำท่าถัดไปด้วย ไม่อย่างนั้นจะถูกช็อตนานขึ้น!</string>
+    <string name="gest_dance">เต้นต่อไปและทำท่า</string>
+    <string name="swipe_title">ยกมือ = วิดีโอถัดไป</string>
+    <string name="swipe_on">ปัดขึ้นเมื่อมือทั้งสองอยู่เหนือศีรษะ</string>
+    <string name="x_swipe">ยกมือทั้งสองเหนือศีรษะค้างไว้ครู่หนึ่งเพื่อปัดขึ้นในแอปที่เปิดอยู่ เช่น TikTok หรือ RedNote ต้องใช้สิทธิ์การช่วยเหลือพิเศษของ Android DG Tempo ปัดได้เท่านั้น อ่านหน้าจอของคุณไม่ได้</string>
+    <string name="swipe_allow">อนุญาตการปัด</string>
+    <string name="swipe_steps">ในการตั้งค่าการช่วยเหลือพิเศษของ Android เปิด DG Tempo แล้วเปิดใช้ ถ้าเป็นสีเทา ให้เปิดข้อมูลแอป แตะ ⋮ เลือก “อนุญาตการตั้งค่าที่จำกัด” แล้วลองอีกครั้ง</string>
+    <string name="swipe_open">เปิดการตั้งค่า</string>
+    <string name="swipe_app_info">ข้อมูลแอป</string>
+    <string name="mirror_sound">แตะเพื่อเปิดเสียง</string>
+    <!-- same order as GestureLib.BUILT_IN -->
+    <string-array name="gestures">
+        <item>ยกมือสองข้าง</item>
+        <item>ท่าตัว T</item>
+        <item>เท้าสะเอว</item>
+        <item>ดาว</item>
+        <item>กระบองเพชร</item>
+        <item>ยกแขนข้างเดียว</item>
+        <item>กอดอก</item>
+        <item>เอียงตัว</item>
+        <item>ท่านางแบบ</item>
+        <item>มือหลังศีรษะ</item>
+        <item>ดันสะโพก</item>
+        <item>ส่งจูบ</item>
+        <item>มานี่สิ</item>
+        <item>หัวใจเหนือศีรษะ</item>
+        <item>สาวโชว์</item>
+        <item>กอดตัวเอง</item>
+        <item>ดิสโก้</item>
+        <item>ต้นไม้</item>
+        <item>ฟลามิงโก</item>
+        <item>สควอทซูโม่</item>
+        <item>เตะข้าง</item>
+        <item>ย่อขาข้าง</item>
+        <item>นักรบ</item>
+        <item>นักยิงธนู</item>
+    </string-array>
 </resources>

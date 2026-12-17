@@ -11,7 +11,7 @@ import org.junit.*;
 
 /** The second screen's server, driven over real sockets. */
 public class MirrorServerTest {
-    private static final String CODE = "4827";
+    private static final String CODE = "Zk3v_9QmT-x7LwB2aRc5Yg";
     private volatile String data = "{\"n\":1}";
     private MirrorServer s;
 
@@ -79,7 +79,7 @@ public class MirrorServerTest {
 
     @Test public void pageNeedsTheCode() throws Exception {
         assertEquals("<html>page</html>", get("/" + CODE)[1]);
-        for (String p : new String[]{"/", "/4828", "/" + CODE + "x", "/ws", "/favicon.ico"}) {
+        for (String p : new String[]{"/", "/Zk3v_9QmT-x7LwB2aRc5Yh", "/Zk3v", "/" + CODE + "/x", "/" + CODE + "x", "/ws", "/favicon.ico"}) {
             assertArrayEquals(p, new String[]{"404", "404"}, get(p));
         }
     }
@@ -175,6 +175,7 @@ public class MirrorServerTest {
     @Test public void onlyLocalNetworksCount() {
         assertTrue(MirrorServer.rank("wlan0") < MirrorServer.rank("ap0"));
         for (String n : new String[]{"rmnet_data0", "tun0", "ccmni1", "lo", "p2p0"}) assertEquals(n, 99, MirrorServer.rank(n));
-        assertTrue(MirrorServer.newCode().matches("[1-9][0-9]{3}"));
+        assertTrue(MirrorServer.newCode().matches("[A-Za-z0-9_-]{22}"));
+        assertNotEquals(MirrorServer.newCode(), MirrorServer.newCode());
     }
 }
