@@ -422,7 +422,7 @@
     <string name="update_available">新しいバージョン %s があります。ダウンロード</string>
     <string name="gest_title">ポーズをまねる</string>
     <string name="gest_switch">ポーズが違うと電撃</string>
-    <string name="x_gest">時間内に表示されたポーズをします。できないと設定した時間だけ電撃が続き、電撃中にまた失敗すると最大60秒まで延びます。ダンスモードもオンのときは時間制限がなく、踊り続けながら認識されるまでポーズをします。左右逆でも正解です。動画はオフになります。</string>
+    <string name="x_gest">時間内に表示されたポーズをします。できないと設定した時間だけ電撃が続き、電撃中にまた失敗すると最大60秒まで延びます。ダンスモードもオンのときは踊り続けてください。できなかったポーズは認識されるまで変わりません。左右逆でも正解です。動画はオフになります。</string>
     <string name="gest_library">ポーズ集</string>
     <string name="gest_library_hint">タップで選択。自分で作ったものは長押しで削除できます。</string>
     <string name="gest_basic">基本</string>

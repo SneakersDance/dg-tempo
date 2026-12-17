@@ -422,7 +422,7 @@
     <string name="update_available">Toleo %s linapatikana. Pakua</string>
     <string name="gest_title">Iga mikao</string>
     <string name="gest_switch">Shoti mkao ukikosewa</string>
-    <string name="x_gest">Fanya mkao unaoonyeshwa kabla muda kuisha. Ukikosa, unapigwa shoti kwa muda uliowekwa; kila kosa jingine wakati huo huongeza muda, hadi sekunde 60. Hali ya dansi ikiwa imewashwa hakuna kikomo cha muda: endelea kucheza na ufanye mkao hadi utambuliwe. Upande wa kushoto au kulia vyote vinakubalika. Huzima video.</string>
+    <string name="x_gest">Fanya mkao unaoonyeshwa kabla muda kuisha. Ukikosa, unapigwa shoti kwa muda uliowekwa; kila kosa jingine wakati huo huongeza muda, hadi sekunde 60. Hali ya dansi ikiwa imewashwa, endelea kucheza pia: mkao uliokosa hubaki hadi utambuliwe. Upande wa kushoto au kulia vyote vinakubalika. Huzima video.</string>
     <string name="gest_library">Maktaba ya mikao</string>
     <string name="gest_library_hint">Gusa ili kuchagua. Bonyeza kwa muda mkao uliotengeneza ili kuufuta.</string>
     <string name="gest_basic">Msingi</string>

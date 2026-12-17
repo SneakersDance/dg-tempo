@@ -80,10 +80,24 @@ public class GestureTest {
         assertEquals(0, g.shockLeft, 0); assertEquals(1, g.missed); assertTrue(g.done >= 4);
     }
 
-    @Test public void whileDancingTheGestureStaysUntilRecognisedAndIsNeverAMiss() {
+    @Test public void whileDancingAMissedGestureShocksAndStaysUntilRecognised() {
         GestureGame g = game();
+        run(g, 0, 7.9, true, ONE, standing(), true);
+        assertEquals(0, g.missed); assertFalse(g.shocking());
+        run(g, 7.9, 8.3, true, ONE, standing(), true);
+        assertEquals(1, g.missed); assertEquals(5, g.shockLeft, .4); assertTrue(g.shocking());
+        run(g, 8.3, 11.4, true, ONE, standing(), true);                // still not done: the shock grows
+        assertEquals(2, g.missed); assertEquals(7, g.shockLeft, .6);
+        run(g, 11.4, 400, true, ONE, standing(), true);
+        assertEquals("the same gesture stays", 1, g.shown);
+        assertTrue("" + g.shockLeft, g.shockLeft <= GestureGame.MAX_SHOCK_S && g.shockLeft > 50);
+        g = game();
+        run(g, 0, 7, true, ONE, standing(), true);
+        run(g, 7, 7.5, true, ONE, feat(ONE.get(0)), true);              // done in time: no shock
+        assertEquals(1, g.done); assertEquals(0, g.missed); assertEquals(0, g.shockLeft, 0);
+        g = game();
         run(g, 0, 60, true, ONE, standing(), true);
-        assertEquals(1, g.shown); assertEquals(0, g.missed); assertEquals(0, g.shockLeft, 0); assertEquals(0, g.left, 0);
+        int missed = g.missed;
         run(g, 60, 60.2, true, ONE, feat(ONE.get(0)), true);
         assertEquals("one lucky picture is not enough", 0, g.done);
         run(g, 60.2, 60.5, true, ONE, feat(ONE.get(0)), true);
@@ -91,7 +105,7 @@ public class GestureTest {
         run(g, 60.5, 63, true, ONE, standing(), true);
         assertEquals(2, g.shown);
         run(g, 63, 64, true, ONE, standing(), false);                   // dance mode switched off: a fresh limit, no instant miss
-        assertEquals(0, g.missed); assertTrue(g.left > 1.5);
+        assertEquals(missed, g.missed); assertTrue(g.left > 1.5);
     }
 
     private static void fix(GestureGame g, double from, double to, float[] live) {

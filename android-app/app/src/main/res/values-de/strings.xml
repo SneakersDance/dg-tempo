@@ -422,7 +422,7 @@
     <string name="update_available">Version %s ist verfügbar. Herunterladen</string>
     <string name="gest_title">Posen nachmachen</string>
     <string name="gest_switch">Schock bei falscher Pose</string>
-    <string name="x_gest">Mach die gezeigte Pose, bevor die Zeit abläuft. Sonst gibt es Schocks für die eingestellte Dauer; jede weitere verpasste Pose währenddessen verlängert sie, bis höchstens 60 Sekunden. Mit Tanzmodus gibt es kein Zeitlimit: Tanz weiter und mach die Pose, bis sie erkannt wird. Links oder rechts zählt beides. Schaltet das Video aus.</string>
+    <string name="x_gest">Mach die gezeigte Pose, bevor die Zeit abläuft. Sonst gibt es Schocks für die eingestellte Dauer; jede weitere verpasste Pose währenddessen verlängert sie, bis höchstens 60 Sekunden. Mit Tanzmodus tanz dabei weiter: Eine verpasste Pose bleibt, bis sie erkannt wird. Links oder rechts zählt beides. Schaltet das Video aus.</string>
     <string name="gest_library">Posen-Bibliothek</string>
     <string name="gest_library_hint">Zum Auswählen tippen. Selbst erzeugte lange drücken, um sie zu löschen.</string>
     <string name="gest_basic">Einfach</string>

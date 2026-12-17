@@ -422,7 +422,7 @@
     <string name="update_available">È disponibile la versione %s. Scarica</string>
     <string name="gest_title">Imita i gesti</string>
     <string name="gest_switch">Scossa se il gesto è sbagliato</string>
-    <string name="x_gest">Fai il gesto mostrato prima che scada il tempo. Se sbagli, ricevi scosse per la durata impostata; ogni altro errore nel frattempo la allunga, fino a 60 secondi. Con la modalità ballo non c\'è limite: continua a ballare e fai il gesto finché non viene riconosciuto. Vale sia a destra sia a sinistra. Disattiva il video.</string>
+    <string name="x_gest">Fai il gesto mostrato prima che scada il tempo. Se sbagli, ricevi scosse per la durata impostata; ogni altro errore nel frattempo la allunga, fino a 60 secondi. Con la modalità ballo continua anche a ballare: il gesto mancato resta finché non viene riconosciuto. Vale sia a destra sia a sinistra. Disattiva il video.</string>
     <string name="gest_library">Raccolta di gesti</string>
     <string name="gest_library_hint">Tocca per scegliere. Tieni premuto un gesto creato da te per eliminarlo.</string>
     <string name="gest_basic">Semplici</string>
