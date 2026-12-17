@@ -167,6 +167,11 @@ public class MirrorServerTest {
                 new LiveRow("C1", "Coyote 1 · \"L\"", "coyote", 0.5, "→9", "40").json());
     }
 
+    @Test public void waitingLevelsNameTheirChannels() {
+        assertEquals("A 98/B 75  ⏱7s", LiveRow.waiting(98, 75, "⏱7s"));
+        assertEquals("A 40  off", LiveRow.waiting(40, -1, "off"));
+    }
+
     @Test public void onlyLocalNetworksCount() {
         assertTrue(MirrorServer.rank("wlan0") < MirrorServer.rank("ap0"));
         for (String n : new String[]{"rmnet_data0", "tun0", "ccmni1", "lo", "p2p0"}) assertEquals(n, 99, MirrorServer.rank(n));
