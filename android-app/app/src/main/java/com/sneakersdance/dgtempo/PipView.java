@@ -9,7 +9,7 @@ import android.view.View;
 /**
  * Picture-in-picture readout. Layout (never overlapping, text is clipped to its slot):
  *   row 1: BPM (big, left)  |  sound ♫ + movement meter (right)
- *   then one row per connected box: tag  cap  [readiness bar: level being sent / →next + why]
+ *   then one row per connected box: tag  cap  [readiness bar: "A 98  B 75" being sent, or "A 98/B 75" next + why]
  *   Up to 4 boxes share one column; more use two. Rows shrink to fit.
  */
 public final class PipView extends View {
@@ -124,7 +124,9 @@ public final class PipView extends View {
         pText.setTextSize(rowH * 0.6f);
         pText.setColor(r >= 1 ? BG : TEXT);
         pText.setFakeBoldText(r >= 1);
-        clipped(c, row.note, x0 + rowH * 0.45f, base, x1 - x0 - rowH * 0.9f);
+        float room = x1 - x0 - rowH * 0.9f, need = pText.measureText(row.note);
+        if (need > room) pText.setTextSize(pText.getTextSize() * Math.max(0.6f, room / need));      // the countdown is at the end: shrink before cutting
+        clipped(c, row.note, x0 + rowH * 0.45f, base, room);
         pText.setFakeBoldText(false);
     }
 }

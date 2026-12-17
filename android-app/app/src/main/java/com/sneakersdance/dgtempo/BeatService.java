@@ -1230,7 +1230,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             double ready = c.enabled ? readiness(d) : 0;
             String note = !c.enabled ? ui.getString(R.string.off) : ready >= 1
                     ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, d.strength), c.second ? Math.max(0, d.strengthB) : vib ? d.actualB : 0)
-                    : "→" + nextLevel(d, 0) + (c.second && !c.link ? "/" + nextLevel(d, 1) : "") + "  " + readinessNote(ui, d);
+                    : LiveRow.waiting(nextLevel(d, 0), c.second ? nextLevel(d, 1) : -1, readinessNote(ui, d));
             rows.add(new LiveRow(c.tag(), c.title(), d.kind, ready, note, String.valueOf(vib && !c.follow ? c.a.manual : c.a.max)));
         }
         return rows;
