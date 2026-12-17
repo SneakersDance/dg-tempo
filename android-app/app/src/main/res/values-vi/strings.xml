@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum phát theo cú nhún</string>
     <string name="tab_cage">▣ LỒNG PHẤN</string>
     <string name="sec_cage">Lồng Phấn · ở yên trong khung</string>
-    <string name="cage_hint">Đặt điện thoại lên chân máy, hướng về phía người chơi, rồi vẽ một khung quanh người chơi trên hình xem trước và khóa khung lại. Đứng, quỳ hay nằm đều được; ứng dụng tìm cơ thể, không bao giờ tìm khuôn mặt. Bước ra ngoài khung thì có đếm ngược cảnh báo; vẫn ở ngoài thì Coyote sẽ giật. Không có gì từ camera được lưu hay gửi đi.</string>
+    <string name="cage_hint">Đặt điện thoại lên chân máy, hướng về phía người chơi, rồi vẽ một khung quanh người chơi trên hình xem trước và khóa khung lại. Đứng, quỳ hay nằm đều được; ứng dụng tìm cơ thể, không bao giờ tìm khuôn mặt. Bước ra ngoài khung thì có đếm ngược cảnh báo; vẫn ở ngoài thì Coyote sẽ giật. Không có gì từ camera được lưu, và chỉ được gửi nếu bạn hiện nó trên màn hình khác.</string>
     <string name="cage_lock">KHÓA KHUNG</string>
     <string name="cage_unlock">SỬA KHUNG</string>
     <string name="cage_pause">TẠM DỪNG HẾT</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Kết nối điện thoại này với Wi-Fi hoặc bật điểm phát sóng.</string>
     <string name="mirror_viewers">Màn hình đang xem: %d</string>
     <string name="mirror_lost">Mất kết nối. Đang kết nối lại…</string>
+    <string name="mirror_cam">Hiện cả camera ở đó</string>
+    <string name="mirror_cam_cage">Hiện camera trên màn hình khác</string>
+    <string name="x_mirror_cam">Gửi hình camera của lồng phấn sang màn hình khác của bạn, khoảng 10 hình mỗi giây, chỉ qua Wi-Fi của bạn. Mỗi màn hình phải được cho phép trước trên điện thoại này. Hình được mã hóa bằng khóa trong mã QR và không lưu gì. Mỗi lần mở ứng dụng lại tắt.</string>
+    <string name="mirror_qr">Hiện mã QR</string>
+    <string name="cam_ask">Hiện camera trên màn hình này?</string>
+    <string name="cam_ask_text">Một màn hình khác muốn xem camera. Chỉ cho phép nếu màn hình đó hiện số %d.</string>
+    <string name="cam_allow">Cho phép</string>
+    <string name="cam_deny">Không cho phép</string>
+    <string name="cam_wait">Hãy cho phép màn hình này trên điện thoại. Số:</string>
+    <string name="cam_no">Điện thoại không cho phép hình camera.</string>
+    <string name="cam_nokey">Quét lại mã QR để xem camera.</string>
     <string name="update_none">Bạn đang dùng phiên bản mới nhất</string>
     <string name="update_available">Đã có phiên bản %s. Tải xuống</string>
     <string name="gest_title">Làm theo tư thế</string>

@@ -13,10 +13,11 @@ import org.junit.*;
 public class MirrorServerTest {
     private static final String CODE = "Zk3v_9QmT-x7LwB2aRc5Yg";
     private volatile String data = "{\"n\":1}";
+    private final CameraShare cam = new CameraShare();
     private MirrorServer s;
 
     @Before public void up() throws Exception {
-        s = new MirrorServer(CODE, "<html>page</html>", () -> data);
+        s = new MirrorServer(CODE, "<html>page</html>", cam, () -> data);
         s.start(InetAddress.getByName("127.0.0.1"), 0);
     }
     @After public void down() { s.stop(); }
@@ -32,6 +33,7 @@ public class MirrorServerTest {
     /** Just enough of a browser: masks what it sends, checks that what it gets is not masked. */
     private final class Client {
         final BlockingQueue<String> got = new LinkedBlockingQueue<>();
+        final BlockingQueue<byte[]> pictures = new LinkedBlockingQueue<>();
         final CompletableFuture<Void> gone = new CompletableFuture<>();
         final CompletableFuture<String> pong = new CompletableFuture<>();
         final Socket k;
@@ -51,7 +53,7 @@ public class MirrorServerTest {
                         if (n == 126) n = in.readUnsignedShort(); else if (n == 127) n = (int) in.readLong();
                         byte[] d = new byte[n]; in.readFully(d);
                         String x = new String(d, StandardCharsets.UTF_8);
-                        if (op == 1) got.add(x); else if (op == 10) pong.complete(x);
+                        if (op == 1) got.add(x); else if (op == 2) pictures.add(d); else if (op == 10) pong.complete(x);
                     }
                 } catch (IOException e) { gone.complete(null); }
             });
@@ -120,6 +122,59 @@ public class MirrorServerTest {
         viewers(0);
     }
 
+    private static final String TV = "AAAAAAAAAAAAAAAAAAAAAA", STRANGER = "BBBBBBBBBBBBBBBBBBBBBB";
+    private static final byte[] JPEG = "a picture".getBytes();
+
+    @Test public void theCameraOnlyGoesToScreensThePhoneAllowed() throws Exception {
+        Client a = new Client(), b = new Client(), silent = new Client();
+        a.send(1, "cam:" + TV); b.send(1, "cam:" + STRANGER); silent.send(1, "cam:nonsense");
+        a.awaits("{\"cam\":0,\"number\":0}"); b.awaits("{\"cam\":0,\"number\":0}");
+        s.picture(JPEG);
+        assertNull(s.asking());                                           // camera off: nobody is even asked about
+        cam.set(true);
+        a.awaits("{\"cam\":1,\"number\":" + cam.number(TV) + "}");
+        s.picture(JPEG);
+        assertEquals(0, s.cameraViewers());
+        cam.answer(TV, true); cam.answer(STRANGER, false);
+        a.awaits("{\"cam\":2,\"number\":0}"); b.awaits("{\"cam\":3,\"number\":0}");
+        assertNull(s.asking()); assertEquals(1, s.cameraViewers());
+        s.picture(JPEG);
+        byte[] got = a.pictures.poll(5, TimeUnit.SECONDS);
+        byte[] body = Arrays.copyOfRange(got, 12, got.length);
+        assertFalse("encrypted on the wire", Arrays.equals(JPEG, body));
+        CameraShare.chacha20(Base64.getUrlDecoder().decode(cam.key()), Arrays.copyOf(got, 12), 0, body, 0);
+        assertArrayEquals(JPEG, body);
+        cam.set(false);
+        a.awaits("{\"cam\":0,\"number\":0}");
+        s.picture(JPEG);
+        a.awaits(data); b.awaits(data);
+        assertTrue(a.pictures.isEmpty() && b.pictures.isEmpty() && silent.pictures.isEmpty());
+        cam.set(true);
+        assertEquals("switching it on again asks again", CameraShare.ASK, cam.status(TV));
+    }
+
+    @Test public void refusingThreeTimesStopsTheQuestions() {
+        cam.set(true);
+        for (int i = 0; i < 3; i++) { String id = "C".repeat(21) + i; assertEquals(CameraShare.ASK, cam.status(id)); cam.answer(id, false); }
+        assertEquals(CameraShare.NO, cam.status(TV));
+    }
+
+    @Test public void theKeyIsOnlyInThePartBrowsersKeepToThemselves() throws Exception {
+        assertTrue(s.url().endsWith("/" + CODE + "#" + cam.key()));
+        assertEquals(43, cam.key().length());
+        assertNotEquals(cam.key(), new CameraShare().key());
+    }
+
+    @Test public void chacha20MatchesTheStandard() {                      // RFC 8439, 2.4.2
+        byte[] key = new byte[32], nonce = {0, 0, 0, 0, 0, 0, 0, 0x4a, 0, 0, 0, 0};
+        for (int i = 0; i < 32; i++) key[i] = (byte) i;
+        byte[] d = "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.".getBytes();
+        CameraShare.chacha20(key, nonce, 1, d, 0);
+        StringBuilder h = new StringBuilder();
+        for (byte b : d) h.append(String.format("%02x", b));
+        assertEquals("6e2e359a2568f98041ba0728dd0d6981e97e7aec1d4360c20a27afccfd9fae0bf91b65c5524733ab8f593dabcd62b3571639d624e65152ab8f530c359f0861d807ca0dbf500d6a6156a38e088a22b65e52bc514d16ccf806818ce91ab77937365af90bbf74a35be6b40b8eedf2785e42874d", h.toString());
+    }
+
     @Test public void leavingFreesTheSlotAndThereIsALimit() throws Exception {
         List<Client> l = new ArrayList<>();
         for (int i = 0; i < MirrorServer.MAX_VIEWERS; i++) l.add(new Client());
@@ -151,7 +206,7 @@ public class MirrorServerTest {
 
     @Test public void stopHangsUpAndABusyPortMovesToTheNext() throws Exception {
         Client a = new Client();
-        MirrorServer t = new MirrorServer(CODE, "", () -> data);
+        MirrorServer t = new MirrorServer(CODE, "", cam, () -> data);
         t.start(InetAddress.getByName("127.0.0.1"), s.port());
         assertNotEquals(s.port(), t.port());
         t.stop();

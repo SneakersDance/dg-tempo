@@ -196,7 +196,7 @@
     <string name="dip_opossum">L’Opossum scatta nelle discese</string>
     <string name="tab_cage">▣ GABBIA</string>
     <string name="sec_cage">Gabbia di gesso · resta nel riquadro</string>
-    <string name="cage_hint">Metti il telefono su un treppiede rivolto verso chi gioca, poi disegna un riquadro intorno alla persona nell’anteprima e bloccalo. In piedi, in ginocchio o a terra, va sempre bene; l’app cerca un corpo, mai un volto. Se esci dal riquadro, un conto alla rovescia ti avvisa; se resti fuori, il Coyote dà la scossa. Niente di ciò che vede la fotocamera viene salvato o inviato.</string>
+    <string name="cage_hint">Metti il telefono su un treppiede rivolto verso chi gioca, poi disegna un riquadro intorno alla persona nell’anteprima e bloccalo. In piedi, in ginocchio o a terra, va sempre bene; l’app cerca un corpo, mai un volto. Se esci dal riquadro, un conto alla rovescia ti avvisa; se resti fuori, il Coyote dà la scossa. Niente di ciò che vede la fotocamera viene salvato, e viene inviato solo se la mostri su un altro schermo.</string>
     <string name="cage_lock">BLOCCA RIQUADRO</string>
     <string name="cage_unlock">MODIFICA RIQUADRO</string>
     <string name="cage_pause">PAUSA TOTALE</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Collega questo telefono al Wi-Fi o attiva il suo hotspot.</string>
     <string name="mirror_viewers">Schermi collegati: %d</string>
     <string name="mirror_lost">Connessione persa. Riconnessione…</string>
+    <string name="mirror_cam">Mostra lì anche la fotocamera</string>
+    <string name="mirror_cam_cage">Mostra la fotocamera su un altro schermo</string>
+    <string name="x_mirror_cam">Invia l\'immagine della fotocamera della gabbia al tuo altro schermo, circa 10 immagini al secondo, solo sul tuo Wi-Fi. Ogni schermo va prima autorizzato su questo telefono. Le immagini sono cifrate con una chiave nel codice QR e nulla viene salvato. Si spegne a ogni avvio dell\'app.</string>
+    <string name="mirror_qr">Mostra il codice QR</string>
+    <string name="cam_ask">Mostrare la fotocamera su questo schermo?</string>
+    <string name="cam_ask_text">Un altro schermo vuole vedere la fotocamera. Consenti solo se mostra il numero %d.</string>
+    <string name="cam_allow">Consenti</string>
+    <string name="cam_deny">Non consentire</string>
+    <string name="cam_wait">Autorizza questo schermo sul telefono. Numero:</string>
+    <string name="cam_no">Il telefono non ha autorizzato l\'immagine della fotocamera.</string>
+    <string name="cam_nokey">Scansiona di nuovo il codice QR per vedere la fotocamera.</string>
     <string name="update_none">Hai l\'ultima versione</string>
     <string name="update_available">È disponibile la versione %s. Scarica</string>
     <string name="gest_title">Imita i gesti</string>

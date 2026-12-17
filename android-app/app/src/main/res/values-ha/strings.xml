@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum tana harbawa idan an sauka</string>
     <string name="tab_cage">▣ KEJIN ALLI</string>
     <string name="sec_cage">Kejin Alli · ka tsaya cikin akwatin</string>
-    <string name="cage_hint">Ɗora wayar a kan tripod tana fuskantar mai wasa, sannan ka zana akwati kewaye da shi a kan hoton kyamara ka kulle shi. Tsayuwa, durƙusawa ko kwanciya duk suna aiki; manhajar tana neman jiki ne, ba ta taɓa neman fuska. Idan aka fita daga akwatin, ƙidayar baya tana yin gargaɗi; idan aka ci gaba da zama a waje, Coyote tana ba da shock. Ba a adana ko aika komai daga kyamarar.</string>
+    <string name="cage_hint">Ɗora wayar a kan tripod tana fuskantar mai wasa, sannan ka zana akwati kewaye da shi a kan hoton kyamara ka kulle shi. Tsayuwa, durƙusawa ko kwanciya duk suna aiki; manhajar tana neman jiki ne, ba ta taɓa neman fuska. Idan aka fita daga akwatin, ƙidayar baya tana yin gargaɗi; idan aka ci gaba da zama a waje, Coyote tana ba da shock. Ba a adana komai daga kyamarar, kuma ana aikawa ne kawai idan ka nuna ta a wani allo.</string>
     <string name="cage_lock">KULLE AKWATI</string>
     <string name="cage_unlock">GYARA AKWATI</string>
     <string name="cage_pause">DAKATAR DA DUKA</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Haɗa wannan wayar da Wi-Fi ko ka kunna hotspot ɗinta.</string>
     <string name="mirror_viewers">Allunan da ke kallo: %d</string>
     <string name="mirror_lost">Haɗin ya katse. Ana sake haɗawa…</string>
+    <string name="mirror_cam">Nuna kyamara a can ma</string>
+    <string name="mirror_cam_cage">Nuna kyamara a wani allo</string>
+    <string name="x_mirror_cam">Yana aika hoton kyamarar kejin alli zuwa wani allonka, kusan hotuna 10 a daƙiƙa, ta Wi-Fi ɗinka kaɗai. Dole a fara ba kowane allo izini a wannan waya. Ana ɓoye hotunan da maɓalli da ke cikin lambar QR, kuma ba a adana komai. Yana komawa a kashe duk lokacin da aka buɗe manhajar.</string>
+    <string name="mirror_qr">Nuna lambar QR</string>
+    <string name="cam_ask">A nuna kyamara a wannan allon?</string>
+    <string name="cam_ask_text">Wani allo yana son ganin kyamara. Ka ba da izini kawai idan yana nuna lamba %d.</string>
+    <string name="cam_allow">Ba da izini</string>
+    <string name="cam_deny">Kada a ba da izini</string>
+    <string name="cam_wait">Ba wannan allon izini a waya. Lamba:</string>
+    <string name="cam_no">Wayar ba ta ba da izinin hoton kyamara ba.</string>
+    <string name="cam_nokey">Sake duba lambar QR don ganin kyamara.</string>
     <string name="update_none">Kana da sabon siga</string>
     <string name="update_available">Akwai sigar %s. Sauke</string>
     <string name="gest_title">Kwaikwayi matsayin jiki</string>

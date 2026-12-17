@@ -196,7 +196,7 @@
     <string name="dip_opossum">O Opossum dispara nas descidas</string>
     <string name="tab_cage">▣ JAULA</string>
     <string name="sec_cage">Jaula de giz · fique dentro do quadro</string>
-    <string name="cage_hint">Coloque o celular em um tripé de frente para quem joga, desenhe um quadro em volta da pessoa na prévia e trave-o. Em pé, de joelhos ou no chão, tudo funciona; o app procura um corpo, nunca um rosto. Se você sair do quadro, uma contagem regressiva avisa; se continuar fora, o Coyote dá um choque. Nada da câmera é salvo nem enviado.</string>
+    <string name="cage_hint">Coloque o celular em um tripé de frente para quem joga, desenhe um quadro em volta da pessoa na prévia e trave-o. Em pé, de joelhos ou no chão, tudo funciona; o app procura um corpo, nunca um rosto. Se você sair do quadro, uma contagem regressiva avisa; se continuar fora, o Coyote dá um choque. Nada da câmera é salvo, e só é enviado se você a mostrar em outra tela.</string>
     <string name="cage_lock">TRAVAR QUADRO</string>
     <string name="cage_unlock">EDITAR QUADRO</string>
     <string name="cage_pause">PAUSAR TUDO</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Conecte este celular ao Wi-Fi ou ative o hotspot dele.</string>
     <string name="mirror_viewers">Telas assistindo: %d</string>
     <string name="mirror_lost">Conexão perdida. Reconectando…</string>
+    <string name="mirror_cam">Mostrar também a câmera</string>
+    <string name="mirror_cam_cage">Mostrar a câmera em outra tela</string>
+    <string name="x_mirror_cam">Envia a imagem da câmera da jaula para a sua outra tela, cerca de 10 imagens por segundo, só pelo seu Wi-Fi. Cada tela precisa primeiro ser permitida neste celular. As imagens são criptografadas com uma chave no código QR e nada é salvo. Desliga sempre que o app é iniciado.</string>
+    <string name="mirror_qr">Mostrar o código QR</string>
+    <string name="cam_ask">Mostrar a câmera nesta tela?</string>
+    <string name="cam_ask_text">Outra tela quer ver a câmera. Permita só se ela mostrar o número %d.</string>
+    <string name="cam_allow">Permitir</string>
+    <string name="cam_deny">Não permitir</string>
+    <string name="cam_wait">Permita esta tela no celular. Número:</string>
+    <string name="cam_no">O celular não permitiu a imagem da câmera.</string>
+    <string name="cam_nokey">Escaneie o código QR de novo para ver a câmera.</string>
     <string name="update_none">Você tem a versão mais recente</string>
     <string name="update_available">Versão %s disponível. Baixar</string>
     <string name="gest_title">Imitar os gestos</string>

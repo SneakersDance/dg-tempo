@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum alçalmalarda ateşler</string>
     <string name="tab_cage">▣ KAFES</string>
     <string name="sec_cage">Tebeşir Kafes · kutunun içinde kal</string>
-    <string name="cage_hint">Telefonu oyuncuya bakacak şekilde bir tripoda koy, sonra önizlemede oyuncunun çevresine bir kutu çiz ve kilitle. Ayakta durmak, diz çökmek veya uzanmak, hepsi olur; uygulama bir vücut arar, asla yüz aramaz. Kutunun dışına çıkınca bir geri sayım uyarır; dışarıda kalınırsa Coyote şok verir. Kameradan gelen hiçbir şey kaydedilmez veya gönderilmez.</string>
+    <string name="cage_hint">Telefonu oyuncuya bakacak şekilde bir tripoda koy, sonra önizlemede oyuncunun çevresine bir kutu çiz ve kilitle. Ayakta durmak, diz çökmek veya uzanmak, hepsi olur; uygulama bir vücut arar, asla yüz aramaz. Kutunun dışına çıkınca bir geri sayım uyarır; dışarıda kalınırsa Coyote şok verir. Kameradan gelen hiçbir şey kaydedilmez; yalnızca başka ekranda gösterirsen gönderilir.</string>
     <string name="cage_lock">KUTUYU KİLİTLE</string>
     <string name="cage_unlock">KUTUYU DÜZENLE</string>
     <string name="cage_pause">TÜMÜNÜ DURAKLAT</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Bu telefonu Wi-Fi\'ya bağlayın veya hotspot\'unu açın.</string>
     <string name="mirror_viewers">İzleyen ekranlar: %d</string>
     <string name="mirror_lost">Bağlantı koptu. Yeniden bağlanıyor…</string>
+    <string name="mirror_cam">Orada kamerayı da göster</string>
+    <string name="mirror_cam_cage">Kamerayı başka ekranda göster</string>
+    <string name="x_mirror_cam">Tebeşir kafesinin kamera görüntüsünü saniyede yaklaşık 10 kare olarak yalnızca Wi-Fi ağın üzerinden diğer ekranına gönderir. Her ekrana önce bu telefonda izin verilmelidir. Görüntüler QR kodundaki anahtarla şifrelenir, hiçbir şey kaydedilmez. Uygulama her başladığında yine kapalıdır.</string>
+    <string name="mirror_qr">QR kodunu göster</string>
+    <string name="cam_ask">Kamera bu ekranda gösterilsin mi?</string>
+    <string name="cam_ask_text">Başka bir ekran kamerayı görmek istiyor. Yalnızca o ekranda %d sayısı varsa izin ver.</string>
+    <string name="cam_allow">İzin ver</string>
+    <string name="cam_deny">İzin verme</string>
+    <string name="cam_wait">Telefonda bu ekrana izin ver. Sayı:</string>
+    <string name="cam_no">Telefon kamera görüntüsüne izin vermedi.</string>
+    <string name="cam_nokey">Kamerayı görmek için QR kodunu yeniden tara.</string>
     <string name="update_none">En son sürümü kullanıyorsunuz</string>
     <string name="update_available">%s sürümü çıktı. İndir</string>
     <string name="gest_title">Hareketleri taklit et</string>

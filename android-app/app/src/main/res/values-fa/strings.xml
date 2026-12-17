@@ -196,7 +196,7 @@
     <string name="dip_opossum">لرزش Opossum با فرودها</string>
     <string name="tab_cage">▣ قفس گچی</string>
     <string name="sec_cage">قفس گچی · داخل کادر بمانید</string>
-    <string name="cage_hint">گوشی را روی سه‌پایه رو به بازیکن بگذارید، سپس روی پیش‌نمایش کادری دور او بکشید و آن را قفل کنید. ایستاده، زانوزده یا خوابیده فرقی ندارد؛ برنامه دنبال بدن می‌گردد، هرگز دنبال چهره نیست. اگر از کادر بیرون بروید، شمارش معکوس هشدار می‌دهد؛ اگر بیرون بمانید، Coyote شوک الکتریکی می‌دهد. هیچ چیزی از دوربین ذخیره یا فرستاده نمی‌شود.</string>
+    <string name="cage_hint">گوشی را روی سه‌پایه رو به بازیکن بگذارید، سپس روی پیش‌نمایش کادری دور او بکشید و آن را قفل کنید. ایستاده، زانوزده یا خوابیده فرقی ندارد؛ برنامه دنبال بدن می‌گردد، هرگز دنبال چهره نیست. اگر از کادر بیرون بروید، شمارش معکوس هشدار می‌دهد؛ اگر بیرون بمانید، Coyote شوک الکتریکی می‌دهد. هیچ چیزی از دوربین ذخیره نمی‌شود و فقط وقتی آن را روی صفحه دیگری نشان دهید فرستاده می‌شود.</string>
     <string name="cage_lock">قفل کادر</string>
     <string name="cage_unlock">ویرایش کادر</string>
     <string name="cage_pause">مکث همه</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">این گوشی را به Wi-Fi وصل کنید یا هات‌اسپات آن را روشن کنید.</string>
     <string name="mirror_viewers">صفحه‌های در حال تماشا: %d</string>
     <string name="mirror_lost">اتصال قطع شد. در حال اتصال دوباره…</string>
+    <string name="mirror_cam">دوربین را هم آنجا نشان بده</string>
+    <string name="mirror_cam_cage">نمایش دوربین روی صفحه دیگر</string>
+    <string name="x_mirror_cam">تصویر دوربین قفس گچی را، حدود ۱۰ تصویر در ثانیه و فقط از طریق Wi-Fi شما، به صفحه دیگرتان می‌فرستد. هر صفحه باید اول روی همین گوشی مجاز شود. تصویرها با کلیدی در کد QR رمزگذاری می‌شوند و چیزی ذخیره نمی‌شود. با هر بار شروع برنامه دوباره خاموش است.</string>
+    <string name="mirror_qr">نمایش کد QR</string>
+    <string name="cam_ask">دوربین روی این صفحه نشان داده شود؟</string>
+    <string name="cam_ask_text">صفحه دیگری می‌خواهد دوربین را ببیند. فقط اگر عدد %d را نشان می‌دهد اجازه دهید.</string>
+    <string name="cam_allow">اجازه دادن</string>
+    <string name="cam_deny">اجازه ندادن</string>
+    <string name="cam_wait">این صفحه را روی گوشی مجاز کنید. عدد:</string>
+    <string name="cam_no">گوشی اجازه نمایش دوربین را نداد.</string>
+    <string name="cam_nokey">برای دیدن دوربین کد QR را دوباره اسکن کنید.</string>
     <string name="update_none">آخرین نسخه را دارید</string>
     <string name="update_available">نسخهٔ %s موجود است. دانلود</string>
     <string name="gest_title">تقلید ژست‌ها</string>

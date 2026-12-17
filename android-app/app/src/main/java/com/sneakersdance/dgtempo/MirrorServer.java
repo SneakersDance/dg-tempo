@@ -12,7 +12,8 @@ import java.util.function.Supplier;
 
 /**
  * Live data for another screen on the same Wi-Fi: one web page plus a WebSocket that pushes the mini window's
- * numbers. Strictly one way: whatever a viewer sends is thrown away, so nothing here can arm a box or move a dial.
+ * numbers, and the camera to screens the phone allowed. Nothing here can arm a box or move a dial: all a viewer can say is
+ * which screen it is, when it would like the camera.
  * Every address needs the random code; anything else is a 404. Runs on its own threads, so a slow viewer cannot
  * hold up the BLE frame loop: each viewer only ever gets the newest frame.
  */
@@ -24,6 +25,7 @@ final class MirrorServer {
     private final String code;
     private final byte[] page;
     private final Supplier<String> frame;
+    private final CameraShare camera;
     private final List<Viewer> viewers = new CopyOnWriteArrayList<>();
     private final Set<Socket> sockets = Collections.synchronizedSet(new HashSet<>());
     private final AtomicInteger open = new AtomicInteger();
@@ -31,8 +33,8 @@ final class MirrorServer {
     private volatile boolean running;
     private Thread accepting;
 
-    MirrorServer(String code, String html, Supplier<String> frame) {
-        this.code = code; this.page = html.getBytes(StandardCharsets.UTF_8); this.frame = frame;
+    MirrorServer(String code, String html, CameraShare camera, Supplier<String> frame) {
+        this.camera = camera; this.code = code; this.page = html.getBytes(StandardCharsets.UTF_8); this.frame = frame;
     }
 
     /** 128 random bits: nobody finds it by trying. */
@@ -69,7 +71,23 @@ final class MirrorServer {
 
     int port() { return server.getLocalPort(); }
     int viewers() { return viewers.size(); }
-    String url() { return "http://" + server.getInetAddress().getHostAddress() + ":" + port() + "/" + code; }
+    String url() { return "http://" + server.getInetAddress().getHostAddress() + ":" + port() + "/" + code + "#" + camera.key(); }
+
+    /** The first screen waiting for an answer on the phone, null = none. */
+    CameraShare.Ask asking() {
+        for (Viewer v : viewers) { String id = v.id; if (id != null && camera.status(id) == CameraShare.ASK) return new CameraShare.Ask(id, camera.number(id)); }
+        return null;
+    }
+    int cameraViewers() { int n = 0; for (Viewer v : viewers) if (v.id != null && camera.status(v.id) == CameraShare.YES) n++; return n; }
+
+    /** A new picture for the screens that may see it. */
+    void picture(byte[] jpeg) {
+        byte[] f = null;
+        for (Viewer v : viewers) if (v.id != null && camera.status(v.id) == CameraShare.YES) {
+            if (f == null) f = pack(2, camera.seal(jpeg));
+            v.offerPicture(f);
+        }
+    }
 
     private static void close(Closeable c) { if (c != null) try { c.close(); } catch (IOException ignored) {} }
     private static Thread thread(String name, Runnable r) { Thread t = new Thread(r, name); t.setDaemon(true); t.start(); return t; }
@@ -124,7 +142,7 @@ final class MirrorServer {
     private static void reply(OutputStream out, String status, byte[] body) throws IOException {
         out.write(("HTTP/1.1 " + status + "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " + body.length
                 + "\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY"
-                + "\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' ws:; img-src data:"
+                + "\r\nContent-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' ws:; img-src data: blob:"
                 + "\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.ISO_8859_1));
         out.write(body);
         out.flush();
@@ -156,7 +174,7 @@ final class MirrorServer {
         } finally { viewers.remove(v); v.end(); }
     }
 
-    /** Only ping and close get an answer; everything else is read and dropped. */
+    /** Only ping and close get an answer; "cam:" names the screen; everything else is read and dropped. */
     private static void readUntilClosed(DataInputStream in, Viewer v) throws IOException {
         while (true) {
             int b0 = in.readUnsignedByte(), b1 = in.readUnsignedByte(), len = b1 & 0x7F;
@@ -167,6 +185,8 @@ final class MirrorServer {
             int op = b0 & 0x0F;
             if (op == 8) { v.raw(pack(8, data)); return; }
             if (op == 9) v.raw(pack(10, data));
+            String said = op == 1 ? new String(data, StandardCharsets.US_ASCII) : "";
+            if (v.id == null && said.startsWith("cam:") && CameraShare.validId(said.substring(4))) v.id = said.substring(4);
         }
     }
 
@@ -183,16 +203,30 @@ final class MirrorServer {
 
     private static final class Viewer implements Runnable {
         private final OutputStream out;
-        private byte[] next;
+        private byte[] next, state, picture;
+        volatile String id;                     // the page's own random name, null until it asked for the camera
+        private int toldStatus = -1;
         private boolean ended;
         Viewer(OutputStream out) { this.out = out; }
         void raw(byte[] b) throws IOException { synchronized (out) { out.write(b); out.flush(); } }
         synchronized void offer(byte[] f) { next = f; notifyAll(); }       // replaces a frame that was not sent yet
+        synchronized void offerPicture(byte[] f) { picture = f; notifyAll(); }
+        synchronized void tell(CameraShare c) {
+            int st = id == null ? -1 : c.status(id);
+            if (st == toldStatus) return;
+            toldStatus = st;
+            if (st != CameraShare.YES) picture = null;
+            state = pack(1, ("{\"cam\":" + st + ",\"number\":" + (st == CameraShare.ASK ? c.number(id) : 0) + "}").getBytes(StandardCharsets.UTF_8));
+            notifyAll();
+        }
         synchronized void end() { ended = true; notifyAll(); }
         private synchronized byte[] take() throws InterruptedException {
-            while (next == null && !ended) wait();
-            byte[] f = ended ? null : next;
-            next = null;
+            while (next == null && state == null && picture == null && !ended) wait();
+            byte[] f;
+            if (ended) return null;
+            if (state != null) { f = state; state = null; }
+            else if (next != null) { f = next; next = null; }
+            else { f = picture; picture = null; }
             return f;
         }
         @Override public void run() {
@@ -207,6 +241,7 @@ final class MirrorServer {
             pause(TICK_MS);
             int n = viewers.size();
             if (n == 0) { had = 0; continue; }
+            for (Viewer v : viewers) v.tell(camera);
             String j;
             try { j = frame.get(); } catch (RuntimeException e) { continue; }       // a box vanished mid-read: next tick
             long now = System.nanoTime() / 1_000_000;

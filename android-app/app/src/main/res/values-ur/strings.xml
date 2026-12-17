@@ -196,7 +196,7 @@
     <string name="dip_opossum">ڈِپس پر Opossum وائبریٹ کرے</string>
     <string name="tab_cage">▣ چاک پنجرہ</string>
     <string name="sec_cage">چاک پنجرہ · باکس کے اندر رہیں</string>
-    <string name="cage_hint">فون کو ٹرائی پوڈ پر کھلاڑی کی طرف رخ کر کے رکھیں، پھر پری ویو پر کھلاڑی کے گرد باکس بنائیں اور اسے لاک کریں۔ کھڑے ہونا، گھٹنوں کے بل ہونا یا لیٹنا، سب چلتا ہے؛ ایپ جسم تلاش کرتی ہے، چہرہ کبھی نہیں۔ باکس سے باہر نکلیں تو الٹی گنتی خبردار کرتی ہے؛ باہر ہی رہیں تو Coyote بجلی کا جھٹکا دیتا ہے۔ کیمرے کی کوئی چیز نہ محفوظ ہوتی ہے نہ بھیجی جاتی ہے۔</string>
+    <string name="cage_hint">فون کو ٹرائی پوڈ پر کھلاڑی کی طرف رخ کر کے رکھیں، پھر پری ویو پر کھلاڑی کے گرد باکس بنائیں اور اسے لاک کریں۔ کھڑے ہونا، گھٹنوں کے بل ہونا یا لیٹنا، سب چلتا ہے؛ ایپ جسم تلاش کرتی ہے، چہرہ کبھی نہیں۔ باکس سے باہر نکلیں تو الٹی گنتی خبردار کرتی ہے؛ باہر ہی رہیں تو Coyote بجلی کا جھٹکا دیتا ہے۔ کیمرے کی کوئی چیز محفوظ نہیں ہوتی، اور صرف تب بھیجی جاتی ہے جب آپ اسے دوسری اسکرین پر دکھائیں۔</string>
     <string name="cage_lock">باکس لاک کریں</string>
     <string name="cage_unlock">باکس بدلیں</string>
     <string name="cage_pause">سب عارضی روکیں</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">اس فون کو Wi-Fi سے جوڑیں یا اس کا ہاٹ اسپاٹ آن کریں۔</string>
     <string name="mirror_viewers">دیکھنے والی اسکرینیں: %d</string>
     <string name="mirror_lost">رابطہ ٹوٹ گیا۔ دوبارہ جڑ رہا ہے…</string>
+    <string name="mirror_cam">وہاں کیمرہ بھی دکھائیں</string>
+    <string name="mirror_cam_cage">کیمرہ دوسری اسکرین پر دکھائیں</string>
+    <string name="x_mirror_cam">چاک کیج کے کیمرے کی تصویر آپ کی دوسری اسکرین پر بھیجتا ہے، تقریباً 10 تصویریں فی سیکنڈ، صرف آپ کے Wi-Fi پر۔ ہر اسکرین کو پہلے اس فون پر اجازت دینی ہوگی۔ تصویریں QR کوڈ میں موجود کلید سے انکرپٹ ہوتی ہیں اور کچھ محفوظ نہیں ہوتا۔ ایپ ہر بار شروع ہونے پر یہ پھر بند ہوتا ہے۔</string>
+    <string name="mirror_qr">QR کوڈ دکھائیں</string>
+    <string name="cam_ask">کیمرہ اس اسکرین پر دکھائیں؟</string>
+    <string name="cam_ask_text">ایک اور اسکرین کیمرہ دیکھنا چاہتی ہے۔ صرف تب اجازت دیں جب اس پر نمبر %d ہو۔</string>
+    <string name="cam_allow">اجازت دیں</string>
+    <string name="cam_deny">اجازت نہ دیں</string>
+    <string name="cam_wait">فون پر اس اسکرین کو اجازت دیں۔ نمبر:</string>
+    <string name="cam_no">فون نے کیمرے کی تصویر کی اجازت نہیں دی۔</string>
+    <string name="cam_nokey">کیمرہ دیکھنے کے لیے QR کوڈ دوبارہ اسکین کریں۔</string>
     <string name="update_none">آپ کے پاس تازہ ترین ورژن ہے</string>
     <string name="update_available">ورژن %s دستیاب ہے۔ ڈاؤن لوڈ کریں</string>
     <string name="gest_title">پوز کی نقل کریں</string>

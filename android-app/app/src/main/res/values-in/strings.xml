@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum bergetar saat merendah</string>
     <string name="tab_cage">▣ KOTAK KAPUR</string>
     <string name="sec_cage">Kotak Kapur · tetap di dalam kotak</string>
-    <string name="cage_hint">Pasang ponsel di tripod menghadap pemain, lalu gambar kotak mengelilingi pemain di pratinjau dan kunci kotaknya. Berdiri, berlutut, atau berbaring semuanya bisa; aplikasi mencari tubuh, tidak pernah wajah. Keluar dari kotak dan hitung mundur akan memperingatkanmu; tetap di luar dan Coyote menyetrum. Tidak ada apa pun dari kamera yang disimpan atau dikirim.</string>
+    <string name="cage_hint">Pasang ponsel di tripod menghadap pemain, lalu gambar kotak mengelilingi pemain di pratinjau dan kunci kotaknya. Berdiri, berlutut, atau berbaring semuanya bisa; aplikasi mencari tubuh, tidak pernah wajah. Keluar dari kotak dan hitung mundur akan memperingatkanmu; tetap di luar dan Coyote menyetrum. Tidak ada apa pun dari kamera yang disimpan, dan hanya dikirim jika kamu menampilkannya di layar lain.</string>
     <string name="cage_lock">KUNCI KOTAK</string>
     <string name="cage_unlock">UBAH KOTAK</string>
     <string name="cage_pause">JEDA SEMUA</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Hubungkan ponsel ini ke Wi-Fi atau nyalakan hotspot-nya.</string>
     <string name="mirror_viewers">Layar yang menonton: %d</string>
     <string name="mirror_lost">Koneksi terputus. Menyambung lagi…</string>
+    <string name="mirror_cam">Tampilkan kamera juga di sana</string>
+    <string name="mirror_cam_cage">Tampilkan kamera di layar lain</string>
+    <string name="x_mirror_cam">Mengirim gambar kamera kandang kapur ke layar lainmu, sekitar 10 gambar per detik, hanya lewat Wi-Fi-mu. Setiap layar harus diizinkan dulu di ponsel ini. Gambar dienkripsi dengan kunci di kode QR dan tidak ada yang disimpan. Mati lagi setiap kali aplikasi dibuka.</string>
+    <string name="mirror_qr">Tampilkan kode QR</string>
+    <string name="cam_ask">Tampilkan kamera di layar ini?</string>
+    <string name="cam_ask_text">Layar lain ingin melihat kamera. Izinkan hanya jika layar itu menampilkan angka %d.</string>
+    <string name="cam_allow">Izinkan</string>
+    <string name="cam_deny">Jangan izinkan</string>
+    <string name="cam_wait">Izinkan layar ini di ponsel. Angka:</string>
+    <string name="cam_no">Ponsel tidak mengizinkan gambar kamera.</string>
+    <string name="cam_nokey">Pindai lagi kode QR untuk melihat kamera.</string>
     <string name="update_none">Anda memakai versi terbaru</string>
     <string name="update_available">Versi %s tersedia. Unduh</string>
     <string name="gest_title">Tirukan pose</string>

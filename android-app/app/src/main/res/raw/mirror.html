@@ -27,6 +27,9 @@ header{min-height:1.5em;display:flex;justify-content:space-between;align-items:b
 #empty{color:var(--muted);font-size:clamp(18px,5vmin,40px)}
 .stale #rows,.stale header{opacity:.35}
 #cage{display:grid;gap:3vmin;background:var(--card);border-radius:16px;padding:clamp(12px,3vmin,28px)}
+#cam{display:block;max-width:100%;max-height:56vh;border-radius:12px;justify-self:center}
+#camnote{color:var(--accent);font-size:clamp(16px,4.5vmin,32px)}
+@media(min-aspect-ratio:1/1){#cage.pic{grid-template-columns:auto minmax(0,1fr);align-items:start}#cage.pic #cam{grid-row:1/4;max-height:62vh;max-width:50vw}#cage.pic #fig{width:min(20vw,40vh)}}
 #say{white-space:pre-line;font-size:clamp(28px,9vmin,96px);font-weight:800;line-height:1.15;color:var(--t);overflow-wrap:anywhere}
 .t0{--t:var(--muted)}.t1{--t:var(--go)}.t2{--t:#FFB300}.t3{--t:#FF2A4A}.t4{--t:var(--accent)}
 #gest{display:grid;grid-template-columns:auto 1fr;gap:4vmin;align-items:center}
@@ -46,6 +49,8 @@ header{min-height:1.5em;display:flex;justify-content:space-between;align-items:b
 <div id="empty" hidden></div>
 <button id="sound" hidden></button>
 <section id="cage" hidden>
+<img id="cam" alt="" hidden>
+<div id="camnote" hidden></div>
 <div id="say" role="status"></div>
 <div id="gest" hidden><svg id="fig" viewBox="0 0 1 1" aria-hidden="true"></svg><div><div id="gname"></div><div id="gnum" dir="ltr"></div><div id="time"><div></div></div></div></div>
 </section>
@@ -90,7 +95,7 @@ function cage(d){
   if(sound&&c&&said>=0&&d.sayN!==said&&d.say)speak(d.say);
   said=d.sayN;
   if(!c)return;
-  $("say").textContent=c.text;$("cage").className="t"+c.tone;
+  $("say").textContent=c.text;$("cage").className="t"+c.tone+($("cam").hidden?"":" pic");
   const g=c.gesture;$("gest").hidden=!g;
   if(!g)return;
   $("gname").textContent=g.name;
@@ -103,6 +108,40 @@ function cage(d){
   // torso, legs, then the arms with a dark edge so they show in front of the body
   $("fig").replaceChildren(head,...l.flatMap((p,i)=>[...(i>2?[line(p,"none","#0A0C12",.085)]:[]),line(p,i?"none":"currentColor","currentColor",.045)]));
 }
+// ---- camera: only after the phone said yes; the pictures are ChaCha20-encrypted with the key behind the # of this address
+const CAM={{CAM}};
+let key=null,me=null;
+try{const b=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0));if(b.length===32)key=new Uint32Array(b.buffer)}catch(e){}
+try{me=sessionStorage.getItem("me")}catch(e){}
+if(!/^[\w-]{22}$/.test(me||"")){me=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g,"-").replace(/\//g,"_").slice(0,22);try{sessionStorage.setItem("me",me)}catch(e){}}
+function open(buf){
+  const d=new Uint8Array(buf,12).slice(),n=new Uint32Array(buf.slice(0,12)),s=new Uint32Array(16),x=new Uint32Array(16),o=new Uint8Array(x.buffer);
+  s.set([0x61707865,0x3320646e,0x79622d32,0x6b206574]);s.set(key,4);s.set(n,13);
+  const q=(a,b,c,e)=>{let v;x[a]+=x[b];v=x[e]^x[a];x[e]=v<<16|v>>>16;x[c]+=x[e];v=x[b]^x[c];x[b]=v<<12|v>>>20;x[a]+=x[b];v=x[e]^x[a];x[e]=v<<8|v>>>24;x[c]+=x[e];v=x[b]^x[c];x[b]=v<<7|v>>>25};
+  for(let at=0;at<d.length;at+=64){
+    x.set(s);
+    for(let r=0;r<10;r++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14)}
+    for(let i=0;i<16;i++)x[i]+=s[i];
+    for(let i=0;i<64&&at+i<d.length;i++)d[at+i]^=o[i];
+    s[12]++;
+  }
+  return d;
+}
+onhashchange=()=>location.reload();                        // the QR code scanned again into this same tab
+let camOn=false,busy=0,seen=0;
+function camState(m){
+  camOn=m.cam===2;if(!camOn)$("cam").hidden=true;
+  const t=m.cam===1?CAM[0]+" "+m.number:m.cam===3?CAM[1]:m.cam===2&&!key?CAM[2]:"";
+  $("camnote").textContent=t;$("camnote").hidden=!t;
+}
+function picture(buf){
+  if(!camOn||!key||Date.now()-busy<1000)return;            // still drawing the last one: skip
+  busy=Date.now();
+  const i=$("cam"),u=URL.createObjectURL(new Blob([open(buf)],{type:"image/jpeg"}));
+  i.onload=i.onerror=e=>{URL.revokeObjectURL(u);busy=0;if(e.type==="load"&&camOn){seen=Date.now();i.hidden=false}};
+  i.src=u;
+}
+setInterval(()=>{if(Date.now()-seen>2500)$("cam").hidden=true},500);       // an old picture must not pass for a live one
 let ws,last=0,retry=0;
 function stale(on){document.body.classList.toggle("stale",on);$("lost").hidden=!on}
 function connect(){
@@ -110,7 +149,9 @@ function connect(){
   if(ws){ws.onclose=ws.onmessage=null;ws.close()}
   last=Date.now();
   ws=new WebSocket("ws://"+location.host+location.pathname.replace(/\/$/,"")+"/ws");
-  ws.onmessage=e=>{last=Date.now();stale(false);const d=JSON.parse(e.data);show(d);cage(d)};
+  ws.binaryType="arraybuffer";
+  ws.onopen=()=>ws.send("cam:"+me);
+  ws.onmessage=e=>{last=Date.now();stale(false);if(typeof e.data!=="string")return picture(e.data);const d=JSON.parse(e.data);if("cam"in d)return camState(d);show(d);cage(d)};
   ws.onclose=()=>{stale(true);retry=setTimeout(connect,1500)};
 }
 // Old numbers must never pass for live ones: dim them as soon as the phone goes quiet.

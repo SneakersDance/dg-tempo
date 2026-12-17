@@ -10,12 +10,13 @@ import android.view.View;
 
 /**
  * Draws the cage box over the camera preview and lets the user drag a new one (when unlocked).
- * Coordinates are normalised to the view (the preview uses FIT_CENTER, so the view maps 1:1 to the frame
- * once letterboxing is accounted for by the parent sizing).
+ * Coordinates are normalised to the camera picture, which is what the detector measures. The preview fits it inside the
+ * view with bars beside it (FIT_CENTER), so everything tied to the picture goes through area().
  */
 public final class CageOverlayView extends View {
     public interface Listener { void onBox(RectF normalized); }
     public RectF box = new RectF(0.2f, 0.1f, 0.8f, 0.9f);
+    public float aspect = 0;                              // width / height of the upright camera picture, 0 = not known yet
     public boolean locked = false;
     public int state = CageLogic.IDLE;
     public boolean detected = false, inside = true;
@@ -44,6 +45,14 @@ public final class CageOverlayView extends View {
         pText.setShadowLayer(6f, 0, 0, 0xFF000000);
     }
 
+    /** Where the camera picture is inside this view. */
+    private RectF area() { return fit(getWidth(), getHeight(), aspect); }
+    static RectF fit(float w, float h, float aspect) {
+        if (aspect <= 0 || w <= 0 || h <= 0) return new RectF(0, 0, w, h);
+        float pw = Math.min(w, h * aspect), ph = pw / aspect;
+        return new RectF((w - pw) / 2, (h - ph) / 2, (w + pw) / 2, (h + ph) / 2);
+    }
+
     // drag modes
     private static final int NONE = 0, DRAW = 1, MOVE = 2, RESIZE = 3;
     private int mode = NONE;
@@ -57,9 +66,10 @@ public final class CageOverlayView extends View {
                 && Math.hypot(e.getX() - tapX, e.getY() - tapY) < 24 * getResources().getDisplayMetrics().density
                 && System.currentTimeMillis() - tapAt < 400) { onTap.run(); if (locked) return true; }
         if (locked) return true;                          // consume so the tap above can be detected
-        float x = e.getX() / getWidth(), y = e.getY() / getHeight();
+        RectF pic = area();
+        float x = (e.getX() - pic.left) / pic.width(), y = (e.getY() - pic.top) / pic.height();
         float grab = 28f * getResources().getDisplayMetrics().density;        // finger-sized handle zone
-        float gx = grab / getWidth(), gy = grab / getHeight();
+        float gx = grab / pic.width(), gy = grab / pic.height();
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 getParent().requestDisallowInterceptTouchEvent(true);      // keep the ScrollView out of it
@@ -118,13 +128,14 @@ public final class CageOverlayView extends View {
     @Override
     protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight();
+        RectF pic = area();
         android.graphics.Bitmap m = mask;
-        if (m != null) c.drawBitmap(m, null, new RectF(0, 0, w, h), pMask);
+        if (m != null) c.drawBitmap(m, null, pic, pMask);
         // box colour = where the player IS (green inside / red outside / amber in the warning), label = what is happening
         int col = !locked ? 0xFF00E5FF : state == CageLogic.SHOCK ? 0xFFFF2A4A : state == CageLogic.WARNING ? 0xFFFFB300 : !detected ? 0xFF8B97AB : inside ? 0xFF4DFF88 : 0xFFFF2A4A;
         pBox.setColor(col);
         pFill.setColor((col & 0x00FFFFFF) | 0x22000000);
-        RectF r = new RectF(box.left * w, box.top * h, box.right * w, box.bottom * h);
+        RectF r = new RectF(pic.left + box.left * pic.width(), pic.top + box.top * pic.height(), pic.left + box.right * pic.width(), pic.top + box.bottom * pic.height());
         c.drawRect(r, pFill);
         c.drawRect(r, pBox);
         if (!locked) {                                            // corner + edge handles while editing
@@ -136,7 +147,7 @@ public final class CageOverlayView extends View {
         }
         if (cx >= 0) {
             pDot.setColor(detected ? col : 0xFF8B97AB);
-            c.drawCircle(cx * w, cy * h, 14f, pDot);
+            c.drawCircle(pic.left + cx * pic.width(), pic.top + cy * pic.height(), 14f, pDot);
         }
         String where = getContext().getString(!detected ? R.string.cage_st_none : inside ? R.string.ov_inside : R.string.ov_outside);
         String t = !locked ? getContext().getString(R.string.ov_draw) : state == CageLogic.SHOCK ? Lang.str(getContext(), R.string.ov_shock, shockLeft) : state == CageLogic.WARNING ? "⚠ " + where : where;

@@ -196,7 +196,7 @@
     <string name="dip_opossum">ਡਿੱਪ ’ਤੇ Opossum ਟ੍ਰਿਗਰ ਹੋਵੇ</string>
     <string name="tab_cage">▣ ਚਾਕ ਕੇਜ</string>
     <string name="sec_cage">ਚਾਕ ਕੇਜ · ਬਾਕਸ ਦੇ ਅੰਦਰ ਰਹੋ</string>
-    <string name="cage_hint">ਫ਼ੋਨ ਨੂੰ ਟ੍ਰਾਈਪੌਡ ’ਤੇ ਖਿਡਾਰੀ ਵੱਲ ਕਰਕੇ ਰੱਖੋ, ਫਿਰ ਪ੍ਰੀਵਿਊ ’ਤੇ ਉਸਦੇ ਦੁਆਲੇ ਬਾਕਸ ਬਣਾਓ ਤੇ ਉਸਨੂੰ ਲੌਕ ਕਰੋ। ਖੜ੍ਹੇ ਹੋਣਾ, ਗੋਡਿਆਂ ਭਾਰ ਹੋਣਾ ਜਾਂ ਲੇਟਣਾ, ਸਭ ਚੱਲਦਾ ਹੈ; ਐਪ ਸਰੀਰ ਲੱਭਦਾ ਹੈ, ਚਿਹਰਾ ਕਦੇ ਨਹੀਂ। ਬਾਕਸ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ’ਤੇ ਕਾਊਂਟਡਾਊਨ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ; ਬਾਹਰ ਹੀ ਰਹਿਣ ’ਤੇ Coyote ਝਟਕਾ ਦਿੰਦਾ ਹੈ। ਕੈਮਰੇ ਦਾ ਕੁਝ ਵੀ ਸੇਵ ਜਾਂ ਭੇਜਿਆ ਨਹੀਂ ਜਾਂਦਾ।</string>
+    <string name="cage_hint">ਫ਼ੋਨ ਨੂੰ ਟ੍ਰਾਈਪੌਡ ’ਤੇ ਖਿਡਾਰੀ ਵੱਲ ਕਰਕੇ ਰੱਖੋ, ਫਿਰ ਪ੍ਰੀਵਿਊ ’ਤੇ ਉਸਦੇ ਦੁਆਲੇ ਬਾਕਸ ਬਣਾਓ ਤੇ ਉਸਨੂੰ ਲੌਕ ਕਰੋ। ਖੜ੍ਹੇ ਹੋਣਾ, ਗੋਡਿਆਂ ਭਾਰ ਹੋਣਾ ਜਾਂ ਲੇਟਣਾ, ਸਭ ਚੱਲਦਾ ਹੈ; ਐਪ ਸਰੀਰ ਲੱਭਦਾ ਹੈ, ਚਿਹਰਾ ਕਦੇ ਨਹੀਂ। ਬਾਕਸ ਤੋਂ ਬਾਹਰ ਨਿਕਲਣ ’ਤੇ ਕਾਊਂਟਡਾਊਨ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ; ਬਾਹਰ ਹੀ ਰਹਿਣ ’ਤੇ Coyote ਝਟਕਾ ਦਿੰਦਾ ਹੈ। ਕੈਮਰੇ ਦਾ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਤਾਂ ਹੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਜੇ ਤੁਸੀਂ ਇਸਨੂੰ ਦੂਜੀ ਸਕ੍ਰੀਨ \'ਤੇ ਦਿਖਾਓ।</string>
     <string name="cage_lock">ਬਾਕਸ ਲੌਕ ਕਰੋ</string>
     <string name="cage_unlock">ਬਾਕਸ ਬਦਲੋ</string>
     <string name="cage_pause">ਸਭ ਪੌਜ਼ ਕਰੋ</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">ਇਸ ਫ਼ੋਨ ਨੂੰ Wi-Fi ਨਾਲ ਜੋੜੋ ਜਾਂ ਇਸਦਾ ਹੌਟਸਪੌਟ ਚਾਲੂ ਕਰੋ।</string>
     <string name="mirror_viewers">ਦੇਖ ਰਹੀਆਂ ਸਕ੍ਰੀਨਾਂ: %d</string>
     <string name="mirror_lost">ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਮੁੜ ਜੁੜ ਰਿਹਾ ਹੈ…</string>
+    <string name="mirror_cam">ਉੱਥੇ ਕੈਮਰਾ ਵੀ ਦਿਖਾਓ</string>
+    <string name="mirror_cam_cage">ਕੈਮਰਾ ਦੂਜੀ ਸਕ੍ਰੀਨ \'ਤੇ ਦਿਖਾਓ</string>
+    <string name="x_mirror_cam">ਚਾਕ ਕੇਜ ਦੇ ਕੈਮਰੇ ਦੀ ਤਸਵੀਰ ਤੁਹਾਡੀ ਦੂਜੀ ਸਕ੍ਰੀਨ \'ਤੇ ਭੇਜਦਾ ਹੈ, ਲਗਭਗ 10 ਤਸਵੀਰਾਂ ਪ੍ਰਤੀ ਸਕਿੰਟ, ਸਿਰਫ਼ ਤੁਹਾਡੇ Wi-Fi ਰਾਹੀਂ। ਹਰ ਸਕ੍ਰੀਨ ਨੂੰ ਪਹਿਲਾਂ ਇਸ ਫ਼ੋਨ \'ਤੇ ਇਜਾਜ਼ਤ ਦੇਣੀ ਪਵੇਗੀ। ਤਸਵੀਰਾਂ QR ਕੋਡ ਵਿਚਲੀ ਕੁੰਜੀ ਨਾਲ ਇਨਕ੍ਰਿਪਟ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ। ਐਪ ਹਰ ਵਾਰ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਇਹ ਮੁੜ ਬੰਦ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="mirror_qr">QR ਕੋਡ ਦਿਖਾਓ</string>
+    <string name="cam_ask">ਇਸ ਸਕ੍ਰੀਨ \'ਤੇ ਕੈਮਰਾ ਦਿਖਾਉਣਾ ਹੈ?</string>
+    <string name="cam_ask_text">ਇੱਕ ਹੋਰ ਸਕ੍ਰੀਨ ਕੈਮਰਾ ਦੇਖਣਾ ਚਾਹੁੰਦੀ ਹੈ। ਤਾਂ ਹੀ ਇਜਾਜ਼ਤ ਦਿਓ ਜੇ ਉਸ \'ਤੇ ਨੰਬਰ %d ਹੋਵੇ।</string>
+    <string name="cam_allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="cam_deny">ਇਜਾਜ਼ਤ ਨਾ ਦਿਓ</string>
+    <string name="cam_wait">ਫ਼ੋਨ \'ਤੇ ਇਸ ਸਕ੍ਰੀਨ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ। ਨੰਬਰ:</string>
+    <string name="cam_no">ਫ਼ੋਨ ਨੇ ਕੈਮਰੇ ਦੀ ਤਸਵੀਰ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ।</string>
+    <string name="cam_nokey">ਕੈਮਰਾ ਦੇਖਣ ਲਈ QR ਕੋਡ ਮੁੜ ਸਕੈਨ ਕਰੋ।</string>
     <string name="update_none">ਤੁਹਾਡੇ ਕੋਲ ਨਵੀਨਤਮ ਵਰਜਨ ਹੈ</string>
     <string name="update_available">ਵਰਜਨ %s ਉਪਲਬਧ ਹੈ। ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="gest_title">ਪੋਜ਼ ਦੀ ਨਕਲ ਕਰੋ</string>

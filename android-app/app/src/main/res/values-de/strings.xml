@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum feuert beim Runtergehen</string>
     <string name="tab_cage">▣ KÄFIG</string>
     <string name="sec_cage">Kreidekäfig · bleib im Feld</string>
-    <string name="cage_hint">Stelle das Handy auf ein Stativ, auf die spielende Person gerichtet, zeichne dann in der Vorschau ein Feld um sie und sperre es. Stehen, Knien oder Liegen geht alles; die App sucht nach einem Körper, nie nach einem Gesicht. Wer das Feld verlässt, wird per Countdown gewarnt; wer draußen bleibt, bekommt vom Coyote einen Stromstoß. Nichts von der Kamera wird gespeichert oder gesendet.</string>
+    <string name="cage_hint">Stelle das Handy auf ein Stativ, auf die spielende Person gerichtet, zeichne dann in der Vorschau ein Feld um sie und sperre es. Stehen, Knien oder Liegen geht alles; die App sucht nach einem Körper, nie nach einem Gesicht. Wer das Feld verlässt, wird per Countdown gewarnt; wer draußen bleibt, bekommt vom Coyote einen Stromstoß. Nichts von der Kamera wird gespeichert, und gesendet wird nur, wenn du sie auf einem anderen Bildschirm zeigst.</string>
     <string name="cage_lock">FELD SPERREN</string>
     <string name="cage_unlock">FELD ÄNDERN</string>
     <string name="cage_pause">ALLES PAUSIEREN</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Verbinde dieses Handy mit einem WLAN oder schalte seinen Hotspot ein.</string>
     <string name="mirror_viewers">Verbundene Bildschirme: %d</string>
     <string name="mirror_lost">Verbindung verloren. Verbinde neu…</string>
+    <string name="mirror_cam">Dort auch die Kamera zeigen</string>
+    <string name="mirror_cam_cage">Kamera auf einem anderen Bildschirm zeigen</string>
+    <string name="x_mirror_cam">Sendet das Kamerabild des Kreidekäfigs an deinen anderen Bildschirm, etwa 10 Bilder pro Sekunde, nur über dein WLAN. Jeder Bildschirm muss erst auf diesem Handy erlaubt werden. Die Bilder sind mit einem Schlüssel im QR-Code verschlüsselt, nichts wird gespeichert. Bei jedem App-Start ist es wieder aus.</string>
+    <string name="mirror_qr">QR-Code zeigen</string>
+    <string name="cam_ask">Kamera auf diesem Bildschirm zeigen?</string>
+    <string name="cam_ask_text">Ein anderer Bildschirm möchte die Kamera sehen. Erlaube es nur, wenn dort die Zahl %d steht.</string>
+    <string name="cam_allow">Erlauben</string>
+    <string name="cam_deny">Nicht erlauben</string>
+    <string name="cam_wait">Erlaube diesen Bildschirm auf dem Handy. Zahl:</string>
+    <string name="cam_no">Das Handy hat das Kamerabild nicht erlaubt.</string>
+    <string name="cam_nokey">Scanne den QR-Code erneut, um die Kamera zu sehen.</string>
     <string name="update_none">Du hast die neueste Version</string>
     <string name="update_available">Version %s ist verfügbar. Herunterladen</string>
     <string name="gest_title">Posen nachmachen</string>

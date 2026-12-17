@@ -28,7 +28,8 @@ import java.util.concurrent.Executors;
 
 /**
  * Camera + on-device person segmentation. Each analysed frame yields: how much of the frame is
- * "person" and what share of that person lies outside the box. No frame is kept or sent anywhere.
+ * "person" and what share of that person lies outside the box. No frame is kept; they only go to a second screen
+ * while one is allowed to watch (picture != null).
  * The box is in normalised upright-image coordinates (0..1); the front camera is mirrored to match
  * the mirrored preview.
  */
@@ -56,6 +57,9 @@ public final class CageDetector {
     public volatile double motion = 0;                   // share of the silhouette that changed since the last frame, smoothed
     public volatile android.graphics.Bitmap maskBitmap;
     private long lastAt = 0;
+    public volatile java.util.function.Consumer<byte[]> picture;       // gets each analysed frame as a JPEG, like the preview: upright, mirrored, with the box
+    public volatile float aspect = 0;                                  // width / height of the upright picture, 0 = none seen yet
+    public volatile int boxColor = 0xFF00E5FF;
     private volatile Preview.SurfaceProvider pendingSurface;
     private androidx.camera.core.Camera camera;
     public volatile float zoomMin = 1f, zoomMax = 1f, zoom = 1f;
@@ -140,6 +144,9 @@ public final class CageDetector {
         if (img == null || now - lastAt < 90_000_000L) { proxy.close(); return; }   // ~10 fps is plenty
         lastAt = now;
         int rot = proxy.getImageInfo().getRotationDegrees();
+        aspect = rot % 180 == 0 ? (float) proxy.getWidth() / proxy.getHeight() : (float) proxy.getHeight() / proxy.getWidth();
+        java.util.function.Consumer<byte[]> pic = picture;
+        if (pic != null) try { pic.accept(jpeg(proxy, rot)); } catch (RuntimeException | OutOfMemoryError e) { android.util.Log.w("CageDetector", "picture", e); }
         InputImage in = InputImage.fromMediaImage(img, rot);
         boolean wantPose = poseOn;
         if (wantPose && poseDet == null)
@@ -150,6 +157,22 @@ public final class CageDetector {
                 .continueWithTask(exec, t -> wantPose ? poseDet.process(in) : com.google.android.gms.tasks.Tasks.forResult((Pose) null))
                 .addOnSuccessListener(exec, p -> onPose(p, upW, upH))
                 .addOnCompleteListener(exec, t -> proxy.close());
+    }
+
+    private byte[] jpeg(ImageProxy proxy, int rot) {
+        android.graphics.Bitmap raw = proxy.toBitmap();
+        float k = Math.min(1f, 480f / Math.max(raw.getWidth(), raw.getHeight()));
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.postRotate(rot); m.postScale(front ? -k : k, k);
+        android.graphics.Bitmap up = android.graphics.Bitmap.createBitmap(raw, 0, 0, raw.getWidth(), raw.getHeight(), m, true);
+        if (!up.isMutable()) up = up.copy(android.graphics.Bitmap.Config.ARGB_8888, true);
+        android.graphics.Paint p = new android.graphics.Paint();
+        p.setStyle(android.graphics.Paint.Style.STROKE); p.setStrokeWidth(4); p.setColor(boxColor);
+        RectF b = box;
+        new android.graphics.Canvas(up).drawRect(b.left * up.getWidth(), b.top * up.getHeight(), b.right * up.getWidth(), b.bottom * up.getHeight(), p);
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(32768);
+        up.compress(android.graphics.Bitmap.CompressFormat.JPEG, 60, out);
+        return out.toByteArray();
     }
 
     private void onPose(Pose p, int w, int h) {

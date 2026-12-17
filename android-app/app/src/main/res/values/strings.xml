@@ -197,7 +197,7 @@
     <string name="dip_opossum">Opossum fires on dips</string>
     <string name="tab_cage">▣ CHALK CAGE</string>
     <string name="sec_cage">Chalk Cage · stay inside the box</string>
-    <string name="cage_hint">Put the phone on a tripod facing the player, then draw a box around them on the preview and lock it. Standing, kneeling or lying all work; the app looks for a body, never a face. Step outside the box and a countdown warns you; stay out and the Coyote shocks. Nothing from the camera is stored or sent.</string>
+    <string name="cage_hint">Put the phone on a tripod facing the player, then draw a box around them on the preview and lock it. Standing, kneeling or lying all work; the app looks for a body, never a face. Step outside the box and a countdown warns you; stay out and the Coyote shocks. Nothing from the camera is stored, and it is only sent if you show it on another screen.</string>
     <string name="cage_lock">LOCK BOX</string>
     <string name="cage_unlock">EDIT BOX</string>
     <string name="cage_pause">PAUSE ALL</string>
@@ -408,6 +408,17 @@
     <string name="mirror_no_wifi">Connect this phone to Wi-Fi or turn on its hotspot.</string>
     <string name="mirror_viewers">Screens watching: %d</string>
     <string name="mirror_lost">Connection lost. Reconnecting…</string>
+    <string name="mirror_cam">Show the camera there as well</string>
+    <string name="mirror_cam_cage">Show the camera on another screen</string>
+    <string name="x_mirror_cam">Sends the Chalk Cage camera picture to your other screen, about 10 pictures a second, over your Wi-Fi only. Each screen must first be allowed on this phone. The pictures are encrypted with a key in the QR code and nothing is stored. It is off again every time the app starts.</string>
+    <string name="mirror_qr">Show the QR code</string>
+    <string name="cam_ask">Show the camera on this screen?</string>
+    <string name="cam_ask_text">Another screen wants to see the camera. Allow it only if it shows the number %d.</string>
+    <string name="cam_allow">Allow</string>
+    <string name="cam_deny">Don\'t allow</string>
+    <string name="cam_wait">Allow this screen on the phone. Number:</string>
+    <string name="cam_no">The phone did not allow the camera picture.</string>
+    <string name="cam_nokey">Scan the QR code again to see the camera.</string>
     <string name="update_none">You have the latest version</string>
     <string name="update_available">Version %s is available. Download</string>
     <string name="gest_title">Follow the gestures</string>
