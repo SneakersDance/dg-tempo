@@ -42,7 +42,7 @@ JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradle
 **Sharing the screen.** When Android asks what to share, choose **Entire screen**; sharing a
 single app often does not work. Nothing from the screen leaves the phone: audio is analysed for
 beats and, if screen movement is on, frames are compared to each other in memory at 80×80 while
-the mini window is showing. Nothing is stored or sent anywhere. The source is here; build it
+the mini window is showing. Nothing from the screen is stored or sent anywhere. The source is here; build it
 yourself if you want to be sure.
 
 The app has four pages: **Connect**, **Source**, **Control** and **Settings**. ARM / STOP stays at the
@@ -87,6 +87,13 @@ box can read them as level 256+. Protocol: [YCY-YOKONEX-OpenSource](https://gith
 **Settings.** Language, latency compensation, BPM range for the strength map, background options, reset,
 _How it works_ (the app explained) and _Log_ (selectable text with a _Copy all_ button). Settings
 persist; updating from a version with one box per kind keeps that box and its dials.
+
+**Live data on another screen.** For scrolling without the mini window: Settings → _Show live data on
+another screen_ gives a QR code and a short address (like `192.168.1.23:8765/4827`) for any browser on the
+same Wi-Fi, or on the phone's hotspot. The page shows the BPM, each box's level, cap and countdown, pushed
+over a WebSocket ([MirrorServer.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/MirrorServer.java)).
+It is view only, off until switched on, and stops when the app quits. The four-digit code is new each time,
+and wrong guesses are limited to one per second. The connection is plain HTTP, so use a network you trust.
 
 The notification shows live BPM, lock, per-device strength and audio level, and has a STOP
 action. Tap _Allow background_ once so the phone does not kill the service off-screen.

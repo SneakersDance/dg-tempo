@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DG Tempo</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0A0C12;--card:#121620;--track:#1C2231;--text:#E8EEF8;--muted:#8B97AB;--accent:#00E5FF;--go:#4DFF88;--coyote:#FF3D7F;--yokonex:#B388FF;--opossum:#00E5FF}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:3vmin;-webkit-user-select:none;user-select:none}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+#bpm{font:700 clamp(48px,20vmin,200px)/1 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+#bpm.on{color:var(--accent)}
+#state{font-size:clamp(15px,4vmin,32px);color:var(--muted);text-align:end}
+#state.on{color:var(--go)}
+#lost{color:var(--bg);background:#FFB300;border-radius:10px;padding:10px 14px;font-weight:600}
+#rows{flex:1;display:grid;gap:3vmin;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-content:start}
+.row{background:var(--card);border-radius:16px;padding:clamp(12px,3vmin,28px);container-type:inline-size}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:clamp(16px,5cqw,34px);font-weight:700;color:var(--c)}
+.top span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .cap{color:var(--muted);font-weight:400;flex:none}
+.bar{direction:ltr;position:relative;height:clamp(48px,16cqw,110px);margin-top:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.fill{position:absolute;inset:0;background:var(--c);opacity:.4;transform-origin:left;transform:scaleX(.03)}
+.note{position:absolute;inset:0;display:flex;align-items:center;padding:0 clamp(16px,5cqw,40px);font:600 clamp(17px,7cqw,48px)/1 ui-monospace,monospace;white-space:pre;overflow:hidden}
+.fire .fill{opacity:1}.fire .note{color:var(--bg)}
+#empty{color:var(--muted);font-size:clamp(18px,5vmin,40px)}
+.stale #rows,.stale header{opacity:.35}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="stale">
+<div id="lost" role="status" hidden></div>
+<header><div id="bpm">—</div><div id="state"></div></header>
+<div id="empty" hidden></div>
+<main id="rows"></main>
+<script>
+"use strict";
+const LOST={{LOST}},$=id=>document.getElementById(id),rows=new Map();
+document.documentElement.dir={{RTL}}?"rtl":"ltr";
+$("lost").textContent=LOST;
+function el(cls,parent){const e=document.createElement("div");e.className=cls;parent.append(e);return e}
+function make(){
+  const r=el("row",$("rows")),top=el("top",r),title=document.createElement("span"),cap=document.createElement("span");
+  title.dir="auto";cap.className="cap";top.append(title,cap);
+  const bar=el("bar",r),fill=el("fill",bar),note=el("note",bar);
+  return{r,title,cap,fill,note};
+}
+function show(d){
+  $("bpm").textContent=d.bpm;$("bpm").className=d.locked?"on":"";
+  $("state").textContent=(d.sound?"♫ ":"")+d.state;$("state").className=d.armed?"on":"";
+  $("empty").hidden=d.rows.length>0;$("empty").textContent=d.empty;
+  const seen=new Set();
+  for(const b of d.rows){
+    seen.add(b.tag);
+    let x=rows.get(b.tag);if(!x)rows.set(b.tag,x=make());
+    x.r.style.setProperty("--c","var(--"+b.kind+")");
+    x.r.classList.toggle("fire",b.ready>=1);
+    x.title.textContent=b.title;x.cap.textContent="⚡"+b.cap;x.note.textContent=b.note;
+    x.fill.style.transform="scaleX("+Math.max(.03,Math.min(1,b.ready))+")";
+    $("rows").append(x.r);
+  }
+  for(const[t,x]of rows)if(!seen.has(t)){x.r.remove();rows.delete(t)}
+}
+let ws,last=0,retry=0;
+function stale(on){document.body.classList.toggle("stale",on);$("lost").hidden=!on}
+function connect(){
+  clearTimeout(retry);
+  if(ws){ws.onclose=ws.onmessage=null;ws.close()}
+  last=Date.now();
+  ws=new WebSocket("ws://"+location.host+location.pathname.replace(/\/$/,"")+"/ws");
+  ws.onmessage=e=>{last=Date.now();stale(false);show(JSON.parse(e.data))};
+  ws.onclose=()=>{stale(true);retry=setTimeout(connect,1500)};
+}
+// Old numbers must never pass for live ones: dim them as soon as the phone goes quiet.
+setInterval(()=>{const quiet=Date.now()-last;if(quiet>2500)stale(true);if(quiet>6000)connect()},500);
+setInterval(()=>{if(ws&&ws.readyState===1)ws.send("hi")},5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>2500)connect()});
+connect();
+</script>
+</body>
+</html>

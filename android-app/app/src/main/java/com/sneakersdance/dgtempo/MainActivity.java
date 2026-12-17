@@ -438,26 +438,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     private void updatePip() {
-        TempoTracker tr = svc.tracker;
-        String bpm = svc.cageMode() ? svc.cageNote(this)
-                : svc.gyroMode()
-                ? String.format(java.util.Locale.ROOT, "%.0f°", svc.motionSensors != null && svc.motionSensors.running ? svc.motionSensors.tiltDeg : 0)
-                : tr.locked() ? String.format(java.util.Locale.ROOT, "%.0f", tr.bpm()) : tr.bpm() > 0 ? String.format(java.util.Locale.ROOT, "~%.0f", tr.bpm()) : "—";
         List<PipView.Row> rows = new ArrayList<>();
-        for (BleDevice d : svc.connected()) {
-            DeviceCfg c = d.cfg;
-            // left: just the cap. In the bar: while firing, the A/B level being sent; otherwise the level the NEXT pulse would have and why we wait
-            boolean vib = "opossum".equals(d.kind);
-            double ready = c.enabled ? svc.readiness(d) : 0;
-            String note = !c.enabled ? getString(R.string.off) : ready >= 1
-                    ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, d.strength), c.second ? Math.max(0, d.strengthB) : vib ? d.actualB : 0)
-                    : "→" + svc.nextLevel(d, 0) + (c.second && !c.link ? "/" + svc.nextLevel(d, 1) : "") + "  " + svc.readinessNote(this, d);
-            rows.add(new PipView.Row(c.tag(), ready, note, String.valueOf(vib && !c.follow ? c.a.manual : c.a.max), color(d.kind)));
-        }
+        for (LiveRow r : svc.liveRows(this)) rows.add(new PipView.Row(r.tag, r.ready, r.note, r.cap, color(r.kind)));
         double nowP = java.lang.System.nanoTime() / 1e9;
         pipView.setMotion(svc.motionRunning, svc.motion.level, svc.motion.triggerLevel(), svc.motionRate(),
                 svc.lastMotionAt > 0 && nowP - svc.lastMotionAt < 0.15);
-        pipView.set(bpm, tr.locked(), svc.detector.soundPresent(), rows, getString(R.string.state_no_device));
+        pipView.set(svc.liveHeadline(this), svc.tracker.locked(), svc.detector.soundPresent(), rows, getString(R.string.state_no_device));
     }
 
     private void requestPhoneAudio() {
@@ -985,8 +971,63 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSeek(llTiming, R.string.timing_bpm_hi, 0, R.string.end_slow, R.string.end_fast, 61, 220, (int) s.bpmHi, v -> v + " BPM",
                 v -> { s.bpmHi = Math.max(v, s.bpmLo + 1); changed(); });
         addSwitch(llApp, R.string.pip_switch, R.string.x_pip, s.pip, v -> { s.pip = v; changed(); refreshPipParams(); });
+        addSwitch(llApp, R.string.mirror_switch, R.string.x_mirror, svc.mirrorOn(), v -> { svc.setMirror(v); showMirror(); });
+        llMirror = new LinearLayout(this);
+        llMirror.setOrientation(LinearLayout.VERTICAL);
+        llMirror.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        llApp.addView(llMirror);
+        mirrorShown = null;
+        showMirror();
         addSwitch(llApp, R.string.ble_bond, R.string.x_ble_bond, s.bleBond, v -> { s.bleBond = v; changed(); });
         buildControl();
+    }
+
+    private LinearLayout llMirror;
+    private TextView tvMirror;
+    private String mirrorShown;                    // what the block was drawn for: the QR code is only redrawn for a new address
+
+    /** The second screen's QR code, address and viewer count, under its switch. */
+    private void showMirror() {
+        if (svc == null || llMirror == null) return;
+        String url = svc.mirrorUrl, want = !svc.mirrorOn() ? "" : url == null ? "wait" : url;
+        if (!want.equals(mirrorShown)) {
+            mirrorShown = want;
+            llMirror.removeAllViews();
+            tvMirror = null;
+            if (want.isEmpty()) return;
+            if (url == null) { hint(llMirror, R.string.mirror_no_wifi); return; }
+            hint(llMirror, R.string.mirror_open);
+            android.graphics.Bitmap qr = qr(url);
+            if (qr != null) {
+                android.widget.ImageView iv = new android.widget.ImageView(this);
+                android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), qr);
+                d.setFilterBitmap(false);          // keep the squares sharp
+                iv.setImageDrawable(d);
+                iv.setContentDescription(url);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(200), dp(200));
+                lp.topMargin = dp(10);
+                llMirror.addView(iv, lp);
+            }
+            TextView tv = new TextView(this);
+            tv.setText(url.replace("http://", "")); tv.setTextColor(C_ACCENT); tv.setTextSize(20); tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+            tv.setTextIsSelectable(true); tv.setTextDirection(View.TEXT_DIRECTION_LTR); tv.setGravity(android.view.Gravity.CENTER);
+            tv.setPadding(0, dp(10), 0, dp(4));
+            llMirror.addView(tv);
+            tvMirror = new TextView(this);
+            tvMirror.setTextColor(C_MUTED); tvMirror.setTextSize(13); tvMirror.setPadding(0, 0, 0, dp(10));
+            llMirror.addView(tvMirror);
+        }
+        if (tvMirror != null) tvMirror.setText(Lang.str(this, R.string.mirror_viewers, svc.mirrorViewers()));
+    }
+
+    private static android.graphics.Bitmap qr(String text) {
+        try {
+            com.google.zxing.common.BitMatrix m = new com.google.zxing.qrcode.QRCodeWriter().encode(text, com.google.zxing.BarcodeFormat.QR_CODE, 0, 0);
+            int w = m.getWidth(), h = m.getHeight();
+            int[] px = new int[w * h];
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) px[y * w + x] = m.get(x, y) ? 0xFF000000 : 0xFFFFFFFF;
+            return android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888);
+        } catch (com.google.zxing.WriterException e) { return null; }
     }
 
     // ---- control page: one box at a time -------------------------------------------------------------
@@ -1907,6 +1948,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         // locked: orange number. Still deciding: grey "~" number with how periodic the beats are. Nothing: dash.
         double now = java.lang.System.nanoTime() / 1e9;
         if (tvMoveDelay != null) tvMoveDelay.setText(svc.moveDelayReadout(this));
+        if (page == P_SETTINGS) showMirror();
         if (svc.cageMode()) {
             updateCageStatus();
             tvBpm.setText("▣ " + svc.cageNote(this));

@@ -54,6 +54,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
     implementation 'com.google.mlkit:segmentation-selfie:16.0.0-beta6'
     implementation 'com.google.mlkit:pose-detection:18.0.0-beta5'      // follow-the-video: on-device body pose
+    implementation 'com.google.zxing:core:3.5.3'      // QR code for the second screen's address
     testImplementation 'junit:junit:4.13.2'
 }
 

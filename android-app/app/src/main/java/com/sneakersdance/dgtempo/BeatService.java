@@ -775,6 +775,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public void onDestroy() {
         try { unregisterReceiver(bondRx); } catch (Exception ignored) {}
         quitInternal();
+        if (mirrorExec != null) { mirrorExec.shutdown(); mirrorExec = null; }
         lifecycle.setCurrentState(androidx.lifecycle.Lifecycle.State.DESTROYED);
         if (voice != null) { try { voice.release(); } catch (Exception ignored) {} voice = null; }
         if (tts != null) { tts.shutdown(); tts = null; }
@@ -858,6 +859,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     private void quitInternal() {
         armed = false;
+        setMirror(false);
         for (BleDevice d : devices.values()) d.disconnect();
         stopScan();
         if (sched != null) { sched.shutdownNow(); sched = null; }
@@ -1207,6 +1209,96 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         else if (tracker.locked()) x = Math.max(0, Math.min(1, (tracker.bpm() - settings.bpmLo) / Math.max(1.0, settings.bpmHi - settings.bpmLo)));
         else x = 0;
         return d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, c);
+    }
+
+    // ---- what the mini window and the second screen show ---------------------------------------------
+
+    /** BPM, tilt or cage state, whichever drives the boxes now. */
+    String liveHeadline(Context ui) {
+        if (cageMode()) return cageNote(ui);
+        MotionSensors m = motionSensors;
+        if (gyroMode()) return String.format(java.util.Locale.ROOT, "%.0f°", m != null && m.running ? m.tiltDeg : 0);
+        return tracker.locked() ? String.format(java.util.Locale.ROOT, "%.0f", tracker.bpm()) : tracker.bpm() > 0 ? String.format(java.util.Locale.ROOT, "~%.0f", tracker.bpm()) : "—";
+    }
+
+    java.util.List<LiveRow> liveRows(Context ui) {
+        java.util.List<LiveRow> rows = new java.util.ArrayList<>();
+        for (BleDevice d : connected()) {
+            DeviceCfg c = d.cfg;
+            // left: just the cap. In the bar: while firing, the A/B level being sent; otherwise the level the NEXT pulse would have and why we wait
+            boolean vib = "opossum".equals(d.kind);
+            double ready = c.enabled ? readiness(d) : 0;
+            String note = !c.enabled ? ui.getString(R.string.off) : ready >= 1
+                    ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, d.strength), c.second ? Math.max(0, d.strengthB) : vib ? d.actualB : 0)
+                    : "→" + nextLevel(d, 0) + (c.second && !c.link ? "/" + nextLevel(d, 1) : "") + "  " + readinessNote(ui, d);
+            rows.add(new LiveRow(c.tag(), c.title(), d.kind, ready, note, String.valueOf(vib && !c.follow ? c.a.manual : c.a.max)));
+        }
+        return rows;
+    }
+
+    private String liveJson() {
+        Context ui = Lang.localized(this);
+        StringBuilder sb = new StringBuilder("{\"bpm\":").append(MirrorServer.quote(liveHeadline(ui)))
+                .append(",\"locked\":").append(tracker.locked()).append(",\"sound\":").append(detector.soundPresent()).append(",\"armed\":").append(armed)
+                .append(",\"state\":").append(MirrorServer.quote(ui.getString(armed ? R.string.state_armed : R.string.state_stopped)))
+                .append(",\"empty\":").append(MirrorServer.quote(ui.getString(R.string.state_no_device))).append(",\"rows\":[");
+        String sep = "";
+        for (LiveRow r : liveRows(ui)) { sb.append(sep).append(r.json()); sep = ","; }
+        return sb.append("]}").toString();
+    }
+
+    private ScheduledExecutorService mirrorExec;      // one thread for opening and closing, so a quick off-on keeps its order
+    private java.util.concurrent.ScheduledFuture<?> mirrorWatch;
+    private volatile MirrorServer mirror;
+    private java.net.InetAddress mirrorAddr;
+    /** Address for the second screen, null while it is off or the phone has no Wi-Fi / hotspot. */
+    volatile String mirrorUrl;
+
+    boolean mirrorOn() { return mirrorWatch != null; }
+    int mirrorViewers() { MirrorServer m = mirror; return m == null ? 0 : m.viewers(); }
+
+    /** Never remembered: it starts off every time, with a new code. */
+    void setMirror(boolean on) {
+        if (on == mirrorOn()) return;
+        if (on) {
+            String code = MirrorServer.newCode();
+            if (mirrorExec == null) mirrorExec = Executors.newSingleThreadScheduledExecutor();
+            mirrorWatch = mirrorExec.scheduleWithFixedDelay(() -> mirrorCheck(code), 0, 2, TimeUnit.SECONDS);
+            log("second screen: on");
+        } else {
+            mirrorWatch.cancel(false);
+            mirrorWatch = null;
+            mirrorExec.execute(this::mirrorClose);
+            mirrorUrl = null;
+            log("second screen: off");
+        }
+    }
+
+    private void mirrorClose() { if (mirror != null) mirror.stop(); mirror = null; mirrorAddr = null; mirrorUrl = null; }
+
+    /** Follows the phone from one network to the next (same code, new address). */
+    private void mirrorCheck(String code) {
+        try {
+            java.net.InetAddress a = MirrorServer.lanAddress();
+            if (java.util.Objects.equals(a, mirrorAddr)) return;
+            mirrorClose();
+            if (a == null) return;
+            MirrorServer m = new MirrorServer(code, mirrorPage(), this::liveJson);
+            m.start(a, MirrorServer.PORT);
+            mirror = m; mirrorAddr = a; mirrorUrl = m.url();
+        } catch (java.io.IOException | RuntimeException e) { log("second screen: " + e.getMessage()); }
+    }
+
+    private String mirrorPage() throws java.io.IOException {
+        java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+        try (java.io.InputStream in = getResources().openRawResource(R.raw.mirror)) {
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0; ) b.write(buf, 0, n);
+        }
+        Context ui = Lang.localized(this);
+        boolean rtl = ui.getResources().getConfiguration().getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
+        return b.toString("UTF-8").replace("{{LANG}}", ui.getString(R.string.lang_tag)).replace("{{RTL}}", String.valueOf(rtl))
+                .replace("{{LOST}}", MirrorServer.quote(ui.getString(R.string.mirror_lost)));
     }
 
     public String cageNote(Context ui) {
