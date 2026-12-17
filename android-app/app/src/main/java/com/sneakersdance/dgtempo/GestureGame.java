@@ -7,7 +7,7 @@ import java.util.Random;
  * Follow-the-gestures, pure and unit-tested: shows one chosen gesture after another.
  * TIMED: do it within the limit or be shocked for the set time, and every further miss during the shock adds to it.
  * UNTIL_RIGHT: get into it within the limit and hold it; off the pose shocks until it is right again.
- * DANCE (dance mode is on too): no limit, the gesture stays until recognised, and the dance rule punishes standing still.
+ * DANCE (dance mode is on too): as TIMED, but a missed gesture stays, with a fresh limit, until it is recognised.
  */
 final class GestureGame {
     static final int TIMED = 0, UNTIL_RIGHT = 1, DANCE = 2;
@@ -26,7 +26,7 @@ final class GestureGame {
     private Gesture now;
     private double last = -1, limit = 1, rest, rightFor, hiddenFor, offFor, need = RECOGNISE_S;
     int shown = 0, done = 0, missed = 0;  // since arming
-    double left = 0;                      // seconds left for this gesture; 0 in dance mode
+    double left = 0;                      // seconds left for this gesture
     double shockLeft = 0;                 // seconds of shock still to come
     private int rule = TIMED;
     boolean right = false;                // in the pose, or it was just recognised
@@ -66,7 +66,6 @@ final class GestureGame {
         if (now != null) for (Gesture g : picked) if (g.id.equals(now.id)) { still = true; break; }
         if (!still) next(picked, limitS + (now == null ? FIRST_S : 0));
         if (rule != this.rule) { this.rule = rule; rightFor = offFor = 0; left = limit = Math.max(left, limitS); }      // switched mid-game: a fresh start
-        if (rule == DANCE) left = 0;
         need = rule == UNTIL_RIGHT ? Math.max(RECOGNISE_S, holdS) : RECOGNISE_S;
         if (!inside) { offFor = 0; right = rest > 0; off = Double.NaN; return; }
         shockLeft = Math.max(0, shockLeft - dt);
@@ -92,7 +91,6 @@ final class GestureGame {
             return;
         }
         if (rule != UNTIL_RIGHT) rightFor = 0;                           // a hold may be completed in parts, recognition may not
-        if (rule == DANCE) return;
         left = Math.max(0, left - dt);
         if (left > 0) return;
         if (rule == UNTIL_RIGHT) {
@@ -101,6 +99,6 @@ final class GestureGame {
         }
         missed++;
         shockLeft = Math.min(MAX_SHOCK_S, shockLeft + shockS);
-        next(picked, limitS);
+        if (rule == DANCE) left = limit = Math.max(1, limitS); else next(picked, limitS);
     }
 }

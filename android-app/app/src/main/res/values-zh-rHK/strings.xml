@@ -422,7 +422,7 @@
     <string name="update_available">新版本 %s 可用，前往下載</string>
     <string name="gest_title">跟住做姿勢</string>
     <string name="gest_switch">姿勢唔啱就電擊</string>
-    <string name="x_gest">喺夠鐘之前做到顯示嘅姿勢。做唔到就按設定時長電擊；電擊期間再做唔到會繼續加時，最多 60 秒。同時開咗跳舞模式就冇時限：一路跳舞一路做姿勢，直到認到為止。左右調轉都算啱。會關閉影片跟跳。</string>
+    <string name="x_gest">喺夠鐘之前做到顯示嘅姿勢。做唔到就按設定時長電擊；電擊期間再做唔到會繼續加時，最多 60 秒。同時開咗跳舞模式就要不停跳舞：做唔到嘅姿勢會一直留喺度，直到認到為止。左右調轉都算啱。會關閉影片跟跳。</string>
     <string name="gest_library">姿勢庫</string>
     <string name="gest_library_hint">撳一下揀選。長按自己整嘅姿勢可以刪除。</string>
     <string name="gest_basic">基本</string>

@@ -422,7 +422,7 @@
     <string name="update_available">May bersyon %s na. I-download</string>
     <string name="gest_title">Gayahin ang mga pose</string>
     <string name="gest_switch">Kuryente kapag mali ang pose</string>
-    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, walang limitasyon sa oras: magpatuloy sa pagsayaw at gawin ang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video.</string>
+    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, magpatuloy sa pagsayaw: mananatili ang pumalyang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video.</string>
     <string name="gest_library">Koleksyon ng pose</string>
     <string name="gest_library_hint">I-tap para pumili. Pindutin nang matagal ang gawa mo para burahin.</string>
     <string name="gest_basic">Basic</string>

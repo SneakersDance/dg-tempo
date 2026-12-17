@@ -898,13 +898,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         lib.setOnClickListener(v -> showGestures());
         llCage.addView(lib);
         if (s.cageGest) {
-            if (!s.cageDance) {                        // with dance mode there is no limit, so nothing to miss
+            boolean hold = !s.cageDance && s.gestRule == GestureGame.UNTIL_RIGHT;      // with dance mode a gesture is always timed, and stays until done
+            if (!s.cageDance)
                 addChoice(llCage, R.string.gest_rule, new int[]{R.string.gest_rule_timed, R.string.gest_rule_fix}, s.gestRule, v -> { s.gestRule = v; changed(); buildControls(); });
-                addSeek(llCage, R.string.gest_limit, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestLimitS, v -> v + " s", v -> { s.gestLimitS = v; changed(); });
-                if (s.gestRule == GestureGame.UNTIL_RIGHT)
-                    addSeek(llCage, R.string.gest_hold, 0, R.string.end_short, R.string.end_long, 1, 20, s.gestHoldS, v -> v + " s", v -> { s.gestHoldS = v; changed(); });
-                else addSeek(llCage, R.string.gest_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestShockS, v -> v + " s", v -> { s.gestShockS = v; changed(); });
-            }
+            addSeek(llCage, R.string.gest_limit, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestLimitS, v -> v + " s", v -> { s.gestLimitS = v; changed(); });
+            if (hold) addSeek(llCage, R.string.gest_hold, 0, R.string.end_short, R.string.end_long, 1, 20, s.gestHoldS, v -> v + " s", v -> { s.gestHoldS = v; changed(); });
+            else addSeek(llCage, R.string.gest_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestShockS, v -> v + " s", v -> { s.gestShockS = v; changed(); });
             addSeek(llCage, R.string.gest_pause, 0, R.string.end_short, R.string.end_long, 0, 30, s.gestPauseS, v -> v + " s", v -> { s.gestPauseS = v; changed(); });
             addSeek(llCage, R.string.cage_follow_strict, 0, R.string.end_strict, R.string.end_loose, 15, 45, s.gestDeg, v -> v + "°", v -> { s.gestDeg = v; changed(); });
         }

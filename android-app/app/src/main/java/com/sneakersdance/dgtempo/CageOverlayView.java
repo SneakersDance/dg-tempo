@@ -162,7 +162,7 @@ public final class CageOverlayView extends View {
             pc.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
             float bannerW = w * 0.84f, bx0 = (w - bannerW) / 2f, bx1 = bx0 + bannerW;
             if (danceShock) {
-                String txt = getContext().getString(R.string.ov_not_dancing);
+                String txt = getContext().getString(gestShock && stillS < graceS ? R.string.gest_fail : R.string.ov_not_dancing);      // both wrong: the line above the picture names the gesture
                 pc.setColor(0xDDB3001E);
                 c.drawRoundRect(bx0, h * 0.10f, bx1, h * 0.24f, 20, 20, pc);
                 pc.setColor(0xFFFFFFFF); fit(pc, txt, bannerW - 32, h * 0.06f);

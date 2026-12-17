@@ -420,10 +420,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         return g.id;
     }
 
-    /** @param warn the shock starts now: say once that the next gesture counts too */
+    /** What to do about a missed gesture: while dancing the same one stays, otherwise the next one counts too. */
+    private int gestWarn() { return settings.cageDance ? R.string.gest_dance : R.string.gest_warn; }
+
+    /** @param warn the shock starts now: say once how to keep it from growing */
     private void sayGesture(boolean warn) {
         Context ui = Lang.localized(this);
-        speak((warn ? ui.getString(R.string.gest_warn) + " " : "") + gestureName(ui, gestures.now()));
+        speak((warn ? ui.getString(gestWarn()) + " " : "") + gestureName(ui, gestures.now()));
     }
 
     /** What the player has to know right now, worded the same on the phone and on the second screen. tone: 0 plain, 1 good, 2 careful, 3 bad, 4 hint. */
@@ -442,7 +445,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             return new CageLine(Lang.str(ui, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
         if (o.state == CageLogic.WARNING) return new CageLine(Lang.str(ui, R.string.cage_st_warn, o.warnLeft), 2);
         if (s.cageGest && gestures.shockLeft > 0)
-            return new CageLine(Lang.str(ui, R.string.cage_st_shock, Math.ceil(gestures.shockLeft)) + "\n" + ui.getString(R.string.gest_warn), 3);
+            return new CageLine(Lang.str(ui, R.string.cage_st_shock, Math.ceil(gestures.shockLeft)) + "\n" + ui.getString(gestWarn()), 3);
         if (s.cageGest && gestures.shocking()) return new CageLine(ui.getString(R.string.gest_fail), 3);
         if (o.followShock) return new CageLine(ui.getString(R.string.cage_st_follow_shock), 3);
         if (o.danceShock) return new CageLine(ui.getString(R.string.cage_st_dance_shock), 3);

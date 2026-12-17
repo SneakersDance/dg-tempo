@@ -422,7 +422,7 @@
     <string name="update_available">Versão %s disponível. Baixar</string>
     <string name="gest_title">Imitar os gestos</string>
     <string name="gest_switch">Choque se o gesto estiver errado</string>
-    <string name="x_gest">Faça o gesto mostrado antes de o tempo acabar. Se falhar, leva choques pelo tempo definido; cada nova falha durante o choque acrescenta tempo, até 60 segundos. Com o modo dança não há limite: continue dançando e faça o gesto até ser reconhecido. Vale tanto o lado esquerdo como o direito. Desliga o vídeo.</string>
+    <string name="x_gest">Faça o gesto mostrado antes de o tempo acabar. Se falhar, leva choques pelo tempo definido; cada nova falha durante o choque acrescenta tempo, até 60 segundos. Com o modo dança, continue também dançando: o gesto perdido permanece até ser reconhecido. Vale tanto o lado esquerdo como o direito. Desliga o vídeo.</string>
     <string name="gest_library">Biblioteca de gestos</string>
     <string name="gest_library_hint">Toque para escolher. Mantenha pressionado um criado por você para apagar.</string>
     <string name="gest_basic">Básicos</string>

@@ -107,8 +107,8 @@ the traffic could still change the page itself: only HTTPS prevents that.
 
 **Gestures (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
 playful, challenging, discipline). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses
-during the shock add to it, up to 60 s. With dance mode on as well there is no limit: the player keeps dancing until
-the gesture is recognised. Or choose _Shock until it is right_: hold each gesture, and being off it shocks until it is corrected. _Make a new one_ adds poses the judge can tell from every pose already there
+during the shock add to it, up to 60 s. With dance mode on as well the player must also keep dancing, and a missed
+gesture stays, adding to the shock each time the limit runs out, until it is recognised. Or choose _Shock until it is right_: hold each gesture, and being off it shocks until it is corrected. _Make a new one_ adds poses the judge can tell from every pose already there
 ([GestureLib.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/GestureLib.java)).
 
 The notification shows live BPM, lock, per-device strength and audio level, and has a STOP
