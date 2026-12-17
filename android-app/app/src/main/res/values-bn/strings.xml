@@ -417,6 +417,7 @@
     <string name="gest_basic">সাধারণ</string>
     <string name="gest_playful">দুষ্টুমিভরা</string>
     <string name="gest_hard">কঠিন</string>
+    <string name="gest_discipline">শৃঙ্খলা</string>
     <string name="gest_rule">ভঙ্গি না পারলে</string>
     <string name="gest_rule_timed">নির্দিষ্ট সময়ের শক, ভুল হলে যোগ হয়</string>
     <string name="gest_rule_fix">ভঙ্গি ঠিক না হওয়া পর্যন্ত শক</string>
@@ -465,5 +466,15 @@
         <item>লাঞ্জ</item>
         <item>যোদ্ধা</item>
         <item>তিরন্দাজ</item>
+        <item>হাঁটু গেড়ে</item>
+        <item>হাঁটু গেড়ে, হাত পেছনে</item>
+        <item>উপস্থাপন</item>
+        <item>গোড়ালিতে বসে হাত হাঁটুতে</item>
+        <item>গোড়ালিতে বসে হাত পেছনে</item>
+        <item>হাঁটু গেড়ে, হাত ছড়ানো</item>
+        <item>হাঁটু গেড়ে, হাত উপরে</item>
+        <item>হাত ও হাঁটুতে ভর (পাশ থেকে)</item>
+        <item>কুকুরছানা, থাবা উপরে</item>
+        <item>উবু হয়ে হাত মাথার পেছনে</item>
     </string-array>
 </resources>

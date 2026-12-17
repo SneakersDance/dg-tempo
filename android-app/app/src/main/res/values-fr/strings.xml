@@ -417,6 +417,7 @@
     <string name="gest_basic">Simples</string>
     <string name="gest_playful">Coquins</string>
     <string name="gest_hard">Difficiles</string>
+    <string name="gest_discipline">Discipline</string>
     <string name="gest_rule">Si un geste est manqué</string>
     <string name="gest_rule_timed">Choc de durée fixe, les échecs s\'ajoutent</string>
     <string name="gest_rule_fix">Choc jusqu\'à ce qu\'il soit juste</string>
@@ -465,5 +466,15 @@
         <item>Fente</item>
         <item>Guerrier</item>
         <item>Archer</item>
+        <item>À genoux</item>
+        <item>À genoux, mains dans le dos</item>
+        <item>Présentation</item>
+        <item>Sur les talons, mains sur les genoux</item>
+        <item>Sur les talons, mains dans le dos</item>
+        <item>À genoux, bras écartés</item>
+        <item>À genoux, bras en l\'air</item>
+        <item>À quatre pattes (de profil)</item>
+        <item>Chiot, pattes levées</item>
+        <item>Accroupi, mains derrière la tête</item>
     </string-array>
 </resources>

@@ -958,7 +958,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         hint(body, R.string.gest_library_hint);
         java.util.List<Gesture> all = GestureLib.all(s.gestMine);
         java.util.Set<String> picked = GestureLib.ids(s.gestPicked);
-        int[] titles = {R.string.gest_basic, R.string.gest_playful, R.string.gest_hard};
+        int[] titles = {R.string.gest_basic, R.string.gest_playful, R.string.gest_hard, R.string.gest_discipline};
         int cols = Math.max(3, Math.min(6, getResources().getConfiguration().screenWidthDp / 120));
         for (int k = 0; k < Gesture.KINDS; k++) {
             final int kind = k;

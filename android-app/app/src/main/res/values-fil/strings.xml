@@ -417,6 +417,7 @@
     <string name="gest_basic">Basic</string>
     <string name="gest_playful">Malandi</string>
     <string name="gest_hard">Mahirap</string>
+    <string name="gest_discipline">Disiplina</string>
     <string name="gest_rule">Kapag pumalya sa pose</string>
     <string name="gest_rule_timed">Kuryente sa takdang tagal, naiipon ang palya</string>
     <string name="gest_rule_fix">Kuryente hanggang tumama ang pose</string>
@@ -465,5 +466,15 @@
         <item>Lunge</item>
         <item>Mandirigma</item>
         <item>Mamamana</item>
+        <item>Lumuhod</item>
+        <item>Nakaluhod, kamay sa likod</item>
+        <item>Humarap</item>
+        <item>Upo sa sakong, kamay sa tuhod</item>
+        <item>Upo sa sakong, kamay sa likod</item>
+        <item>Nakaluhod, braso sa gilid</item>
+        <item>Nakaluhod, braso pataas</item>
+        <item>Nakagapang (patagilid)</item>
+        <item>Tuta, taas ang paa</item>
+        <item>Squat, kamay sa likod ng ulo</item>
     </string-array>
 </resources>

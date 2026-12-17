@@ -417,6 +417,7 @@
     <string name="gest_basic">Semplici</string>
     <string name="gest_playful">Maliziosi</string>
     <string name="gest_hard">Difficili</string>
+    <string name="gest_discipline">Disciplina</string>
     <string name="gest_rule">Se manchi un gesto</string>
     <string name="gest_rule_timed">Scossa di durata fissa, gli errori si sommano</string>
     <string name="gest_rule_fix">Scossa finché non è giusto</string>
@@ -465,5 +466,15 @@
         <item>Affondo</item>
         <item>Guerriero</item>
         <item>Arciere</item>
+        <item>In ginocchio</item>
+        <item>In ginocchio, mani dietro la schiena</item>
+        <item>Presentarsi</item>
+        <item>Sui talloni, mani sulle ginocchia</item>
+        <item>Sui talloni, mani dietro la schiena</item>
+        <item>In ginocchio, braccia aperte</item>
+        <item>In ginocchio, braccia in alto</item>
+        <item>A quattro zampe (di lato)</item>
+        <item>Cucciolo, zampe su</item>
+        <item>Accosciata, mani dietro la testa</item>
     </string-array>
 </resources>

@@ -417,6 +417,7 @@
     <string name="gest_basic">ساده</string>
     <string name="gest_playful">شیطنت‌آمیز</string>
     <string name="gest_hard">دشوار</string>
+    <string name="gest_discipline">انضباط</string>
     <string name="gest_rule">اگر ژست از دست برود</string>
     <string name="gest_rule_timed">شوک با مدت ثابت، خطاها جمع می‌شوند</string>
     <string name="gest_rule_fix">شوک تا وقتی ژست درست شود</string>
@@ -465,5 +466,15 @@
         <item>لانج</item>
         <item>جنگجو</item>
         <item>کماندار</item>
+        <item>زانو زدن</item>
+        <item>زانو زدن، دست‌ها پشت کمر</item>
+        <item>ارائه</item>
+        <item>نشستن روی پاشنه، دست‌ها روی زانو</item>
+        <item>نشستن روی پاشنه، دست‌ها پشت کمر</item>
+        <item>زانو زدن، دست‌ها باز</item>
+        <item>زانو زدن، دست‌ها بالا</item>
+        <item>چهار دست و پا (از پهلو)</item>
+        <item>توله‌سگ، پنجه‌ها بالا</item>
+        <item>چمباتمه، دست‌ها پشت سر</item>
     </string-array>
 </resources>

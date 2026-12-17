@@ -417,6 +417,7 @@
     <string name="gest_basic">Temel</string>
     <string name="gest_playful">Cilveli</string>
     <string name="gest_hard">Zor</string>
+    <string name="gest_discipline">Disiplin</string>
     <string name="gest_rule">Hareket kaçırılırsa</string>
     <string name="gest_rule_timed">Belirli süre şok, hatalar eklenir</string>
     <string name="gest_rule_fix">Doğru olana kadar şok</string>
@@ -465,5 +466,15 @@
         <item>Hamle</item>
         <item>Savaşçı</item>
         <item>Okçu</item>
+        <item>Diz çök</item>
+        <item>Diz çök, eller arkada</item>
+        <item>Sunum</item>
+        <item>Topuklara otur, eller dizde</item>
+        <item>Topuklara otur, eller arkada</item>
+        <item>Diz çök, kollar yana</item>
+        <item>Diz çök, kollar yukarı</item>
+        <item>Dört ayak üstünde (yandan)</item>
+        <item>Yavru köpek, patiler yukarı</item>
+        <item>Çömel, eller başın arkasında</item>
     </string-array>
 </resources>

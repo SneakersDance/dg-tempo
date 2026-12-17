@@ -41,6 +41,18 @@ final class GestureLib {
             new Gesture("lunge", 2,      0,   45, -45, 66, 0,            45, -45, 44, 44),
             new Gesture("warrior", 2,    0,   90, 90, 66, 0,             90, 90, 44, 44),
             new Gesture("archer", 2,     0,   90, 90, 18, 14,            88, -92, 18, 14),
+
+            // kneeling: the shins are drawn to one side so it reads as kneeling; the judge looks at the height, not at them
+            new Gesture("kneel", 3,      0,   10, 5, 8, 84,              10, 5, 8, -84),
+            new Gesture("kneel_back", 3, 0,   25, -55, 8, 84,            25, -55, 8, -84),
+            new Gesture("present", 3,    0,   120, -100, 14, 84,         120, -100, 14, -84),
+            new Gesture("heels", 3,      0,   25, 12, 68, -92,           25, 12, 68, -92),
+            new Gesture("heels_back", 3, 0,   25, -55, 68, -92,          25, -55, 68, -92),
+            new Gesture("kneel_out", 3,  0,   90, 90, 8, 84,             90, 90, 8, -84),
+            new Gesture("kneel_up", 3,   0,   170, 175, 8, 84,           170, 175, 8, -84),
+            new Gesture("all_fours", 3,  67,  4, 2, 4, -88,              4, 2, 4, 88),
+            new Gesture("puppy", 3,      0,   20, 168, 68, -92,          20, 168, 68, -92),
+            new Gesture("squat_head", 3, 0,   120, -100, 70, -4,         120, -100, 70, -4),
     };
 
     private GestureLib() {}
@@ -98,13 +110,14 @@ final class GestureLib {
         float[] a = new float[9];
         boolean twin = r.nextInt(3) == 0;
         for (int s = 0; s < 2; s++) {
-            float[][] from = kind == Gesture.PLAYFUL && (s == 0 || r.nextBoolean()) || kind == Gesture.HARD && r.nextInt(4) == 0 ? TOUCH : REACH;
+            float[][] from = kind == Gesture.PLAYFUL && (s == 0 || r.nextBoolean()) || kind >= Gesture.HARD && r.nextInt(4) == 0 ? TOUCH : REACH;
             float[] h = from[r.nextInt(from.length)];
             a[1 + 4 * s] = h[0] + jitter(r, 14); a[2 + 4 * s] = h[1] + jitter(r, 14);
         }
-        if (twin) { a[5] = a[1]; a[6] = a[2]; }
+        if (twin || kind == Gesture.DISCIPLINE && r.nextBoolean()) { a[5] = a[1]; a[6] = a[2]; }
         float[][] legs = kind == Gesture.BASIC ? new float[][]{{6, 3, 6, 3}, {18, 15, 18, 15}, {30, 28, 30, 28}}
                 : kind == Gesture.PLAYFUL ? new float[][]{{6, 3, 6, 3}, {2, 0, 28, 20}, {4, 2, -14, -18}, {20, -8, 4, 0}}
+                : kind == Gesture.DISCIPLINE ? new float[][]{{8, 84, 8, -84}, {68, -92, 68, -92}}
                 : new float[][]{{66, 0, 44, 44}, {70, -4, 70, -4}, {56, -62, 0, 0}, {12, 95, 0, 0}, {60, 60, 0, 0}, {75, -15, 0, 0}};
         float[] l = legs[r.nextInt(legs.length)];
         a[3] = l[0]; a[4] = l[1]; a[7] = l[2]; a[8] = l[3];

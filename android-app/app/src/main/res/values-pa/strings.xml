@@ -417,6 +417,7 @@
     <string name="gest_basic">ਸੌਖੇ</string>
     <string name="gest_playful">ਸ਼ਰਾਰਤੀ</string>
     <string name="gest_hard">ਔਖੇ</string>
+    <string name="gest_discipline">ਅਨੁਸ਼ਾਸਨ</string>
     <string name="gest_rule">ਪੋਜ਼ ਖੁੰਝਣ \'ਤੇ</string>
     <string name="gest_rule_timed">ਤੈਅ ਸਮੇਂ ਦਾ ਝਟਕਾ, ਗਲਤੀਆਂ ਜੁੜਦੀਆਂ ਹਨ</string>
     <string name="gest_rule_fix">ਪੋਜ਼ ਸਹੀ ਹੋਣ ਤੱਕ ਝਟਕਾ</string>
@@ -465,5 +466,15 @@
         <item>ਲੰਜ</item>
         <item>ਯੋਧਾ</item>
         <item>ਤੀਰਅੰਦਾਜ਼</item>
+        <item>ਗੋਡਿਆਂ ਭਾਰ</item>
+        <item>ਗੋਡਿਆਂ ਭਾਰ, ਹੱਥ ਪਿੱਠ ਪਿੱਛੇ</item>
+        <item>ਪੇਸ਼ ਹੋਣਾ</item>
+        <item>ਅੱਡੀਆਂ \'ਤੇ ਬੈਠੋ, ਹੱਥ ਗੋਡਿਆਂ \'ਤੇ</item>
+        <item>ਅੱਡੀਆਂ \'ਤੇ ਬੈਠੋ, ਹੱਥ ਪਿੱਠ ਪਿੱਛੇ</item>
+        <item>ਗੋਡਿਆਂ ਭਾਰ, ਬਾਂਹਾਂ ਫੈਲਾਓ</item>
+        <item>ਗੋਡਿਆਂ ਭਾਰ, ਬਾਂਹਾਂ ਉੱਪਰ</item>
+        <item>ਹੱਥਾਂ ਅਤੇ ਗੋਡਿਆਂ ਭਾਰ (ਪਾਸੇ ਤੋਂ)</item>
+        <item>ਕਤੂਰਾ, ਪੰਜੇ ਉੱਪਰ</item>
+        <item>ਉਕੜੂੰ, ਹੱਥ ਸਿਰ ਪਿੱਛੇ</item>
     </string-array>
 </resources>

@@ -417,6 +417,7 @@
     <string name="gest_basic">Básicos</string>
     <string name="gest_playful">Juguetones</string>
     <string name="gest_hard">Difíciles</string>
+    <string name="gest_discipline">Disciplina</string>
     <string name="gest_rule">Si fallas un gesto</string>
     <string name="gest_rule_timed">Descarga de duración fija, los fallos se suman</string>
     <string name="gest_rule_fix">Descarga hasta que sea correcto</string>
@@ -465,5 +466,15 @@
         <item>Zancada</item>
         <item>Guerrero</item>
         <item>Arquero</item>
+        <item>De rodillas</item>
+        <item>De rodillas, manos a la espalda</item>
+        <item>Presentarse</item>
+        <item>Sobre los talones, manos en las rodillas</item>
+        <item>Sobre los talones, manos a la espalda</item>
+        <item>De rodillas, brazos en cruz</item>
+        <item>De rodillas, brazos arriba</item>
+        <item>A cuatro patas (de lado)</item>
+        <item>Cachorro, patitas arriba</item>
+        <item>En cuclillas, manos tras la cabeza</item>
     </string-array>
 </resources>

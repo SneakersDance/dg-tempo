@@ -417,6 +417,7 @@
     <string name="gest_basic">بنیادی</string>
     <string name="gest_playful">شوخ</string>
     <string name="gest_hard">مشکل</string>
+    <string name="gest_discipline">نظم و ضبط</string>
     <string name="gest_rule">اگر پوز رہ جائے</string>
     <string name="gest_rule_timed">مقررہ وقت کا جھٹکا، ناکامیاں جمع ہوتی ہیں</string>
     <string name="gest_rule_fix">پوز درست ہونے تک جھٹکا</string>
@@ -465,5 +466,15 @@
         <item>لنج</item>
         <item>جنگجو</item>
         <item>تیر انداز</item>
+        <item>گھٹنوں کے بل</item>
+        <item>گھٹنوں کے بل، ہاتھ پیٹھ پیچھے</item>
+        <item>پیش ہونا</item>
+        <item>ایڑیوں پر بیٹھیں، ہاتھ گھٹنوں پر</item>
+        <item>ایڑیوں پر بیٹھیں، ہاتھ پیٹھ پیچھے</item>
+        <item>گھٹنوں کے بل، بازو پھیلے</item>
+        <item>گھٹنوں کے بل، بازو اوپر</item>
+        <item>چاروں ہاتھ پاؤں پر (پہلو سے)</item>
+        <item>پپی، پنجے اوپر</item>
+        <item>اکڑوں، ہاتھ سر کے پیچھے</item>
     </string-array>
 </resources>

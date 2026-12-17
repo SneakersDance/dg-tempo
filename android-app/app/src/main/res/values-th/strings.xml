@@ -417,6 +417,7 @@
     <string name="gest_basic">พื้นฐาน</string>
     <string name="gest_playful">ขี้เล่นเย้ายวน</string>
     <string name="gest_hard">ท้าทาย</string>
+    <string name="gest_discipline">วินัย</string>
     <string name="gest_rule">ถ้าพลาดท่า</string>
     <string name="gest_rule_timed">ช็อตตามเวลาที่ตั้ง พลาดอีกเวลาจะเพิ่ม</string>
     <string name="gest_rule_fix">ช็อตจนกว่าท่าจะถูก</string>
@@ -465,5 +466,15 @@
         <item>ย่อขาข้าง</item>
         <item>นักรบ</item>
         <item>นักยิงธนู</item>
+        <item>คุกเข่า</item>
+        <item>คุกเข่า มือไพล่หลัง</item>
+        <item>แสดงตัว</item>
+        <item>นั่งทับส้น มือวางบนเข่า</item>
+        <item>นั่งทับส้น มือไพล่หลัง</item>
+        <item>คุกเข่า กางแขน</item>
+        <item>คุกเข่า ชูแขน</item>
+        <item>คลานสี่ขา (หันข้าง)</item>
+        <item>ลูกหมายกอุ้งเท้า</item>
+        <item>นั่งยอง มือหลังศีรษะ</item>
     </string-array>
 </resources>

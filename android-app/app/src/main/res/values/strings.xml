@@ -418,6 +418,7 @@
     <string name="gest_basic">Basic</string>
     <string name="gest_playful">Playful</string>
     <string name="gest_hard">Challenging</string>
+    <string name="gest_discipline">Discipline</string>
     <string name="gest_rule">If a gesture is missed</string>
     <string name="gest_rule_timed">Shock for a set time, misses add up</string>
     <string name="gest_rule_fix">Shock until it is right</string>
@@ -466,5 +467,15 @@
         <item>Lunge</item>
         <item>Warrior</item>
         <item>Archer</item>
+        <item>Kneel</item>
+        <item>Kneel, hands behind back</item>
+        <item>Present</item>
+        <item>Sit on heels, hands on knees</item>
+        <item>Sit on heels, hands behind back</item>
+        <item>Kneel, arms out</item>
+        <item>Kneel, arms up</item>
+        <item>On all fours (side-on)</item>
+        <item>Puppy, paws up</item>
+        <item>Squat, hands behind head</item>
     </string-array>
 </resources>

@@ -417,6 +417,7 @@
     <string name="gest_basic">أساسية</string>
     <string name="gest_playful">مرحة ومغرية</string>
     <string name="gest_hard">صعبة</string>
+    <string name="gest_discipline">انضباط</string>
     <string name="gest_rule">عند تفويت وضعية</string>
     <string name="gest_rule_timed">صدمة لمدة محددة وتتراكم مع الإخفاق</string>
     <string name="gest_rule_fix">صدمة حتى تصبح الوضعية صحيحة</string>
@@ -465,5 +466,15 @@
         <item>اندفاع</item>
         <item>المحارب</item>
         <item>رامي السهام</item>
+        <item>الركوع على الركبتين</item>
+        <item>ركوع واليدان خلف الظهر</item>
+        <item>وضعية التقديم</item>
+        <item>جلوس على الكعبين واليدان على الركبتين</item>
+        <item>جلوس على الكعبين واليدان خلف الظهر</item>
+        <item>ركوع والذراعان ممدودتان</item>
+        <item>ركوع والذراعان لأعلى</item>
+        <item>على اليدين والركبتين (جانبيًا)</item>
+        <item>جرو يرفع كفّيه</item>
+        <item>قرفصاء واليدان خلف الرأس</item>
     </string-array>
 </resources>

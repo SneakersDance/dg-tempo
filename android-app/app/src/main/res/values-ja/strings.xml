@@ -417,6 +417,7 @@
     <string name="gest_basic">基本</string>
     <string name="gest_playful">お茶目・セクシー</string>
     <string name="gest_hard">難しい</string>
+    <string name="gest_discipline">しつけ</string>
     <string name="gest_rule">ポーズに失敗したら</string>
     <string name="gest_rule_timed">一定時間の電撃、失敗ごとに延長</string>
     <string name="gest_rule_fix">正しいポーズになるまで電撃</string>
@@ -465,5 +466,15 @@
         <item>サイドランジ</item>
         <item>戦士のポーズ</item>
         <item>弓を引く</item>
+        <item>膝立ち</item>
+        <item>膝立ち、手は後ろ</item>
+        <item>プレゼント</item>
+        <item>正座、手は膝</item>
+        <item>正座、手は後ろ</item>
+        <item>膝立ち、両腕を横に</item>
+        <item>膝立ち、両手を上に</item>
+        <item>四つんばい（横向き）</item>
+        <item>子犬、お手上げ</item>
+        <item>しゃがんで頭の後ろに手</item>
     </string-array>
 </resources>

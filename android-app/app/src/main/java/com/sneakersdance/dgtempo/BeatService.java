@@ -407,7 +407,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         boolean shocked = gestures.shocking();
         boolean on = live() && !testArmed && camOk && settings.cageLocked && !settings.cagePaused;
         gestures.step(now, on, cageOut.detected && cageOut.inside && cageOut.state != CageLogic.SHOCK && cageOut.state != CageLogic.WARNING, gestChosen,
-                lm == null ? null : PoseMatch.features(lm, cage.poseAspect), settings.gestDeg, settings.gestLimitS, settings.gestPauseS, settings.gestShockS, settings.gestHoldS,
+                lm == null ? null : Gesture.features(lm, cage.poseAspect), settings.gestDeg, settings.gestLimitS, settings.gestPauseS, settings.gestShockS, settings.gestHoldS,
                 settings.cageDance ? GestureGame.DANCE : settings.gestRule);
         if (gestures.now() != null && (gestures.shown != before || !shocked && gestures.shocking())) sayGesture(!shocked && gestures.shockLeft > 0);
         return gestures.shocking() ? 180 : Double.NaN;

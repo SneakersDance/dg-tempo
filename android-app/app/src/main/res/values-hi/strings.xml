@@ -417,6 +417,7 @@
     <string name="gest_basic">आसान</string>
     <string name="gest_playful">शरारती</string>
     <string name="gest_hard">मुश्किल</string>
+    <string name="gest_discipline">अनुशासन</string>
     <string name="gest_rule">पोज़ चूकने पर</string>
     <string name="gest_rule_timed">तय समय तक झटका, हर चूक जुड़ती है</string>
     <string name="gest_rule_fix">पोज़ सही होने तक झटका</string>
@@ -465,5 +466,15 @@
         <item>लंज</item>
         <item>योद्धा</item>
         <item>तीरंदाज़</item>
+        <item>घुटनों के बल</item>
+        <item>घुटनों के बल, हाथ पीठ पीछे</item>
+        <item>पेश होना</item>
+        <item>एड़ियों पर बैठें, हाथ घुटनों पर</item>
+        <item>एड़ियों पर बैठें, हाथ पीठ पीछे</item>
+        <item>घुटनों के बल, बाँहें फैलाएँ</item>
+        <item>घुटनों के बल, बाँहें ऊपर</item>
+        <item>हाथों और घुटनों पर (बगल से)</item>
+        <item>पपी, पंजे ऊपर</item>
+        <item>उकड़ूँ, हाथ सिर के पीछे</item>
     </string-array>
 </resources>

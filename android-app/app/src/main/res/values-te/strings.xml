@@ -417,6 +417,7 @@
     <string name="gest_basic">సులభం</string>
     <string name="gest_playful">చిలిపి</string>
     <string name="gest_hard">కష్టం</string>
+    <string name="gest_discipline">క్రమశిక్షణ</string>
     <string name="gest_rule">పోజ్ తప్పితే</string>
     <string name="gest_rule_timed">నిర్ణీత సమయం షాక్, తప్పులు కలుస్తాయి</string>
     <string name="gest_rule_fix">పోజ్ సరైనది అయ్యే వరకు షాక్</string>
@@ -465,5 +466,15 @@
         <item>లంజ్</item>
         <item>యోధుడు</item>
         <item>విలుకాడు</item>
+        <item>మోకరిల్లు</item>
+        <item>మోకరిల్లి, చేతులు వెనక్కి</item>
+        <item>సమర్పణ</item>
+        <item>మడమలపై కూర్చుని చేతులు మోకాళ్లపై</item>
+        <item>మడమలపై కూర్చుని చేతులు వెనక్కి</item>
+        <item>మోకరిల్లి, చేతులు చాచు</item>
+        <item>మోకరిల్లి, చేతులు పైకి</item>
+        <item>చేతులు, మోకాళ్లపై (పక్కకు)</item>
+        <item>కుక్కపిల్ల, పాదాలు పైకి</item>
+        <item>గొంతుకూర్చుని చేతులు తల వెనుక</item>
     </string-array>
 </resources>

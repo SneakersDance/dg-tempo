@@ -6,8 +6,8 @@ import java.util.*;
 import org.junit.Test;
 
 public class GestureTest {
-    private static float[] feat(Gesture g) { return PoseMatch.features(g.lm, 1f); }
-    private static float[] standing() { return PoseMatch.features(Gesture.landmarks(Gesture.STANDING), 1f); }
+    private static float[] feat(Gesture g) { return Gesture.features(g.lm, 1f); }
+    private static float[] standing() { return Gesture.features(Gesture.landmarks(Gesture.STANDING), 1f); }
     private static Gesture get(String id) { for (Gesture g : GestureLib.BUILT_IN) if (g.id.equals(id)) return g; throw new AssertionError(id); }
 
     @Test public void builtInGesturesAreAllDifferentAndNoneIsJustStanding() {
@@ -24,20 +24,20 @@ public class GestureTest {
     @Test public void eitherSideRoundPassesAndASloppyCopyPassesToo() {
         Gesture g = get("one_up");
         float[] a = g.angles, m = {-a[0], a[5], a[6], a[7], a[8], a[1], a[2], a[3], a[4]};
-        assertEquals(0, g.off(PoseMatch.features(Gesture.landmarks(m), 1f)), 0.5);
+        assertEquals(0, g.off(Gesture.features(Gesture.landmarks(m), 1f)), 0.5);
         Random r = new Random(1);
         for (Gesture x : GestureLib.BUILT_IN) {
             float[] s = x.angles.clone();
             for (int i = 1; i < 9; i++) s[i] += r.nextFloat() * 40 - 20;
-            assertTrue(x.id, x.off(PoseMatch.features(Gesture.landmarks(s), 1f)) < GestureLib.SAME);
+            assertTrue(x.id, x.off(Gesture.features(Gesture.landmarks(s), 1f)) < GestureLib.SAME);
         }
     }
 
     @Test public void madeGesturesNeverRepeat() {
         Random r = new Random(7);
         List<Gesture> all = GestureLib.all("");
-        int[] made = new int[3];
-        for (int i = 0; i < 30; i++) { Gesture g = GestureLib.make(i % 3, all, r); if (g != null) { made[i % 3]++; all.add(g); } }
+        int[] made = new int[Gesture.KINDS];
+        for (int i = 0; i < 40; i++) { Gesture g = GestureLib.make(i % Gesture.KINDS, all, r); if (g != null) { made[i % Gesture.KINDS]++; all.add(g); } }
         for (int n : made) assertTrue("made " + Arrays.toString(made), n >= 5);
         Set<String> ids = new HashSet<>();
         for (int i = 0; i < all.size(); i++) {
@@ -47,7 +47,7 @@ public class GestureTest {
         // and they survive being stored
         List<Gesture> back = GestureLib.all(GestureLib.saveMine(all));
         assertEquals(all.toString(), back.toString());
-        assertEquals(24, GestureLib.all("junk;m1:9:1,2;m2:0:a,b;:;m3").size());
+        assertEquals(GestureLib.BUILT_IN.length, GestureLib.all("junk;m1:9:1,2;m2:0:a,b;:;m3").size());
     }
 
     /** Limit 3 s, pause 2 s, shock 5 s. */
@@ -156,6 +156,27 @@ public class GestureTest {
         for (; t < 8; t += .1) h.step(t, down);
         for (; t < 9; t += .1) if (h.step(t, up)) n++;
         assertEquals(2, n);
+    }
+
+    @Test public void kneelingIsJudgedByHeight() {
+        Gesture kneel = get("kneel"), heels = get("heels");
+        for (String id : new String[]{"kneel", "kneel_back", "present", "kneel_out", "kneel_up"}) assertTrue(id, get(id).kneels && !get(id).onHeels);
+        assertTrue(heels.onHeels && get("heels_back").onHeels);
+        for (Gesture g : GestureLib.BUILT_IN) if (g.kind != Gesture.DISCIPLINE) assertFalse(g.id, g.kneels);
+        assertTrue("standing is not kneeling", kneel.off(standing()) > 45);
+        assertTrue("squatting is not kneeling", kneel.off(feat(get("sumo"))) > 45);
+        assertTrue(kneel.off(feat(heels)) > 45); assertTrue(heels.off(feat(kneel)) > 45);
+        Gesture fours = get("all_fours");
+        assertTrue(fours.onFours && !fours.onHeels && !kneel.onFours && get("puppy").onHeels);
+        assertTrue(kneel.off(feat(fours)) > 45); assertTrue(fours.off(feat(kneel)) > 45); assertTrue(fours.off(standing()) > 45);
+        // facing the other way is as good
+        assertTrue(fours.off(Gesture.features(Gesture.landmarks(new float[]{-67, 4, 2, 4, 88, 4, 2, 4, -88}), 1f)) < 5);
+        // seen straight from the front: thighs down, ankles hidden right behind the knees, at about the same height
+        float[] lm = kneel.lm.clone();
+        for (int k : new int[]{PoseMatch.L_KNEE, PoseMatch.R_KNEE}) { int a = (k + 2) * 3; lm[a] = lm[k * 3] + .01f; lm[a + 1] = lm[k * 3 + 1] - .02f; }
+        assertTrue(kneel.off(Gesture.features(lm, 1f)) < 5);
+        lm[PoseMatch.L_ANKLE * 3 + 2] = 0;
+        assertTrue("feet out of sight: not judged", Double.isNaN(kneel.off(Gesture.features(lm, 1f))));
     }
 
     @Test public void onlyBothHandsAboveTheHeadCount() {

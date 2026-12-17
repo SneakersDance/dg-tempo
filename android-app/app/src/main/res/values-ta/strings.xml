@@ -417,6 +417,7 @@
     <string name="gest_basic">எளியவை</string>
     <string name="gest_playful">குறும்பானவை</string>
     <string name="gest_hard">கடினமானவை</string>
+    <string name="gest_discipline">ஒழுக்கம்</string>
     <string name="gest_rule">போஸ் தவறினால்</string>
     <string name="gest_rule_timed">குறித்த நேர ஷாக், தவறுகள் சேரும்</string>
     <string name="gest_rule_fix">போஸ் சரியாகும் வரை ஷாக்</string>
@@ -465,5 +466,15 @@
         <item>லஞ்ச்</item>
         <item>போர்வீரர்</item>
         <item>வில்லாளி</item>
+        <item>மண்டியிடு</item>
+        <item>மண்டியிட்டு கைகள் முதுகில்</item>
+        <item>முன்னிலை</item>
+        <item>குதிகாலில் அமர்ந்து கைகள் முழங்காலில்</item>
+        <item>குதிகாலில் அமர்ந்து கைகள் முதுகில்</item>
+        <item>மண்டியிட்டு கைகளை விரி</item>
+        <item>மண்டியிட்டு கைகள் மேலே</item>
+        <item>கை கால்களில் ஊன்றி (பக்கவாட்டில்)</item>
+        <item>நாய்க்குட்டி, பாதங்கள் மேலே</item>
+        <item>குந்தி, கைகள் தலைக்குப் பின்</item>
     </string-array>
 </resources>

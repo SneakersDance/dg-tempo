@@ -417,6 +417,7 @@
     <string name="gest_basic">Dasar</string>
     <string name="gest_playful">Genit</string>
     <string name="gest_hard">Menantang</string>
+    <string name="gest_discipline">Disiplin</string>
     <string name="gest_rule">Jika pose gagal</string>
     <string name="gest_rule_timed">Setrum selama waktu tetap, kegagalan dijumlahkan</string>
     <string name="gest_rule_fix">Setrum sampai pose benar</string>
@@ -465,5 +466,15 @@
         <item>Lunge</item>
         <item>Kesatria</item>
         <item>Pemanah</item>
+        <item>Berlutut</item>
+        <item>Berlutut, tangan di punggung</item>
+        <item>Menghadap</item>
+        <item>Duduk di tumit, tangan di lutut</item>
+        <item>Duduk di tumit, tangan di punggung</item>
+        <item>Berlutut, lengan terentang</item>
+        <item>Berlutut, lengan ke atas</item>
+        <item>Merangkak (menyamping)</item>
+        <item>Anak anjing, cakar ke atas</item>
+        <item>Jongkok, tangan di belakang kepala</item>
     </string-array>
 </resources>

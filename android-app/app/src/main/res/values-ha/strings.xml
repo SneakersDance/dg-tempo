@@ -417,6 +417,7 @@
     <string name="gest_basic">Na asali</string>
     <string name="gest_playful">Na wasa</string>
     <string name="gest_hard">Masu wahala</string>
+    <string name="gest_discipline">Ladabtarwa</string>
     <string name="gest_rule">Idan an kasa matsayi</string>
     <string name="gest_rule_timed">Girgiza na ƙayyadadden lokaci, kasawa tana taruwa</string>
     <string name="gest_rule_fix">Girgiza har sai ya yi daidai</string>
@@ -465,5 +466,15 @@
         <item>Dogon taku</item>
         <item>Jarumi</item>
         <item>Maharbi</item>
+        <item>Durƙusa</item>
+        <item>Durƙusa, hannaye a baya</item>
+        <item>Gabatar da kai</item>
+        <item>Zauna a dugadugai, hannaye a gwiwa</item>
+        <item>Zauna a dugadugai, hannaye a baya</item>
+        <item>Durƙusa, buɗe hannaye</item>
+        <item>Durƙusa, hannaye sama</item>
+        <item>Rarrafe (ta gefe)</item>
+        <item>Ɗan kare, ƙafafu sama</item>
+        <item>Tsuguna, hannaye bayan kai</item>
     </string-array>
 </resources>

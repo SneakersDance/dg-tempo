@@ -417,6 +417,7 @@
     <string name="gest_basic">Cơ bản</string>
     <string name="gest_playful">Tinh nghịch, gợi cảm</string>
     <string name="gest_hard">Thử thách</string>
+    <string name="gest_discipline">Kỷ luật</string>
     <string name="gest_rule">Nếu trượt tư thế</string>
     <string name="gest_rule_timed">Giật trong thời gian cố định, trượt thêm thì cộng dồn</string>
     <string name="gest_rule_fix">Giật cho đến khi đúng</string>
@@ -465,5 +466,15 @@
         <item>Chùng chân</item>
         <item>Chiến binh</item>
         <item>Cung thủ</item>
+        <item>Quỳ thẳng</item>
+        <item>Quỳ, tay sau lưng</item>
+        <item>Trình diện</item>
+        <item>Ngồi trên gót, tay đặt gối</item>
+        <item>Ngồi trên gót, tay sau lưng</item>
+        <item>Quỳ, dang tay</item>
+        <item>Quỳ, giơ tay</item>
+        <item>Chống tay và gối (nghiêng)</item>
+        <item>Cún con giơ chân</item>
+        <item>Ngồi xổm, tay sau đầu</item>
     </string-array>
 </resources>

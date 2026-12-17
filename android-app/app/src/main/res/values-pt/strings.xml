@@ -417,6 +417,7 @@
     <string name="gest_basic">Básicos</string>
     <string name="gest_playful">Provocantes</string>
     <string name="gest_hard">Difíceis</string>
+    <string name="gest_discipline">Disciplina</string>
     <string name="gest_rule">Se perder um gesto</string>
     <string name="gest_rule_timed">Choque por tempo fixo, as falhas somam</string>
     <string name="gest_rule_fix">Choque até ficar certo</string>
@@ -465,5 +466,15 @@
         <item>Afundo</item>
         <item>Guerreiro</item>
         <item>Arqueiro</item>
+        <item>De joelhos</item>
+        <item>De joelhos, mãos nas costas</item>
+        <item>Apresentar-se</item>
+        <item>Sobre os calcanhares, mãos nos joelhos</item>
+        <item>Sobre os calcanhares, mãos nas costas</item>
+        <item>De joelhos, braços abertos</item>
+        <item>De joelhos, braços para cima</item>
+        <item>De quatro (de lado)</item>
+        <item>Cachorrinho, patas para cima</item>
+        <item>Agachamento, mãos atrás da cabeça</item>
     </string-array>
 </resources>

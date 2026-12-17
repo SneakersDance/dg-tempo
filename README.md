@@ -98,7 +98,7 @@ In Chalk Cage the page also shows the current command, the gesture to copy with 
 them after one tap on _Tap for sound_. It does not show the camera picture.
 
 **Gestures and hands-up swipe (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
-playful, challenging). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses
+playful, challenging, discipline). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses
 during the shock add to it, up to 60 s. With dance mode on as well there is no limit: the player keeps dancing until
 the gesture is recognised. Or choose _Shock until it is right_: hold each gesture, and being off it shocks until it is corrected. _Make a new one_ adds poses the judge can tell from every pose already there
 ([GestureLib.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/GestureLib.java)). With _Hands up = next

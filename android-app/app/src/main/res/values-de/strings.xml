@@ -417,6 +417,7 @@
     <string name="gest_basic">Einfach</string>
     <string name="gest_playful">Verspielt</string>
     <string name="gest_hard">Schwierig</string>
+    <string name="gest_discipline">Disziplin</string>
     <string name="gest_rule">Bei verpasster Pose</string>
     <string name="gest_rule_timed">Schock für feste Dauer, Fehler addieren sich</string>
     <string name="gest_rule_fix">Schock, bis die Pose stimmt</string>
@@ -465,5 +466,15 @@
         <item>Ausfallschritt</item>
         <item>Krieger</item>
         <item>Bogenschütze</item>
+        <item>Knien</item>
+        <item>Knien, Hände auf den Rücken</item>
+        <item>Präsentieren</item>
+        <item>Fersensitz, Hände auf die Knie</item>
+        <item>Fersensitz, Hände auf den Rücken</item>
+        <item>Knien, Arme zur Seite</item>
+        <item>Knien, Arme hoch</item>
+        <item>Vierfüßler (seitlich)</item>
+        <item>Welpe, Pfoten hoch</item>
+        <item>Hocke, Hände hinter den Kopf</item>
     </string-array>
 </resources>

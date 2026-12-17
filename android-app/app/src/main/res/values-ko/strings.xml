@@ -417,6 +417,7 @@
     <string name="gest_basic">기본</string>
     <string name="gest_playful">장난스럽고 유혹적인</string>
     <string name="gest_hard">어려운</string>
+    <string name="gest_discipline">훈육</string>
     <string name="gest_rule">동작에 실패하면</string>
     <string name="gest_rule_timed">정해진 시간 동안 자극, 실패할수록 추가</string>
     <string name="gest_rule_fix">동작이 맞을 때까지 자극</string>
@@ -465,5 +466,15 @@
         <item>사이드 런지</item>
         <item>전사 자세</item>
         <item>활쏘기</item>
+        <item>무릎 꿇고 서기</item>
+        <item>무릎 꿇고 손 등 뒤로</item>
+        <item>프레젠트</item>
+        <item>꿇어앉아 손은 무릎에</item>
+        <item>꿇어앉아 손 등 뒤로</item>
+        <item>무릎 꿇고 팔 벌리기</item>
+        <item>무릎 꿇고 팔 들기</item>
+        <item>네발 자세 (옆으로)</item>
+        <item>강아지, 앞발 들기</item>
+        <item>쪼그려 머리 뒤에 손</item>
     </string-array>
 </resources>

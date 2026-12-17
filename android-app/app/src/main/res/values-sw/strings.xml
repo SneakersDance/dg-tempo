@@ -417,6 +417,7 @@
     <string name="gest_basic">Msingi</string>
     <string name="gest_playful">Ya kuchezea</string>
     <string name="gest_hard">Migumu</string>
+    <string name="gest_discipline">Nidhamu</string>
     <string name="gest_rule">Ukikosa mkao</string>
     <string name="gest_rule_timed">Shoti kwa muda maalum, makosa hujumlishwa</string>
     <string name="gest_rule_fix">Shoti hadi mkao uwe sahihi</string>
@@ -465,5 +466,15 @@
         <item>Hatua ndefu</item>
         <item>Shujaa</item>
         <item>Mpiga mishale</item>
+        <item>Piga magoti</item>
+        <item>Piga magoti, mikono mgongoni</item>
+        <item>Jionyeshe</item>
+        <item>Kalia visigino, mikono magotini</item>
+        <item>Kalia visigino, mikono mgongoni</item>
+        <item>Piga magoti, mikono pembeni</item>
+        <item>Piga magoti, mikono juu</item>
+        <item>Kwa mikono na magoti (kwa upande)</item>
+        <item>Mbwa mdogo, miguu juu</item>
+        <item>Chuchumaa, mikono nyuma ya kichwa</item>
     </string-array>
 </resources>

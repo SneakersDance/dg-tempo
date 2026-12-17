@@ -9,7 +9,7 @@ import java.util.Locale;
  * negative = across the body. Lean is positive towards the player's left.
  */
 final class Gesture {
-    static final int BASIC = 0, PLAYFUL = 1, HARD = 2, KINDS = 3;
+    static final int BASIC = 0, PLAYFUL = 1, HARD = 2, DISCIPLINE = 3, KINDS = 4;
     static final float[] STANDING = {0, 10, 5, 5, 2, 10, 5, 5, 2};
     private static final float ASPECT = 1f;
     /** A single limb may be this much further off than the average before the pose fails. */
@@ -25,21 +25,54 @@ final class Gesture {
     Gesture(String id, int kind, float... angles) {
         this.id = id; this.kind = kind; this.angles = angles;
         lm = landmarks(angles);
-        feat = PoseMatch.features(lm, ASPECT);
+        feat = features(lm, ASPECT);
+        kneels = feat[SHIN_DROP] < KNEEL_SHIN;
+        onFours = kneels && feat[TILT] > FOURS_TILT;
+        onHeels = kneels && !onFours && feat[THIGH_DROP] < HEELS_THIGH;
     }
+
+    // Kneeling, seen from the front, has the same limb angles as standing. What differs is height: the ankles are level with
+    // the knees, and when sitting on the heels the hips come down to the knees as well. Both measured in torso lengths.
+    private static final int SHIN_DROP = PoseMatch.N_FEAT, THIGH_DROP = SHIN_DROP + 1, TILT = SHIN_DROP + 2;
+    private static final float KNEEL_SHIN = .45f, HEELS_THIGH = .55f, FOURS_TILT = 50;
+    private static final double WRONG_HEIGHT = 60;
+    /** Both knees on the ground / sitting on the heels / on hands and knees, side-on (the back is level). Then the height is judged instead of the leg angles. */
+    final boolean kneels, onHeels, onFours;
+
+    /** PoseMatch's limb angles plus the two heights and how far the back is from upright; NaN where the camera is not sure. */
+    static float[] features(float[] lm, float aspect) {
+        float[] f = java.util.Arrays.copyOf(PoseMatch.features(lm, aspect), PoseMatch.N_FEAT + 3);
+        f[SHIN_DROP] = f[THIGH_DROP] = f[TILT] = Float.NaN;
+        for (int i : new int[]{PoseMatch.L_SHOULDER, PoseMatch.R_SHOULDER, PoseMatch.L_HIP, PoseMatch.R_HIP, PoseMatch.L_KNEE, PoseMatch.R_KNEE, PoseMatch.L_ANKLE, PoseMatch.R_ANKLE})
+            if (lm[i * 3 + 2] < PoseMatch.MIN_CONF) return f;
+        double torso = Math.hypot((mid(lm, PoseMatch.L_SHOULDER, 0) - mid(lm, PoseMatch.L_HIP, 0)) * aspect, mid(lm, PoseMatch.L_SHOULDER, 1) - mid(lm, PoseMatch.L_HIP, 1));
+        if (torso < .02) return f;
+        f[TILT] = (float) Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, (mid(lm, PoseMatch.L_HIP, 1) - mid(lm, PoseMatch.L_SHOULDER, 1)) / torso))));
+        f[SHIN_DROP] = (float) (Math.max(y(lm, PoseMatch.L_ANKLE) - y(lm, PoseMatch.L_KNEE), y(lm, PoseMatch.R_ANKLE) - y(lm, PoseMatch.R_KNEE)) / torso);
+        f[THIGH_DROP] = (float) ((mid(lm, PoseMatch.L_KNEE, 1) - mid(lm, PoseMatch.L_HIP, 1)) / torso);
+        return f;
+    }
+    private static float y(float[] lm, int i) { return lm[i * 3 + 1]; }
+    private static float mid(float[] lm, int left, int axis) { return (lm[left * 3 + axis] + lm[left * 3 + 3 + axis]) / 2; }
 
     boolean mine() { return id.matches("m\\d+"); }
 
     // ---- judging ------------------------------------------------------------------------------------
 
-    private static final float[] STANDING_FEAT = PoseMatch.features(landmarks(STANDING), ASPECT);
+    private static final float[] STANDING_FEAT = features(landmarks(STANDING), ASPECT);
 
     /**
      * How far the player is off, in degrees; NaN when too much of the body is hidden. Both arms always count, legs only
      * where the pose does something with them. A plain average over the body would let "just standing" pass for a hand
      * on the hip, so the worst limb counts too. Either side round is fine: nobody is punished for mixing up left and right.
      */
-    double off(float[] live) { 
+    double off(float[] live) {
+        if (kneels) {
+            if (Float.isNaN(live[SHIN_DROP])) return Double.NaN;
+            // a little overlap between the two kneeling heights: thighs look shorter from a low camera
+            boolean right = live[SHIN_DROP] < KNEEL_SHIN && (onFours ? live[TILT] > FOURS_TILT - 7 : live[TILT] < FOURS_TILT) && (onHeels ? live[THIGH_DROP] < HEELS_THIGH + .07f : live[THIGH_DROP] > HEELS_THIGH - .07f);
+            if (!right) return WRONG_HEIGHT;
+        }
         double a = score(live, false), b = score(live, true);
         return Double.isNaN(a) ? b : Double.isNaN(b) ? a : Math.min(a, b);
     }
@@ -59,6 +92,7 @@ final class Gesture {
 
     private boolean counts(int seg) {
         if (seg % 4 < 2) return true;
+        if (kneels) return false;
         double d = Math.abs(feat[seg] - STANDING_FEAT[seg]) % 360;
         return Math.min(d, 360 - d) > 18;
     }
@@ -76,10 +110,11 @@ final class Gesture {
         float[] p = new float[PoseMatch.N_LM * 3];
         double l = Math.toRadians(a[0]), ux = Math.sin(l), uy = -Math.cos(l);          // hips to neck
         double nx = ux * TORSO, ny = uy * TORSO;
+        double side = Math.abs(a[0]) > 45 ? .2 : 1;                                      // seen from the side: left and right nearly coincide
         put(p, 0, nx + ux * NECK, ny + uy * NECK);
         for (int s = 0; s < 2; s++) {
             int k = s == 0 ? 1 : -1, r = s;                  // left is +x; right-hand landmarks are the left ones plus one
-            double sx = nx - uy * SHOULDER * k, sy = ny + ux * SHOULDER * k, hx = -uy * HIP * k, hy = ux * HIP * k;
+            double so = SHOULDER * k * side, ho = HIP * k * side, sx = nx - uy * so, sy = ny + ux * so, hx = -uy * ho, hy = ux * ho;
             limb(p, PoseMatch.L_SHOULDER + r, PoseMatch.L_ELBOW + r, PoseMatch.L_WRIST + r, sx, sy, k, a[1 + 4 * s], UPPER, a[2 + 4 * s], FORE);
             limb(p, PoseMatch.L_HIP + r, PoseMatch.L_KNEE + r, PoseMatch.L_ANKLE + r, hx, hy, k, a[3 + 4 * s], THIGH, a[4 + 4 * s], SHIN);
         }

@@ -417,6 +417,7 @@
     <string name="gest_basic">Простые</string>
     <string name="gest_playful">Игривые</string>
     <string name="gest_hard">Сложные</string>
+    <string name="gest_discipline">Дисциплина</string>
     <string name="gest_rule">Если поза пропущена</string>
     <string name="gest_rule_timed">Разряд на заданное время, промахи суммируются</string>
     <string name="gest_rule_fix">Разряд, пока поза не станет верной</string>
@@ -465,5 +466,15 @@
         <item>Выпад</item>
         <item>Воин</item>
         <item>Лучник</item>
+        <item>На коленях</item>
+        <item>На коленях, руки за спиной</item>
+        <item>Презентация</item>
+        <item>Сидя на пятках, руки на коленях</item>
+        <item>Сидя на пятках, руки за спиной</item>
+        <item>На коленях, руки в стороны</item>
+        <item>На коленях, руки вверх</item>
+        <item>На четвереньках (боком)</item>
+        <item>Щенок, лапки вверх</item>
+        <item>Присед, руки за головой</item>
     </string-array>
 </resources>

@@ -417,6 +417,7 @@
     <string name="gest_basic">सोप्या</string>
     <string name="gest_playful">खोडकर</string>
     <string name="gest_hard">अवघड</string>
+    <string name="gest_discipline">शिस्त</string>
     <string name="gest_rule">पोझ चुकल्यास</string>
     <string name="gest_rule_timed">ठरलेल्या वेळेचा शॉक, चुका जमा होतात</string>
     <string name="gest_rule_fix">पोझ बरोबर होईपर्यंत शॉक</string>
@@ -465,5 +466,15 @@
         <item>लंज</item>
         <item>योद्धा</item>
         <item>धनुर्धर</item>
+        <item>गुडघ्यांवर</item>
+        <item>गुडघ्यांवर, हात पाठीमागे</item>
+        <item>सादर होणे</item>
+        <item>टाचांवर बसा, हात गुडघ्यांवर</item>
+        <item>टाचांवर बसा, हात पाठीमागे</item>
+        <item>गुडघ्यांवर, हात पसरून</item>
+        <item>गुडघ्यांवर, हात वर</item>
+        <item>हात आणि गुडघ्यांवर (बाजूने)</item>
+        <item>पपी, पंजे वर</item>
+        <item>उकिडवे, हात डोक्यामागे</item>
     </string-array>
 </resources>

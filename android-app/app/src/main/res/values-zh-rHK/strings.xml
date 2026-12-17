@@ -417,6 +417,7 @@
     <string name="gest_basic">基本</string>
     <string name="gest_playful">鬼馬撩人</string>
     <string name="gest_hard">高難度</string>
+    <string name="gest_discipline">調教</string>
     <string name="gest_rule">做唔到姿勢時</string>
     <string name="gest_rule_timed">電擊固定時長，再失敗會累加</string>
     <string name="gest_rule_fix">電擊到姿勢啱為止</string>
@@ -465,5 +466,15 @@
         <item>側弓步</item>
         <item>戰士式</item>
         <item>弓箭手</item>
+        <item>跪直</item>
+        <item>跪直，雙手放背後</item>
+        <item>展示</item>
+        <item>跪坐，雙手放膝頭</item>
+        <item>跪坐，雙手放背後</item>
+        <item>跪直，雙手平舉</item>
+        <item>跪直，雙手舉高</item>
+        <item>四肢著地（側向鏡頭）</item>
+        <item>小狗舉手</item>
+        <item>踎低抱頭</item>
     </string-array>
 </resources>
