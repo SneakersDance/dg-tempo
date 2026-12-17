@@ -432,13 +432,6 @@
     <string name="gest_delete">Apagar “%s”?</string>
     <string name="gest_warn">Faça também o próximo gesto, ou o choque vai durar mais!</string>
     <string name="gest_dance">Continue dançando e faça o gesto</string>
-    <string name="swipe_title">Mãos ao alto = próximo vídeo</string>
-    <string name="swipe_on">Deslizar para cima com as duas mãos acima da cabeça</string>
-    <string name="x_swipe">Mantenha as duas mãos acima da cabeça por um momento para deslizar para cima no app em primeiro plano, como TikTok ou RedNote. Precisa da permissão de acessibilidade do Android. O DG Tempo só desliza; não consegue ler a sua tela.</string>
-    <string name="swipe_allow">Permitir deslizar</string>
-    <string name="swipe_steps">Nas configurações de acessibilidade do Android, abra DG Tempo e ative. Está cinza? Abra Informações do app, toque em ⋮, escolha “Permitir configurações restritas” e tente de novo.</string>
-    <string name="swipe_open">Abrir configurações</string>
-    <string name="swipe_app_info">Informações do app</string>
     <string name="mirror_sound">Toque para ouvir o som</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

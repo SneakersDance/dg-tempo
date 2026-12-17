@@ -432,13 +432,6 @@
     <string name="gest_delete">刪除「%s」？</string>
     <string name="gest_warn">下一個姿勢也要做到，否則電擊加時！</string>
     <string name="gest_dance">繼續跳舞，同時做出姿勢</string>
-    <string name="swipe_title">舉手 = 下一部影片</string>
-    <string name="swipe_on">雙手舉過頭頂時向上滑</string>
-    <string name="x_swipe">雙手舉過頭頂停一下，就會在目前的 App（如 TikTok、小紅書）裡向上滑。需要 Android 的無障礙權限。DG Tempo 只會滑動，無法讀取你的螢幕。</string>
-    <string name="swipe_allow">允許滑動</string>
-    <string name="swipe_steps">在 Android 的無障礙設定裡開啟 DG Tempo 並啟用。選項是灰色的？開啟應用程式資訊，點 ⋮，選擇「允許受限制的設定」，再試一次。</string>
-    <string name="swipe_open">開啟設定</string>
-    <string name="swipe_app_info">應用程式資訊</string>
     <string name="mirror_sound">點一下開啟聲音</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

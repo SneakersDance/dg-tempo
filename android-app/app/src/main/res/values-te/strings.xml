@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” తొలగించాలా?</string>
     <string name="gest_warn">తదుపరి పోజ్ కూడా చేయండి, లేదంటే షాక్ పెరుగుతుంది!</string>
     <string name="gest_dance">డాన్స్ చేస్తూనే పోజ్ చేయండి</string>
-    <string name="swipe_title">చేతులు పైకి = తదుపరి వీడియో</string>
-    <string name="swipe_on">రెండు చేతులు తలపైన ఉన్నప్పుడు పైకి స్వైప్ చేయండి</string>
-    <string name="x_swipe">ముందున్న యాప్‌లో (TikTok, RedNote వంటివి) పైకి స్వైప్ చేయడానికి రెండు చేతులను కాసేపు తలపైన ఉంచండి. Android యాక్సెసిబిలిటీ అనుమతి అవసరం. DG Tempo స్వైప్ మాత్రమే చేస్తుంది; మీ స్క్రీన్‌ను చదవలేదు.</string>
-    <string name="swipe_allow">స్వైప్‌ను అనుమతించండి</string>
-    <string name="swipe_steps">Android యాక్సెసిబిలిటీ సెట్టింగ్‌లలో DG Tempo తెరిచి ఆన్ చేయండి. బూడిద రంగులో ఉందా? యాప్ సమాచారం తెరిచి, ⋮ నొక్కి, “పరిమితం చేసిన సెట్టింగ్‌లను అనుమతించండి” ఎంచుకుని మళ్లీ ప్రయత్నించండి.</string>
-    <string name="swipe_open">సెట్టింగ్‌లు తెరవండి</string>
-    <string name="swipe_app_info">యాప్ సమాచారం</string>
     <string name="mirror_sound">శబ్దం కోసం నొక్కండి</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

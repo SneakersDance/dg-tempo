@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” মুছবেন?</string>
     <string name="gest_warn">পরের ভঙ্গিটিও করুন, নইলে শক আরও বাড়বে!</string>
     <string name="gest_dance">নাচতে থাকুন এবং ভঙ্গিটি করুন</string>
-    <string name="swipe_title">হাত উপরে = পরের ভিডিও</string>
-    <string name="swipe_on">দুই হাত মাথার উপরে থাকলে উপরে সোয়াইপ</string>
-    <string name="x_swipe">সামনের অ্যাপে, যেমন TikTok বা RedNote, উপরে সোয়াইপ করতে দুই হাত একটু সময় মাথার উপরে রাখুন। Android-এর অ্যাক্সেসিবিলিটি অনুমতি লাগে। DG Tempo শুধু সোয়াইপ করে; আপনার স্ক্রিন পড়তে পারে না।</string>
-    <string name="swipe_allow">সোয়াইপের অনুমতি দিন</string>
-    <string name="swipe_steps">Android-এর অ্যাক্সেসিবিলিটি সেটিংসে DG Tempo খুলে চালু করুন। ধূসর দেখাচ্ছে? অ্যাপের তথ্য খুলে ⋮ ট্যাপ করুন, “সীমাবদ্ধ সেটিংসের অনুমতি দিন” বেছে আবার চেষ্টা করুন।</string>
-    <string name="swipe_open">সেটিংস খুলুন</string>
-    <string name="swipe_app_info">অ্যাপের তথ্য</string>
     <string name="mirror_sound">শব্দের জন্য ট্যাপ করুন</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

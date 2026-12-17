@@ -432,13 +432,6 @@
     <string name="gest_delete">Burahin ang “%s”?</string>
     <string name="gest_warn">Gawin din ang susunod na pose, kung hindi hahaba ang kuryente!</string>
     <string name="gest_dance">Magpatuloy sa pagsayaw at gawin ang pose</string>
-    <string name="swipe_title">Taas-kamay = susunod na video</string>
-    <string name="swipe_on">Mag-swipe pataas kapag nasa itaas ng ulo ang dalawang kamay</string>
-    <string name="x_swipe">Itaas sandali ang dalawang kamay sa ibabaw ng ulo para mag-swipe pataas sa app na nasa harap, gaya ng TikTok o RedNote. Kailangan ang pahintulot sa accessibility ng Android. Nagsa-swipe lang ang DG Tempo; hindi nito nababasa ang screen mo.</string>
-    <string name="swipe_allow">Payagan ang pag-swipe</string>
-    <string name="swipe_steps">Sa accessibility settings ng Android, buksan ang DG Tempo at i-on ito. Naka-gray? Buksan ang App info, i-tap ang ⋮, piliin ang “Allow restricted settings”, at subukan ulit.</string>
-    <string name="swipe_open">Buksan ang settings</string>
-    <string name="swipe_app_info">App info</string>
     <string name="mirror_sound">I-tap para sa tunog</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

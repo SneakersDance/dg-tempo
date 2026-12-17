@@ -432,13 +432,6 @@
     <string name="gest_delete">Supprimer « %s » ?</string>
     <string name="gest_warn">Faites aussi le geste suivant, sinon le choc durera plus longtemps !</string>
     <string name="gest_dance">Continuez à danser et faites le geste</string>
-    <string name="swipe_title">Mains en l\'air = vidéo suivante</string>
-    <string name="swipe_on">Balayer vers le haut quand les deux mains sont au-dessus de la tête</string>
-    <string name="x_swipe">Gardez les deux mains au-dessus de la tête un instant pour balayer vers le haut dans l\'appli au premier plan, comme TikTok ou RedNote. Nécessite l\'autorisation d\'accessibilité d\'Android. DG Tempo ne fait que balayer et ne peut pas lire votre écran.</string>
-    <string name="swipe_allow">Autoriser le balayage</string>
-    <string name="swipe_steps">Dans les paramètres d\'accessibilité d\'Android, ouvrez DG Tempo et activez-le. Grisé ? Ouvrez Infos sur l\'appli, touchez ⋮, choisissez « Autoriser les paramètres restreints », puis réessayez.</string>
-    <string name="swipe_open">Ouvrir les paramètres</string>
-    <string name="swipe_app_info">Infos sur l\'appli</string>
     <string name="mirror_sound">Toucher pour le son</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

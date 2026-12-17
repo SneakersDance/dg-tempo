@@ -432,13 +432,6 @@
     <string name="gest_delete">ลบ “%s” หรือไม่</string>
     <string name="gest_warn">ทำท่าถัดไปด้วย ไม่อย่างนั้นจะถูกช็อตนานขึ้น!</string>
     <string name="gest_dance">เต้นต่อไปและทำท่า</string>
-    <string name="swipe_title">ยกมือ = วิดีโอถัดไป</string>
-    <string name="swipe_on">ปัดขึ้นเมื่อมือทั้งสองอยู่เหนือศีรษะ</string>
-    <string name="x_swipe">ยกมือทั้งสองเหนือศีรษะค้างไว้ครู่หนึ่งเพื่อปัดขึ้นในแอปที่เปิดอยู่ เช่น TikTok หรือ RedNote ต้องใช้สิทธิ์การช่วยเหลือพิเศษของ Android DG Tempo ปัดได้เท่านั้น อ่านหน้าจอของคุณไม่ได้</string>
-    <string name="swipe_allow">อนุญาตการปัด</string>
-    <string name="swipe_steps">ในการตั้งค่าการช่วยเหลือพิเศษของ Android เปิด DG Tempo แล้วเปิดใช้ ถ้าเป็นสีเทา ให้เปิดข้อมูลแอป แตะ ⋮ เลือก “อนุญาตการตั้งค่าที่จำกัด” แล้วลองอีกครั้ง</string>
-    <string name="swipe_open">เปิดการตั้งค่า</string>
-    <string name="swipe_app_info">ข้อมูลแอป</string>
     <string name="mirror_sound">แตะเพื่อเปิดเสียง</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

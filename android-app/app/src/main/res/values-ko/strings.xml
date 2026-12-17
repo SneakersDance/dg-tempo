@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” 동작을 삭제할까요?</string>
     <string name="gest_warn">다음 동작도 하지 않으면 자극이 길어집니다!</string>
     <string name="gest_dance">계속 춤추면서 동작을 하세요</string>
-    <string name="swipe_title">손 들기 = 다음 영상</string>
-    <string name="swipe_on">두 손을 머리 위로 들면 위로 스와이프</string>
-    <string name="x_swipe">두 손을 머리 위로 잠깐 들고 있으면 TikTok, RedNote 등 앞에 있는 앱에서 위로 스와이프합니다. Android 접근성 권한이 필요합니다. DG Tempo는 스와이프만 하며 화면을 읽을 수 없습니다.</string>
-    <string name="swipe_allow">스와이프 허용</string>
-    <string name="swipe_steps">Android 접근성 설정에서 DG Tempo를 열고 켜세요. 회색으로 보이면 앱 정보에서 ⋮를 탭하고 “제한된 설정 허용”을 선택한 뒤 다시 시도하세요.</string>
-    <string name="swipe_open">설정 열기</string>
-    <string name="swipe_app_info">앱 정보</string>
     <string name="mirror_sound">탭하여 소리 켜기</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

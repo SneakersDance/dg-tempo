@@ -907,36 +907,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addSeek(llCage, R.string.gest_pause, 0, R.string.end_short, R.string.end_long, 0, 30, s.gestPauseS, v -> v + " s", v -> { s.gestPauseS = v; changed(); });
             addSeek(llCage, R.string.cage_follow_strict, 0, R.string.end_strict, R.string.end_loose, 15, 45, s.gestDeg, v -> v + "°", v -> { s.gestDeg = v; changed(); });
         }
-        subTitle(llCage, R.string.swipe_title);
-        addSwitch(llCage, R.string.swipe_on, R.string.x_swipe, s.cageSwipe, v -> { s.cageSwipe = v; changed(); buildControls(); if (v && !SwipeService.allowed()) askSwipe(); });
-        btnSwipe = null;
-        if (s.cageSwipe) {
-            btnSwipe = ghostButton(R.string.swipe_allow);
-            btnSwipe.setTextColor(0xFFFFB300);
-            btnSwipe.setOnClickListener(v -> askSwipe());
-            btnSwipe.setVisibility(SwipeService.allowed() ? View.GONE : View.VISIBLE);
-            llCage.addView(btnSwipe);
-        }
         subTitle(llCage, R.string.step4);
         addSwitch(llCage, R.string.cage_voice, 0, s.cageVoice, v -> { s.cageVoice = v; changed(); });
         addSwitch(llCage, R.string.cage_debug, R.string.x_cage_debug, s.cageDebug, v -> { s.cageDebug = v; changed(); });
         addSwitch(llCage, R.string.cage_notdet, 0, s.cageNotDetOut, v -> { s.cageNotDetOut = v; changed(); });
         addSeek(llCage, R.string.cage_outside_pct, 0, R.string.end_hand, R.string.end_body, 5, 80, s.cageOutsidePct, v -> v + " %", v -> { s.cageOutsidePct = v; changed(); });
         addSeek(llCage, R.string.cage_min_area, 0, R.string.end_small, R.string.end_big, 1, 30, s.cageMinAreaPct, v -> v + " %", v -> { s.cageMinAreaPct = v; changed(); });
-    }
-
-    private Button btnSwipe;           // shown while Android's permission for swiping is missing
-
-    private void askSwipe() {
-        new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle(R.string.swipe_allow)
-                .setMessage(R.string.swipe_steps)
-                .setPositiveButton(R.string.swipe_open, (d, w) -> {
-                    try { startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)); } catch (Exception e) { note("accessibility settings: " + e.getMessage()); }
-                })
-                .setNeutralButton(R.string.swipe_app_info, (d, w) -> startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + getPackageName()))))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
     }
 
     // ---- gesture library -------------------------------------------------------------------------------
@@ -1083,7 +1059,6 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 tvFollowStatus.setText(fs);
             }
         }
-        if (btnSwipe != null) btnSwipe.setVisibility(SwipeService.allowed() ? View.GONE : View.VISIBLE);
         for (CageOverlayView ov : new CageOverlayView[]{cageOverlay, fullOverlay}) {
             ov.state = o.state; ov.detected = o.detected; ov.inside = o.inside; ov.shockLeft = o.shockLeft;
             ov.cx = svc.cageCx; ov.cy = svc.cageCy;

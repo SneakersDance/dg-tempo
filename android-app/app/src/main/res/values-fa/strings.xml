@@ -432,13 +432,6 @@
     <string name="gest_delete">«%s» حذف شود؟</string>
     <string name="gest_warn">ژست بعدی را هم بگیرید وگرنه شوک طولانی‌تر می‌شود!</string>
     <string name="gest_dance">به رقصیدن ادامه دهید و ژست را بگیرید</string>
-    <string name="swipe_title">دست‌ها بالا = ویدیوی بعدی</string>
-    <string name="swipe_on">کشیدن به بالا وقتی هر دو دست بالای سر است</string>
-    <string name="x_swipe">هر دو دست را لحظه‌ای بالای سر نگه دارید تا در برنامه جلویی مانند TikTok یا RedNote به بالا کشیده شود. به مجوز دسترس‌پذیری Android نیاز دارد. DG Tempo فقط می‌کشد و نمی‌تواند صفحه شما را بخواند.</string>
-    <string name="swipe_allow">اجازه کشیدن</string>
-    <string name="swipe_steps">در تنظیمات دسترس‌پذیری Android، DG Tempo را باز و روشن کنید. خاکستری است؟ اطلاعات برنامه را باز کنید، روی ⋮ بزنید، «اجازه دادن به تنظیمات محدودشده» را انتخاب و دوباره امتحان کنید.</string>
-    <string name="swipe_open">باز کردن تنظیمات</string>
-    <string name="swipe_app_info">اطلاعات برنامه</string>
     <string name="mirror_sound">برای صدا ضربه بزنید</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

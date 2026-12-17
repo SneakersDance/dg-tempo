@@ -432,13 +432,6 @@
     <string name="gest_delete">Hapus “%s”?</string>
     <string name="gest_warn">Lakukan juga pose berikutnya, atau setrum makin lama!</string>
     <string name="gest_dance">Terus berdansa dan lakukan pose</string>
-    <string name="swipe_title">Angkat tangan = video berikutnya</string>
-    <string name="swipe_on">Usap ke atas saat kedua tangan di atas kepala</string>
-    <string name="x_swipe">Tahan kedua tangan di atas kepala sebentar untuk mengusap ke atas di aplikasi yang terbuka, seperti TikTok atau RedNote. Perlu izin aksesibilitas Android. DG Tempo hanya mengusap; tidak bisa membaca layarmu.</string>
-    <string name="swipe_allow">Izinkan usapan</string>
-    <string name="swipe_steps">Di setelan aksesibilitas Android, buka DG Tempo dan aktifkan. Berwarna abu-abu? Buka Info aplikasi, ketuk ⋮, pilih “Izinkan setelan terbatas”, lalu coba lagi.</string>
-    <string name="swipe_open">Buka setelan</string>
-    <string name="swipe_app_info">Info aplikasi</string>
     <string name="mirror_sound">Ketuk untuk suara</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

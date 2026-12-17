@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” silinsin mi?</string>
     <string name="gest_warn">Sonraki hareketi de yap, yoksa şok uzar!</string>
     <string name="gest_dance">Dans etmeye devam et ve hareketi yap</string>
-    <string name="swipe_title">Eller yukarı = sonraki video</string>
-    <string name="swipe_on">İki el başın üstündeyken yukarı kaydır</string>
-    <string name="x_swipe">TikTok veya RedNote gibi öndeki uygulamada yukarı kaydırmak için iki elini kısa süre başının üstünde tut. Android erişilebilirlik izni gerekir. DG Tempo yalnızca kaydırır, ekranını okuyamaz.</string>
-    <string name="swipe_allow">Kaydırmaya izin ver</string>
-    <string name="swipe_steps">Android erişilebilirlik ayarlarında DG Tempo\'yu aç ve etkinleştir. Gri mi görünüyor? Uygulama bilgilerini aç, ⋮ simgesine dokun, “Kısıtlanmış ayarlara izin ver”i seç ve tekrar dene.</string>
-    <string name="swipe_open">Ayarları aç</string>
-    <string name="swipe_app_info">Uygulama bilgileri</string>
     <string name="mirror_sound">Ses için dokun</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

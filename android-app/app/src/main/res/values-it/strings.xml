@@ -432,13 +432,6 @@
     <string name="gest_delete">Eliminare “%s”?</string>
     <string name="gest_warn">Fai anche il prossimo gesto o la scossa durerà di più!</string>
     <string name="gest_dance">Continua a ballare e fai il gesto</string>
-    <string name="swipe_title">Mani in alto = video successivo</string>
-    <string name="swipe_on">Scorri in su con entrambe le mani sopra la testa</string>
-    <string name="x_swipe">Tieni entrambe le mani sopra la testa per un momento per scorrere in su nell\'app in primo piano, come TikTok o RedNote. Serve l\'autorizzazione di accessibilità di Android. DG Tempo scorre soltanto; non può leggere lo schermo.</string>
-    <string name="swipe_allow">Consenti lo scorrimento</string>
-    <string name="swipe_steps">Nelle impostazioni di accessibilità di Android apri DG Tempo e attivalo. È in grigio? Apri Informazioni app, tocca ⋮, scegli “Consenti impostazioni con limitazioni” e riprova.</string>
-    <string name="swipe_open">Apri impostazioni</string>
-    <string name="swipe_app_info">Informazioni app</string>
     <string name="mirror_sound">Tocca per l\'audio</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

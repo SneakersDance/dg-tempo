@@ -432,13 +432,6 @@
     <string name="gest_delete">A goge “%s”?</string>
     <string name="gest_warn">Ka yi matsayi na gaba ma, in ba haka ba girgizar za ta ƙaru!</string>
     <string name="gest_dance">Ci gaba da rawa ka yi matsayin</string>
-    <string name="swipe_title">Hannaye sama = bidiyo na gaba</string>
-    <string name="swipe_on">Goge sama idan hannaye biyu suna saman kai</string>
-    <string name="x_swipe">Riƙe hannaye biyu a saman kai na ɗan lokaci don goge sama a manhajar da ke gaba, kamar TikTok ko RedNote. Yana buƙatar izinin isa ga Android. DG Tempo yana gogewa kawai; ba ya iya karanta allonka.</string>
-    <string name="swipe_allow">Ba da izinin gogewa</string>
-    <string name="swipe_steps">A saitunan isa ga Android, buɗe DG Tempo ka kunna. Ya yi toka-toka? Buɗe Bayanan manhaja, taɓa ⋮, zaɓi “Allow restricted settings”, sannan ka sake gwadawa.</string>
-    <string name="swipe_open">Buɗe saituna</string>
-    <string name="swipe_app_info">Bayanan manhaja</string>
     <string name="mirror_sound">Taɓa don sauti</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

@@ -432,13 +432,6 @@
     <string name="gest_delete">Xóa “%s”?</string>
     <string name="gest_warn">Làm cả tư thế tiếp theo, nếu không sẽ bị giật lâu hơn!</string>
     <string name="gest_dance">Tiếp tục nhảy và làm tư thế</string>
-    <string name="swipe_title">Giơ tay = video tiếp theo</string>
-    <string name="swipe_on">Vuốt lên khi hai tay giơ trên đầu</string>
-    <string name="x_swipe">Giữ hai tay trên đầu một chút để vuốt lên trong ứng dụng đang mở, như TikTok hoặc RedNote. Cần quyền trợ năng của Android. DG Tempo chỉ vuốt, không đọc được màn hình của bạn.</string>
-    <string name="swipe_allow">Cho phép vuốt</string>
-    <string name="swipe_steps">Trong cài đặt trợ năng của Android, mở DG Tempo và bật lên. Bị mờ? Mở Thông tin ứng dụng, chạm ⋮, chọn “Cho phép chế độ cài đặt bị hạn chế”, rồi thử lại.</string>
-    <string name="swipe_open">Mở cài đặt</string>
-    <string name="swipe_app_info">Thông tin ứng dụng</string>
     <string name="mirror_sound">Chạm để bật tiếng</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">
