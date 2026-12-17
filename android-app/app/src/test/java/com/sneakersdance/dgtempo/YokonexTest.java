@@ -65,11 +65,12 @@ public class YokonexTest {
         Settings s = new Settings();
         s.coyoteSens = 3; s.vibSens = 9;
         assertEquals(3, s.sens("yokonex"));
-        s.cA.max = 100; s.yA.max = 12;
-        assertEquals(12, s.chan("yokonex", 0).max);
-        assertEquals(12, s.chan("yokonex", 1).max);      // linked
-        s.setLinked("yokonex", false); s.yB.max = 5;
-        assertEquals(5, s.chan("yokonex", 1).max);
-        assertTrue(s.coyoteLink);
+        DeviceCfg c = s.device("coyote", "AA", ""), y = s.device("yokonex", "BB", "");
+        c.a.max = 100; y.a.max = 12;
+        assertEquals(12, y.chan(0).max);
+        assertEquals(12, y.chan(1).max);      // linked
+        y.setLinked(false); y.b.max = 5;
+        assertEquals(5, y.chan(1).max);
+        assertTrue(c.link);
     }
 }

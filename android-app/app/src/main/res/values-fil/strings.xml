@@ -15,7 +15,7 @@
     <string name="btn_stop">IHINTO</string>
     <string name="btn_test">SUBUKAN\nANG PULSE</string>
 
-    <string name="step1">Hakbang 1 · Saan galing ang musika?</string>
+    <string name="step1">Hakbang 1 · Ikonekta ang mga device mo</string>
     <string name="src_phone_btn">AUDIO NG PHONE\nmga video at musikang tumutugtog sa phone na ito</string>
     <string name="src_mic_btn">MIKROPONO\nkuwarto, speaker, dance floor</string>
     <string name="src_now_mic">Nakikinig gamit ang: mikropono</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Hindi nakikinig</string>
     <string name="src_hint">Tuloy ang audio ng phone kahit lumipat ka sa video app; hihingi ang Android ng pahintulot na i-capture ang screen/audio. Hindi naririnig ng mikropono ang bass mula sa sariling speaker ng phone.</string>
 
-    <string name="step2">Hakbang 2 · Ikonekta ang mga device mo</string>
+    <string name="step2">Hakbang 2 · Ano ang magpapagana sa mga device mo?</string>
     <string name="btn_scan">I-SCAN ANG MGA DEVICE</string>
     <string name="no_devices">Wala pang device — i-tap ang I-SCAN</string>
     <string name="scanning">Nag-i-scan…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Hindi makita o ayaw kumonekta ng Coyote? Isara ang DG-Lab app, saka i-restart ang box: i-OFF, i-ON, at pihitin ang A at B wheel sa magkasalungat na direksyon hanggang kumurap nang 5 beses ang ilaw na mata ng lobo — iyon ang pairing mode. Pagkatapos, i-tap ang I-SCAN.</string>
     <string name="help_opossum">Hindi makita ang Opossum? Pindutin nang 5 beses ang power button nito hanggang maging dilaw ang icon ng Bluetooth, saka i-tap ang I-SCAN.</string>
 
-    <string name="step3">Hakbang 3 · Gaano kalakas?</string>
-    <string name="sec_estim">Coyote e-stim</string>
+    <string name="step3">Hakbang 3 · Kontrolin ang bawat device</string>
     <string name="coy_max">MAX na lakas (hard limit, hindi malalampasan)</string>
     <string name="coy_base">Base na lakas (mabagal na tempo)</string>
     <string name="coy_auto">Mas mabilis na musika = mas malakas</string>
     <string name="coy_intensity">Intensity ng pulse</string>
     <string name="coy_freq">Frequency ng pulse</string>
     <string name="coy_channel_b">Paganahin din ang channel B</string>
-    <string name="sec_vib">Vibration ng Opossum</string>
     <string name="vib_follow">Mas mabilis na musika = mas malakas na vibration</string>
     <string name="vib_manual">Lakas ng vibration (hindi nagbabago)</string>
     <string name="vib_min">Vibration sa mabagal na tempo</string>
     <string name="vib_max">Vibration sa mabilis na tempo (limit)</string>
 
-    <string name="step4">Hakbang 4 · Damhin sa mismong beat (advanced)</string>
-    <string name="btn_advanced_show">IPAKITA ANG TIMING SETTINGS</string>
-    <string name="btn_advanced_hide">ITAGO ANG TIMING SETTINGS</string>
+    <string name="step4">Damhin sa mismong beat (advanced)</string>
     <string name="timing_latency">Timing ng pulse</string>
     <string name="timing_burst">Haba ng pulse</string>
-    <string name="timing_every">Pulse sa bawat beat (off = unang beat lang ng bawat bar)</string>
     <string name="btn_rotate">MALING BEAT? IUSOG NG ISA ANG DOWNBEAT</string>
-    <string name="timing_sens">Sensitivity sa kick (mas mababa = mas maraming nade-detect)</string>
     <string name="timing_bpm_lo">Mabagal na tempo = BPM na ito</string>
     <string name="timing_bpm_hi">Mabilis na tempo = BPM na ito</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Naka-ON ang pulse</string>
     <string name="dev_pulse_off">Naka-OFF ang pulse (nakakonekta pa rin)</string>
     <string name="phone_audio_denied">Hindi pinayagan ang pag-capture sa audio ng phone — mikropono pa rin ang gamit.</string>
-    <string name="wave_pick">Waveform</string>
     <string name="wave_mode_beat">Nagsisimula ulit ang waveform sa bawat beat (off = tuloy-tuloy na loop, gaya ng opisyal na app)</string>
     <string name="sens_level">Sensitivity sa beat</string>
-    <string name="sens_hint" formatted="false">May sariling sensitivity ang bawat device. Kaliwa = mahigpit: tumitira lang kapag siguradong naka-lock ang steady na beat (gamitin para sa Coyote). Kanan = sabik: mas maagang tumitira at pati sa mas maluwag na beat (ayos para sa Opossum). Sa itaas ng screen, binibilang ng ♪ ang mga na-detect na kick, ang lock % ay kung gaano karegular ang mga ito, at ipinapakita ng linyang C: / O: ang tempo range na nagti-trigger sa bawat device at kung tumitira ito ngayon (▶ tumitira, ✗bpm wala sa range nito, ✗lock kulang pa sa solid ang beat para dito, · walang beat).</string>
     <string name="pulse_rate">Gaano kadalas mag-pulse</string>
     <string name="pulse_rate_downbeat">Isang beses bawat bar (unang beat lang)</string>
     <string name="pulse_rate_beat">Bawat beat</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Kapag tinanong ng Android kung ano ang ise-share, piliin ang “Buong screen” — madalas hindi gumagana ang pag-share ng iisang app. Walang anuman sa screen mo ang lumalabas sa phone: pinaghahambing lang ang larawan frame por frame sa memory, hindi kailanman sine-save o ipinapadala. Bukas ang source code; puwede mong i-build ang app nang ikaw mismo.</string>
     <string name="phone_audio_reoffer">Inihinto ng Android ang audio ng phone (natatapos ito kapag nag-lock ang phone). Hinihiling ulit na i-share ang screen…</string>
     <string name="arm_no_device_title">Walang nakakonektang device</string>
-    <string name="arm_no_device_msg">Ikonekta muna ang Coyote, Opossum, o YokoNex (Hakbang 2). Isara ang opisyal na app, saka mag-scan at i-tap ang IKONEKTA sa bawat device.</string>
+    <string name="arm_no_device_msg">Ikonekta muna ang Coyote, Opossum, o YokoNex (Hakbang 1). Isara ang opisyal na app, saka mag-scan at i-tap ang IKONEKTA sa bawat device.</string>
     <string name="link_ab">I-link ang A at B (iisang setting para sa dalawa)</string>
     <string name="x_link">On: ginagaya ng channel B ang bawat setting ng channel A. Off: may sariling lakas, waveform, intensity, at haba ng pulse ang A at B, hal. banayad na B sa ilalim ng mas malakas na A, o magkaibang pattern sa bawat panig.</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ bilang ang marahan</string>
     <string name="end_vigorous">malakas na galaw lang ▶</string>
     <string name="motion_now">Output ngayon</string>
-    <string name="x_motion_mode">Hindi talaga pinapansin ng gyro mode ang musika. Galing ang lakas sa pagtagilid at galaw ayon sa mga ugnayan sa ibaba, sa pagitan ng base at max ng bawat channel mula sa mga setting ng output sa itaas. Tuloy-tuloy na naglu-loop ang mga pattern habang pinapagana ang device.</string>
     <string name="gyro_wave">Waveform sa gyro mode</string>
     <string name="wave_same">Pareho sa tab ng musika</string>
     <string name="vib_gyro_const">Opossum sa gyro mode</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">I-reset ang lahat?</string>
     <string name="reset_msg">Babalik sa built-in na default ang lahat ng setting, waveform, ugnayan, limit, at ang mode. Hihinto ang output. Mananatiling nakakonekta ang mga nakakonektang device. Hindi na ito mababawi.</string>
     <string name="reset_confirm">I-RESET</string>
-    <string name="move_delay_title">Gyro sa music mode</string>
     <string name="move_delay">Inaantala ng galaw ang kuryente</string>
     <string name="x_move_delay">Ginagamit ang mga motion sensor ng phone habang nasa music mode. Ganito ang laro: habang tuloy ang galaw ng player (tumatalon, sumasayaw), pinipigil ang Coyote at may nakatagong orasang tumatakbo. Kapag huminto ang player nang mahigit isang segundo, babalik sa zero ang orasan at manggagaling sa musika ang susunod na kuryente gaya ng dati. Kapag tuloy ang galaw hanggang umabot sa limit ang orasan, ibibigay ang kuryente ng limit na nasa ibaba. Kaya ang player na tuloy-tuloy ang talon at humihinto bago mismo ang limit ay makakaiwas sa kuryente hangga’t gusto niya, at ang hindi kailanman humihinto ay makakatanggap ng MAX na kuryente. Puwedeng ilihim ng controller ang limit at hayaang tuklasin ito ng tumatalon, o sabihin ito sa kanya. Sumusunod ang sensitivity sa galaw sa mga slider na “todong galaw” sa tab na GYRO. Tumatakbo lang ang laro habang may tumutugtog na musika: walang musika, walang pagpigil, walang kuryente ng limit.</string>
     <string name="move_delay_max">Pinakamatagal na pagpigil</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">GAMITIN ITO</string>
     <string name="cage_video_another">PUMILI NG IBA</string>
     <string name="dev_yokonex">YokoNex (e-stim)</string>
-    <string name="sec_yokonex">YokoNex e-stim</string>
     <string name="help_yokonex">YokoNex: isara ang opisyal na app nito, i-on ang box, saka i-tap ang I-SCAN.</string>
     <string name="yk_hint">Sabay itong tumitira sa Coyote: bawat trigger ng Coyote (beat, timer, galaw, pagbaba ng katawan, cage) ay nagpapagana rin sa YokoNex, may nakakonektang Coyote man o wala. Sariling level ng YokoNex ang mga narito. Hindi kapareho ng 50 sa Coyote ang pakiramdam ng 50 sa YokoNex, kaya magsimula sa pinakamababa.</string>
     <string name="yk_x_max">Hard limit na hindi malalampasan, ipinapatupad ng app na ito sa bawat utos. Hindi gaya ng Coyote, walang limit na naka-store sa box ng YokoNex. Itakda ito habang hindi ka gumagalaw, sa level na siguradong kaya mo, at huwag nang galawin.</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">Random</string>
     <string name="wf_pop_candy">Pop Candy</string>
     <string name="wf_phase_shift">Lipat-Phase</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Saan galing ang musika?</string>
+    <string name="nav_connect">Ikonekta</string>
+    <string name="nav_source">Source</string>
+    <string name="nav_control">Kontrol</string>
+    <string name="nav_settings">Settings</string>
+    <string name="grp_found">Nakita sa malapit</string>
+    <string name="count_note">Nakakonekta: %1$d. Depende sa phone kung ilan ang kasya; kasama sa bilang ang earbuds at relo.</string>
+    <string name="help_show">Hindi lumalabas ang device?</string>
+    <string name="dev_name">Pangalan</string>
+    <string name="sec_strength">Lakas</string>
+    <string name="sec_feel">Pakiramdam</string>
+    <string name="sec_fires">Kailan ito gagana</string>
+    <string name="rules_estim">Iisa ang mga rule na ito para sa lahat ng Coyote at YokoNex.</string>
+    <string name="rules_vib">Iisa ang mga rule na ito para sa lahat ng Opossum.</string>
+    <string name="copy_feel">Kopyahin ang pakiramdam ng %1$s (hindi ang lakas)</string>
+    <string name="how_title">Paano ito gumagana</string>
+    <string name="how_1">Buksan ang mga device mo at mag-scan. Puwedeng sabay-sabay ang ilan, kahit higit sa isa ng parehong uri. Bigyan ng pangalan ang bawat isa, at gamitin ang test pulse para malaman kung alin ang alin.</string>
+    <string name="how_2">Piliin kung ano ang magpapagana sa kanila: musika mula sa phone na ito o sa mikropono, ang galaw ng phone, o ang Chalk Cage na laro sa camera.</string>
+    <string name="how_3">Sabay-sabay gumagana ang lahat, pero may sariling lakas at pakiramdam ang bawat isa. Nagsisimula sa pinakamababang level ang bagong e-stim device: dahan-dahang itaas ang MAX nito. Ang malaking button sa ibaba ang nagsisimula at humihinto sa lahat.</string>
+    <string name="log_copy">Kopyahin lahat</string>
+    <string name="limit_hint">Hindi kumonekta ang %1$s. Tingnan kung bukas ito at hindi ginagamit ng ibang app. Kung may ibang nakakonektang device, baka naabot na ng phone ang limitasyon nito sa Bluetooth: idiskonekta ang isa, o ang earbuds o relo, at subukan ulit.</string>
+    <string name="about_p1">Huwag lang panoorin ang boys na sumayaw — damhin mo sila. Ikinakabit ng DG Tempo ang DG-Lab gear mo diretso sa kung ano mang pinapatugtog mo: buksan ang SneakersDance, pumili ng lalaki, at hayaang ang beat na sinasayawan niya ang magpatakbo sa Coyote 3.0 e-stim box mo, sa Opossum vibrator mo, o sa dalawa nang sabay. I-share ang audio ng phone mo habang nag-i-scroll — dito, sa TikTok, sa RedNote, sa sarili mong library — o lumipat sa mikropono at ipaubaya ang kontrol sa sound system o sa buong dance floor.</string>
+    <string name="about_p2">Hinahanap ng app ang kick, kumakapit sa tempo, inaalam ang downbeat, at tumitira nang saktong-sakto sa beat gamit ang opisyal na waveform library ng DG-Lab — mas lumalakas nang kaunti habang tumataas ang BPM. Kapag bumilis si Marcus, bibilis ka rin. Masayang sumasabay ang ugong ng Opossum sa bawat kick, pero ang Coyote, puwede mong turuang magpakipot: pigilan hanggang maging solid ang beat, ikulong sa isang tempo range, payagan ng isang tira lang bawat bar, lagyan ng timer na sakto ang bagsak sa drop, o bigyan ng random na level sa pagitan ng base at max mo para walang dalawang kuryenteng magkapareho ang pakiramdam. Kapag naka-on ang audio ng phone, kaya pa nitong panoorin ang mismong video at tumira sa bawat galaw ng mga dancer.</string>
+    <string name="about_p3">At ikaw pa rin ang may hawak ng tali: nakasulat mismo sa Coyote ang hard cap, pinipigil ng app ang YokoNex mo sa max na itinakda mo, may sariling on/off switch ang bawat device, at namamatay ang output sa mismong sandaling huminto ang musika. May maliit na picture-in-picture window na nagpapakita ng BPM, ng susunod na level, at ng “parating na ang kuryente” bar habang tuloy ka sa pag-scroll — kaya lagi mong alam kung ano ang parating. Well… halos.</string>
+    <string name="about_safety">Bago at experimental pa ang suporta para sa YokoNex gen 1 at 2: subukan muna ito nang hindi nakakabit sa katawan mo, saka magsimula sa mababang level. Ilayo ang kuryente sa dibdib, leeg, at ulo mo: huwag na huwag itong padaluyin mula sa isang kamay papunta sa kabila, o mula sa kamay papunta sa alinmang ibang bahagi ng katawan mo. Hindi ito para sa sinumang may pacemaker, iba pang implanted na device, o sakit sa puso.</string>
 </resources>

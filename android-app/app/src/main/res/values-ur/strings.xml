@@ -15,7 +15,7 @@
     <string name="btn_stop">روکیں</string>
     <string name="btn_test">ٹیسٹ\nپلس</string>
 
-    <string name="step1">مرحلہ 1 · موسیقی کہاں سے آ رہی ہے؟</string>
+    <string name="step1">مرحلہ 1 · اپنے آلات جوڑیں</string>
     <string name="src_phone_btn">فون آڈیو\nاس فون پر چلنے والی ویڈیوز اور موسیقی</string>
     <string name="src_mic_btn">مائیکروفون\nکمرہ، اسپیکر، ڈانس فلور</string>
     <string name="src_now_mic">آڈیو کا ذریعہ: مائیکروفون</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">کچھ نہیں سنا جا رہا</string>
     <string name="src_hint">کسی ویڈیو ایپ پر جانے کے بعد بھی فون آڈیو کام کرتی رہتی ہے؛ Android اسکرین/آڈیو کیپچر کی اجازت مانگے گا۔ مائیکروفون فون کے اپنے اسپیکر کی بیس نہیں سن سکتا۔</string>
 
-    <string name="step2">مرحلہ 2 · اپنے آلات جوڑیں</string>
+    <string name="step2">مرحلہ 2 · آپ کے آلات کس سے چلیں گے؟</string>
     <string name="btn_scan">آلات تلاش کریں</string>
     <string name="no_devices">ابھی کوئی آلہ نہیں — “آلات تلاش کریں” دبائیں</string>
     <string name="scanning">تلاش جاری ہے…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">کیا Coyote نہیں مل رہا یا جڑ نہیں رہا؟ DG-Lab ایپ بند کریں، پھر باکس کو بند کر کے دوبارہ چلائیں: اسے آف کریں، آن کریں، اور A اور B پہیوں کو ایک دوسرے کی مخالف سمت میں گھمائیں یہاں تک کہ “بھیڑیے کی آنکھ” والی لائٹ 5 بار جھپکے — یہی پیئرنگ موڈ ہے۔ پھر “آلات تلاش کریں” دبائیں۔</string>
     <string name="help_opossum">کیا Opossum نہیں مل رہا؟ اس کا پاور بٹن 5 بار دبائیں یہاں تک کہ Bluetooth کا نشان پیلا ہو جائے، پھر “آلات تلاش کریں” دبائیں۔</string>
 
-    <string name="step3">مرحلہ 3 · کتنا زور؟</string>
-    <string name="sec_estim">ای-اسٹِم: Coyote</string>
+    <string name="step3">مرحلہ 3 · ہر آلے کو کنٹرول کریں</string>
     <string name="coy_max">زیادہ سے زیادہ طاقت MAX (سخت حد، اس سے اوپر ممکن نہیں)</string>
     <string name="coy_base">بیس طاقت (سست ٹیمپو)</string>
     <string name="coy_auto">تیز موسیقی = زیادہ طاقت</string>
     <string name="coy_intensity">پلس کی شدت</string>
     <string name="coy_freq">پلس کی فریکوئنسی</string>
     <string name="coy_channel_b">چینل B بھی چلائیں</string>
-    <string name="sec_vib">وائبریشن: Opossum</string>
     <string name="vib_follow">تیز موسیقی = زیادہ زوردار وائبریشن</string>
     <string name="vib_manual">وائبریشن کی طاقت (مقررہ)</string>
     <string name="vib_min">سست ٹیمپو پر وائبریشن</string>
     <string name="vib_max">تیز ٹیمپو پر وائبریشن (آخری حد)</string>
 
-    <string name="step4">مرحلہ 4 · بیٹ پر محسوس کریں (ایڈوانسڈ)</string>
-    <string name="btn_advanced_show">ٹائمنگ کی ترتیبات دکھائیں</string>
-    <string name="btn_advanced_hide">ٹائمنگ کی ترتیبات چھپائیں</string>
+    <string name="step4">بیٹ پر محسوس کریں (ایڈوانسڈ)</string>
     <string name="timing_latency">پلس کی ٹائمنگ</string>
     <string name="timing_burst">پلس کا دورانیہ</string>
-    <string name="timing_every">ہر بیٹ پر پلس (آف = ہر بار کی صرف پہلی بیٹ پر)</string>
     <string name="btn_rotate">غلط بیٹ؟ پہلی بیٹ کو ایک آگے کھسکائیں</string>
-    <string name="timing_sens">کِک کی حساسیت (کم = زیادہ پکڑتی ہے)</string>
     <string name="timing_bpm_lo">سست ٹیمپو = یہ BPM</string>
     <string name="timing_bpm_hi">تیز ٹیمپو = یہ BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">پلس آن</string>
     <string name="dev_pulse_off">پلس آف (کنکشن برقرار رہتا ہے)</string>
     <string name="phone_audio_denied">فون آڈیو کیپچر کی اجازت نہیں ملی — مائیکروفون ہی استعمال ہو رہا ہے۔</string>
-    <string name="wave_pick">ویو فارم</string>
     <string name="wave_mode_beat">ویو فارم ہر بیٹ پر نئے سرے سے شروع ہو (آف = مسلسل لوپ، آفیشل ایپ کی طرح)</string>
     <string name="sens_level">بیٹ کی حساسیت</string>
-    <string name="sens_hint" formatted="false">ہر آلے کی اپنی حساسیت ہے۔ دایاں = سخت: صرف اُس ہموار بیٹ پر فائر کرتا ہے جو پورے یقین سے لاک ہو چکی ہو (Coyote کے لیے یہی رکھیں)۔ بایاں = نرم: جلدی اور ڈھیلی بیٹس پر بھی فائر کرتا ہے (Opossum کے لیے ٹھیک ہے)۔ اوپر کی پٹی میں ♪ پکڑی گئی کِکس کی گنتی ہے، lock % بتاتا ہے کہ وہ کتنی باقاعدہ ہیں، اور C: / O: والی لائن ہر آلے کی ٹیمپو رینج دکھاتی ہے اور یہ کہ وہ ابھی فائر کر رہا ہے یا نہیں (▶ فائر کر رہا ہے، ✗bpm اس کی رینج سے باہر، ✗lock بیٹ اس کے لیے کافی پکی نہیں، · کوئی بیٹ نہیں)۔</string>
     <string name="pulse_rate">پلس کتنی بار</string>
     <string name="pulse_rate_downbeat">ہر بار میں ایک دفعہ (صرف پہلی بیٹ)</string>
     <string name="pulse_rate_beat">ہر بیٹ پر</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">جب Android پوچھے کہ کیا شیئر کرنا ہے تو “پوری اسکرین” چنیں — صرف ایک ایپ شیئر کرنا اکثر کام نہیں کرتا۔ آپ کی اسکرین کی کوئی چیز فون سے باہر نہیں جاتی: تصویر صرف میموری میں فریم بہ فریم ملائی جاتی ہے، کبھی محفوظ یا ارسال نہیں ہوتی۔ سورس کوڈ کھلا ہے؛ آپ ایپ خود بھی بنا سکتے ہیں۔</string>
     <string name="phone_audio_reoffer">فون آڈیو کو Android نے روک دیا (فون لاک ہونے پر یہ ختم ہو جاتی ہے)۔ اسکرین دوبارہ شیئر کرنے کی اجازت مانگی جا رہی ہے…</string>
     <string name="arm_no_device_title">کوئی آلہ منسلک نہیں</string>
-    <string name="arm_no_device_msg">پہلے Coyote، Opossum یا YokoNex جوڑیں (مرحلہ 2)۔ آفیشل ایپ بند کریں، پھر آلات تلاش کریں اور ہر آلے پر “جوڑیں” دبائیں۔</string>
+    <string name="arm_no_device_msg">پہلے Coyote، Opossum یا YokoNex جوڑیں (مرحلہ 1)۔ آفیشل ایپ بند کریں، پھر آلات تلاش کریں اور ہر آلے پر “جوڑیں” دبائیں۔</string>
     <string name="link_ab">چینل A اور B کو ملائیں (دونوں کی ایک ہی ترتیبات)</string>
     <string name="x_link">آن: چینل B، چینل A کی ہر ترتیب کی نقل کرتا ہے۔ آف: A اور B کی اپنی اپنی طاقت، ویو فارم، شدت اور پلس کا دورانیہ ہوتا ہے، مثلاً زوردار A کے ساتھ ہلکا B، یا ہر طرف الگ پیٹرن۔</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">▶ ہلکی حرکت بھی شمار</string>
     <string name="end_vigorous">صرف زوردار حرکت ◀</string>
     <string name="motion_now">موجودہ آؤٹ پٹ</string>
-    <string name="x_motion_mode">گائرو موڈ موسیقی کو مکمل نظر انداز کرتا ہے۔ طاقت نیچے دیے گئے تعلقات کے ذریعے جھکاؤ اور حرکت سے آتی ہے، اوپر کی آؤٹ پٹ ترتیبات میں ہر چینل کے بیس اور زیادہ سے زیادہ کے درمیان۔ جب تک آلہ چل رہا ہو، پیٹرن مسلسل لوپ میں چلتے ہیں۔</string>
     <string name="gyro_wave">گائرو موڈ کی ویو فارم</string>
     <string name="wave_same">موسیقی والے ٹیب جیسی</string>
     <string name="vib_gyro_const">گائرو موڈ میں Opossum</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">سب کچھ ری سیٹ کریں؟</string>
     <string name="reset_msg">تمام ترتیبات، ویو فارمز، تعلقات، حدیں اور موڈ ایپ کے ڈیفالٹ پر واپس چلے جائیں گے۔ آؤٹ پٹ رک جائے گا۔ منسلک آلات منسلک رہیں گے۔ یہ عمل واپس نہیں ہو سکتا۔</string>
     <string name="reset_confirm">ری سیٹ</string>
-    <string name="move_delay_title">موسیقی موڈ میں گائرو</string>
     <string name="move_delay">حرکت جھٹکے کو ٹالتی ہے</string>
     <string name="x_move_delay">موسیقی موڈ میں فون کے حرکت والے سینسر استعمال کرتا ہے۔ کھیل کا طریقہ: جب تک کھلاڑی حرکت جاری رکھے (اچھلنا، ناچنا)، Coyote کا جھٹکا ٹلا رہتا ہے اور ایک چھپی ہوئی گھڑی چلتی ہے۔ اگر کھلاڑی ایک سیکنڈ سے زیادہ رک جائے تو گھڑی صفر پر آ جاتی ہے اور اگلا جھٹکا معمول کے مطابق موسیقی سے آتا ہے۔ اگر حرکت جاری رہے یہاں تک کہ گھڑی حد تک پہنچ جائے، تو نیچے طے کیا گیا حد والا جھٹکا دیا جاتا ہے۔ یعنی جو کھلاڑی اچھلتا رہے اور حد سے ذرا پہلے رک جائے وہ جب تک چاہے جھٹکوں سے بچ سکتا ہے، اور جو کبھی نہ رکے اسے MAX جھٹکا ملتا ہے۔ کنٹرول کرنے والا فرد حد کو راز رکھ کر اچھلنے والے کو خود اندازہ لگانے دے سکتا ہے، یا اسے بتا سکتا ہے۔ حرکت کی حساسیت “گائرو” ٹیب کے “مکمل حرکت” والے سلائیڈرز کے مطابق ہے۔ کھیل صرف موسیقی چلتے وقت چلتا ہے: موسیقی نہیں تو نہ ٹالنا، نہ حد والا جھٹکا۔</string>
     <string name="move_delay_max">زیادہ سے زیادہ کتنی دیر ٹالے</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">یہی ویڈیو استعمال کریں</string>
     <string name="cage_video_another">دوسری چنیں</string>
     <string name="dev_yokonex">YokoNex (ای-اسٹِم)</string>
-    <string name="sec_yokonex">ای-اسٹِم: YokoNex</string>
     <string name="help_yokonex">برائے YokoNex: اس کی آفیشل ایپ بند کریں، باکس آن کریں، پھر “آلات تلاش کریں” دبائیں۔</string>
     <string name="yk_hint">یہ Coyote کے ساتھ ہی فائر کرتا ہے: Coyote کو فائر کرانے والی ہر چیز (بیٹ، ٹائمر، حرکت، ڈِپس، پنجرہ) YokoNex کو بھی چلاتی ہے، چاہے Coyote منسلک ہو یا نہ ہو۔ یہاں کے لیول صرف اسی کے ہیں۔ Coyote پر 50 ویسا محسوس نہیں ہوتا جیسا YokoNex پر 50، اس لیے سب سے نچلے لیول سے شروع کریں۔</string>
     <string name="yk_x_max">سخت حد جس سے اوپر جانا ممکن نہیں، یہ ایپ اسے ہر کمانڈ پر لاگو کرتی ہے۔ Coyote کے برعکس، YokoNex کے باکس میں کوئی حد محفوظ نہیں ہوتی۔ ایک جگہ ساکن رہ کر اسے ایسے لیول پر رکھیں جو آپ یقینی طور پر برداشت کر سکیں، پھر اسے نہ چھیڑیں۔</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">رینڈم</string>
     <string name="wf_pop_candy">پٹاخہ کینڈی</string>
     <string name="wf_phase_shift">فیز شفٹ</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">موسیقی کہاں سے آ رہی ہے؟</string>
+    <string name="nav_connect">جوڑیں</string>
+    <string name="nav_source">ذریعہ</string>
+    <string name="nav_control">کنٹرول</string>
+    <string name="nav_settings">سیٹنگز</string>
+    <string name="grp_found">قریب ملے</string>
+    <string name="count_note">جڑے ہوئے: %1$d۔ کتنے جڑ سکتے ہیں، یہ فون پر منحصر ہے؛ ایئربڈز اور گھڑیاں بھی گنی جاتی ہیں۔</string>
+    <string name="help_show">آلہ نظر نہیں آ رہا؟</string>
+    <string name="dev_name">نام</string>
+    <string name="sec_strength">طاقت</string>
+    <string name="sec_feel">احساس</string>
+    <string name="sec_fires">کب چلے گا</string>
+    <string name="rules_estim">یہ اصول تمام Coyote اور YokoNex کے لیے مشترک ہیں۔</string>
+    <string name="rules_vib">یہ اصول تمام Opossum کے لیے مشترک ہیں۔</string>
+    <string name="copy_feel">%1$s کا احساس کاپی کریں (طاقت نہیں)</string>
+    <string name="how_title">یہ کیسے کام کرتا ہے</string>
+    <string name="how_1">اپنے آلات آن کریں اور تلاش کریں۔ آپ ایک ساتھ کئی آلات جوڑ سکتے ہیں، ایک ہی قسم کے ایک سے زیادہ بھی۔ ہر ایک کو نام دیں اور ٹیسٹ پلس سے پہچانیں کہ کون سا کون سا ہے۔</string>
+    <string name="how_2">چنیں کہ انہیں کیا چلائے: اس فون یا مائیکروفون کی موسیقی، فون کی حرکت، یا چاک پنجرہ کیمرا گیم۔</string>
+    <string name="how_3">سب آلات ایک ساتھ چلتے ہیں، لیکن ہر ایک کی اپنی طاقت اور اپنا احساس ہے۔ نیا ای-سٹم آلہ سب سے نچلی سطح سے شروع ہوتا ہے: اس کی زیادہ سے زیادہ حد آہستہ آہستہ بڑھائیں۔ نیچے کا بڑا بٹن سب آلات کو چلاتا اور روکتا ہے۔</string>
+    <string name="log_copy">سب کاپی کریں</string>
+    <string name="limit_hint">%1$s نہیں جڑا۔ دیکھیں کہ وہ آن ہے اور کوئی دوسری ایپ اسے استعمال نہیں کر رہی۔ اگر دوسرے آلات جڑے ہیں تو شاید فون کی بلوٹوتھ حد پوری ہو گئی ہے: ان میں سے ایک، ایئربڈز یا گھڑی کو الگ کر کے دوبارہ کوشش کریں۔</string>
+    <string name="about_p1">ان جوانوں کو صرف ناچتے نہ دیکھیں، انہیں محسوس کریں۔ DG Tempo آپ کے DG-Lab آلات کو سیدھا اس سے جوڑ دیتی ہے جو آپ چلا رہے ہیں: SneakersDance کھولیں، اپنی پسند کا جوان چنیں، اور جس بیٹ پر وہ تھرک رہا ہے اسی کو اپنا Coyote 3.0 ای-اسٹِم باکس، اپنا Opossum وائبریٹر، یا دونوں ایک ساتھ چلانے دیں۔ اسکرول کرتے ہوئے اپنے فون ہی کی آڈیو شیئر کریں، چاہے یہاں ہوں، TikTok یا RedNote پر، یا اپنی لائبریری میں؛ یا پھر مائیکروفون پر آئیں اور کنٹرول کسی ساؤنڈ سسٹم یا ڈانس فلور کے حوالے کر دیں۔</string>
+    <string name="about_p2">ایپ کِک ڈرم کی تھاپ ڈھونڈ نکالتی ہے، ٹیمپو پکڑ لیتی ہے، بار کی پہلی بیٹ پہچانتی ہے، اور DG-Lab کی آفیشل ویو فارم لائبریری کے ساتھ عین بیٹ پر وار کرتی ہے؛ اور جیسے جیسے BPM چڑھتا ہے، وار ذرا اور زوردار ہوتا جاتا ہے۔ جب Marcus رفتار بڑھاتا ہے تو آپ کی بھی بڑھ جاتی ہے۔ Opossum تو ہر تھاپ پر خوشی خوشی تھرتھراتا ہے، مگر Coyote سے نخرے بھی کروائے جا سکتے ہیں: بیٹ جمنے تک رکا رہے، ایک ٹیمپو رینج میں بندھا رہے، ہر بار میں صرف ایک وار کی اجازت ہو، ایسے ٹائمر پر چلے جو عین ڈراپ پر پہنچے، یا آپ کے بیس اور میکس کے بیچ کوئی بھی رینڈم لیول لے، تاکہ کوئی دو جھٹکے کبھی ایک جیسے نہ لگیں۔ فون آڈیو آن ہو تو یہ خود ویڈیو بھی دیکھ سکتی ہے اور ڈانسرز کی حرکتوں پر وار کر سکتی ہے۔</string>
+    <string name="about_p3">اور لگام پھر بھی آپ ہی کے ہاتھ میں رہتی ہے: ایک سخت حد خود Coyote کے اندر لکھ دی جاتی ہے، ایپ آپ کے YokoNex کو آپ کی مقرر کردہ زیادہ سے زیادہ حد میں رکھتی ہے، ہر آلے کا اپنا آن/آف سوئچ ہے، اور موسیقی رکتے ہی آؤٹ پٹ اسی لمحے بند ہو جاتا ہے۔ ایک چھوٹی سی پکچر اِن پکچر ونڈو BPM، اگلا لیول اور “جھٹکا آ رہا ہے” والی بار آپ کی نظروں کے سامنے رکھتی ہے جبکہ آپ اسکرول کرتے رہتے ہیں، تاکہ آپ کو ہمیشہ پتا ہو کہ کیا آنے والا ہے۔ خیر… تقریباً۔</string>
+    <string name="about_safety">YokoNex جنریشن 1 اور 2 کی سپورٹ نئی اور تجرباتی ہے: پہلے اسے جسم سے الگ رکھ کر آزمائیں، پھر کم سطح سے شروع کریں۔ کرنٹ کو اپنے سینے، گردن اور سر سے دور رکھیں: اسے کبھی ایک ہاتھ سے دوسرے ہاتھ تک، یا ہاتھ سے جسم کے کسی بھی دوسرے حصے تک نہ گزرنے دیں۔ جس شخص کو پیس میکر یا کوئی اور آلہ لگا ہو جو جسم میں نصب کیا گیا ہو، یا جسے دل کا عارضہ ہو، وہ اسے ہرگز استعمال نہ کرے۔</string>
 </resources>

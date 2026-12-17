@@ -41,17 +41,28 @@ import java.util.function.IntFunction;
 public final class MainActivity extends AppCompatActivity implements BeatService.UiListener {
     private static final int REQ_PERMS = 1, REQ_PROJECTION = 2;
     private BeatService svc;
-    private TextView tvStatus, tvBpm, tvLog, tvSource;
+    private TextView tvStatus, tvState, tvBpm, tvLog, tvSource;
     private ProgressBar meter;
-    private OutputView outCoyote, outOpossum, outYokonex;
+    private OutputView outSelected;                             // Control page: live output of the box on screen
     private PipView pipView;
     private MotionView motionView;
     private View mainRoot;
     private boolean inPip = false;
-    private Button btnArm, btnAdvanced, btnMute, btnPhoneAudio, btnMic;
+    private Button btnArm, btnMute, btnPhoneAudio, btnMic;
     private static final int C_TEXT = 0xFFE8EEF8, C_MUTED = 0xFF8B97AB, C_DIM = 0xFF5A6577, C_ACCENT = 0xFF00E5FF,
             C_COYOTE = 0xFFFF3D7F, C_OPOSSUM = 0xFF00E5FF, C_YOKONEX = 0xFFB388FF, C_GO = 0xFF4DFF88, C_DANGER = 0xFFFF3B5C, C_BG = 0xFF0A0C12;
-    private LinearLayout llDevices, llCoyote, llOpossum, llTiming, llAudio, llRate, llCoyoteOut, llOpossumOut, llYokonexOut, llMotion;
+    private LinearLayout llDevices, llChips, llTiming, llApp, llAudio, llMotion, llPicker, llControl;
+    // ---- pages: the three steps, general settings, and two reading pages opened from there
+    private static final int P_CONNECT = 0, P_SOURCE = 1, P_CONTROL = 2, P_SETTINGS = 3, P_HOW = 4, P_LOG = 5;
+    private static final int[] PAGES = {R.id.pageConnect, R.id.pageSource, R.id.pageControl, R.id.pageSettings, R.id.pageHow, R.id.pageLog};
+    private static final int[] NAV = {R.id.navConnect, R.id.navSource, R.id.navControl, R.id.navSettings};
+    private static final int[] NAV_NUM = {R.id.navConnectNum, R.id.navSourceNum, R.id.navControlNum, R.id.navSettingsNum};
+    private static final int[] NAV_TEXT = {R.id.navConnectText, R.id.navSourceText, R.id.navControlText, R.id.navSettingsText};
+    // static: survive a rotation or a language change, which recreate the activity
+    private static int page = P_CONNECT, cameFrom = P_SETTINGS;
+    private static String selKind = "coyote";
+    private static final java.util.Map<String, String> selAddr = new java.util.HashMap<>();      // selected box per kind
+    private static boolean openFeel = false, openFires = false;
     private View pageMusic, pageMotion, pageCage;
     private Button tabMusic, tabMotion, tabCage, btnCageLock, btnCagePause;
     private LinearLayout llCage;
@@ -85,9 +96,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             onDevices();
             onState();
             reofferPhoneAudio();
-            StringBuilder sb = new StringBuilder();
-            synchronized (svc.logLines) { for (String l : svc.logLines) sb.append(l).append('\n'); }
-            tvLog.setText(sb.toString());
+            showLog();
         }
         @Override public void onServiceDisconnected(ComponentName n) { svc = null; }
     };
@@ -97,30 +106,39 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         tvStatus = findViewById(R.id.tvStatus);
+        tvState = findViewById(R.id.tvState);
         tvBpm = findViewById(R.id.tvBpm);
         tvLog = findViewById(R.id.tvLog);
         tvSource = findViewById(R.id.tvSource);
         meter = findViewById(R.id.meter);
-        outCoyote = findViewById(R.id.outCoyote);
-        outOpossum = findViewById(R.id.outOpossum);
-        outYokonex = findViewById(R.id.outYokonex);
         pipView = findViewById(R.id.pipView);
         motionView = findViewById(R.id.motionView);
         mainRoot = findViewById(R.id.mainRoot);
         btnArm = findViewById(R.id.btnArm);
-        btnAdvanced = findViewById(R.id.btnAdvanced);
         btnMute = findViewById(R.id.btnMute);
         btnMute.setOnClickListener(v -> { if (svc != null) { svc.setMuted(!svc.muted); onState(); } });
         llDevices = findViewById(R.id.llDevices);
-        llCoyote = findViewById(R.id.llCoyote);
-        llOpossum = findViewById(R.id.llOpossum);
+        llChips = findViewById(R.id.llChips);
         llTiming = findViewById(R.id.llTiming);
+        llApp = findViewById(R.id.llApp);
         llAudio = findViewById(R.id.llAudio);
-        llRate = findViewById(R.id.llRate);
-        llCoyoteOut = findViewById(R.id.llCoyoteOut);
-        llOpossumOut = findViewById(R.id.llOpossumOut);
-        llYokonexOut = findViewById(R.id.llYokonexOut);
         llMotion = findViewById(R.id.llMotion);
+        llPicker = findViewById(R.id.llPicker);
+        llControl = findViewById(R.id.llControl);
+        if (savedInstanceState == null) page = P_CONNECT;
+        for (int i = 0; i < NAV.length; i++) { final int pg = i; findViewById(NAV[i]).setOnClickListener(v -> showPage(pg)); }
+        for (int i = 0; i < 3; i++) findViewById(NAV_NUM[i]).setBackgroundResource(R.drawable.bg_nav_num);
+        findViewById(R.id.tabCoyote).setOnClickListener(v -> pickKind("coyote"));
+        findViewById(R.id.tabYokonex).setOnClickListener(v -> pickKind("yokonex"));
+        findViewById(R.id.tabOpossum).setOnClickListener(v -> pickKind("opossum"));
+        findViewById(R.id.btnHow).setOnClickListener(v -> showPage(P_HOW));
+        findViewById(R.id.btnHow1).setOnClickListener(v -> showPage(P_HOW));
+        findViewById(R.id.btnLog).setOnClickListener(v -> showPage(P_LOG));
+        findViewById(R.id.btnLogCopy).setOnClickListener(v -> copyLog());
+        findViewById(R.id.btnHelp).setOnClickListener(v -> {
+            View h = findViewById(R.id.llHelp);
+            h.setVisibility(h.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+        });
         pageMusic = findViewById(R.id.pageMusic);
         pageMotion = findViewById(R.id.pageMotion);
         tabMusic = findViewById(R.id.tabMusic);
@@ -165,7 +183,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         fullVideoBox = findViewById(R.id.fullVideoBox);
         cageVideo = new TexturePlayer(this);
         cageVideo.onPrepared = () -> { if (svc != null && svc.armed && !videoUserPaused) cageVideo.start(); applyFullVideo(); };
-        cageVideo.onError = (mp, what, extra) -> { onLog("video: playback error " + what + "/" + extra); return true; };
+        cageVideo.onError = (mp, what, extra) -> { note("video: playback error " + what + "/" + extra); return true; };
         View.OnClickListener toggle = v -> {
             if (cageVideo.isPlaying()) { cageVideo.pause(); videoUserPaused = true; } else { cageVideo.start(); videoUserPaused = false; }
             if (inFullCage) showFullBar();
@@ -187,6 +205,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (inFullCage) exitFullCage();
+                else if (page >= P_HOW) showPage(cameFrom);
+                else if (page != P_CONNECT) showPage(P_CONNECT);
                 else { setEnabled(false); getOnBackPressedDispatcher().onBackPressed(); setEnabled(true); }
             }
         });
@@ -200,8 +220,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                         .setTitle(R.string.arm_no_device_title)
                         .setMessage(R.string.arm_no_device_msg)
                         .setPositiveButton(R.string.btn_scan, (d, w) -> {
+                            showPage(P_CONNECT);
                             svc.startScan();
-                            findViewById(R.id.btnScan).getParent().requestChildFocus(findViewById(R.id.btnScan), findViewById(R.id.btnScan));
                         })
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
@@ -209,7 +229,6 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             }
             svc.toggleArm();
         });
-        findViewById(R.id.btnTest).setOnClickListener(v -> { if (svc != null) svc.testPulse(); });
         findViewById(R.id.btnPip).setOnClickListener(v -> enterPip(true));
         findViewById(R.id.btnScan).setOnClickListener(v -> { if (svc != null) svc.startScan(); });
         btnPhoneAudio = findViewById(R.id.btnPhoneAudio);
@@ -217,11 +236,6 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         btnPhoneAudio.setOnClickListener(v -> requestPhoneAudio());
         btnMic.setOnClickListener(v ->
                 ContextCompat.startForegroundService(this, new Intent(this, BeatService.class).setAction(BeatService.ACTION_MIC)));
-        btnAdvanced.setOnClickListener(v -> {
-            boolean show = llTiming.getVisibility() != View.VISIBLE;
-            llTiming.setVisibility(show ? View.VISIBLE : View.GONE);
-            btnAdvanced.setText(show ? R.string.btn_advanced_hide : R.string.btn_advanced_show);
-        });
         setupLanguageSpinner();
         findViewById(R.id.btnReset).setOnClickListener(v -> {
             if (svc == null) return;
@@ -238,7 +252,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         });
         findViewById(R.id.btnBattery).setOnClickListener(v -> {
             PowerManager pm = getSystemService(PowerManager.class);
-            if (pm.isIgnoringBatteryOptimizations(getPackageName())) { onLog(getString(R.string.battery_ok)); return; }
+            if (pm.isIgnoringBatteryOptimizations(getPackageName())) { note(getString(R.string.battery_ok)); return; }
             startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                     Uri.parse("package:" + getPackageName())));
         });
@@ -246,6 +260,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             String ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             ((TextView) findViewById(R.id.tvVersion)).setText(Lang.str(this, R.string.version_fmt, ver));
         } catch (Exception ignored) {}
+        showPage(page);
         requestPermissionsThenStart();
     }
 
@@ -301,25 +316,25 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void enterPip(boolean manual) {
         if (Build.VERSION.SDK_INT < 26 || inPip) return;
         if (!pipAllowed()) {
-            onLog("PiP is disabled for this app in Android settings - opening the setting");
+            note("PiP is disabled for this app in Android settings - opening the setting");
             if (manual) {
                 try {
                     startActivity(new Intent("android.settings.PICTURE_IN_PICTURE_SETTINGS", Uri.parse("package:" + getPackageName())));
                 } catch (Exception e) {
-                    onLog("open PiP setting: " + e.getMessage());
+                    note("open PiP setting: " + e.getMessage());
                 }
             }
             return;
         }
         if (!getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)) {
-            if (manual) onLog("PiP: this device reports no picture-in-picture support");
+            if (manual) note("PiP: this device reports no picture-in-picture support");
             return;
         }
         try {
             boolean ok = enterPictureInPictureMode(pipParams(svc != null && svc.settings.pip));
-            if (!ok && manual) onLog("PiP refused by the system: " + pipRefusalHint());
+            if (!ok && manual) note("PiP refused by the system: " + pipRefusalHint());
         } catch (Exception e) {
-            if (manual) onLog("PiP: " + e.getMessage());
+            if (manual) note("PiP: " + e.getMessage());
         }
     }
 
@@ -346,7 +361,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc == null || !svc.phoneAudioLost) return;
         svc.phoneAudioLost = false;
         if (svc.audioRunning) return;                 // user already switched to the microphone
-        onLog(getString(R.string.phone_audio_reoffer));
+        note(getString(R.string.phone_audio_reoffer));
         requestPhoneAudio();
     }
 
@@ -415,7 +430,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     /** Back from the mini window: force the header buttons to re-measure and re-fit their auto-sized text. */
     private void refitHeaderButtons() {
-        for (int id : new int[]{R.id.btnArm, R.id.btnTest, R.id.btnMute, R.id.btnPip}) {
+        for (int id : new int[]{R.id.btnArm, R.id.btnMute, R.id.btnPip}) {
             Button b = findViewById(id);
             if (b != null) b.setText(b.getText());
         }
@@ -428,34 +443,25 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 : svc.gyroMode()
                 ? String.format(java.util.Locale.ROOT, "%.0f°", svc.motionSensors != null && svc.motionSensors.running ? svc.motionSensors.tiltDeg : 0)
                 : tr.locked() ? String.format(java.util.Locale.ROOT, "%.0f", tr.bpm()) : tr.bpm() > 0 ? String.format(java.util.Locale.ROOT, "~%.0f", tr.bpm()) : "—";
-        BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
-        Settings st = svc.settings;
-        // left: just the cap. In the bar: while firing, the A/B level being sent; otherwise why not (silent / lock / range)
-        String lvC = dc != null && dc.connected ? String.valueOf(st.chan("coyote", 0).max) : "--";
-        String lvO = dop != null && dop.connected ? String.valueOf(st.vibFollowTempo ? st.chan("opossum", 0).max : st.chan("opossum", 0).manual) : "--";
-        // firing: the A/B level being sent. Otherwise: the level the NEXT pulse would have, then why we wait / the countdown
-        String nC = svc.readiness("coyote") >= 1 && dc != null
-                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dc.strength), st.channelB ? Math.max(0, dc.strengthB) : 0)
-                : (dc != null && dc.connected ? "→" + svc.nextLevel("coyote", 0) + (st.channelB && !st.coyoteLink ? "/" + svc.nextLevel("coyote", 1) : "") + "  " : "") + svc.readinessNote(this, "coyote");
-        String nO = svc.readiness("opossum") >= 1 && dop != null
-                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dop.strength), st.vibBothMotors ? Math.max(0, dop.strengthB) : dop.actualB)
-                : (dop != null && dop.connected ? "→" + svc.nextLevel("opossum", 0) + (st.vibBothMotors && !st.vibLink ? "/" + svc.nextLevel("opossum", 1) : "") + "  " : "") + svc.readinessNote(this, "opossum");
+        List<PipView.Row> rows = new ArrayList<>();
+        for (BleDevice d : svc.connected()) {
+            DeviceCfg c = d.cfg;
+            // left: just the cap. In the bar: while firing, the A/B level being sent; otherwise the level the NEXT pulse would have and why we wait
+            boolean vib = "opossum".equals(d.kind);
+            double ready = c.enabled ? svc.readiness(d) : 0;
+            String note = !c.enabled ? getString(R.string.off) : ready >= 1
+                    ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, d.strength), c.second ? Math.max(0, d.strengthB) : vib ? d.actualB : 0)
+                    : "→" + svc.nextLevel(d, 0) + (c.second && !c.link ? "/" + svc.nextLevel(d, 1) : "") + "  " + svc.readinessNote(this, d);
+            rows.add(new PipView.Row(c.tag(), ready, note, String.valueOf(vib && !c.follow ? c.a.manual : c.a.max), color(d.kind)));
+        }
         double nowP = java.lang.System.nanoTime() / 1e9;
         pipView.setMotion(svc.motionRunning, svc.motion.level, svc.motion.triggerLevel(), svc.motionRate(),
                 svc.lastMotionAt > 0 && nowP - svc.lastMotionAt < 0.15);
-        BleDevice dy = svc.devices.get("yokonex");
-        boolean yOn = dy != null && dy.connected;
-        pipView.setYokonex(yOn, svc.readiness("yokonex"), !yOn ? "" : svc.readiness("yokonex") >= 1
-                ? String.format(java.util.Locale.ROOT, "A %d  B %d", Math.max(0, dy.strength), st.ykChannelB ? Math.max(0, dy.strengthB) : 0)
-                : "→" + svc.nextLevel("yokonex", 0) + (st.ykChannelB && !st.ykLink ? "/" + svc.nextLevel("yokonex", 1) : "") + "  " + svc.readinessNote(this, "yokonex"),
-                String.valueOf(st.chan("yokonex", 0).max));
-        pipView.set(bpm, tr.locked(), svc.detector.soundPresent(),
-                svc.readiness("coyote"), nC, lvC,
-                svc.readiness("opossum"), nO, lvO);
+        pipView.set(bpm, tr.locked(), svc.detector.soundPresent(), rows, getString(R.string.state_no_device));
     }
 
     private void requestPhoneAudio() {
-        if (Build.VERSION.SDK_INT < 29) { onLog("phone audio needs Android 10+"); return; }
+        if (Build.VERSION.SDK_INT < 29) { note("phone audio needs Android 10+"); return; }
         MediaProjectionManager mpm = getSystemService(MediaProjectionManager.class);
         startActivityForResult(mpm.createScreenCaptureIntent(), REQ_PROJECTION);
     }
@@ -472,7 +478,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             return;
         }
         if (req != REQ_PROJECTION) return;
-        if (result != Activity.RESULT_OK || data == null) { onLog(getString(R.string.phone_audio_denied)); return; }
+        if (result != Activity.RESULT_OK || data == null) { note(getString(R.string.phone_audio_denied)); return; }
         Intent i = new Intent(this, BeatService.class).setAction(BeatService.ACTION_PHONE_AUDIO)
                 .putExtra(BeatService.EXTRA_CODE, result).putExtra(BeatService.EXTRA_DATA, data);
         ContextCompat.startForegroundService(this, i);
@@ -504,13 +510,13 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         super.onRequestPermissionsResult(code, perms, results);
         if (code == REQ_CAMERA) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCage();
-            else onLog("camera permission denied: Chalk Cage needs the camera");
+            else note("camera permission denied: Chalk Cage needs the camera");
             return;
         }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             startAndBind();
         } else {
-            tvStatus.setText(R.string.perm_mic_needed);
+            tvState.setText(R.string.perm_mic_needed);
         }
     }
 
@@ -528,7 +534,50 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         super.onDestroy();
     }
 
-    // ---- tabs ---------------------------------------------------------------------------------------
+    // ---- pages --------------------------------------------------------------------------------------
+
+    private void showPage(int p) {
+        if (p >= P_HOW && page < P_HOW) cameFrom = page;
+        boolean moved = p != page;
+        page = p;
+        android.view.inputmethod.InputMethodManager imm = getSystemService(android.view.inputmethod.InputMethodManager.class);
+        imm.hideSoftInputFromWindow(mainRoot.getWindowToken(), 0);
+        for (int i = 0; i < PAGES.length; i++) findViewById(PAGES[i]).setVisibility(i == p ? View.VISIBLE : View.GONE);
+        int tab = p >= P_HOW ? cameFrom : p;
+        for (int i = 0; i < NAV.length; i++) {
+            boolean on = i == tab;
+            findViewById(NAV[i]).setSelected(on);
+            TextView num = findViewById(NAV_NUM[i]), text = findViewById(NAV_TEXT[i]);
+            num.setSelected(on);
+            num.setTextColor(i == P_SETTINGS ? (on ? C_ACCENT : C_MUTED) : on ? C_BG : C_TEXT);
+            if (i == P_SETTINGS) num.setTextSize(20);
+            text.setTextColor(on ? C_ACCENT : C_MUTED);
+        }
+        // the camera preview lost its surface while its page was hidden
+        if (p == P_SOURCE && svc != null && svc.cageMode() && svc.cage != null && !inFullCage) svc.cage.attachPreview(cagePreview.getSurfaceProvider());
+        if (p == P_LOG) showLog();
+        android.widget.ScrollView sv = findViewById(R.id.scroll);
+        if (moved) sv.post(() -> { if (page == P_LOG) sv.fullScroll(View.FOCUS_DOWN); else sv.scrollTo(0, 0); });
+    }
+
+    private void showLog() {
+        if (svc == null || page != P_LOG || tvLog.hasSelection()) return;         // never pull text away from under a selection
+        StringBuilder sb = new StringBuilder();
+        synchronized (svc.logLines) { for (String l : svc.logLines) sb.append(l).append('\n'); }
+        tvLog.setText(sb.toString());
+    }
+
+    private void copyLog() {
+        if (svc == null) return;
+        StringBuilder sb = new StringBuilder();
+        synchronized (svc.logLines) { for (String l : svc.logLines) sb.append(l).append('\n'); }
+        getSystemService(android.content.ClipboardManager.class).setPrimaryClip(android.content.ClipData.newPlainText("DG Tempo log", sb));
+        Button b = findViewById(R.id.btnLogCopy);
+        b.setText("✓");
+        b.postDelayed(() -> b.setText(R.string.log_copy), 1500);
+    }
+
+    // ---- source tabs ----------------------------------------------------------------------------------
 
     private void showTab(int mode) {
         pageMusic.setVisibility(mode == 0 ? View.VISIBLE : View.GONE);
@@ -673,7 +722,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         android.net.Uri src = videoSource();
         if (src.toString().equals(videoLoaded)) return;                 // already playing this source: do not restart it
         videoLoaded = src.toString();
-        try { cageVideo.setSource(src); } catch (Exception e) { onLog("video: " + e.getMessage()); }
+        try { cageVideo.setSource(src); } catch (Exception e) { note("video: " + e.getMessage()); }
     }
 
     /** Plays the picked clip in a dialog so the player can check it is the right one before it is stored and analysed. */
@@ -685,9 +734,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         lp.gravity = Gravity.CENTER;
         box.addView(vv, lp);
         vv.setOnPreparedListener(mp -> { mp.setLooping(true); vv.start(); });
-        vv.setOnErrorListener((mp, what, extra) -> { onLog("video preview: cannot play (" + what + "/" + extra + ")"); return true; });
+        vv.setOnErrorListener((mp, what, extra) -> { note("video preview: cannot play (" + what + "/" + extra + ")"); return true; });
         box.setOnClickListener(v -> { if (vv.isPlaying()) vv.pause(); else vv.start(); });
-        try { vv.setVideoURI(u); } catch (Exception e) { onLog("video preview: " + e.getMessage()); }
+        try { vv.setVideoURI(u); } catch (Exception e) { note("video preview: " + e.getMessage()); }
         android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
                 .setTitle(R.string.cage_video_preview)
                 .setView(box)
@@ -709,7 +758,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void pickVideo() {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
-        try { startActivityForResult(i, REQ_VIDEO); } catch (Exception e) { onLog("no file picker available: " + e.getMessage()); }
+        try { startActivityForResult(i, REQ_VIDEO); } catch (Exception e) { note("no file picker available: " + e.getMessage()); }
     }
 
     private void enterFullCage() {
@@ -773,21 +822,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc.cage != null && svc.cage.running) { zmin = Math.round(svc.cage.zoomMin * 10); zmax = Math.round(svc.cage.zoomMax * 10); }
         addSeek(llCage, R.string.cage_zoom, 0, R.string.end_wide, R.string.end_tele, zmin, Math.max(zmin + 1, zmax),
                 Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format(java.util.Locale.ROOT, "%.1f×", v / 10.0), v -> svc.setCageZoom(v));
-        addSeek(llCage, R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageShockLevel),
-                v -> v == 0 ? "MAX" : String.valueOf(v), v -> { s.cageShockLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
-        addSeek(llCage, R.string.yk_cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, Math.max(0, s.ykCageLevel),
-                v -> v == 0 ? "MAX" : String.valueOf(v), v -> { s.ykCageLevel = v == 0 ? -1 : v; changed(); }, C_POWER_YOKONEX);
         addSeek(llCage, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
         addSeek(llCage, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, 0, 30, s.cageWarnS, v -> v + " s", v -> { s.cageWarnS = v; changed(); });
         addChoice(llCage, R.string.cage_shock_mode, new int[]{R.string.cage_mode_full, R.string.cage_mode_early, R.string.cage_mode_until}, s.cageShockMode, v -> { s.cageShockMode = v; changed(); });
-        addChoice(llCage, R.string.cage_vib, new int[]{R.string.cage_vib_off, R.string.cage_vib_always, R.string.cage_vib_inside, R.string.cage_vib_outside}, s.cageVib, v -> { s.cageVib = v; changed(); });
         subTitle(llCage, R.string.cage_dance_title);
         addSwitch(llCage, R.string.cage_dance, R.string.x_cage_dance, s.cageDance, v -> { s.cageDance = v; changed(); buildControls(); });
         if (s.cageDance) {
             addSeek(llCage, R.string.cage_dance_grace, 0, R.string.end_sooner, R.string.end_rarer, 1, 30, s.cageDanceGraceS, v -> v + " s", v -> { s.cageDanceGraceS = v; changed(); });
             addSeek(llCage, R.string.cage_dance_move, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.cageDanceMovePct, v -> v + " %", v -> { s.cageDanceMovePct = v; changed(); });
-            addSeek(llCage, R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageDanceLevel),
-                    v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { s.cageDanceLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
         }
         subTitle(llCage, R.string.cage_follow_title);
         addSwitch(llCage, R.string.cage_follow, R.string.x_cage_follow, s.cageFollow, v -> { s.cageFollow = v; changed(); if (v) svc.loadVideoPoses(false); loadVideo(); buildControls(); });
@@ -802,13 +844,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addSeek(llCage, R.string.cage_follow_strict, R.string.x_cage_follow_strict, R.string.end_strict, R.string.end_loose, 10, 70, s.cageFollowDeg, v -> v + "°", v -> { s.cageFollowDeg = v; changed(); });
             addSeek(llCage, R.string.cage_follow_grace, 0, R.string.end_sooner, R.string.end_rarer, 1, 15, s.cageFollowGraceS, v -> v + " s", v -> { s.cageFollowGraceS = v; changed(); });
             addSwitch(llCage, R.string.cage_follow_mirror, R.string.x_cage_follow_mirror, s.cageFollowMirror, v -> { s.cageFollowMirror = v; changed(); });
-            if (!s.cageDance)
-                addSeek(llCage, R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, 200, Math.max(0, s.cageDanceLevel),
-                        v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { s.cageDanceLevel = v == 0 ? -1 : v; changed(); }, C_POWER_COYOTE);
         }
-        if (s.cageDance || s.cageFollow)
-            addSeek(llCage, R.string.yk_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, Math.max(0, s.ykDanceLevel),
-                    v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { s.ykDanceLevel = v == 0 ? -1 : v; changed(); }, C_POWER_YOKONEX);
         subTitle(llCage, R.string.step4);
         addSwitch(llCage, R.string.cage_voice, 0, s.cageVoice, v -> { s.cageVoice = v; changed(); });
         addSwitch(llCage, R.string.cage_debug, R.string.x_cage_debug, s.cageDebug, v -> { s.cageDebug = v; changed(); });
@@ -886,15 +922,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (inFullCage) {
             // corner HUD: top-left = status; bottom-left = devices + rules; bottom-right = timers + flags
             fullTL.setText(txt); fullTL.setTextColor(col);
-            BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
-            String lvl = s.cageShockLevel < 0 ? "MAX" : String.valueOf(s.cageShockLevel);
+            StringBuilder lv = new StringBuilder(), caps = new StringBuilder();
+            for (BleDevice d : svc.connected()) {
+                lv.append(lv.length() == 0 ? "" : "  ").append(d.cfg.tag()).append(' ').append(Math.max(0, d.strength)).append(d.strength > 0 && Settings.estim(d.kind) ? "⚡" : "");
+                if (Settings.estim(d.kind)) caps.append(caps.length() == 0 ? "" : "/").append(d.cfg.cageStrength(d.cfg.a, false));
+            }
             int[] vib = {R.string.off, R.string.hud_vib_always, R.string.hud_vib_inside, R.string.hud_vib_outside};
-            BleDevice dy = svc.devices.get("yokonex");
-            String yk = dy != null && dy.connected ? "   Y " + Math.max(0, dy.strength) + (dy.strength > 0 ? "⚡" : "") : "";
-            fullBL.setText(String.format(java.util.Locale.ROOT, "C %s%s   O %s%s\n%s\n%s\n%s%s",
-                    dc != null && dc.connected ? String.valueOf(Math.max(0, dc.strength)) : "--", dc != null && dc.connected && dc.strength > 0 ? "⚡" : "",
-                    dop != null && dop.connected ? String.valueOf(Math.max(0, dop.strength)) : "--", yk,
-                    Lang.str(this, R.string.hud_shock, lvl, s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
+            fullBL.setText(String.format(java.util.Locale.ROOT, "%s\n%s\n%s\n%s%s",
+                    lv.length() == 0 ? "--" : lv,
+                    Lang.str(this, R.string.hud_shock, caps.length() == 0 ? "--" : caps.toString(), s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
                     Lang.str(this, R.string.hud_vib, getString(vib[Math.max(0, Math.min(3, s.cageVib))])),
                     s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.cageDanceMovePct, s.cageDanceGraceS) : ""));
             String timers = o.state == CageLogic.SHOCK ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft)
@@ -911,44 +947,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     private void buildControls() {
         Settings s = svc.settings;
-        llCoyote.removeAllViews(); llOpossum.removeAllViews(); llTiming.removeAllViews();
-        llAudio.removeAllViews(); llRate.removeAllViews(); llCoyoteOut.removeAllViews(); llOpossumOut.removeAllViews(); llYokonexOut.removeAllViews();
-        llMotion.removeAllViews();
-        llCage.removeAllViews();
+        for (LinearLayout l : new LinearLayout[]{llTiming, llApp, llAudio, llMotion, llCage}) l.removeAllViews();
         showTab(s.mode);
         buildMotionControls(s);
         buildCageControls(s);
+        // source: music
         addSwitch(llAudio, R.string.mic_fallback, R.string.x_mic_fallback, s.micFallback, v -> { s.micFallback = v; changed(); });
-        addSwitch(llAudio, R.string.ble_bond, R.string.x_ble_bond, s.bleBond, v -> { s.bleBond = v; changed(); });
         addSwitch(llAudio, R.string.motion_switch, R.string.x_motion, s.screenMotion, v -> { svc.setScreenMotion(v); buildControls(); });
-        if (s.screenMotion) {
+        if (s.screenMotion)
             addSeek(llAudio, R.string.motion_sens, 0, R.string.end_strict, R.string.end_eager, 1, 10, s.motionSens, v -> v + " / 10", v -> { s.motionSens = v; changed(); });
-            addSwitch(llAudio, R.string.motion_coyote, 0, s.motionCoyote, v -> { s.motionCoyote = v; changed(); });
-            addSwitch(llAudio, R.string.motion_opossum, 0, s.motionOpossum, v -> { s.motionOpossum = v; changed(); });
-        }
-
-        // Coyote output dials (common to both tabs): one set for A+B when linked, otherwise a set per channel
-        addSwitch(llCoyoteOut, R.string.coy_channel_b, R.string.x_both, s.channelB, v -> { s.channelB = v; changed(); buildControls(); });
-        if (s.channelB) addSwitch(llCoyoteOut, R.string.link_ab, R.string.x_link, s.coyoteLink, v -> { s.setLinked("coyote", v); changed(); buildControls(); });
-        if (s.coyoteLink || !s.channelB) {
-            coyoteChannelDials(llCoyoteOut, s.cA, R.string.chan_ab);
-        } else {
-            coyoteChannelDials(llCoyoteOut, s.cA, R.string.chan_a);
-            coyoteChannelDials(llCoyoteOut, s.cB, R.string.chan_b);
-        }
-        // YokoNex output dials: same shape as the Coyote's, on the YokoNex scale. Triggers are the Coyote's.
-        hint(llYokonexOut, R.string.yk_hint);
-        addSwitch(llYokonexOut, R.string.coy_channel_b, 0, s.ykChannelB, v -> { s.ykChannelB = v; changed(); buildControls(); });
-        if (s.ykChannelB) addSwitch(llYokonexOut, R.string.link_ab, R.string.x_link, s.ykLink, v -> { s.setLinked("yokonex", v); changed(); buildControls(); });
-        if (s.ykLink || !s.ykChannelB) {
-            yokonexChannelDials(llYokonexOut, s.yA, s.ykChannelB ? R.string.chan_ab : R.string.chan_a);
-        } else {
-            yokonexChannelDials(llYokonexOut, s.yA, R.string.chan_a);
-            yokonexChannelDials(llYokonexOut, s.yB, R.string.chan_b);
-        }
-        // Coyote music triggers
-        addSwitch(llCoyote, R.string.coy_auto, R.string.x_auto, s.autoStrength, v -> { s.autoStrength = v; changed(); });
-        subTitle(llCoyote, R.string.move_delay_title);
         TextView tvDip = label(R.string.dip_mode, R.string.x_dip);
         Spinner spDip = new Spinner(this);
         ArrayAdapter<String> adDip = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, new String[]{
@@ -963,37 +970,285 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             }
             @Override public void onNothingSelected(AdapterView<?> p) {}
         });
-        llCoyote.addView(tvDip);
-        hint(llCoyote, R.string.x_dip);
-        llCoyote.addView(spDip);
+        llAudio.addView(tvDip);
+        hint(llAudio, R.string.x_dip);
+        llAudio.addView(spDip);
         if (s.dipMode != 0)
-            addSeek(llCoyote, R.string.dip_thr, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.dipThrX10, v -> String.format(java.util.Locale.ROOT, "%.1f m/s²", v / 10.0), v -> { s.dipThrX10 = v; changed(); });
-        if (s.dipMode == 2) {
-            addSwitch(llCoyote, R.string.dip_coyote, 0, s.dipCoyote, v -> { s.dipCoyote = v; changed(); });
-            addSwitch(llCoyote, R.string.dip_opossum, 0, s.dipOpossum, v -> { s.dipOpossum = v; changed(); });
+            addSeek(llAudio, R.string.dip_thr, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.dipThrX10, v -> String.format(java.util.Locale.ROOT, "%.1f m/s²", v / 10.0), v -> { s.dipThrX10 = v; changed(); });
+        Button rot = ghostButton(R.string.btn_rotate);
+        rot.setOnClickListener(v -> { svc.tracker.rotateDownbeat(); svc.log("downbeat -> beat " + (svc.tracker.downbeatPhase() + 1)); });
+        llAudio.addView(rot);
+        // general settings
+        addSeek(llTiming, R.string.timing_latency, R.string.x_latency, R.string.end_earlier, R.string.end_later, 0, 400, s.latencyMs, v -> v + " ms", v -> { s.latencyMs = v; changed(); });
+        addSeek(llTiming, R.string.timing_bpm_lo, R.string.x_tempo_points, R.string.end_slow, R.string.end_fast, 60, 200, (int) s.bpmLo, v -> v + " BPM",
+                v -> { s.bpmLo = Math.min(v, s.bpmHi - 1); changed(); });
+        addSeek(llTiming, R.string.timing_bpm_hi, 0, R.string.end_slow, R.string.end_fast, 61, 220, (int) s.bpmHi, v -> v + " BPM",
+                v -> { s.bpmHi = Math.max(v, s.bpmLo + 1); changed(); });
+        addSwitch(llApp, R.string.pip_switch, R.string.x_pip, s.pip, v -> { s.pip = v; changed(); refreshPipParams(); });
+        addSwitch(llApp, R.string.ble_bond, R.string.x_ble_bond, s.bleBond, v -> { s.bleBond = v; changed(); });
+        buildControl();
+    }
+
+    // ---- control page: one box at a time -------------------------------------------------------------
+
+    private static int color(String kind) { return "coyote".equals(kind) ? C_COYOTE : "yokonex".equals(kind) ? C_YOKONEX : C_OPOSSUM; }
+    private static int power(String kind) { return "coyote".equals(kind) ? C_POWER_COYOTE : "yokonex".equals(kind) ? C_POWER_YOKONEX : C_POWER_OPOSSUM; }
+
+    private void pickKind(String kind) { selKind = kind; if (svc != null) buildControl(); }
+
+    /** Jump to a box's dials (header chip, CONNECT page). */
+    private void openDevice(DeviceCfg c) {
+        selKind = c.kind; selAddr.put(c.kind, c.addr);
+        buildControl();
+        showPage(P_CONTROL);
+    }
+
+    private List<DeviceCfg> boxes(String kind) {
+        List<DeviceCfg> out = new ArrayList<>();
+        for (DeviceCfg c : svc.settings.known()) if (c.kind.equals(kind)) out.add(c);
+        return out;
+    }
+
+    private DeviceCfg selected() {
+        List<DeviceCfg> l = boxes(selKind);
+        for (DeviceCfg c : l) if (c.addr.equals(selAddr.get(selKind))) return c;
+        for (DeviceCfg c : l) { BleDevice d = svc.devices.get(c.addr); if (d != null && d.connected) return c; }
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    private String controlShown = "";              // what the page was built for: rebuilt only when that changes
+    private String controlKey() {
+        StringBuilder sb = new StringBuilder(selKind);
+        for (DeviceCfg c : svc.settings.known()) {
+            BleDevice d = svc.devices.get(c.addr);
+            sb.append('|').append(c.addr).append(d != null && d.connected).append(c.enabled);
         }
-        addSwitch(llCoyote, R.string.move_delay, R.string.x_move_delay, s.moveDelayOn, v -> { svc.setMoveDelay(v); buildControls(); });
+        return sb.toString();
+    }
+
+    private void buildControl() {
+        controlShown = controlKey();
+        outSelected = null; tvMoveDelay = null;
+        int[] tabs = {R.id.tabCoyote, R.id.tabYokonex, R.id.tabOpossum};
+        for (int i = 0; i < 3; i++) {
+            String k = Settings.KINDS.get(i);
+            Button b = findViewById(tabs[i]);
+            int n = boxes(k).size();
+            boolean on = k.equals(selKind);
+            b.setText(DeviceCfg.kindName(k) + (n > 1 ? " ×" + n : ""));
+            b.setSelected(on);
+            b.setBackground(chipBg(on, color(k)));
+            b.setTextColor(on ? C_BG : C_TEXT);
+        }
+        DeviceCfg c = selected();
+        buildPicker(c);
+        llControl.removeAllViews();
+        if (c == null) {
+            LinearLayout card = card(0, 0);
+            hint(card, R.string.no_devices);
+            Button go = ghostButton(R.string.step1);
+            go.setOnClickListener(v -> showPage(P_CONNECT));
+            card.addView(go);
+            return;
+        }
+        BleDevice d = svc.devices.get(c.addr);
+        boolean up = d != null && d.connected;
+
+        // who it is
+        LinearLayout who = card(0, 0);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.EditText et = new android.widget.EditText(this);
+        et.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        et.setHint(R.string.dev_name); et.setHintTextColor(C_MUTED); et.setTextColor(C_TEXT); et.setTextSize(15);
+        et.setSingleLine(true); et.setText(c.nick);
+        et.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        et.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
+        et.setContentDescription(getString(R.string.dev_name));
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence q, int a, int b, int n) {}
+            @Override public void onTextChanged(CharSequence q, int a, int b, int n) {}
+            @Override public void afterTextChanged(android.text.Editable e) { c.nick = e.toString(); changed(); buildPicker(c); }
+        });
+        row.addView(et, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        if (up) row.addView(testButton(c));
+        who.addView(row);
+        TextView info = new TextView(this);
+        info.setTextColor(up ? C_GO : C_MUTED); info.setTextSize(13); info.setPadding(dp(4), dp(4), 0, 0);
+        info.setText(deviceInfo(c, d));
+        who.addView(info);
+        if (up) {
+            addSwitch(who, c.enabled ? R.string.dev_pulse_on : R.string.dev_pulse_off, c.enabled, v -> svc.setDeviceEnabled(c, v));
+            outSelected = new OutputView(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40));
+            lp.topMargin = dp(6);
+            who.addView(outSelected, lp);
+        }
+
+        // how strong
+        LinearLayout str = card(R.string.sec_strength, color(c.kind));
+        if ("yokonex".equals(c.kind)) hint(str, R.string.yk_hint);
+        boolean vib = "opossum".equals(c.kind);
+        addSwitch(str, vib ? R.string.vib_both_motors : R.string.coy_channel_b, R.string.x_both, c.second, v -> { c.second = v; changed(); buildControl(); });
+        if (c.second) addSwitch(str, R.string.link_ab, R.string.x_link, c.link, v -> { c.setLinked(v); changed(); buildControl(); });
+        addSwitch(str, vib ? R.string.vib_follow : R.string.coy_auto, vib ? R.string.x_vib_follow : R.string.x_auto, c.follow, v -> { c.follow = v; changed(); buildControl(); });
+        boolean split = c.second && !c.link;
+        int one = c.second ? R.string.chan_ab : R.string.chan_a;
+        strengthDials(str, c, c.a, split ? R.string.chan_a : one);
+        if (split) strengthDials(str, c, c.b, R.string.chan_b);
+
+        // how it feels
+        LinearLayout feel = fold(R.string.sec_feel, color(c.kind), openFeel, v -> openFeel = v);
+        feelDials(feel, c, c.a, split ? R.string.chan_a : one);
+        if (split) feelDials(feel, c, c.b, R.string.chan_b);
+        for (DeviceCfg o : boxes(c.kind)) if (o != c) {
+            Button b = ghostButton(R.string.copy_feel);
+            b.setAllCaps(false);
+            b.setText(Lang.str(this, R.string.copy_feel, o.title()));
+            b.setOnClickListener(v -> { c.copyFeel(o); changed(); buildControl(); });
+            feel.addView(b);
+        }
+
+        // when it fires: the rules of the source picked in step 2
+        LinearLayout p = fold(R.string.sec_fires, color(c.kind), openFires, v -> openFires = v);
+        Settings s = svc.settings;
+        if (s.mode == 1) {
+            addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.a, split ? R.string.chan_a : one);
+            if (split) addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.b, R.string.chan_b);
+        }
+        if (s.mode != 2 || vib) hint(p, vib ? R.string.rules_vib : R.string.rules_estim);
+        if (s.mode == 0) { if (vib) musicRulesVib(p, s); else musicRulesEstim(p, s); }
+        else if (s.mode == 1) gyroRules(p, s, vib);
+        else if (vib) addChoice(p, R.string.cage_vib, new int[]{R.string.cage_vib_off, R.string.cage_vib_always, R.string.cage_vib_inside, R.string.cage_vib_outside}, s.cageVib, v -> { s.cageVib = v; changed(); });
+        else {
+            boolean yk = "yokonex".equals(c.kind);
+            addSeek(p, yk ? R.string.yk_cage_level : R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.cageLevel),
+                    v -> v == 0 ? "MAX" : String.valueOf(v), v -> { c.cageLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
+            if (s.cageDance || s.cageFollow)
+                addSeek(p, yk ? R.string.yk_dance_level : R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.danceLevel),
+                        v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { c.danceLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
+        }
+    }
+
+    /** One chip per box of this kind, plus the way to connect another. */
+    private void buildPicker(DeviceCfg sel) {
+        llPicker.removeAllViews();
+        List<DeviceCfg> l = boxes(selKind);
+        if (l.isEmpty()) return;
+        LinearLayout row = null;
+        for (int i = 0; i <= l.size(); i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(this);
+                row.setPadding(0, dp(8), 0, 0);
+                llPicker.addView(row);
+            }
+            DeviceCfg c = i < l.size() ? l.get(i) : null;
+            boolean on = c != null && c == sel;
+            BleDevice d = c == null ? null : svc.devices.get(c.addr);
+            Button b = new Button(this);
+            b.setAllCaps(false); b.setStateListAnimator(null); b.setTextSize(14); b.setSingleLine(true);
+            b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            b.setBackground(chipBg(on, color(selKind)));
+            b.setTextColor(on ? C_BG : c == null || d != null && d.connected ? C_TEXT : C_MUTED);
+            b.setSelected(on);
+            b.setText(c == null ? "+ " + getString(R.string.nav_connect) : c.nick.trim().isEmpty() ? c.label() : c.tag() + " · " + c.nick.trim());
+            b.setOnClickListener(v -> { if (c == null) showPage(P_CONNECT); else { selAddr.put(selKind, c.addr); buildControl(); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(46), 1);
+            if (i % 2 == 1) lp.setMarginStart(dp(8));
+            row.addView(b, lp);
+        }
+        if (l.size() % 2 == 0) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));     // keep a lone chip at half width
+    }
+
+    private android.graphics.drawable.Drawable chipBg(boolean on, int color) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setCornerRadius(dp(10));
+        g.setColor(on ? color : 0xFF12151E);
+        g.setStroke(dp(1), on ? color : 0xFF2B3550);
+        return g;
+    }
+
+    private Button testButton(DeviceCfg c) {
+        Button b = ghostButton(R.string.btn_test);
+        b.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        b.setTextSize(12);
+        b.setOnClickListener(v -> svc.testPulse(svc.devices.get(c.addr)));
+        return b;
+    }
+
+    /** e.g. "connected 82% · paired · …4F:A2": the end of the address tells boxes with the same name apart. */
+    private String deviceInfo(DeviceCfg c, BleDevice d) {
+        String id = " · …" + c.addr.substring(Math.max(0, c.addr.length() - 5));
+        if (d == null) return getString(R.string.remembered) + id;
+        if (d.connected) return "✓ " + getString(R.string.connected) + (d.battery >= 0 ? " " + d.battery + "%" : "") + (d.bonded() ? " · " + getString(R.string.paired) : "") + id;
+        return getString(d.waiting ? R.string.waiting_dev : R.string.connecting) + id;
+    }
+
+    private LinearLayout card(int titleRes, int color) {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setBackgroundResource(R.drawable.bg_card);
+        l.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        if (titleRes != 0) {
+            TextView tv = new TextView(this);
+            tv.setText(titleRes); tv.setTextColor(color); tv.setTextSize(16); tv.setTypeface(null, android.graphics.Typeface.BOLD);
+            l.addView(tv);
+        }
+        llControl.addView(l, lp);
+        return l;
+    }
+
+    /** A card whose body opens and closes; returns the body. */
+    private LinearLayout fold(int titleRes, int color, boolean open, java.util.function.Consumer<Boolean> remember) {
+        LinearLayout card = card(0, 0);
+        TextView tv = new TextView(this);
+        String title = getString(titleRes);
+        tv.setText((open ? "▾  " : "▸  ") + title);
+        tv.setTextColor(color); tv.setTextSize(16); tv.setTypeface(null, android.graphics.Typeface.BOLD);
+        tv.setGravity(Gravity.CENTER_VERTICAL);
+        tv.setMinHeight(dp(44));
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setVisibility(open ? View.VISIBLE : View.GONE);
+        tv.setOnClickListener(v -> {
+            boolean now = body.getVisibility() != View.VISIBLE;
+            body.setVisibility(now ? View.VISIBLE : View.GONE);
+            tv.setText((now ? "▾  " : "▸  ") + title);
+            remember.accept(now);
+        });
+        card.setPadding(dp(14), dp(2), dp(14), dp(6));
+        card.addView(tv);
+        card.addView(body);
+        return body;
+    }
+
+    /** Music rules shared by every Coyote and YokoNex. */
+    private void musicRulesEstim(LinearLayout p, Settings s) {
+        if (s.screenMotion) addSwitch(p, R.string.motion_coyote, 0, s.motionCoyote, v -> { s.motionCoyote = v; changed(); });
+        if (s.dipMode == 2) addSwitch(p, R.string.dip_coyote, 0, s.dipCoyote, v -> { s.dipCoyote = v; changed(); });
+        addSwitch(p, R.string.move_delay, R.string.x_move_delay, s.moveDelayOn, v -> { svc.setMoveDelay(v); buildControls(); });
         tvMoveDelay = null;
         if (s.moveDelayOn) {
             tvMoveDelay = new TextView(this);
             tvMoveDelay.setTextColor(C_GO); tvMoveDelay.setTextSize(12); tvMoveDelay.setTypeface(android.graphics.Typeface.MONOSPACE);
             tvMoveDelay.setPadding(0, dp(4), 0, dp(4));
-            llCoyote.addView(tvMoveDelay);
-            addSeek(llCoyote, R.string.move_delay_max, 0, R.string.end_sooner, R.string.end_rarer, 5, 300, s.moveDelayMaxS, v -> v + " s", v -> { s.moveDelayMaxS = v; changed(); });
-            addSwitch(llCoyote, R.string.move_delay_random, R.string.x_move_delay_random, s.moveDelayRandom, v -> { s.moveDelayRandom = v; changed(); buildControls(); });
+            p.addView(tvMoveDelay);
+            addSeek(p, R.string.move_delay_max, 0, R.string.end_sooner, R.string.end_rarer, 5, 300, s.moveDelayMaxS, v -> v + " s", v -> { s.moveDelayMaxS = v; changed(); });
+            addSwitch(p, R.string.move_delay_random, R.string.x_move_delay_random, s.moveDelayRandom, v -> { s.moveDelayRandom = v; changed(); buildControls(); });
             if (s.moveDelayRandom)
-                addSwitch(llCoyote, R.string.move_delay_show, R.string.x_move_delay_show, s.moveDelayShowLimit, v -> { s.moveDelayShowLimit = v; changed(); });
-            addSeek(llCoyote, R.string.move_delay_need, 0, R.string.end_still, R.string.end_vigorous, 5, 100, s.moveDelayNeedPct, v -> v + " %", v -> { s.moveDelayNeedPct = v; changed(); });
-            addSwitch(llCoyote, R.string.move_delay_final, R.string.x_move_delay_final, s.moveDelayFinal, v -> { s.moveDelayFinal = v; changed(); buildControls(); });
+                addSwitch(p, R.string.move_delay_show, R.string.x_move_delay_show, s.moveDelayShowLimit, v -> { s.moveDelayShowLimit = v; changed(); });
+            addSeek(p, R.string.move_delay_need, 0, R.string.end_still, R.string.end_vigorous, 5, 100, s.moveDelayNeedPct, v -> v + " %", v -> { s.moveDelayNeedPct = v; changed(); });
+            addSwitch(p, R.string.move_delay_final, R.string.x_move_delay_final, s.moveDelayFinal, v -> { s.moveDelayFinal = v; changed(); buildControls(); });
             if (s.moveDelayFinal)
-                addSeek(llCoyote, R.string.move_delay_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.moveDelayShockS, v -> v + " s", v -> { s.moveDelayShockS = v; changed(); }, C_POWER_COYOTE);
+                addSeek(p, R.string.move_delay_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.moveDelayShockS, v -> v + " s", v -> { s.moveDelayShockS = v; changed(); }, C_POWER_COYOTE);
         }
-        subTitle(llCoyote, R.string.step4);
-        addSeek(llCoyote, R.string.sens_level, R.string.x_sens, R.string.end_strict, R.string.end_eager, 1, 10, s.coyoteSens, v -> v + " / 10", v -> { s.coyoteSens = v; changed(); });
-        addRate(llCoyote, s.coyotePulseRate, v -> { s.coyotePulseRate = v; changed(); });
-        addSeek(llCoyote, R.string.bpm_min, R.string.x_bpm_range, R.string.end_slow, R.string.end_fast, 60, 220, s.coyoteBpmMin, v -> v <= 60 ? getString(R.string.bpm_any) : v + " BPM",
+        addSeek(p, R.string.sens_level, R.string.x_sens, R.string.end_strict, R.string.end_eager, 1, 10, s.coyoteSens, v -> v + " / 10", v -> { s.coyoteSens = v; changed(); });
+        addRate(p, s.coyotePulseRate, v -> { s.coyotePulseRate = v; changed(); });
+        addSeek(p, R.string.bpm_min, R.string.x_bpm_range, R.string.end_slow, R.string.end_fast, 60, 220, s.coyoteBpmMin, v -> v <= 60 ? getString(R.string.bpm_any) : v + " BPM",
                 v -> { s.coyoteBpmMin = v; if (s.coyoteBpmMax < v) s.coyoteBpmMax = v; changed(); });
-        addSeek(llCoyote, R.string.bpm_max, 0, R.string.end_slow, R.string.end_fast, 60, 220, s.coyoteBpmMax, v -> v >= 220 ? getString(R.string.bpm_any) : v + " BPM",
+        addSeek(p, R.string.bpm_max, 0, R.string.end_slow, R.string.end_fast, 60, 220, s.coyoteBpmMax, v -> v >= 220 ? getString(R.string.bpm_any) : v + " BPM",
                 v -> { s.coyoteBpmMax = v; if (s.coyoteBpmMin > v) s.coyoteBpmMin = v; changed(); });
         TextView tvTimer = label(R.string.coy_timer, R.string.x_timer);
         Spinner spTimer = new Spinner(this);
@@ -1009,61 +1264,42 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             }
             @Override public void onNothingSelected(AdapterView<?> p) {}
         });
-        llCoyote.addView(tvTimer);
-        hint(llCoyote, R.string.x_timer);
-        llCoyote.addView(spTimer);
+        p.addView(tvTimer);
+        hint(p, R.string.x_timer);
+        p.addView(spTimer);
         if (s.coyoteTimerMode != 0)
-            addSwitch(llCoyote, R.string.timer_pause_move, R.string.x_timer_pause_move, s.timerPauseOnMove, v -> { s.timerPauseOnMove = v; changed(); });
+            addSwitch(p, R.string.timer_pause_move, R.string.x_timer_pause_move, s.timerPauseOnMove, v -> { s.timerPauseOnMove = v; changed(); });
         if (s.coyoteTimerMode == 1)
-            addSeek(llCoyote, R.string.coy_max_wait, 0, R.string.end_sooner, R.string.end_rarer, 5, 300, s.coyoteMaxWaitS, v -> v + " s", v -> { s.coyoteMaxWaitS = v; changed(); });
+            addSeek(p, R.string.coy_max_wait, 0, R.string.end_sooner, R.string.end_rarer, 5, 300, s.coyoteMaxWaitS, v -> v + " s", v -> { s.coyoteMaxWaitS = v; changed(); });
         if (s.coyoteTimerMode == 2) {
-            addSeek(llCoyote, R.string.timer_rand_min, 0, R.string.end_sooner, R.string.end_rarer, 1, 600, s.coyoteRandMinS, v -> v + " s",
+            addSeek(p, R.string.timer_rand_min, 0, R.string.end_sooner, R.string.end_rarer, 1, 600, s.coyoteRandMinS, v -> v + " s",
                     v -> { s.coyoteRandMinS = v; if (s.coyoteRandMaxS < v) s.coyoteRandMaxS = v; changed(); });
-            addSeek(llCoyote, R.string.timer_rand_max, 0, R.string.end_sooner, R.string.end_rarer, 1, 600, s.coyoteRandMaxS, v -> v + " s",
+            addSeek(p, R.string.timer_rand_max, 0, R.string.end_sooner, R.string.end_rarer, 1, 600, s.coyoteRandMaxS, v -> v + " s",
                     v -> { s.coyoteRandMaxS = v; if (s.coyoteRandMinS > v) s.coyoteRandMinS = v; changed(); });
         }
-
-        addSwitch(llOpossumOut, R.string.vib_both_motors, R.string.x_both, s.vibBothMotors, v -> { s.vibBothMotors = v; changed(); buildControls(); });
-        if (s.vibBothMotors) addSwitch(llOpossumOut, R.string.link_ab, R.string.x_link, s.vibLink, v -> { s.setLinked("opossum", v); changed(); buildControls(); });
-        addSwitch(llOpossumOut, R.string.vib_follow, R.string.x_vib_follow, s.vibFollowTempo, v -> { s.vibFollowTempo = v; changed(); buildControls(); });
-        if (s.vibLink || !s.vibBothMotors) {
-            opossumChannelDials(llOpossumOut, s.oA, R.string.chan_ab);
-        } else {
-            opossumChannelDials(llOpossumOut, s.oA, R.string.chan_a);
-            opossumChannelDials(llOpossumOut, s.oB, R.string.chan_b);
-        }
-        // Opossum music triggers
-        addSwitch(llOpossum, R.string.vib_any_music, R.string.x_vib_any, s.vibAnyMusic, v -> { s.vibAnyMusic = v; changed(); buildControls(); });
-        if (!s.vibAnyMusic) {
-            subTitle(llOpossum, R.string.step4);
-            addSeek(llOpossum, R.string.sens_level, R.string.x_sens, R.string.end_strict, R.string.end_eager, 1, 10, s.vibSens, v -> v + " / 10", v -> { s.vibSens = v; changed(); });
-            addRate(llOpossum, s.vibPulseRate, v -> { s.vibPulseRate = v; changed(); });
-            addSeek(llOpossum, R.string.bpm_min, R.string.x_bpm_range, R.string.end_slow, R.string.end_fast, 60, 220, s.vibBpmMin, v -> v <= 60 ? getString(R.string.bpm_any) : v + " BPM",
-                    v -> { s.vibBpmMin = v; if (s.vibBpmMax < v) s.vibBpmMax = v; changed(); });
-            addSeek(llOpossum, R.string.bpm_max, 0, R.string.end_slow, R.string.end_fast, 60, 220, s.vibBpmMax, v -> v >= 220 ? getString(R.string.bpm_any) : v + " BPM",
-                    v -> { s.vibBpmMax = v; if (s.vibBpmMin > v) s.vibBpmMin = v; changed(); });
-        }
-
-        addSeek(llTiming, R.string.timing_latency, R.string.x_latency, R.string.end_earlier, R.string.end_later, 0, 400, s.latencyMs, v -> v + " ms", v -> { s.latencyMs = v; changed(); });
-        Button rot = ghostButton(R.string.btn_rotate);
-        rot.setOnClickListener(v -> { svc.tracker.rotateDownbeat(); svc.log("downbeat -> beat " + (svc.tracker.downbeatPhase() + 1)); });
-        llTiming.addView(rot);
-        addSeek(llTiming, R.string.timing_bpm_lo, R.string.x_tempo_points, R.string.end_slow, R.string.end_fast, 60, 200, (int) s.bpmLo, v -> v + " BPM",
-                v -> { s.bpmLo = Math.min(v, s.bpmHi - 1); changed(); });
-        addSeek(llTiming, R.string.timing_bpm_hi, 0, R.string.end_slow, R.string.end_fast, 61, 220, (int) s.bpmHi, v -> v + " BPM",
-                v -> { s.bpmHi = Math.max(v, s.bpmLo + 1); changed(); });
-        addSwitch(llTiming, R.string.pip_switch, R.string.x_pip, s.pip, v -> { s.pip = v; changed(); refreshPipParams(); });
     }
 
-    /** GYRO tab: relations per device + calibration sliders. */
-    private void buildMotionControls(Settings s) {
-        hint(llMotion, R.string.x_motion_mode);
-        subTitle(llMotion, R.string.sec_estim);
-        addRelation(llMotion, R.string.rel_tilt, true, s.coyoteTiltRel, v -> { s.coyoteTiltRel = v; changed(); });
-        addRelation(llMotion, R.string.rel_move, false, s.coyoteMoveRel, v -> { s.coyoteMoveRel = v; changed(); });
-        addGyroWave(llMotion, Waveforms.COYOTE, s.cA, R.string.chan_a);
-        if (s.channelB && !s.coyoteLink) addGyroWave(llMotion, Waveforms.COYOTE, s.cB, R.string.chan_b);
-        subTitle(llMotion, R.string.sec_vib);
+    /** Music rules shared by every Opossum. */
+    private void musicRulesVib(LinearLayout p, Settings s) {
+        if (s.screenMotion) addSwitch(p, R.string.motion_opossum, 0, s.motionOpossum, v -> { s.motionOpossum = v; changed(); });
+        if (s.dipMode == 2) addSwitch(p, R.string.dip_opossum, 0, s.dipOpossum, v -> { s.dipOpossum = v; changed(); });
+        addSwitch(p, R.string.vib_any_music, R.string.x_vib_any, s.vibAnyMusic, v -> { s.vibAnyMusic = v; changed(); buildControls(); });
+        if (!s.vibAnyMusic) {
+            addSeek(p, R.string.sens_level, R.string.x_sens, R.string.end_strict, R.string.end_eager, 1, 10, s.vibSens, v -> v + " / 10", v -> { s.vibSens = v; changed(); });
+            addRate(p, s.vibPulseRate, v -> { s.vibPulseRate = v; changed(); });
+            addSeek(p, R.string.bpm_min, R.string.x_bpm_range, R.string.end_slow, R.string.end_fast, 60, 220, s.vibBpmMin, v -> v <= 60 ? getString(R.string.bpm_any) : v + " BPM",
+                    v -> { s.vibBpmMin = v; if (s.vibBpmMax < v) s.vibBpmMax = v; changed(); });
+            addSeek(p, R.string.bpm_max, 0, R.string.end_slow, R.string.end_fast, 60, 220, s.vibBpmMax, v -> v >= 220 ? getString(R.string.bpm_any) : v + " BPM",
+                    v -> { s.vibBpmMax = v; if (s.vibBpmMin > v) s.vibBpmMin = v; changed(); });
+        }
+    }
+
+    private void gyroRules(LinearLayout p, Settings s, boolean vib) {
+        if (!vib) {
+            addRelation(p, R.string.rel_tilt, true, s.coyoteTiltRel, v -> { s.coyoteTiltRel = v; changed(); });
+            addRelation(p, R.string.rel_move, false, s.coyoteMoveRel, v -> { s.coyoteMoveRel = v; changed(); });
+            return;
+        }
         TextView tvConst = new TextView(this);
         tvConst.setTextColor(C_TEXT); tvConst.setTextSize(14); tvConst.setPadding(0, dp(10), 0, 0);
         tvConst.setText(R.string.vib_gyro_const);
@@ -1080,15 +1316,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             }
             @Override public void onNothingSelected(AdapterView<?> p) {}
         });
-        llMotion.addView(tvConst);
-        llMotion.addView(spConst);
+        p.addView(tvConst);
+        p.addView(spConst);
         if (s.vibGyroConst == 0) {
-            addRelation(llMotion, R.string.rel_tilt, true, s.vibTiltRel, v -> { s.vibTiltRel = v; changed(); });
-            addRelation(llMotion, R.string.rel_move, false, s.vibMoveRel, v -> { s.vibMoveRel = v; changed(); });
+            addRelation(p, R.string.rel_tilt, true, s.vibTiltRel, v -> { s.vibTiltRel = v; changed(); });
+            addRelation(p, R.string.rel_move, false, s.vibMoveRel, v -> { s.vibMoveRel = v; changed(); });
         }
-        addGyroWave(llMotion, Waveforms.OPOSSUM, s.oA, R.string.chan_a);
-        if (s.vibBothMotors && !s.vibLink) addGyroWave(llMotion, Waveforms.OPOSSUM, s.oB, R.string.chan_b);
-        subTitle(llMotion, R.string.step4);
+    }
+
+    /** GYRO source: calibration of the sensors. How each device follows them is on its own page. */
+    private void buildMotionControls(Settings s) {
         addSeek(llMotion, R.string.tilt_dead, 0, R.string.end_flat, R.string.end_upright, 0, 45, s.tiltDeadDeg, v -> v + "°",
                 v -> { s.tiltDeadDeg = v; if (s.tiltMaxDeg <= v) s.tiltMaxDeg = v + 5; changed(); });
         addSeek(llMotion, R.string.tilt_full, 0, R.string.end_flat, R.string.end_upright, 5, 90, s.tiltMaxDeg, v -> v + "°",
@@ -1149,59 +1386,48 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void updateMotionReadout() {
         MotionSensors m = svc.motionSensors;
         boolean run = m != null && m.running;
-        Settings s = svc.settings;
-        double dC = svc.drive("coyote"), dO = svc.drive("opossum");
-        int sC = MotionMap.strength(dC, s.chan("coyote", 0).min, s.chan("coyote", 0).max);
-        int sO = MotionMap.strength(dO, s.vibFollowTempo ? s.chan("opossum", 0).min : s.chan("opossum", 0).manual,
-                s.vibFollowTempo ? s.chan("opossum", 0).max : s.chan("opossum", 0).manual);
-        motionReadout.set(run, run ? m.tiltDeg : 0, svc.tiltF, run ? Math.max(m.accel, m.gyro) : 0, svc.moveF, dC, sC, dO, sO);
+        List<MotionReadoutView.Row> rows = new ArrayList<>();
+        for (BleDevice d : svc.connected())
+            rows.add(new MotionReadoutView.Row(d.cfg.tag(), svc.nextLevel(d, 0), svc.drive(d.kind), color(d.kind)));
+        motionReadout.set(run, run ? m.tiltDeg : 0, svc.tiltF, run ? Math.max(m.accel, m.gyro) : 0, svc.moveF, rows);
     }
 
-    /** Coyote output dials for one channel config (strength, random, waveform, mode, intensity, freq, pulse length). */
-    private void coyoteChannelDials(LinearLayout parent, Settings.ChannelCfg c, int titleRes) {
+    /** Strength of one channel of one box. The Opossum plays a fixed level when it does not follow the tempo. */
+    private void strengthDials(LinearLayout parent, DeviceCfg d, Settings.ChannelCfg c, int titleRes) {
+        boolean vib = "opossum".equals(d.kind);
+        int top = d.scale(), col = power(d.kind);
         subTitle(parent, titleRes);
-        addSeek(parent, R.string.coy_max, R.string.x_max, R.string.end_gentle, R.string.end_hard, 0, 200, c.max, v -> v + " / 200",
-                v -> { c.max = v; if (c.min > v) c.min = v; changed(); }, C_POWER_COYOTE);
-        addSeek(parent, R.string.coy_base, R.string.x_base, R.string.end_gentle, R.string.end_hard, 0, 200, c.min, String::valueOf,
-                v -> { c.min = Math.min(v, c.max); changed(); }, C_POWER_COYOTE);
-        addSwitch(parent, R.string.coy_random_level, R.string.x_random, c.randomLevel, v -> { c.randomLevel = v; changed(); });
-        addWave(parent, Waveforms.COYOTE, c.wave, id -> { c.wave = id; changed(); });
-        hint(parent, R.string.x_wave);
-        addSwitch(parent, R.string.wave_mode_beat, R.string.x_wave_mode, !c.continuous, v -> { c.continuous = !v; changed(); });
-        addSeek(parent, R.string.coy_intensity, R.string.x_intensity, R.string.end_soft, R.string.end_strong, 0, 100, c.intensity, v -> v + " %", v -> { c.intensity = v; changed(); });
-        addSeek(parent, R.string.coy_freq, R.string.x_freq, R.string.end_throb, R.string.end_buzz, 10, 240, c.freq, String::valueOf, v -> { c.freq = v; changed(); });
-        addSeek(parent, R.string.timing_burst, R.string.x_burst, R.string.end_short, R.string.end_long, 25, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
-    }
-
-    /** YokoNex output dials for one channel: levels 0-276, Hz and pulse width instead of DG-Lab waveforms. */
-    private void yokonexChannelDials(LinearLayout parent, Settings.ChannelCfg c, int titleRes) {
-        subTitle(parent, titleRes);
-        addSeek(parent, R.string.coy_max, R.string.yk_x_max, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, c.max, v -> v + " / " + YokonexProtocol.MAX_LEVEL,
-                v -> { c.max = v; if (c.min > v) c.min = v; changed(); }, C_POWER_YOKONEX);
-        addSeek(parent, R.string.coy_base, R.string.x_base, R.string.end_gentle, R.string.end_hard, 0, YokonexProtocol.MAX_LEVEL, c.min, String::valueOf,
-                v -> { c.min = Math.min(v, c.max); changed(); }, C_POWER_YOKONEX);
-        addSwitch(parent, R.string.coy_random_level, R.string.x_random, c.randomLevel, v -> { c.randomLevel = v; changed(); });
-        addSwitch(parent, R.string.wave_mode_beat, R.string.x_wave_mode, !c.continuous, v -> { c.continuous = !v; changed(); });
-        addSeek(parent, R.string.coy_freq, R.string.yk_x_freq, R.string.end_throb, R.string.end_buzz, 1, YokonexProtocol.MAX_HZ, c.freq, v -> v + " Hz", v -> { c.freq = v; changed(); });
-        addSeek(parent, R.string.yk_width, R.string.yk_x_width, R.string.end_soft, R.string.end_strong, 0, YokonexProtocol.MAX_US, c.pulseUs, v -> v + " µs", v -> { c.pulseUs = v; changed(); });
-        addSeek(parent, R.string.timing_burst, R.string.yk_x_burst, R.string.end_short, R.string.end_long, 100, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
-    }
-
-    /** Opossum output dials for one motor config. */
-    private void opossumChannelDials(LinearLayout parent, Settings.ChannelCfg c, int titleRes) {
-        Settings s = svc.settings;
-        subTitle(parent, titleRes);
-        if (s.vibFollowTempo) {
-            addSeek(parent, R.string.vib_min, 0, R.string.end_gentle, R.string.end_hard, 0, 200, c.min, String::valueOf, v -> { c.min = Math.min(v, c.max); changed(); }, C_POWER_OPOSSUM);
-            addSeek(parent, R.string.vib_max, 0, R.string.end_gentle, R.string.end_hard, 0, 200, c.max, String::valueOf,
-                    v -> { c.max = v; if (c.min > v) c.min = v; changed(); }, C_POWER_OPOSSUM);
-        } else {
-            addSeek(parent, R.string.vib_manual, 0, R.string.end_gentle, R.string.end_hard, 0, 200, c.manual, v -> v + " / 200", v -> { c.manual = v; changed(); }, C_POWER_OPOSSUM);
+        if (vib && !d.follow) {
+            addSeek(parent, R.string.vib_manual, 0, R.string.end_gentle, R.string.end_hard, 0, top, c.manual, v -> v + " / " + top, v -> { c.manual = v; changed(); }, col);
+            return;
         }
-        addWave(parent, Waveforms.OPOSSUM, c.wave, id -> { c.wave = id; changed(); });
+        // base can never pass MAX: lowering MAX pulls the base dial down with it
+        SeekBar[] base = new SeekBar[1];
+        addSeek(parent, vib ? R.string.vib_max : R.string.coy_max, vib ? 0 : "yokonex".equals(d.kind) ? R.string.yk_x_max : R.string.x_max, R.string.end_gentle, R.string.end_hard, 0, top, c.max, v -> v + " / " + top,
+                v -> { c.max = v; if (c.min > v) { c.min = v; if (base[0] != null) base[0].setProgress(v); } changed(); }, col);
+        base[0] = addSeek(parent, vib ? R.string.vib_min : R.string.coy_base, vib ? 0 : R.string.x_base, R.string.end_gentle, R.string.end_hard, 0, top, c.min, String::valueOf,
+                v -> { c.min = Math.min(v, c.max); if (v > c.max) base[0].setProgress(c.max); changed(); }, col);
+        if (!vib) addSwitch(parent, R.string.coy_random_level, R.string.x_random, c.randomLevel, v -> { c.randomLevel = v; changed(); });
+    }
+
+    /** How one channel of one box feels: waveform, intensity or pulse width, frequency, length. */
+    private void feelDials(LinearLayout parent, DeviceCfg d, Settings.ChannelCfg c, int titleRes) {
+        boolean vib = "opossum".equals(d.kind), yk = "yokonex".equals(d.kind);
+        subTitle(parent, titleRes);
+        if (!yk) {
+            addWave(parent, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.wave, id -> { c.wave = id; changed(); });
+            hint(parent, R.string.x_wave);
+        }
         addSwitch(parent, R.string.wave_mode_beat, R.string.x_wave_mode, !c.continuous, v -> { c.continuous = !v; changed(); });
-        addSeek(parent, R.string.vib_intensity, R.string.x_intensity, R.string.end_soft, R.string.end_strong, 0, 100, c.intensity, v -> v + " %", v -> { c.intensity = v; changed(); });
-        addSeek(parent, R.string.vib_burst, R.string.x_vib_burst, R.string.end_short, R.string.end_long, 100, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
+        if (!yk) addSeek(parent, vib ? R.string.vib_intensity : R.string.coy_intensity, R.string.x_intensity, R.string.end_soft, R.string.end_strong, 0, 100, c.intensity, v -> v + " %", v -> { c.intensity = v; changed(); });
+        if (yk) {
+            addSeek(parent, R.string.coy_freq, R.string.yk_x_freq, R.string.end_throb, R.string.end_buzz, 1, YokonexProtocol.MAX_HZ, c.freq, v -> v + " Hz", v -> { c.freq = v; changed(); });
+            addSeek(parent, R.string.yk_width, R.string.yk_x_width, R.string.end_soft, R.string.end_strong, 0, YokonexProtocol.MAX_US, c.pulseUs, v -> v + " µs", v -> { c.pulseUs = v; changed(); });
+        } else if (!vib) {
+            addSeek(parent, R.string.coy_freq, R.string.x_freq, R.string.end_throb, R.string.end_buzz, 10, 240, c.freq, String::valueOf, v -> { c.freq = v; changed(); });
+        }
+        addSeek(parent, vib ? R.string.vib_burst : R.string.timing_burst, vib ? R.string.x_vib_burst : yk ? R.string.yk_x_burst : R.string.x_burst,
+                R.string.end_short, R.string.end_long, vib || yk ? 100 : 25, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
     }
 
     // ---- small view factories (design system) -------------------------------------------------------
@@ -1226,6 +1452,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         t.setTextSize(11);
         t.setAllCaps(true);
         t.setLetterSpacing(0.12f);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);   // "A + B" is Latin in every language: still follow the layout
         t.setPadding(0, dp(14), 0, dp(2));
         parent.addView(t);
     }
@@ -1256,16 +1483,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void changed() { if (svc != null) svc.settingsChanged(); }
 
     /** e.g. "C: go 110-180 BPM" - which tempo range triggers this device, and whether it fires right now. */
-    private String fireLine(String tag, String kind) {
+    private String fireLine(BleDevice d) {
         Settings s = svc.settings;
+        String tag = d.cfg.tag(), kind = d.kind;
         if ("opossum".equals(kind) && s.vibAnyMusic)
-            return tag + ":" + (svc.deviceActive(kind) ? "▶" : "·") + " " + getString(R.string.any_sound);
-        if ("coyote".equals(kind) && s.coyoteTimerMode != 0)                       // timer drives the Coyote: show the timer, not the beat lock
-            return tag + ":" + (svc.deviceActive(kind) ? "▶" : "·") + " ⏱ " + (svc.timerNote.isEmpty() ? getString(R.string.coy_timer) : svc.timerNote);
+            return tag + ":" + (svc.deviceActive(d) ? "▶" : "·") + " " + getString(R.string.any_sound);
+        if (Settings.estim(kind) && s.coyoteTimerMode != 0)                       // timer drives the e-stim: show the timer, not the beat lock
+            return tag + ":" + (svc.deviceActive(d) ? "▶" : "·") + " ⏱ " + (svc.timerNote.isEmpty() ? getString(R.string.coy_timer) : svc.timerNote);
         String range = s.bpmMin(kind) <= 60 && s.bpmMax(kind) >= 220 ? getString(R.string.bpm_any)
                 : (s.bpmMin(kind) <= 60 ? "≤" + s.bpmMax(kind) : s.bpmMax(kind) >= 220 ? "≥" + s.bpmMin(kind)
                 : s.bpmMin(kind) + "-" + s.bpmMax(kind)) + " BPM";
-        String why = svc.deviceActive(kind) ? "▶" : !svc.tracker.locked() ? "·"
+        String why = svc.deviceActive(d) ? "▶" : !svc.tracker.locked() ? "·"
                 : !s.bpmAllowed(kind, svc.tracker.bpm()) ? "✗bpm" : "✗lock";
         return tag + ":" + why + " " + range;
     }
@@ -1322,7 +1550,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private static final int C_POWER_COYOTE = 0xFFFF2A4A, C_POWER_OPOSSUM = 0xFF39FF7A, C_POWER_YOKONEX = 0xFFA070FF;
 
     /** accent != 0: a POWER slider: track, thumb, value and steppers glow in the device colour so it stands out. */
-    private void addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
+    private SeekBar addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
                          int min, int max, int value, IntFunction<String> fmt, IntConsumer onChange, int accent) {
         String label = getString(labelRes);
         LinearLayout head = new LinearLayout(this);
@@ -1434,6 +1662,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             ends.addView(r);
             parent.addView(ends);
         }
+        return sb;
     }
 
     /** −/+ button: tap = one step, press and hold = repeat (faster after a moment). */
@@ -1525,93 +1754,151 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         tvSource.setText("phone".equals(svc.audioSource) ? R.string.src_now_phone
                 : "mic".equals(svc.audioSource) ? R.string.src_now_mic : R.string.src_now_none);
         keepScreenOnWhilePhoneAudio();
+        if (!controlKey().equals(controlShown)) buildControl();
+        Button scan = findViewById(R.id.btnScan);
+        scan.setText(svc.scanning ? R.string.scanning : R.string.btn_scan);
+        scan.setEnabled(!svc.scanning);
         llDevices.removeAllViews();
-        // connected / connecting devices first (they stop advertising, so a new scan would drop them), then scan results
-        java.util.List<BeatService.Found> rows = new ArrayList<>();
-        java.util.Set<String> shown = new java.util.HashSet<>();
-        for (BleDevice d : svc.devices.values()) {
-            BeatService.Found f = svc.found.get(d.address());
-            if (f == null) f = new BeatService.Found(d.device, d.name.isEmpty() ? d.label : d.name, d.kind, 0);
-            rows.add(f); shown.add(d.address());
-        }
-        for (BeatService.Found f : svc.found.values()) if (!shown.contains(f.device.getAddress())) rows.add(f);
-        if (rows.isEmpty()) {
-            TextView tv = new TextView(this);
-            tv.setText(svc.scanning ? R.string.scanning : R.string.no_devices);
-            tv.setTextColor(C_MUTED);
-            tv.setPadding(0, dp(8), 0, dp(4));
-            llDevices.addView(tv);
-        }
-        for (BeatService.Found f : rows) {
-            BleDevice d = svc.devices.get(f.kind);
-            boolean isThis = d != null && d.address().equals(f.device.getAddress());
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, 8, 0, 8);
-            TextView tv = new TextView(this);
-            tv.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            boolean remembered = f.device.getAddress().equals(svc.settings.addr(f.kind));
-            String state = !isThis ? "" : d.connected
-                    ? "  ✓ " + getString(R.string.connected) + (d.battery >= 0 ? " " + d.battery + "%" : "") + (d.bonded() ? " · " + getString(R.string.paired) : "")
-                    : d.waiting ? "  " + getString(R.string.waiting_dev) : "  " + getString(R.string.connecting);
-            tv.setText(getString("coyote".equals(f.kind) ? R.string.dev_coyote : "yokonex".equals(f.kind) ? R.string.dev_yokonex : R.string.dev_opossum)
-                    + "\n" + f.name + (f.rssi != 0 ? "  " + f.rssi + " dBm" : remembered ? "  · " + getString(R.string.remembered) : "") + state);
-            tv.setTextColor(isThis && d.connected ? C_GO : C_TEXT);
-            Button b = ghostButton(isThis ? R.string.btn_disconnect : R.string.btn_connect);
-            b.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-            b.setOnClickListener(v -> { if (isThis) svc.disconnect(f.kind); else svc.connect(f.device.getAddress()); });
-            row.addView(tv);
-            row.addView(b);
-            if (remembered && !(isThis && d.connected)) {
-                Button fb = ghostButton(R.string.btn_forget);
-                fb.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-                fb.setOnClickListener(v -> svc.forget(f.kind));
-                row.addView(fb);
+        List<DeviceCfg> known = svc.settings.known();
+        int up = svc.connected().size();
+        // connected boxes first, then the remembered ones, then what the scan found
+        boolean head = false;
+        for (int pass = 0; pass < 2; pass++) {
+            head = false;
+            for (DeviceCfg c : known) {
+                BleDevice d = svc.devices.get(c.addr);
+                if ((d != null && d.connected) != (pass == 0)) continue;
+                if (!head) { subTitle(llDevices, pass == 0 ? R.string.connected : R.string.remembered); head = true; }
+                deviceRow(c.title(), deviceInfo(c, d), c.kind, c.addr, c, d);
             }
-            llDevices.addView(row);
-            if (isThis && d.connected) {
-                Switch sw = new Switch(this);
-                boolean en = svc.settings.enabled(f.kind);
-                sw.setText(en ? R.string.dev_pulse_on : R.string.dev_pulse_off);
-                sw.setChecked(en);
-                sw.setTextColor(C_TEXT);
-                sw.setPadding(dp(8), 0, 0, dp(8));
-                sw.setOnCheckedChangeListener((CompoundButton cb, boolean c) -> svc.setDeviceEnabled(f.kind, c));
-                llDevices.addView(sw);
+        }
+        head = false;
+        for (BeatService.Found f : svc.found.values()) {
+            String addr = f.device.getAddress();
+            DeviceCfg c = svc.settings.find(addr);
+            if (c != null && c.known) continue;
+            if (!head) { subTitle(llDevices, R.string.grp_found); head = true; }
+            BleDevice d = svc.devices.get(addr);
+            deviceRow(getString("coyote".equals(f.kind) ? R.string.dev_coyote : "yokonex".equals(f.kind) ? R.string.dev_yokonex : R.string.dev_opossum),
+                    d != null ? getString(R.string.connecting) : f.name + " · …" + addr.substring(Math.max(0, addr.length() - 5)) + (f.rssi != 0 ? " · " + f.rssi + " dBm" : ""), f.kind, addr, null, d);
+        }
+        if (known.isEmpty() && !head) hint(llDevices, svc.scanning ? R.string.scanning : R.string.no_devices);
+        ((TextView) findViewById(R.id.tvCount)).setText(Lang.str(this, R.string.count_note, up));
+        TextView lim = findViewById(R.id.tvLimit);
+        boolean failed = !svc.connectFailed.isEmpty();
+        lim.setVisibility(failed ? View.VISIBLE : View.GONE);
+        if (failed) lim.setText(Lang.str(this, R.string.limit_hint, svc.connectFailed));
+    }
+
+    /** One box in the list. c = its profile if it is already remembered, d = its link if there is one. */
+    private void deviceRow(String title, String info, String kind, String addr, DeviceCfg c, BleDevice d) {
+        boolean up = d != null && d.connected;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundResource(R.drawable.bg_card);
+        box.setPadding(dp(12), dp(10), dp(12), dp(10));
+        TextView tv = new TextView(this);
+        tv.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        tv.setText(title); tv.setTextColor(color(kind)); tv.setTextSize(15); tv.setTypeface(null, android.graphics.Typeface.BOLD);
+        box.addView(tv);
+        TextView ti = new TextView(this);
+        ti.setText(info); ti.setTextColor(up ? C_GO : C_MUTED); ti.setTextSize(13);
+        box.addView(ti);
+        LinearLayout row = new LinearLayout(this);
+        List<Button> bs = new ArrayList<>();
+        if (up && c != null) {
+            Button open = ghostButton(R.string.nav_control);
+            open.setOnClickListener(v -> openDevice(c));
+            bs.add(open);
+            bs.add(testButton(c));
+        }
+        Button b = ghostButton(d != null ? R.string.btn_disconnect : R.string.btn_connect);
+        b.setOnClickListener(v -> { if (d != null) svc.disconnect(addr); else svc.connect(addr); });
+        bs.add(b);
+        if (c != null && !up) {
+            Button fb = ghostButton(R.string.btn_forget);
+            fb.setOnClickListener(v -> svc.forget(c));
+            bs.add(fb);
+        }
+        for (Button x : bs) {
+            x.setTextSize(12);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1);
+            lp.topMargin = dp(8);
+            if (row.getChildCount() > 0) lp.setMarginStart(dp(6));
+            row.addView(x, lp);
+        }
+        box.addView(row);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        llDevices.addView(box, lp);
+    }
+
+    private String chipsShown = "";
+    /** Header: one chip per connected box, four to a row. */
+    private void updateChips(List<BleDevice> on) {
+        StringBuilder key = new StringBuilder();
+        for (BleDevice d : on) key.append(d.address()).append(',');
+        if (!key.toString().equals(chipsShown) || on.isEmpty() && llChips.getChildCount() > 0) {
+            chipsShown = key.toString();
+            llChips.removeAllViews();
+            LinearLayout row = null;
+            int per = Math.max(2, Math.min(4, on.size()));
+            for (int i = 0; i < on.size(); i++) {
+                if (i % per == 0) { row = new LinearLayout(this); row.setPadding(0, dp(6), 0, 0); llChips.addView(row); }
+                BleDevice d = on.get(i);
+                DeviceChipView v = new DeviceChipView(this);
+                v.setTag(d.address());
+                v.setContentDescription(d.cfg.title());
+                v.setOnClickListener(x -> { DeviceCfg c = svc == null ? null : svc.settings.find(d.address()); if (c != null) openDevice(c); });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(48), 1);
+                if (i % per > 0) lp.setMarginStart(dp(6));
+                row.addView(v, lp);
             }
+            for (int i = on.size(); row != null && i % per != 0; i++) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 1, 1);
+                lp.setMarginStart(dp(6));
+                row.addView(new View(this), lp);
+            }
+        }
+        for (BleDevice d : on) {
+            DeviceChipView v = llChips.findViewWithTag(d.address());
+            if (v != null) v.set(d, svc.histPos, color(d.kind));
         }
     }
 
     @Override
-    public void onLog(String line) {
-        tvLog.append(line + "\n");
-        String t = tvLog.getText().toString();
-        int lines = t.split("\n").length;
-        if (lines > 16) tvLog.setText(t.substring(t.indexOf('\n') + 1));
-    }
+    public void onLog(String line) { showLog(); }
+
+    /** Write to the app log (the service keeps it). */
+    private void note(String line) { if (svc != null) svc.log(line); }
 
     @Override
     public void onState() {
         if (svc == null) return;
         if (inPip) { updatePip(); return; }
         TempoTracker tr = svc.tracker;
-        boolean anyConn = svc.devices.values().stream().anyMatch(d -> d.connected);
+        List<BleDevice> on = svc.connected();
+        boolean anyConn = !on.isEmpty();
         String state = getString(!anyConn ? R.string.state_no_device : svc.armed ? R.string.state_armed : R.string.state_stopped)
                 + (svc.muted ? " · " + getString(R.string.state_muted) : "");
         StringBuilder devs = new StringBuilder();
-        for (BleDevice d : svc.devices.values()) if (d.connected) {
-            devs.append(d.label.charAt(0)).append(':').append(Math.max(0, d.strength)).append('(').append(d.actualA).append(')');
-            if (Settings.estim(d.kind) && svc.settings.secondChannel(d.kind)) devs.append('/').append(Math.max(0, d.strengthB)).append('(').append(d.actualB).append(')');
+        StringBuilder lines = new StringBuilder();
+        for (BleDevice d : on) {
+            devs.append(d.cfg.tag()).append(':').append(Math.max(0, d.strength)).append('(').append(d.actualA).append(')');
+            if (Settings.estim(d.kind) && d.cfg.second) devs.append('/').append(Math.max(0, d.strengthB)).append('(').append(d.actualB).append(')');
             devs.append(' ');
+            lines.append(lines.length() == 0 ? "\n" : "   ").append(fireLine(d));
         }
+        tvState.setText(state + " · " + getString(svc.cageMode() ? R.string.sec_cage : svc.gyroMode() ? R.string.sec_motion
+                : "phone".equals(svc.audioSource) ? R.string.src_now_phone : "mic".equals(svc.audioSource) ? R.string.src_now_mic : R.string.src_now_none));
+        updateChips(on);
         String bar = tr.barKnown() ? Lang.str(this, R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);
         tvStatus.setText(Lang.str(this, R.string.status_fmt, state, devs, bar, svc.bursts)
                 + (svc.audioRunning ? "" : "  " + getString(R.string.state_mic_off))
                 + String.format(java.util.Locale.ROOT, "\n%s ♪ %d   lock %.0f%%   %s %.0f dB (+%.0f over floor)", svc.detector.soundPresent() ? "♫" : "·",
                 svc.onsetCount, tr.confidence * 100, "phone".equals(svc.audioSource) ? "in" : "mic",
                 svc.detector.levelDb, svc.detector.musicDb)
-                + "\n" + fireLine("C", "coyote") + "   " + fireLine("O", "opossum")
+                + lines
                 + (svc.timerNote.isEmpty() ? "" : "   ⏱ " + svc.timerNote)
                 + (svc.delayNote.isEmpty() ? "" : "   " + svc.delayNote)
                 + (svc.settings.dipMode != 0 && svc.motionSensors != null && svc.motionSensors.running
@@ -1644,19 +1931,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         motionView.setVisibility(svc.motionRunning || svc.settings.screenMotion ? View.VISIBLE : View.GONE);
         motionView.set(svc.motionRunning, svc.motion.level, svc.motion.triggerLevel(), svc.motion.onsets, svc.motionRate(),
                 svc.lastMotionAt > 0 && nowS - svc.lastMotionAt < 0.15);
-        BleDevice dc = svc.devices.get("coyote"), dop = svc.devices.get("opossum");
-        boolean cOn = dc != null && dc.connected, oOn = dop != null && dop.connected;
-        outCoyote.setData(svc.histCoyote, svc.histPos, svc.strengthNormCoyote, "Coyote",
-                cOn ? String.format(java.util.Locale.ROOT, "%d/%d  %3d%%", Math.max(0, dc.strength), svc.settings.chan("coyote", 0).max, svc.slotNowCoyote) : "--",
-                C_COYOTE, cOn && svc.settings.coyoteEnabled);
-        outOpossum.setData(svc.histOpossum, svc.histPos, svc.strengthNormOpossum, "Opossum",
-                oOn ? String.format(java.util.Locale.ROOT, "%d/200  %3d%%", Math.max(0, dop.strength), svc.slotNowOpossum) : "--",
-                C_OPOSSUM, oOn && svc.settings.opossumEnabled);
-        BleDevice dy = svc.devices.get("yokonex");
-        boolean yOn = dy != null && dy.connected;
-        outYokonex.setVisibility(yOn ? View.VISIBLE : View.GONE);
-        if (yOn) outYokonex.setData(svc.histYokonex, svc.histPos, svc.strengthNormYokonex, "YokoNex",
-                String.format(java.util.Locale.ROOT, "%d/%d", Math.max(0, dy.strength), svc.settings.chan("yokonex", 0).max), C_YOKONEX, svc.settings.ykEnabled);
+        DeviceCfg c = page == P_CONTROL && outSelected != null ? selected() : null;
+        BleDevice sel = c == null ? null : svc.devices.get(c.addr);
+        if (sel != null && sel.connected)
+            outSelected.setData(sel.hist, svc.histPos, sel.strengthNorm, c.label(),
+                    String.format(java.util.Locale.ROOT, "%d/%d %d%%", Math.max(0, sel.strength), sel.cap(), sel.slotNow), color(c.kind), c.enabled);
         btnArm.setText(svc.armed ? R.string.btn_stop : R.string.btn_arm);
         btnArm.setBackgroundResource(svc.armed ? R.drawable.bg_btn_danger : R.drawable.bg_btn_go);
         if (inFullCage) refreshFullArm();

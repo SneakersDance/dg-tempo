@@ -16,14 +16,13 @@ public final class YokonexDevice extends BleDevice {
     private static final double GEN1_GUARD_S = 1.0;      // wait this long for a gen 2 firmware reply before any gen 1 frame
     private volatile boolean gen1;
     private volatile double connectedAt = 0;
-    private volatile Settings cfg;
     private volatile YokonexPacer pacer = new YokonexPacer();
     private ScheduledExecutorService ticker;
     private final int[] contact = {-1, -1};
     private int lastError = -1;
 
-    public YokonexDevice(BluetoothDevice d, Listener l, String name) {
-        super("yokonex", "YokoNex", d, l);
+    public YokonexDevice(DeviceCfg c, BluetoothDevice d, Listener l, String name) {
+        super(c, d, l);
         this.name = name;
         gen1 = YokonexProtocol.isGen1Name(name);
     }
@@ -33,11 +32,10 @@ public final class YokonexDevice extends BleDevice {
     @Override protected UUID notifyUuid() { return YokonexProtocol.CHAR_NOTIFY; }
     @Override protected boolean wantsBond() { return false; }            // the protocol documents no pairing
     @Override protected boolean isFrame(byte[] d) { return d[0] == 0x35 && d[1] == 0x11; }
-    @Override public int cap() { return cfg == null ? 0 : cfg.chan("yokonex", 0).max; }
+    @Override public int cap() { return cfg.a.max; }
 
     @Override
-    protected synchronized void afterConnect(Settings s) {
-        cfg = s;
+    protected synchronized void afterConnect() {
         strengthB = -1;
         contact[0] = contact[1] = -1; lastError = -1;
         connectedAt = System.nanoTime() / 1e9;
@@ -46,7 +44,7 @@ public final class YokonexDevice extends BleDevice {
         enqueue(YokonexProtocol.query(YokonexProtocol.Q_BATTERY));
         enqueue(YokonexProtocol.query(YokonexProtocol.Q_A));
         enqueue(YokonexProtocol.query(YokonexProtocol.Q_B));
-        listener.onLog("YokoNex: using the gen " + (gen1 ? 1 : 2) + " protocol (name \"" + name + "\")");
+        listener.onLog(label + ": using the gen " + (gen1 ? 1 : 2) + " protocol (name \"" + name + "\")");
         stopTicker();
         YokonexPacer p = pacer = new YokonexPacer();
         ticker = Executors.newSingleThreadScheduledExecutor(r -> {
@@ -60,7 +58,7 @@ public final class YokonexDevice extends BleDevice {
                 if (!connected || (gen1 && now - connectedAt < GEN1_GUARD_S)) return;
                 int[] l = p.next(now);
                 if (l != null) write(l[0], l[1]);
-            } catch (Exception e) { listener.onLog("YokoNex: " + e); }
+            } catch (Exception e) { listener.onLog(label + ": " + e); }
         }, 0, 25, TimeUnit.MILLISECONDS);
     }
 
@@ -82,10 +80,10 @@ public final class YokonexDevice extends BleDevice {
 
     /** The only place that writes levels. Clamps to the live MAX dials. */
     private void write(int la, int lb) {
-        Settings s = cfg;
-        Settings.ChannelCfg a = s.chan("yokonex", 0), b = s.chan("yokonex", 1);
+        DeviceCfg s = cfg;
+        Settings.ChannelCfg a = s.a, b = s.chan(1);
         la = Math.min(la, a.max);
-        lb = s.ykChannelB ? Math.min(lb, b.max) : 0;
+        lb = s.second ? Math.min(lb, b.max) : 0;
         if (!gen1) enqueue(YokonexProtocol.gen2(la, a.freq, a.pulseUs, lb, b.freq, b.pulseUs));
         else if (la == lb && (la == 0 || a.freq == b.freq && a.pulseUs == b.pulseUs)) enqueue(YokonexProtocol.gen1(3, la, a.freq, a.pulseUs));
         else {
@@ -97,7 +95,7 @@ public final class YokonexDevice extends BleDevice {
     @Override
     protected void onNotify(byte[] data) {
         if (YokonexProtocol.isVersionReply(data)) {
-            if (gen1) { gen1 = false; listener.onLog("YokoNex: box answers as gen 2 - switched protocol"); }
+            if (gen1) { gen1 = false; listener.onLog(label + ": box answers as gen 2 - switched protocol"); }
             return;
         }
         int[] p = YokonexProtocol.parse(data);
@@ -105,26 +103,25 @@ public final class YokonexDevice extends BleDevice {
         if (p[0] == YokonexProtocol.Q_BATTERY) {
             if (battery != p[1]) { battery = p[1]; listener.onInfo(this); }
         } else if (p[0] == YokonexProtocol.R_ERROR) {
-            if (lastError != p[1]) listener.onLog("YokoNex: box REJECTED a command (error " + p[1] + ")");
+            if (lastError != p[1]) listener.onLog(label + ": box REJECTED a command (error " + p[1] + ")");
             lastError = p[1];
         } else {
             int ch = p[0] - 1, on = p[1] == 0 ? 0 : 1;
             if (ch == 0) actualA = p[2]; else actualB = p[2];
-            if (contact[ch] != on) listener.onLog("YokoNex: electrodes " + (ch == 0 ? "A" : "B") + (on == 1 ? " attached" : " NOT attached"));
+            if (contact[ch] != on) listener.onLog(label + ": electrodes " + (ch == 0 ? "A" : "B") + (on == 1 ? " attached" : " NOT attached"));
             contact[ch] = on;
         }
     }
 
     @Override
-    public int targetStrength(double x, int offset, Settings s, Settings.ChannelCfg c) {
-        int v = (s.autoStrength || c.randomLevel) ? (int) Math.round(c.min + x * (c.max - c.min)) : c.min;
+    public int targetStrength(double x, int offset, Settings.ChannelCfg c) {
+        int v = (cfg.follow || c.randomLevel) ? (int) Math.round(c.min + x * (c.max - c.min)) : c.min;
         return Math.max(0, Math.min(c.max, v));
     }
 
     @Override
-    public void sendFrame(int sa, int sb, boolean setStrength, int[] fa, int[] ia, int[] fb, int[] ib, Settings s) {
+    public void sendFrame(int sa, int sb, boolean setStrength, int[] fa, int[] ia, int[] fb, int[] ib) {
         if (!connected) return;
-        cfg = s;
         if (setStrength) { strength = sa; strengthB = sb; }
         int[] la = new int[4], lb = new int[4];
         for (int i = 0; i < 4; i++) { la[i] = Math.round(sa * ia[i] / 100f); lb[i] = Math.round(sb * ib[i] / 100f); }

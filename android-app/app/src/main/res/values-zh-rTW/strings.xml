@@ -15,7 +15,7 @@
     <string name="btn_stop">停止</string>
     <string name="btn_test">測試\n脈衝</string>
 
-    <string name="step1">步驟 1 · 音樂從哪裡來？</string>
+    <string name="step1">步驟 1 · 連接裝置</string>
     <string name="src_phone_btn">手機音訊\n這支手機正在播放的影片和音樂</string>
     <string name="src_mic_btn">麥克風\n房間、喇叭、舞池</string>
     <string name="src_now_mic">正在聆聽：麥克風</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">未聆聽</string>
     <string name="src_hint">切換到影片 App 後，手機音訊仍會繼續運作；Android 會詢問是否允許擷取螢幕/音訊。麥克風收不到手機本身喇叭的低音。</string>
 
-    <string name="step2">步驟 2 · 連接裝置</string>
+    <string name="step2">步驟 2 · 用什麼來驅動裝置？</string>
     <string name="btn_scan">搜尋裝置</string>
     <string name="no_devices">還沒有裝置 — 請點「搜尋裝置」</string>
     <string name="scanning">搜尋中…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">找不到郊狼或連不上？請先關閉 DG-Lab App，再重新啟動主機：關機，再開機，然後把 A、B 兩個滾輪往相反方向轉，直到狼眼燈閃爍 5 次，這就是配對模式。接著點「搜尋裝置」。</string>
     <string name="help_opossum">找不到負鼠？連按電源鍵 5 次，直到藍牙圖示變成黃色，再點「搜尋裝置」。</string>
 
-    <string name="step3">步驟 3 · 要多強？</string>
-    <string name="sec_estim">郊狼電刺激</string>
+    <string name="step3">步驟 3 · 控制每台裝置</string>
     <string name="coy_max">最大強度（硬性上限，無法超過）</string>
     <string name="coy_base">基本強度（慢節奏）</string>
     <string name="coy_auto">音樂越快，強度越強</string>
     <string name="coy_intensity">脈衝力道</string>
     <string name="coy_freq">脈衝頻率</string>
     <string name="coy_channel_b">同時輸出 B 通道</string>
-    <string name="sec_vib">負鼠震動</string>
     <string name="vib_follow">音樂越快，震動越強</string>
     <string name="vib_manual">震動強度（固定）</string>
     <string name="vib_min">慢節奏時的震動</string>
     <string name="vib_max">快節奏時的震動（上限）</string>
 
-    <string name="step4">步驟 4 · 精準踩在拍子上（進階）</string>
-    <string name="btn_advanced_show">顯示時間設定</string>
-    <string name="btn_advanced_hide">隱藏時間設定</string>
+    <string name="step4">精準踩在拍子上（進階）</string>
     <string name="timing_latency">脈衝時機</string>
     <string name="timing_burst">脈衝長度</string>
-    <string name="timing_every">每一拍都輸出脈衝（關 = 只在每小節第一拍）</string>
     <string name="btn_rotate">拍子不對？把第一拍移動一拍</string>
-    <string name="timing_sens">大鼓靈敏度（越低偵測越多）</string>
     <string name="timing_bpm_lo">慢節奏 = 此 BPM</string>
     <string name="timing_bpm_hi">快節奏 = 此 BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">脈衝 開</string>
     <string name="dev_pulse_off">脈衝 關（保持連線）</string>
     <string name="phone_audio_denied">未允許擷取手機音訊 — 仍使用麥克風。</string>
-    <string name="wave_pick">波形</string>
     <string name="wave_mode_beat">每一拍重新開始波形（關 = 連續循環，同官方 App）</string>
     <string name="sens_level">節拍靈敏度</string>
-    <string name="sens_hint" formatted="false">每個裝置有各自的靈敏度。左 = 嚴格：只在節拍穩定且確實鎖定時才輸出（郊狼請用這個）。右 = 靈敏：更早輸出，節拍較鬆散也會輸出（負鼠適用）。在頂端狀態列中，♪ 是偵測到的大鼓次數，lock % 是大鼓的週期性，C: / O: 那一行顯示各裝置的觸發節奏範圍，以及現在是否正在輸出（▶ 輸出中，✗bpm 超出範圍，✗lock 節拍對該裝置來說不夠穩定，· 沒有節拍）。</string>
     <string name="pulse_rate">多久輸出一次脈衝</string>
     <string name="pulse_rate_downbeat">每小節一次（只有第一拍）</string>
     <string name="pulse_rate_beat">每一拍</string>
@@ -151,7 +143,7 @@
     <string name="src_share_note">Android 詢問要分享什麼時，請選「整個螢幕」，只分享單一 App 往往沒有作用。你螢幕上的任何內容都不會離開手機：畫面只在記憶體中逐格比對，絕不儲存或傳送。原始碼是公開的，你可以自己建置這個 App。</string>
     <string name="phone_audio_reoffer">Android 已停止手機音訊（手機鎖定時就會結束）。正在重新請求分享螢幕…</string>
     <string name="arm_no_device_title">未連接裝置</string>
-    <string name="arm_no_device_msg">請先連接郊狼、負鼠或役次元（步驟 2）。關閉官方 App，然後搜尋裝置，並在每個裝置上點「連線」。</string>
+    <string name="arm_no_device_msg">請先連接郊狼、負鼠或役次元（步驟 1）。關閉官方 App，然後搜尋裝置，並在每個裝置上點「連線」。</string>
     <string name="link_ab">A、B 連動（兩邊使用同一組設定）</string>
     <string name="x_link">開：B 通道完全比照 A 通道的每一項設定。關：A 和 B 各有自己的強度、波形、力道和脈衝長度，例如 A 較強、B 較溫和，或兩邊使用不同模式。</string>
     <string name="chan_ab">A + B</string>
@@ -177,7 +169,6 @@
     <string name="end_still">◀ 輕微動作也算</string>
     <string name="end_vigorous">劇烈動作才算 ▶</string>
     <string name="motion_now">目前輸出</string>
-    <string name="x_motion_mode">陀螺儀模式完全忽略音樂。強度由傾斜和動作依下方的關係決定，範圍介於上方輸出設定中各通道的基本值與最大值之間。裝置受驅動時，模式會連續循環。</string>
     <string name="gyro_wave">陀螺儀模式的波形</string>
     <string name="wave_same">與音樂分頁相同</string>
     <string name="vib_gyro_const">陀螺儀模式的負鼠</string>
@@ -188,7 +179,6 @@
     <string name="reset_title">全部重設？</string>
     <string name="reset_msg">所有強度設定、波形、關係、上限和模式都會恢復為內建預設值。輸出會停止。已連接的裝置會保持連線。此操作無法復原。</string>
     <string name="reset_confirm">重設</string>
-    <string name="move_delay_title">音樂模式中的陀螺儀</string>
     <string name="move_delay">動作可延後電擊</string>
     <string name="x_move_delay">在音樂模式中使用手機的動作感測器。玩法：只要玩家持續在動（跳躍、跳舞），郊狼就會暫緩電擊，同時有個隱藏的時鐘在計時。如果停下來超過一秒，時鐘會歸零，下一次電擊就照常隨音樂而來。如果一直動到時鐘到達上限，就會施加下方設定的上限電擊。所以，持續跳動並在上限前一刻停下的玩家，想避開電擊多久都可以；而從不停下的玩家，會受到最大強度電擊。控制者可以對上限保密，讓跳的人自己摸索，也可以直接告訴對方。動作靈敏度依照「陀螺儀」分頁中的「最大動作」滑桿。遊戲只在音樂播放時進行：沒有音樂，就沒有暫緩，也沒有上限電擊。</string>
     <string name="move_delay_max">最多暫緩多久</string>
@@ -303,7 +293,6 @@
     <string name="cage_video_use">使用這段影片</string>
     <string name="cage_video_another">選別的影片</string>
     <string name="dev_yokonex">役次元（電刺激）</string>
-    <string name="sec_yokonex">役次元電刺激</string>
     <string name="help_yokonex">役次元：關閉官方 App，開啟主機電源，然後點「搜尋裝置」。</string>
     <string name="yk_hint">與郊狼一起觸發：郊狼的每一種觸發方式（節拍、計時器、動作、下沉、畫地為牢）也會驅動役次元，無論是否連接郊狼。這裡的強度是役次元自己的。郊狼的 50 和役次元的 50 感覺不一樣，所以請從最低開始。</string>
     <string name="yk_x_max">硬性上限，由本 App 在每一個指令中強制執行。與郊狼不同，役次元主機內沒有儲存上限。請在靜止不動時，設定成你確定能承受的強度，之後就不要再動它。</string>
@@ -385,4 +374,31 @@
     <string name="wf_random">隨機節奏</string>
     <string name="wf_pop_candy">跳跳糖</string>
     <string name="wf_phase_shift">相位偏移</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">音樂從哪裡來？</string>
+    <string name="nav_connect">連線</string>
+    <string name="nav_source">來源</string>
+    <string name="nav_control">控制</string>
+    <string name="nav_settings">設定</string>
+    <string name="grp_found">附近的裝置</string>
+    <string name="count_note">已連線：%1$d 台。最多能連幾台取決於手機，耳機和手錶也會占用名額。</string>
+    <string name="help_show">找不到裝置？</string>
+    <string name="dev_name">名稱</string>
+    <string name="sec_strength">強度</string>
+    <string name="sec_feel">手感</string>
+    <string name="sec_fires">何時觸發</string>
+    <string name="rules_estim">這些規則由所有郊狼和役次元共用。</string>
+    <string name="rules_vib">這些規則由所有負鼠共用。</string>
+    <string name="copy_feel">複製 %1$s 的手感（不含強度）</string>
+    <string name="how_title">使用說明</string>
+    <string name="how_1">開啟裝置電源，然後搜尋。可以同時連接多台，同一型號也可以連接不只一台。幫每台取個名字，再用測試脈衝分清楚哪台是哪台。</string>
+    <string name="how_2">選擇驅動方式：手機或麥克風裡的音樂、手機的動作，或是「畫地為牢」相機遊戲。</string>
+    <string name="how_3">所有裝置一起觸發，但每台都有自己的強度和手感。新連接的電擊裝置從最低強度開始，請慢慢調高它的最大強度。底部的大按鈕會同時啟動或停止所有裝置。</string>
+    <string name="log_copy">全部複製</string>
+    <string name="limit_hint">%1$s 未能連線。請確認它已開機，且沒有被其他 App 占用。如果已連接其他裝置，手機可能已達到藍牙連線上限：請中斷其中一台，或中斷耳機、手錶，然後再試一次。</string>
+    <string name="about_p1">帥哥跳舞，光用看的哪夠？要用身體去感受。DG Tempo 把你的 DG-Lab 裝備直接接上正在播放的聲音：打開 SneakersDance，挑個帥哥，讓他踩的節拍來操控你的郊狼 3.0 電刺激主機、負鼠震動器，或是兩個一起來。你可以邊滑邊分享手機本身的音訊，不管是這裡、TikTok、小紅書，還是你自己的音樂庫；也可以切換到麥克風，把主控權交給一套音響，或是整個舞池。</string>
+    <string name="about_p2">它會抓出大鼓，鎖定速度，找到每小節的第一拍，再用 DG-Lab 官方波形庫精準踩點出擊，BPM 越高，下手就越重一點。Marcus 加快步調，你也得跟上。負鼠很樂意隨著每一下大鼓嗡嗡震動；郊狼則可以玩欲擒故縱：節拍還沒穩就先吊你胃口，只在限定的速度範圍內出手，每小節只准來一下，設好計時剛好命中 drop，或是在基本強度和上限之間隨機出招，讓每一次電擊的感覺都不一樣。開啟手機音訊後，它甚至能自己看影片，跟著舞者的動作出擊。</string>
+    <string name="about_p3">而握著牽繩的人，永遠是你：硬性上限直接寫進郊狼主機，役次元則由 App 控制在你設定的最大值以內，每台裝置都有獨立開關，音樂一停，輸出立刻切斷。小小的子母畫面視窗會一直顯示 BPM、下一次的強度和「電擊即將來襲」提示條，你儘管繼續滑，永遠知道接下來會發生什麼事。嗯……差不多啦。</string>
+    <string name="about_safety">役次元 (YokoNex) 第一代與第二代的支援是全新的實驗性功能：請先在未接觸身體的狀態下測試，再從低強度開始。務必讓電流遠離胸部、頸部和頭部：切勿讓電流從一隻手流到另一隻手，也切勿讓電流從手流到身體的任何其他部位。裝有心律調節器或其他植入式裝置，或患有心臟疾病者，請勿使用。</string>
 </resources>

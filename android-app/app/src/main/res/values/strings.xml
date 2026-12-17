@@ -15,7 +15,7 @@
     <string name="btn_stop">STOP</string>
     <string name="btn_test">TEST\nPULSE</string>
 
-    <string name="step1">Step 1 · Where is the music?</string>
+    <string name="step1">Step 1 · Connect your devices</string>
     <string name="src_phone_btn">PHONE AUDIO\nvideos &amp; music playing on this phone</string>
     <string name="src_mic_btn">MICROPHONE\nroom, speakers, dance floor</string>
     <string name="src_now_mic">Listening with: microphone</string>
@@ -23,7 +23,7 @@
     <string name="src_now_none">Not listening</string>
     <string name="src_hint">Phone audio keeps working when you switch to a video app; Android will ask to allow screen/audio capture. The microphone cannot hear the bass of the phone\'s own speaker.</string>
 
-    <string name="step2">Step 2 · Connect your devices</string>
+    <string name="step2">Step 2 · What drives your devices?</string>
     <string name="btn_scan">SCAN FOR DEVICES</string>
     <string name="no_devices">No devices yet — tap SCAN</string>
     <string name="scanning">Scanning…</string>
@@ -36,28 +36,22 @@
     <string name="help_coyote">Coyote not found or won\'t connect? Close the DG-Lab app, then power-cycle the box: turn it OFF, turn it ON, and turn the A and B wheels in opposite directions until the wolf eye blinks 5 times — that is pairing mode. Then SCAN.</string>
     <string name="help_opossum">Opossum not found? Press its power button 5 times until the Bluetooth icon turns yellow, then SCAN.</string>
 
-    <string name="step3">Step 3 · How strong?</string>
-    <string name="sec_estim">Coyote e-stim</string>
+    <string name="step3">Step 3 · Control each device</string>
     <string name="coy_max">MAX strength (hard limit)</string>
     <string name="coy_base">Base strength (slow tempo)</string>
     <string name="coy_auto">Faster music = stronger</string>
     <string name="coy_intensity">Pulse intensity</string>
     <string name="coy_freq">Pulse frequency</string>
     <string name="coy_channel_b">Also drive channel B</string>
-    <string name="sec_vib">Opossum vibration</string>
     <string name="vib_follow">Faster music = stronger vibration</string>
     <string name="vib_manual">Vibration strength (fixed)</string>
     <string name="vib_min">Vibration at slow tempo</string>
     <string name="vib_max">Vibration at fast tempo (limit)</string>
 
-    <string name="step4">Step 4 · Feel it on the beat (advanced)</string>
-    <string name="btn_advanced_show">SHOW TIMING SETTINGS</string>
-    <string name="btn_advanced_hide">HIDE TIMING SETTINGS</string>
+    <string name="step4">Feel it on the beat (advanced)</string>
     <string name="timing_latency">Pulse timing</string>
     <string name="timing_burst">Pulse length</string>
-    <string name="timing_every">Pulse on every beat (off = only the first beat of each bar)</string>
     <string name="btn_rotate">WRONG BEAT? SHIFT DOWNBEAT BY ONE</string>
-    <string name="timing_sens">Kick sensitivity (lower = detects more)</string>
     <string name="timing_bpm_lo">Slow tempo = this BPM</string>
     <string name="timing_bpm_hi">Fast tempo = this BPM</string>
 
@@ -74,10 +68,8 @@
     <string name="dev_pulse_on">Pulses ON</string>
     <string name="dev_pulse_off">Pulses OFF (stays connected)</string>
     <string name="phone_audio_denied">Phone audio capture was not allowed — still using the microphone.</string>
-    <string name="wave_pick">Waveform</string>
     <string name="wave_mode_beat">Waveform restarts on each beat (off = continuous loop, like the official app)</string>
     <string name="sens_level">Beat sensitivity</string>
-    <string name="sens_hint" formatted="false">Each device has its own sensitivity. Left = strict: fires only on a confidently locked, steady beat (use for the Coyote). Right = eager: fires sooner and on looser beats (fine for the Opossum). In the header, ♪ counts detected kicks, lock % is how periodic they are, and the C: / O: line shows each device\'s trigger tempo range and whether it fires now (▶ firing, ✗bpm outside its range, ✗lock beat not solid enough for it, · no beat).</string>
     <string name="pulse_rate">How often to pulse</string>
     <string name="pulse_rate_downbeat">Once per bar (first beat only)</string>
     <string name="pulse_rate_beat">Every beat</string>
@@ -152,7 +144,7 @@
     <string name="phone_audio_reoffer">Phone audio was stopped by Android (it ends when the phone locks). Asking to share the screen again…</string>
     <string name="version_fmt" translatable="false">DG Tempo v%1$s</string>
     <string name="arm_no_device_title">No device connected</string>
-    <string name="arm_no_device_msg">Connect a Coyote, Opossum or YokoNex first (Step 2). Close the official app, then scan and tap CONNECT on each device.</string>
+    <string name="arm_no_device_msg">Connect a Coyote, Opossum or YokoNex first (Step 1). Close the official app, then scan and tap CONNECT on each device.</string>
     <string name="link_ab">Link A and B (same dials for both)</string>
     <string name="x_link">On: channel B mirrors every dial of channel A. Off: A and B get their own strength, waveform, intensity and pulse length, e.g. a gentle B under a stronger A, or a different pattern on each side.</string>
     <string name="chan_ab">A + B</string>
@@ -178,7 +170,6 @@
     <string name="end_still">◀ gentle moves count</string>
     <string name="end_vigorous">only vigorous moves ▶</string>
     <string name="motion_now">Output now</string>
-    <string name="x_motion_mode">Gyro mode ignores music entirely. Strength comes from tilt and movement through the relations below, between each channel\'s base and max from the output dials above. Patterns loop continuously while a device is driven.</string>
     <string name="gyro_wave">Waveform in gyro mode</string>
     <string name="wave_same">Same as music tab</string>
     <string name="vib_gyro_const">Opossum in gyro mode</string>
@@ -189,7 +180,6 @@
     <string name="reset_title">Reset everything?</string>
     <string name="reset_msg">All dials, waveforms, relations, limits and the mode go back to the built-in defaults. Output stops. Connected devices stay connected. This cannot be undone.</string>
     <string name="reset_confirm">RESET</string>
-    <string name="move_delay_title">Gyro in music mode</string>
     <string name="move_delay">Movement delays the shock</string>
     <string name="x_move_delay">Uses the phone\'s motion sensors while in music mode. How the game works: while the player keeps moving (jumping, dancing) the Coyote is held off and a hidden clock runs. If they stop for more than a second, the clock resets to zero and the next shock comes from the music as normal. If they keep moving until the clock reaches the limit, the limit shock below is delivered. So a player who keeps jumping and stops just before the limit can avoid shocks for as long as they like, and one who never stops gets the MAX shock. The controller can keep the limit secret and let the jumper work it out, or tell them. Movement sensitivity follows the “full movement” sliders in the GYRO tab. The game runs only while music is playing: no music, no hold, no limit shock.</string>
     <string name="move_delay_max">Hold off for at most</string>
@@ -304,7 +294,6 @@
     <string name="cage_video_use">USE THIS VIDEO</string>
     <string name="cage_video_another">PICK ANOTHER</string>
     <string name="dev_yokonex">YokoNex (e-stim)</string>
-    <string name="sec_yokonex">YokoNex e-stim</string>
     <string name="help_yokonex">YokoNex: close its official app, switch the box on, then SCAN.</string>
     <string name="yk_hint">Fires together with the Coyote: every Coyote trigger (beat, timer, movement, dips, cage) also drives the YokoNex, with or without a Coyote connected. The levels here are its own. 50 on a Coyote does not feel like 50 on a YokoNex, so start from the bottom.</string>
     <string name="yk_x_max">Hard ceiling, enforced by this app on every command. Unlike the Coyote, the YokoNex has no limit stored in the box. Set it while stationary at a level you can definitely take, then leave it.</string>
@@ -386,4 +375,31 @@
     <string name="wf_random">Random</string>
     <string name="wf_pop_candy">Pop Candy</string>
     <string name="wf_phase_shift">Phase Shift</string>
+
+    <!-- pages, several boxes, how it works (about_* = the description on sneakersdance.com) -->
+    <string name="music_where">Where is the music?</string>
+    <string name="nav_connect">Connect</string>
+    <string name="nav_source">Source</string>
+    <string name="nav_control">Control</string>
+    <string name="nav_settings">Settings</string>
+    <string name="grp_found">Found nearby</string>
+    <string name="count_note">Connected: %1$d. How many fit depends on the phone; earbuds and watches count too.</string>
+    <string name="help_show">Device not showing up?</string>
+    <string name="dev_name">Name</string>
+    <string name="sec_strength">Strength</string>
+    <string name="sec_feel">Feel</string>
+    <string name="sec_fires">When it fires</string>
+    <string name="rules_estim">These rules are shared by every Coyote and YokoNex.</string>
+    <string name="rules_vib">These rules are shared by every Opossum.</string>
+    <string name="copy_feel">Copy feel from %1$s (not the strength)</string>
+    <string name="how_title">How it works</string>
+    <string name="how_1">Switch your boxes on and scan. You can connect several at once, even more than one of the same kind. Give each one a name, and use the test pulse to find out which is which.</string>
+    <string name="how_2">Choose what drives them: music from this phone or the microphone, the way the phone moves, or the Chalk Cage camera game.</string>
+    <string name="how_3">All boxes fire together, but each has its own strength and its own feel. A new e-stim box starts at the lowest level: raise its MAX slowly. The big button at the bottom starts and stops every box.</string>
+    <string name="log_copy">Copy all</string>
+    <string name="limit_hint">%1$s did not connect. Check that it is on and not in use by another app. If other devices are connected, the phone may have reached its Bluetooth limit: disconnect one of them, or earbuds or a watch, and try again.</string>
+    <string name="about_p1">Don’t just watch the boys dance — feel them. DG Tempo wires your DG-Lab gear straight into whatever you’re playing: open SneakersDance, pick a boy, and let the beat he’s moving to run your Coyote 3.0 e-stim box, your Opossum vibrator, or both at once. Share your phone’s own audio while you scroll — here, TikTok, RedNote, your own library — or flip to the microphone and hand the controls to a speaker system or a dance floor.</string>
+    <string name="about_p2">The app hunts down the kick, locks onto the tempo, figures out the downbeat, and fires right on the beat with the official DG-Lab waveform library — hitting a little harder as the BPM climbs. When Marcus picks up the pace, so do you. The Opossum happily buzzes along with every kick, while the Coyote can be made to play hard to get: held back until the beat is solid, fenced into a tempo range, allowed only one strike per bar, put on a timer that lands exactly on the drop, or handed a random level between your base and your max so no two shocks ever feel the same. With phone audio on, it can even watch the video itself and strike on the dancers’ moves.</string>
+    <string name="about_p3">And you stay the one holding the leash: a hard cap is written into the Coyote itself, the app holds your YokoNex to the max you set, every device has its own on/off switch, and the output dies the instant the music stops. A little picture-in-picture window keeps the BPM, the next level and a “shock incoming” bar in view while you keep scrolling — so you always know what’s coming. Well… almost.</string>
+    <string name="about_safety">YokoNex gen 1 &amp; 2 support is new and experimental: test it off your body first, then start low. Keep current away from your chest, neck and head: never let it run from one hand to the other, or from a hand to anywhere else on your body. Not for anyone with a pacemaker, other implanted device or heart condition.</string>
 </resources>

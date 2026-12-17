@@ -45,20 +45,32 @@ beats and, if screen movement is on, frames are compared to each other in memory
 the mini window is showing. Nothing is stored or sent anywhere. The source is here; build it
 yourself if you want to be sure.
 
-**Step 1 — audio source.** _Phone audio_ captures what the phone itself plays (videos, music apps)
+The app has four pages: **Connect**, **Source**, **Control** and **Settings**. ARM / STOP stays at the
+bottom of every page.
+
+**Step 1 — connect.** Close the DG-Lab app, SCAN, CONNECT each device. Each connected device
+has a _Pulses ON/OFF_ switch so you can mute one while keeping it connected. The app shows the
+pairing recipes: Coyote → power off, on, turn wheels A and B in opposite directions until the
+wolf eye blinks 5×; Opossum → press power 5× until the Bluetooth icon is yellow. Connects retry
+3× automatically and the log decodes GATT status codes (133 = scan running / held elsewhere).
+
+Several boxes can run at once, including several of the same kind. They are numbered (Coyote 1,
+Coyote 2) and can be renamed. How many fit depends on the phone's Bluetooth chip, often about 7, and
+earbuds and watches count too. Connecting a box stops the output until you ARM again.
+
+**Step 2 — source.** Music, gyro or the Chalk Cage game. For music, _Phone audio_ captures what the phone itself plays (videos, music apps)
 via Android playback capture: full bass, no room noise, keeps working when you switch apps.
 Android asks for screen/audio capture consent. DRM apps (Netflix etc.) deliver silence; YouTube,
 browsers and local players work. _Microphone_ is for a real speaker system or the dance floor.
 The mic cannot hear the bass of the phone's own speaker, which is why pulses stopped when
 switching to a video before this option existed.
 
-**Step 2 — devices.** Close the DG-Lab app, SCAN, CONNECT each device. Each connected device
-has a _Pulses ON/OFF_ switch so you can mute one while keeping it connected. The app shows the
-pairing recipes: Coyote → power off, on, turn wheels A and B in opposite directions until the
-wolf eye blinks 5×; Opossum → press power 5× until the Bluetooth icon is yellow. Connects retry
-3× automatically and the log decodes GATT status codes (133 = scan running / held elsewhere).
+**Step 3 — control.** One tab per kind of device, then one button per box. All boxes fire together, but
+each has its own strength, feel and on/off switch. The trigger rules ("When it fires") are shared: one
+set for the e-stim boxes (Coyote and YokoNex), one for the Opossums. A new e-stim box starts at the
+lowest level. _Copy feel_ copies everything except strength from another box of the same kind.
 
-**Step 3 — strength and waveform.** Per device: a waveform picker with the **official DG-Lab
+Per box: a waveform picker with the **official DG-Lab
 library** (24 Coyote waveforms, 20 Opossum waveforms, from `dungeonlab-open/dglab-kit`, GPL-3.0)
 plus the simple flat pulse. Two play modes: _on each beat_ (the waveform restarts at every beat /
 downbeat and runs for "Pulse length", up to 3 s) or _continuous_ (loops like the official app
@@ -72,8 +84,9 @@ sends OFF when frames stop. What the box does if the Bluetooth link drops mid-pu
 check that off-body first. Gen 1 frames are only sent to a box named exactly `YYC-DJ`, because a gen 2
 box can read them as level 256+. Protocol: [YCY-YOKONEX-OpenSource](https://github.com/YCY-YOKONEX/YCY-YOKONEX-OpenSource).
 
-**Step 4 — timing (advanced).** Latency compensation, pulse length, every-beat vs downbeat,
-shift downbeat, kick sensitivity, BPM range for the strength map. Settings persist.
+**Settings.** Language, latency compensation, BPM range for the strength map, background options, reset,
+_How it works_ (the app explained) and _Log_ (selectable text with a _Copy all_ button). Settings
+persist; updating from a version with one box per kind keeps that box and its dials.
 
 The notification shows live BPM, lock, per-device strength and audio level, and has a STOP
 action. Tap _Allow background_ once so the phone does not kill the service off-screen.
