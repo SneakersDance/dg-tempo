@@ -432,13 +432,6 @@
     <string name="gest_delete">「%s」を削除しますか？</string>
     <string name="gest_warn">次のポーズもしないと電撃が延びます！</string>
     <string name="gest_dance">踊り続けながらポーズをする</string>
-    <string name="swipe_title">手を上げる = 次の動画</string>
-    <string name="swipe_on">両手を頭の上に上げたら上にスワイプ</string>
-    <string name="x_swipe">両手を頭の上で少し止めると、TikTok や RedNote など前面のアプリで上にスワイプします。Android のユーザー補助の許可が必要です。DG Tempo はスワイプするだけで、画面は読み取れません。</string>
-    <string name="swipe_allow">スワイプを許可</string>
-    <string name="swipe_steps">Android のユーザー補助設定で DG Tempo を開き、オンにします。グレー表示の場合は、アプリ情報で ⋮ をタップし「制限付き設定を許可」を選んでからやり直してください。</string>
-    <string name="swipe_open">設定を開く</string>
-    <string name="swipe_app_info">アプリ情報</string>
     <string name="mirror_sound">タップで音を出す</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

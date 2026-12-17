@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” हटवायची?</string>
     <string name="gest_warn">पुढची पोझही घ्या, नाहीतर शॉक वाढेल!</string>
     <string name="gest_dance">नाचत राहा आणि पोझ घ्या</string>
-    <string name="swipe_title">हात वर = पुढचा व्हिडिओ</string>
-    <string name="swipe_on">दोन्ही हात डोक्यावर असताना वर स्वाइप करा</string>
-    <string name="x_swipe">समोरच्या ॲपमध्ये, जसे TikTok किंवा RedNote, वर स्वाइप करण्यासाठी दोन्ही हात क्षणभर डोक्यावर धरा. Android ची प्रवेशयोग्यता परवानगी लागते. DG Tempo फक्त स्वाइप करते; तुमची स्क्रीन वाचू शकत नाही.</string>
-    <string name="swipe_allow">स्वाइपला परवानगी द्या</string>
-    <string name="swipe_steps">Android च्या प्रवेशयोग्यता सेटिंग्जमध्ये DG Tempo उघडून सुरू करा. करडे दिसते? ॲप माहिती उघडा, ⋮ टॅप करा, “प्रतिबंधित सेटिंग्जना अनुमती द्या” निवडा आणि पुन्हा प्रयत्न करा.</string>
-    <string name="swipe_open">सेटिंग्ज उघडा</string>
-    <string name="swipe_app_info">ॲप माहिती</string>
     <string name="mirror_sound">आवाजासाठी टॅप करा</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

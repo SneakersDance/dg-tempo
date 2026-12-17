@@ -432,13 +432,6 @@
     <string name="gest_delete">حذف «%s»؟</string>
     <string name="gest_warn">نفّذ الوضعية التالية أيضًا وإلا ستطول الصدمة!</string>
     <string name="gest_dance">واصل الرقص ونفّذ الوضعية</string>
-    <string name="swipe_title">رفع اليدين = الفيديو التالي</string>
-    <string name="swipe_on">التمرير لأعلى عند رفع اليدين فوق الرأس</string>
-    <string name="x_swipe">ارفع يديك فوق رأسك لحظة للتمرير لأعلى في التطبيق المفتوح، مثل TikTok أو RedNote. يحتاج إلى إذن تسهيلات الاستخدام في Android. DG Tempo يمرر فقط ولا يمكنه قراءة شاشتك.</string>
-    <string name="swipe_allow">السماح بالتمرير</string>
-    <string name="swipe_steps">في إعدادات تسهيلات الاستخدام في Android افتح DG Tempo وفعّله. الخيار رمادي؟ افتح معلومات التطبيق، وانقر ⋮، واختر «السماح بالإعدادات المقيّدة»، ثم حاول مجددًا.</string>
-    <string name="swipe_open">فتح الإعدادات</string>
-    <string name="swipe_app_info">معلومات التطبيق</string>
     <string name="mirror_sound">انقر لتشغيل الصوت</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Gestures only: no event types and no window content, so the service is told nothing about other apps. -->
-<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:canPerformGestures="true"
-    android:canRetrieveWindowContent="false"
-    android:accessibilityFeedbackType="feedbackGeneric"
-    android:summary="@string/swipe_on"
-    android:description="@string/x_swipe" />

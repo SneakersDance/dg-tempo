@@ -432,13 +432,6 @@
     <string name="gest_delete">Futa “%s”?</string>
     <string name="gest_warn">Fanya mkao unaofuata pia, la sivyo shoti itaongezeka!</string>
     <string name="gest_dance">Endelea kucheza na ufanye mkao</string>
-    <string name="swipe_title">Mikono juu = video inayofuata</string>
-    <string name="swipe_on">Telezesha juu mikono yote ikiwa juu ya kichwa</string>
-    <string name="x_swipe">Shikilia mikono yote juu ya kichwa kwa muda mfupi ili kutelezesha juu katika programu iliyo mbele, kama TikTok au RedNote. Inahitaji ruhusa ya ufikivu ya Android. DG Tempo hutelezesha tu; haiwezi kusoma skrini yako.</string>
-    <string name="swipe_allow">Ruhusu kutelezesha</string>
-    <string name="swipe_steps">Katika mipangilio ya ufikivu ya Android, fungua DG Tempo na uiwashe. Ni ya kijivu? Fungua Maelezo ya programu, gusa ⋮, chagua “Ruhusu mipangilio yenye mipaka”, kisha ujaribu tena.</string>
-    <string name="swipe_open">Fungua mipangilio</string>
-    <string name="swipe_app_info">Maelezo ya programu</string>
     <string name="mirror_sound">Gusa kwa sauti</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

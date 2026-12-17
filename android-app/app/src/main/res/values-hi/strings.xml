@@ -432,13 +432,6 @@
     <string name="gest_delete">“%s” हटाएँ?</string>
     <string name="gest_warn">अगला पोज़ भी बनाएँ, वरना झटका लंबा होगा!</string>
     <string name="gest_dance">नाचते रहें और पोज़ बनाएँ</string>
-    <string name="swipe_title">हाथ ऊपर = अगला वीडियो</string>
-    <string name="swipe_on">दोनों हाथ सिर के ऊपर हों तो ऊपर स्वाइप करें</string>
-    <string name="x_swipe">सामने खुले ऐप, जैसे TikTok या RedNote, में ऊपर स्वाइप करने के लिए दोनों हाथ थोड़ी देर सिर के ऊपर रखें। Android की सुलभता अनुमति चाहिए। DG Tempo सिर्फ़ स्वाइप करता है; आपकी स्क्रीन नहीं पढ़ सकता।</string>
-    <string name="swipe_allow">स्वाइप की अनुमति दें</string>
-    <string name="swipe_steps">Android की सुलभता सेटिंग में DG Tempo खोलें और चालू करें। धूसर दिख रहा है? ऐप की जानकारी खोलें, ⋮ टैप करें, “पाबंदी वाली सेटिंग की अनुमति दें” चुनें, फिर कोशिश करें।</string>
-    <string name="swipe_open">सेटिंग खोलें</string>
-    <string name="swipe_app_info">ऐप की जानकारी</string>
     <string name="mirror_sound">आवाज़ के लिए टैप करें</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

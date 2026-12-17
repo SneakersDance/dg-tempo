@@ -433,13 +433,6 @@
     <string name="gest_delete">Delete “%s”?</string>
     <string name="gest_warn">Do the next gesture too, or the shock gets longer!</string>
     <string name="gest_dance">Keep dancing and do the gesture</string>
-    <string name="swipe_title">Hands up = next video</string>
-    <string name="swipe_on">Swipe up when both hands are above the head</string>
-    <string name="x_swipe">Hold both hands above your head for a moment to swipe up in the app in front, such as TikTok or RedNote. Needs Android\'s accessibility permission. DG Tempo only swipes; it cannot read your screen.</string>
-    <string name="swipe_allow">Allow swiping</string>
-    <string name="swipe_steps">In Android\'s accessibility settings, open DG Tempo and switch it on. Greyed out? Open App info, tap ⋮, choose “Allow restricted settings”, then try again.</string>
-    <string name="swipe_open">Open settings</string>
-    <string name="swipe_app_info">App info</string>
     <string name="mirror_sound">Tap for sound</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

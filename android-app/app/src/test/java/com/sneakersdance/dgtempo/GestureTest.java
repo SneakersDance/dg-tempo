@@ -142,22 +142,6 @@ public class GestureTest {
         assertTrue(shown > 20);
     }
 
-    @Test public void handsUpSwipesOncePerRaise() {
-        float[] up = get("hands_up").lm, down = Gesture.landmarks(Gesture.STANDING);
-        HandsUp h = new HandsUp();
-        int n = 0; double t = 0;
-        for (; t < .5; t += .1) if (h.step(t, up)) n++;
-        assertEquals(0, n);                                                    // too short: a dance move
-        for (; t < 5; t += .1) if (h.step(t, up)) n++;
-        assertEquals(1, n);                                                    // kept up: still one
-        for (; t < 5.3; t += .1) h.step(t, null);                              // lost for a moment, then back up: not a new raise
-        for (; t < 7; t += .1) if (h.step(t, up)) n++;
-        assertEquals(1, n);
-        for (; t < 8; t += .1) h.step(t, down);
-        for (; t < 9; t += .1) if (h.step(t, up)) n++;
-        assertEquals(2, n);
-    }
-
     @Test public void kneelingIsJudgedByHeight() {
         Gesture kneel = get("kneel"), heels = get("heels");
         for (String id : new String[]{"kneel", "kneel_back", "present", "kneel_out", "kneel_up"}) assertTrue(id, get(id).kneels && !get(id).onHeels);
@@ -179,19 +163,4 @@ public class GestureTest {
         assertTrue("feet out of sight: not judged", Double.isNaN(kneel.off(Gesture.features(lm, 1f))));
     }
 
-    @Test public void onlyBothHandsAboveTheHeadCount() {
-        assertTrue(HandsUp.up(get("hands_up").lm)); assertTrue(HandsUp.up(get("tree").lm));
-        for (String id : new String[]{"one_up", "t_pose", "hips", "behind_head", "kiss", "hug", "showgirl"}) assertFalse(id, HandsUp.up(get(id).lm));
-        assertFalse(HandsUp.up(null));
-    }
-
-    @Test public void theSwipeNeverStartsOnTheMiniWindow() {
-        int w = 1080, h = 2400, pw = 600, ph = 340;
-        for (int l = 0; l <= w - pw; l += 40) for (int t = 0; t <= h - ph; t += 40) {
-            float[] s = SwipeService.track(w, h, l, t, l + pw, t + ph);
-            assertFalse(l + "," + t, s[0] >= l && s[0] <= l + pw && s[1] >= t && s[1] <= t + ph);
-            assertTrue(s[1] - s[2] > h * .4);
-        }
-        assertEquals(486, SwipeService.track(w, h, -999, -999, -999, -999)[0], 1);
-    }
 }

@@ -372,7 +372,6 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private void cageTick(double now) {
         boolean camOk = cage != null && cage.running;
         if (cage != null) cage.poseOn = wantPose();
-        swipeTick(now);
         double e = settings.cageGest ? gestureTick(now, camOk) : liveFollowError(now);
         followErr = settings.cageGest ? e : Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
         CageLogic.Out o = cageLogic.step(now, cageConfig(), live() && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
@@ -383,13 +382,12 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         }
     }
 
-    // ---- follow the gestures, and hands up = next video ------------------------------------------------
+    // ---- follow the gestures ------------------------------------------------
 
     final GestureGame gestures = new GestureGame(new java.util.Random());
-    private final HandsUp handsUp = new HandsUp();
     private java.util.List<Gesture> gestChosen = new java.util.ArrayList<>();
     private String gestChosenFor = "";
-    private boolean wantPose() { return settings.cageFollow || settings.cageGest || settings.cageSwipe; }
+    private boolean wantPose() { return settings.cageFollow || settings.cageGest; }
 
     /** The player's landmarks if the camera saw them just now, else null. */
     private float[] freshPose(double now) {
@@ -424,16 +422,6 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private void sayGesture(boolean warn) {
         Context ui = Lang.localized(this);
         speak((warn ? ui.getString(R.string.gest_warn) + " " : "") + gestureName(ui, gestures.now()));
-    }
-
-    private void swipeTick(double now) {
-        if (!settings.cageSwipe) return;
-        float[] lm = freshPose(now);
-        Gesture g = settings.cageGest ? gestures.now() : null;
-        if (g != null && HandsUp.up(g.lm)) lm = null;          // the game itself is asking for hands up right now
-        if (!handsUp.step(now, lm)) return;
-        if (selfFullscreen) { log("hands up seen (no swipe: this app is in front)"); return; }
-        log(SwipeService.next(selfRect) ? "hands up: next video" : "hands up: the swipe permission is off");
     }
 
     /** What the player has to know right now, worded the same on the phone and on the second screen. tone: 0 plain, 1 good, 2 careful, 3 bad, 4 hint. */

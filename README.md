@@ -97,14 +97,11 @@ new each time, and wrong guesses are limited to one per second. The connection i
 In Chalk Cage the page also shows the current command, the gesture to copy with its countdown, and can speak
 them after one tap on _Tap for sound_. It does not show the camera picture.
 
-**Gestures and hands-up swipe (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
+**Gestures (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
 playful, challenging, discipline). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses
 during the shock add to it, up to 60 s. With dance mode on as well there is no limit: the player keeps dancing until
 the gesture is recognised. Or choose _Shock until it is right_: hold each gesture, and being off it shocks until it is corrected. _Make a new one_ adds poses the judge can tell from every pose already there
-([GestureLib.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/GestureLib.java)). With _Hands up = next
-video_, both hands held above the head swipe up in the app in front. Android only allows that through an
-accessibility service; ours can make gestures and cannot read the screen
-([swipe_service.xml](android-app/app/src/main/res/xml/swipe_service.xml)).
+([GestureLib.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/GestureLib.java)).
 
 The notification shows live BPM, lock, per-device strength and audio level, and has a STOP
 action. Tap _Allow background_ once so the phone does not kill the service off-screen.

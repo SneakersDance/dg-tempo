@@ -432,13 +432,6 @@
     <string name="gest_delete">Удалить «%s»?</string>
     <string name="gest_warn">Выполните и следующую позу, иначе разряд продлится!</string>
     <string name="gest_dance">Продолжайте танцевать и примите позу</string>
-    <string name="swipe_title">Руки вверх = следующее видео</string>
-    <string name="swipe_on">Смахивать вверх, когда обе руки над головой</string>
-    <string name="x_swipe">Подержите обе руки над головой, чтобы смахнуть вверх в открытом приложении, например TikTok или RedNote. Нужно разрешение Android на специальные возможности. DG Tempo только смахивает и не может читать ваш экран.</string>
-    <string name="swipe_allow">Разрешить смахивание</string>
-    <string name="swipe_steps">В настройках специальных возможностей Android откройте DG Tempo и включите его. Пункт серый? Откройте сведения о приложении, нажмите ⋮, выберите «Разрешить ограниченные настройки» и попробуйте снова.</string>
-    <string name="swipe_open">Открыть настройки</string>
-    <string name="swipe_app_info">О приложении</string>
     <string name="mirror_sound">Нажмите, чтобы включить звук</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">
