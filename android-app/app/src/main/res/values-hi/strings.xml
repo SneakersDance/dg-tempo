@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">इस फ़ोन को Wi-Fi से जोड़ें या इसका हॉटस्पॉट चालू करें।</string>
     <string name="mirror_viewers">देख रही स्क्रीनें: %d</string>
     <string name="mirror_lost">कनेक्शन टूट गया। फिर से जुड़ रहा है…</string>
+    <string name="update_none">आपके पास नवीनतम वर्शन है</string>
+    <string name="update_available">वर्शन %s उपलब्ध है। डाउनलोड करें</string>
 </resources>

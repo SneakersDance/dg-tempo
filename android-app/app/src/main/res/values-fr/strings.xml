@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Connectez ce téléphone au Wi-Fi ou activez son partage de connexion.</string>
     <string name="mirror_viewers">Écrans connectés : %d</string>
     <string name="mirror_lost">Connexion perdue. Reconnexion…</string>
+    <string name="update_none">Vous avez la dernière version</string>
+    <string name="update_available">Version %s disponible. Télécharger</string>
 </resources>

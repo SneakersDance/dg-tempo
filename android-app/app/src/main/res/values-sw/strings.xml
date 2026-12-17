@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Unganisha simu hii kwenye Wi-Fi au washa hotspot yake.</string>
     <string name="mirror_viewers">Skrini zinazotazama: %d</string>
     <string name="mirror_lost">Muunganisho umekatika. Inaunganisha tena…</string>
+    <string name="update_none">Una toleo jipya zaidi</string>
+    <string name="update_available">Toleo %s linapatikana. Pakua</string>
 </resources>

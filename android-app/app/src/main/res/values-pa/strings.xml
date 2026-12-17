@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">ਇਸ ਫ਼ੋਨ ਨੂੰ Wi-Fi ਨਾਲ ਜੋੜੋ ਜਾਂ ਇਸਦਾ ਹੌਟਸਪੌਟ ਚਾਲੂ ਕਰੋ।</string>
     <string name="mirror_viewers">ਦੇਖ ਰਹੀਆਂ ਸਕ੍ਰੀਨਾਂ: %d</string>
     <string name="mirror_lost">ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਮੁੜ ਜੁੜ ਰਿਹਾ ਹੈ…</string>
+    <string name="update_none">ਤੁਹਾਡੇ ਕੋਲ ਨਵੀਨਤਮ ਵਰਜਨ ਹੈ</string>
+    <string name="update_available">ਵਰਜਨ %s ਉਪਲਬਧ ਹੈ। ਡਾਊਨਲੋਡ ਕਰੋ</string>
 </resources>

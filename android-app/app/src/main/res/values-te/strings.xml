@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">ఈ ఫోన్‌ను Wi-Fiకి కనెక్ట్ చేయండి లేదా దాని హాట్‌స్పాట్ ఆన్ చేయండి.</string>
     <string name="mirror_viewers">చూస్తున్న స్క్రీన్‌లు: %d</string>
     <string name="mirror_lost">కనెక్షన్ పోయింది. మళ్లీ కనెక్ట్ అవుతోంది…</string>
+    <string name="update_none">మీ వద్ద తాజా వెర్షన్ ఉంది</string>
+    <string name="update_available">వెర్షన్ %s అందుబాటులో ఉంది. డౌన్‌లోడ్ చేయండి</string>
 </resources>

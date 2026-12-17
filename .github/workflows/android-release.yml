@@ -135,6 +135,20 @@ jobs:
           cat /tmp/resp.json; echo
           [ "$HTTP" = "200" ] || { echo "::error::site returned HTTP $HTTP"; exit 1; }
 
+      # The Android app reads this file to offer updates; the site serves it from the record written above (cached for a minute).
+      - name: Check dg-tempo/latest.txt shows the new version
+        if: ${{ github.event_name == 'push' || inputs.publish }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.sneakersdance.com' }}
+          WANT: ${{ steps.ver.outputs.name }}
+        run: |
+          for i in $(seq 1 9); do
+            GOT=$(curl -fsSL --max-time 10 "$SITE_URL/dg-tempo/latest.txt" | tr -d '[:space:]' || true)
+            if [ "$GOT" = "$WANT" ]; then echo "latest.txt = $GOT"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::latest.txt says '$GOT', expected '$WANT': the app will not offer this update"
+
       - name: GitHub release v${{ steps.ver.outputs.name }}
         if: ${{ github.event_name == 'push' || inputs.publish }}
         uses: softprops/action-gh-release@v2

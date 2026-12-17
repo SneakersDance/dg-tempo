@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">このスマホを Wi-Fi に接続するか、テザリングをオンにしてください。</string>
     <string name="mirror_viewers">表示中の画面：%d</string>
     <string name="mirror_lost">接続が切れました。再接続中…</string>
+    <string name="update_none">最新バージョンです</string>
+    <string name="update_available">新しいバージョン %s があります。ダウンロード</string>
 </resources>

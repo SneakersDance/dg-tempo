@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Haɗa wannan wayar da Wi-Fi ko ka kunna hotspot ɗinta.</string>
     <string name="mirror_viewers">Allunan da ke kallo: %d</string>
     <string name="mirror_lost">Haɗin ya katse. Ana sake haɗawa…</string>
+    <string name="update_none">Kana da sabon siga</string>
+    <string name="update_available">Akwai sigar %s. Sauke</string>
 </resources>

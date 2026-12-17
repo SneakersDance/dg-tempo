@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Kết nối điện thoại này với Wi-Fi hoặc bật điểm phát sóng.</string>
     <string name="mirror_viewers">Màn hình đang xem: %d</string>
     <string name="mirror_lost">Mất kết nối. Đang kết nối lại…</string>
+    <string name="update_none">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="update_available">Đã có phiên bản %s. Tải xuống</string>
 </resources>

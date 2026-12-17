@@ -7,7 +7,7 @@
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- second screen: a server on the local network, off until switched on (ML Kit's manifest asks for this permission too) -->
+    <!-- update check on the Settings page, and the second screen's server on the local network (ML Kit's manifest asks for this permission too) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />

@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">صِل هذا الهاتف بشبكة Wi-Fi أو شغّل نقطة الاتصال فيه.</string>
     <string name="mirror_viewers">الشاشات المشاهِدة: %d</string>
     <string name="mirror_lost">انقطع الاتصال. جارٍ إعادة الاتصال…</string>
+    <string name="update_none">لديك أحدث إصدار</string>
+    <string name="update_available">الإصدار %s متاح. تنزيل</string>
 </resources>

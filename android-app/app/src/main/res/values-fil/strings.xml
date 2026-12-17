@@ -407,4 +407,6 @@
     <string name="mirror_no_wifi">Ikonekta ang phone na ito sa Wi-Fi o buksan ang hotspot nito.</string>
     <string name="mirror_viewers">Mga screen na nanonood: %d</string>
     <string name="mirror_lost">Naputol ang koneksyon. Kumokonekta muli…</string>
+    <string name="update_none">Nasa iyo ang pinakabagong bersyon</string>
+    <string name="update_available">May bersyon %s na. I-download</string>
 </resources>
