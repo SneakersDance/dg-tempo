@@ -196,7 +196,7 @@
     <string name="dip_opossum">ডিপে Opossum ট্রিগার হয়</string>
     <string name="tab_cage">▣ চক কেজ</string>
     <string name="sec_cage">চক কেজ · বক্সের ভেতরে থাকুন</string>
-    <string name="cage_hint">ফোনটি ট্রাইপডে খেলোয়াড়ের দিকে মুখ করে রাখুন, তারপর প্রিভিউতে তাঁর চারপাশে একটি বক্স এঁকে লক করুন। দাঁড়ানো, হাঁটু গেড়ে বসা বা শোয়া, সবই চলে; অ্যাপ শরীর খোঁজে, কখনও মুখ নয়। বক্সের বাইরে গেলে কাউন্টডাউন সতর্ক করে; বাইরেই থাকলে Coyote শক দেয়। ক্যামেরার কিছুই সেভ বা পাঠানো হয় না।</string>
+    <string name="cage_hint">ফোনটি ট্রাইপডে খেলোয়াড়ের দিকে মুখ করে রাখুন, তারপর প্রিভিউতে তাঁর চারপাশে একটি বক্স এঁকে লক করুন। দাঁড়ানো, হাঁটু গেড়ে বসা বা শোয়া, সবই চলে; অ্যাপ শরীর খোঁজে, কখনও মুখ নয়। বক্সের বাইরে গেলে কাউন্টডাউন সতর্ক করে; বাইরেই থাকলে Coyote শক দেয়। ক্যামেরার কিছুই সেভ হয় না, আর অন্য স্ক্রিনে দেখালে তবেই পাঠানো হয়।</string>
     <string name="cage_lock">বক্স লক করুন</string>
     <string name="cage_unlock">বক্স বদলান</string>
     <string name="cage_pause">সব পজ করুন</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">এই ফোনটি Wi-Fi-তে যুক্ত করুন বা এর হটস্পট চালু করুন।</string>
     <string name="mirror_viewers">দেখছে এমন স্ক্রিন: %d</string>
     <string name="mirror_lost">সংযোগ বিচ্ছিন্ন। আবার সংযোগ হচ্ছে…</string>
+    <string name="mirror_cam">সেখানে ক্যামেরাও দেখান</string>
+    <string name="mirror_cam_cage">ক্যামেরা অন্য স্ক্রিনে দেখান</string>
+    <string name="x_mirror_cam">চক কেজের ক্যামেরার ছবি আপনার অন্য স্ক্রিনে পাঠায়, সেকেন্ডে প্রায় 10টি ছবি, শুধু আপনার Wi-Fi দিয়ে। প্রতিটি স্ক্রিনকে আগে এই ফোনে অনুমতি দিতে হবে। ছবিগুলো QR কোডের কী দিয়ে এনক্রিপ্ট করা, কিছুই সেভ হয় না। অ্যাপ প্রতিবার চালু হলে এটি আবার বন্ধ থাকে।</string>
+    <string name="mirror_qr">QR কোড দেখান</string>
+    <string name="cam_ask">এই স্ক্রিনে ক্যামেরা দেখাবেন?</string>
+    <string name="cam_ask_text">আরেকটি স্ক্রিন ক্যামেরা দেখতে চায়। সেখানে %d সংখ্যাটি দেখালে তবেই অনুমতি দিন।</string>
+    <string name="cam_allow">অনুমতি দিন</string>
+    <string name="cam_deny">অনুমতি দেবেন না</string>
+    <string name="cam_wait">ফোনে এই স্ক্রিনকে অনুমতি দিন। সংখ্যা:</string>
+    <string name="cam_no">ফোন ক্যামেরার ছবির অনুমতি দেয়নি।</string>
+    <string name="cam_nokey">ক্যামেরা দেখতে QR কোডটি আবার স্ক্যান করুন।</string>
     <string name="update_none">আপনার কাছে সর্বশেষ সংস্করণ আছে</string>
     <string name="update_available">সংস্করণ %s পাওয়া যাচ্ছে। ডাউনলোড করুন</string>
     <string name="gest_title">ভঙ্গি নকল করুন</string>

@@ -196,7 +196,7 @@
     <string name="dip_opossum">负鼠随下沉触发</string>
     <string name="tab_cage">▣ 画地为牢</string>
     <string name="sec_cage">画地为牢 · 留在框内</string>
-    <string name="cage_hint">把手机放在三脚架上对准玩家，在画面上框出玩家所在区域并锁定。站着、跪着、躺着都可以；App 只识别身体，从不识别人脸。踏出框外会有倒计时警告；继续在外则郊狼电击。摄像头画面不会保存或上传。</string>
+    <string name="cage_hint">把手机放在三脚架上对准玩家，在画面上框出玩家所在区域并锁定。站着、跪着、躺着都可以；App 只识别身体，从不识别人脸。踏出框外会有倒计时警告；继续在外则郊狼电击。摄像头画面不会保存，只有在你选择显示到另一个屏幕时才会发送。</string>
     <string name="cage_lock">锁定区域</string>
     <string name="cage_unlock">编辑区域</string>
     <string name="cage_pause">全部暂停</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">请将本机连接 Wi-Fi 或打开热点。</string>
     <string name="mirror_viewers">正在观看的屏幕：%d</string>
     <string name="mirror_lost">连接已断开，正在重连…</string>
+    <string name="mirror_cam">同时显示摄像头画面</string>
+    <string name="mirror_cam_cage">在另一个屏幕上显示摄像头</string>
+    <string name="x_mirror_cam">把粉笔牢笼的摄像头画面发送到你的另一个屏幕，每秒约 10 张，只经过你的 Wi-Fi。每个屏幕都要先在这台手机上允许。画面用二维码里的密钥加密，不会保存。每次启动应用都会恢复为关闭。</string>
+    <string name="mirror_qr">显示二维码</string>
+    <string name="cam_ask">在这个屏幕上显示摄像头吗？</string>
+    <string name="cam_ask_text">另一个屏幕想看摄像头画面。只有它显示数字 %d 时才允许。</string>
+    <string name="cam_allow">允许</string>
+    <string name="cam_deny">不允许</string>
+    <string name="cam_wait">请在手机上允许此屏幕。数字：</string>
+    <string name="cam_no">手机未允许显示摄像头画面。</string>
+    <string name="cam_nokey">请重新扫描二维码以查看摄像头。</string>
     <string name="update_none">已是最新版本</string>
     <string name="update_available">新版本 %s 可用，去下载</string>
     <string name="gest_title">跟做手势</string>

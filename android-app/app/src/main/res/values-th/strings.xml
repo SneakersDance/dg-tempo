@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum สั่นเมื่อย่อ</string>
     <string name="tab_cage">▣ กรงชอล์ก</string>
     <string name="sec_cage">กรงชอล์ก · อยู่ในกรอบให้ได้</string>
-    <string name="cage_hint">ตั้งมือถือบนขาตั้งหันเข้าหาผู้เล่น วาดกรอบรอบตัวผู้เล่นบนภาพตัวอย่าง แล้วล็อกกรอบ จะยืน คุกเข่า หรือนอนก็ได้ แอปมองหาร่างกาย ไม่เคยมองหาใบหน้า ถ้าออกนอกกรอบจะมีการนับถอยหลังเตือน ถ้ายังอยู่ข้างนอก Coyote จะช็อต ไม่มีการเก็บหรือส่งสิ่งใดจากกล้อง</string>
+    <string name="cage_hint">ตั้งมือถือบนขาตั้งหันเข้าหาผู้เล่น วาดกรอบรอบตัวผู้เล่นบนภาพตัวอย่าง แล้วล็อกกรอบ จะยืน คุกเข่า หรือนอนก็ได้ แอปมองหาร่างกาย ไม่เคยมองหาใบหน้า ถ้าออกนอกกรอบจะมีการนับถอยหลังเตือน ถ้ายังอยู่ข้างนอก Coyote จะช็อต ไม่มีการเก็บสิ่งใดจากกล้อง และจะส่งก็ต่อเมื่อคุณแสดงบนอีกหน้าจอ</string>
     <string name="cage_lock">ล็อกกรอบ</string>
     <string name="cage_unlock">แก้กรอบ</string>
     <string name="cage_pause">พักทั้งหมด</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">เชื่อมต่อโทรศัพท์นี้กับ Wi-Fi หรือเปิดฮอตสปอต</string>
     <string name="mirror_viewers">หน้าจอที่กำลังดู: %d</string>
     <string name="mirror_lost">การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่…</string>
+    <string name="mirror_cam">แสดงกล้องที่นั่นด้วย</string>
+    <string name="mirror_cam_cage">แสดงกล้องบนอีกหน้าจอ</string>
+    <string name="x_mirror_cam">ส่งภาพกล้องของกรงชอล์กไปยังอีกหน้าจอของคุณ ราว 10 ภาพต่อวินาที ผ่าน Wi-Fi ของคุณเท่านั้น ต้องอนุญาตแต่ละหน้าจอบนโทรศัพท์นี้ก่อน ภาพเข้ารหัสด้วยกุญแจในคิวอาร์โค้ด และไม่มีการเก็บไว้ จะปิดใหม่ทุกครั้งที่เปิดแอป</string>
+    <string name="mirror_qr">แสดงคิวอาร์โค้ด</string>
+    <string name="cam_ask">แสดงกล้องบนหน้าจอนี้ไหม</string>
+    <string name="cam_ask_text">อีกหน้าจอต้องการดูกล้อง อนุญาตเฉพาะเมื่อหน้าจอนั้นแสดงเลข %d</string>
+    <string name="cam_allow">อนุญาต</string>
+    <string name="cam_deny">ไม่อนุญาต</string>
+    <string name="cam_wait">โปรดอนุญาตหน้าจอนี้บนโทรศัพท์ หมายเลข:</string>
+    <string name="cam_no">โทรศัพท์ไม่อนุญาตให้แสดงภาพกล้อง</string>
+    <string name="cam_nokey">สแกนคิวอาร์โค้ดอีกครั้งเพื่อดูกล้อง</string>
     <string name="update_none">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
     <string name="update_available">มีเวอร์ชัน %s แล้ว ดาวน์โหลด</string>
     <string name="gest_title">ทำท่าตาม</string>

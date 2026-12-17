@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum hufyatua kwenye mishuko</string>
     <string name="tab_cage">▣ KIZIMBA</string>
     <string name="sec_cage">Kizimba cha Chaki · baki ndani ya boksi</string>
-    <string name="cage_hint">Weka simu kwenye tripodi ikimwelekea mchezaji, kisha chora boksi kumzunguka kwenye onyesho la kamera na ulifunge. Kusimama, kupiga magoti au kulala vyote hufanya kazi; programu hutafuta mwili, kamwe si uso. Ukitoka nje ya boksi, muda unaohesabiwa kurudi nyuma hukuonya; ukibaki nje, Coyote hutoa mshtuko. Hakuna chochote kutoka kwenye kamera kinachohifadhiwa wala kutumwa.</string>
+    <string name="cage_hint">Weka simu kwenye tripodi ikimwelekea mchezaji, kisha chora boksi kumzunguka kwenye onyesho la kamera na ulifunge. Kusimama, kupiga magoti au kulala vyote hufanya kazi; programu hutafuta mwili, kamwe si uso. Ukitoka nje ya boksi, muda unaohesabiwa kurudi nyuma hukuonya; ukibaki nje, Coyote hutoa mshtuko. Hakuna chochote kutoka kwenye kamera kinachohifadhiwa, na hutumwa tu ukiionyesha kwenye skrini nyingine.</string>
     <string name="cage_lock">FUNGA BOKSI</string>
     <string name="cage_unlock">HARIRI BOKSI</string>
     <string name="cage_pause">SITISHA VYOTE</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Unganisha simu hii kwenye Wi-Fi au washa hotspot yake.</string>
     <string name="mirror_viewers">Skrini zinazotazama: %d</string>
     <string name="mirror_lost">Muunganisho umekatika. Inaunganisha tena…</string>
+    <string name="mirror_cam">Onyesha kamera huko pia</string>
+    <string name="mirror_cam_cage">Onyesha kamera kwenye skrini nyingine</string>
+    <string name="x_mirror_cam">Hutuma picha ya kamera ya kizimba cha chaki kwa skrini yako nyingine, kama picha 10 kwa sekunde, kupitia Wi-Fi yako tu. Kila skrini lazima kwanza iruhusiwe kwenye simu hii. Picha husimbwa kwa ufunguo ulio kwenye msimbo wa QR na hakuna kinachohifadhiwa. Huzimwa tena kila programu inapoanza.</string>
+    <string name="mirror_qr">Onyesha msimbo wa QR</string>
+    <string name="cam_ask">Onyesha kamera kwenye skrini hii?</string>
+    <string name="cam_ask_text">Skrini nyingine inataka kuona kamera. Ruhusu tu ikiwa inaonyesha nambari %d.</string>
+    <string name="cam_allow">Ruhusu</string>
+    <string name="cam_deny">Usiruhusu</string>
+    <string name="cam_wait">Ruhusu skrini hii kwenye simu. Nambari:</string>
+    <string name="cam_no">Simu haikuruhusu picha ya kamera.</string>
+    <string name="cam_nokey">Changanua tena msimbo wa QR ili kuona kamera.</string>
     <string name="update_none">Una toleo jipya zaidi</string>
     <string name="update_available">Toleo %s linapatikana. Pakua</string>
     <string name="gest_title">Iga mikao</string>

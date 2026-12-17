@@ -196,7 +196,7 @@
     <string name="dip_opossum">下沉時負鼠輸出</string>
     <string name="tab_cage">▣ 畫地為牢</string>
     <string name="sec_cage">畫地為牢 · 留在方框內</string>
-    <string name="cage_hint">將手機放在三腳架上，面向玩家，然後在預覽畫面上圍着玩家畫一個方框並鎖定。站着、跪着、躺着都可以；應用程式只會尋找身體，絕不尋找面孔。踏出方框會有倒數警告；一直留在外面，郊狼便會電擊。相機的任何內容都不會儲存或傳送。</string>
+    <string name="cage_hint">將手機放在三腳架上，面向玩家，然後在預覽畫面上圍着玩家畫一個方框並鎖定。站着、跪着、躺着都可以；應用程式只會尋找身體，絕不尋找面孔。踏出方框會有倒數警告；一直留在外面，郊狼便會電擊。相機畫面唔會儲存，只有你揀咗喺另一個螢幕顯示先會傳送。</string>
     <string name="cage_lock">鎖定方框</string>
     <string name="cage_unlock">編輯方框</string>
     <string name="cage_pause">全部暫停</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">請將本機連接 Wi-Fi 或開啟熱點。</string>
     <string name="mirror_viewers">正在觀看的螢幕：%d</string>
     <string name="mirror_lost">連線中斷，正在重新連線…</string>
+    <string name="mirror_cam">同時顯示相機畫面</string>
+    <string name="mirror_cam_cage">喺另一個螢幕顯示相機</string>
+    <string name="x_mirror_cam">將粉筆牢籠嘅相機畫面傳去你另一個螢幕，每秒大約 10 張，只經過你嘅 Wi-Fi。每個螢幕都要先喺呢部手機允許。畫面用 QR 碼入面嘅密鑰加密，唔會儲存。每次開 App 都會變返關閉。</string>
+    <string name="mirror_qr">顯示 QR 碼</string>
+    <string name="cam_ask">喺呢個螢幕顯示相機？</string>
+    <string name="cam_ask_text">另一個螢幕想睇相機畫面。佢顯示數字 %d 先好允許。</string>
+    <string name="cam_allow">允許</string>
+    <string name="cam_deny">唔允許</string>
+    <string name="cam_wait">請喺手機允許呢個螢幕。數字：</string>
+    <string name="cam_no">手機冇允許顯示相機畫面。</string>
+    <string name="cam_nokey">請再掃一次 QR 碼嚟睇相機。</string>
     <string name="update_none">已是最新版本</string>
     <string name="update_available">新版本 %s 可用，前往下載</string>
     <string name="gest_title">跟住做姿勢</string>

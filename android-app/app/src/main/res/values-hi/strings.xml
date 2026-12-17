@@ -196,7 +196,7 @@
     <string name="dip_opossum">डिप पर Opossum ट्रिगर हो</string>
     <string name="tab_cage">▣ चॉक केज</string>
     <string name="sec_cage">चॉक केज · बॉक्स के अंदर रहें</string>
-    <string name="cage_hint">फ़ोन को ट्राइपॉड पर खिलाड़ी की ओर रखें, फिर प्रीव्यू पर उसके चारों ओर बॉक्स बनाएँ और उसे लॉक करें। खड़े होना, घुटनों पर होना या लेटना, सब चलता है; ऐप शरीर ढूँढता है, चेहरा कभी नहीं। बॉक्स से बाहर निकलने पर काउंटडाउन चेतावनी देता है; बाहर ही रहने पर Coyote झटका देता है। कैमरे का कुछ भी सेव या भेजा नहीं जाता।</string>
+    <string name="cage_hint">फ़ोन को ट्राइपॉड पर खिलाड़ी की ओर रखें, फिर प्रीव्यू पर उसके चारों ओर बॉक्स बनाएँ और उसे लॉक करें। खड़े होना, घुटनों पर होना या लेटना, सब चलता है; ऐप शरीर ढूँढता है, चेहरा कभी नहीं। बॉक्स से बाहर निकलने पर काउंटडाउन चेतावनी देता है; बाहर ही रहने पर Coyote झटका देता है। कैमरे का कुछ भी सेव नहीं होता, और तभी भेजा जाता है जब आप उसे दूसरी स्क्रीन पर दिखाएँ।</string>
     <string name="cage_lock">बॉक्स लॉक करें</string>
     <string name="cage_unlock">बॉक्स बदलें</string>
     <string name="cage_pause">सब पॉज़ करें</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">इस फ़ोन को Wi-Fi से जोड़ें या इसका हॉटस्पॉट चालू करें।</string>
     <string name="mirror_viewers">देख रही स्क्रीनें: %d</string>
     <string name="mirror_lost">कनेक्शन टूट गया। फिर से जुड़ रहा है…</string>
+    <string name="mirror_cam">वहाँ कैमरा भी दिखाएँ</string>
+    <string name="mirror_cam_cage">कैमरा दूसरी स्क्रीन पर दिखाएँ</string>
+    <string name="x_mirror_cam">चॉक केज के कैमरे की तस्वीर आपकी दूसरी स्क्रीन पर भेजता है, हर सेकंड लगभग 10 तस्वीरें, सिर्फ़ आपके Wi-Fi पर। हर स्क्रीन को पहले इस फ़ोन पर अनुमति देनी होगी। तस्वीरें QR कोड की कुंजी से एन्क्रिप्ट होती हैं और कुछ भी सेव नहीं होता। ऐप हर बार शुरू होने पर यह फिर बंद रहता है।</string>
+    <string name="mirror_qr">QR कोड दिखाएँ</string>
+    <string name="cam_ask">इस स्क्रीन पर कैमरा दिखाएँ?</string>
+    <string name="cam_ask_text">एक और स्क्रीन कैमरा देखना चाहती है। तभी अनुमति दें जब उस पर संख्या %d दिखे।</string>
+    <string name="cam_allow">अनुमति दें</string>
+    <string name="cam_deny">अनुमति न दें</string>
+    <string name="cam_wait">फ़ोन पर इस स्क्रीन को अनुमति दें। संख्या:</string>
+    <string name="cam_no">फ़ोन ने कैमरे की तस्वीर की अनुमति नहीं दी।</string>
+    <string name="cam_nokey">कैमरा देखने के लिए QR कोड फिर से स्कैन करें।</string>
     <string name="update_none">आपके पास नवीनतम वर्शन है</string>
     <string name="update_available">वर्शन %s उपलब्ध है। डाउनलोड करें</string>
     <string name="gest_title">पोज़ की नकल करें</string>

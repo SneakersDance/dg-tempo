@@ -907,6 +907,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addSeek(llCage, R.string.gest_pause, 0, R.string.end_short, R.string.end_long, 0, 30, s.gestPauseS, v -> v + " s", v -> { s.gestPauseS = v; changed(); });
             addSeek(llCage, R.string.cage_follow_strict, 0, R.string.end_strict, R.string.end_loose, 15, 45, s.gestDeg, v -> v + "°", v -> { s.gestDeg = v; changed(); });
         }
+        subTitle(llCage, R.string.mirror_switch);
+        addSwitch(llCage, R.string.mirror_cam_cage, R.string.x_mirror_cam, svc.cameraOn(), v -> {
+            svc.setCamera(v);
+            buildControls();
+            if (v) llCage.postDelayed(() -> { if (svc != null && svc.cameraOn() && onScreen) showQr(); }, 700);      // the address is there by then
+        });
+        if (svc.cameraOn()) {
+            Button qr = ghostButton(R.string.mirror_qr);
+            qr.setOnClickListener(v -> showQr());
+            llCage.addView(qr);
+        }
         subTitle(llCage, R.string.step4);
         addSwitch(llCage, R.string.cage_voice, 0, s.cageVoice, v -> { s.cageVoice = v; changed(); });
         addSwitch(llCage, R.string.cage_debug, R.string.x_cage_debug, s.cageDebug, v -> { s.cageDebug = v; changed(); });
@@ -1061,6 +1072,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         }
         for (CageOverlayView ov : new CageOverlayView[]{cageOverlay, fullOverlay}) {
             ov.state = o.state; ov.detected = o.detected; ov.inside = o.inside; ov.shockLeft = o.shockLeft;
+            if (svc.cage != null && svc.cage.aspect > 0) ov.aspect = svc.cage.aspect;
             ov.cx = svc.cageCx; ov.cy = svc.cageCy;
             ov.mask = s.cageDebug && svc.cage != null ? svc.cage.maskBitmap : null;
             ov.showMotion = cam && s.cageLocked && (s.cageDance || !s.cageGest);
@@ -1136,7 +1148,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSeek(llTiming, R.string.timing_bpm_hi, 0, R.string.end_slow, R.string.end_fast, 61, 220, (int) s.bpmHi, v -> v + " BPM",
                 v -> { s.bpmHi = Math.max(v, s.bpmLo + 1); changed(); });
         addSwitch(llApp, R.string.pip_switch, R.string.x_pip, s.pip, v -> { s.pip = v; changed(); refreshPipParams(); });
-        addSwitch(llApp, R.string.mirror_switch, R.string.x_mirror, svc.mirrorOn(), v -> { svc.setMirror(v); showMirror(); });
+        addSwitch(llApp, R.string.mirror_switch, R.string.x_mirror, svc.mirrorOn(), v -> { svc.setMirror(v); buildControls(); });
+        if (svc.mirrorOn()) addSwitch(llApp, R.string.mirror_cam, R.string.x_mirror_cam, svc.cameraOn(), v -> { svc.setCamera(v); buildControls(); });
         llMirror = new LinearLayout(this);
         llMirror.setOrientation(LinearLayout.VERTICAL);
         llMirror.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
@@ -1151,6 +1164,31 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private TextView tvMirror;
     private String mirrorShown;                    // what the block was drawn for: the QR code is only redrawn for a new address
 
+    private androidx.appcompat.app.AlertDialog camAsk;
+    private String camAskFor = "";
+
+    /** Another screen would like to see the camera: ask here, once per screen. */
+    private void askCamera() {
+        CameraShare.Ask a = onScreen && !inPip ? svc.cameraAsking() : null;
+        if (camAsk != null && (a == null || !a.id.equals(camAskFor))) { camAsk.dismiss(); camAsk = null; }     // it left, or the camera was switched off
+        if (a == null || camAsk != null) return;
+        camAskFor = a.id;
+        camAsk = new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.cam_ask)
+                .setMessage(Lang.str(this, R.string.cam_ask_text, a.number)).setCancelable(false)
+                .setPositiveButton(R.string.cam_allow, (d, w) -> { if (svc != null) svc.answerCamera(a, true); camAsk = null; })
+                .setNegativeButton(R.string.cam_deny, (d, w) -> { if (svc != null) svc.answerCamera(a, false); camAsk = null; }).show();
+    }
+
+    /** The QR code right where the game is set up. */
+    private void showQr() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL); box.setGravity(android.view.Gravity.CENTER_HORIZONTAL); box.setPadding(dp(20), dp(8), dp(20), 0);
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(box);
+        drawQr(box, svc.mirrorUrl);
+        new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.mirror_cam_cage).setView(sv).setPositiveButton(android.R.string.ok, null).show();
+    }
+
     /** The second screen's QR code, address and viewer count, under its switch. */
     private void showMirror() {
         if (svc == null || llMirror == null) return;
@@ -1160,29 +1198,34 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             llMirror.removeAllViews();
             tvMirror = null;
             if (want.isEmpty()) return;
-            if (url == null) { hint(llMirror, R.string.mirror_no_wifi); return; }
-            hint(llMirror, R.string.mirror_open);
-            android.graphics.Bitmap qr = qr(url);
-            if (qr != null) {
-                android.widget.ImageView iv = new android.widget.ImageView(this);
-                android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), qr);
-                d.setFilterBitmap(false);          // keep the squares sharp
-                iv.setImageDrawable(d);
-                iv.setContentDescription(url);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(250), dp(250));   // the long code makes a denser picture
-                lp.topMargin = dp(10);
-                llMirror.addView(iv, lp);
-            }
-            TextView tv = new TextView(this);
-            tv.setText(url.replace("http://", "")); tv.setTextColor(C_ACCENT); tv.setTextSize(15); tv.setTypeface(android.graphics.Typeface.MONOSPACE);
-            tv.setTextIsSelectable(true); tv.setTextDirection(View.TEXT_DIRECTION_LTR); tv.setGravity(android.view.Gravity.CENTER);
-            tv.setPadding(0, dp(10), 0, dp(4));
-            llMirror.addView(tv);
+            drawQr(llMirror, url);
+            if (url == null) return;
             tvMirror = new TextView(this);
             tvMirror.setTextColor(C_MUTED); tvMirror.setTextSize(13); tvMirror.setPadding(0, 0, 0, dp(10));
             llMirror.addView(tvMirror);
         }
-        if (tvMirror != null) tvMirror.setText(Lang.str(this, R.string.mirror_viewers, svc.mirrorViewers()));
+        if (tvMirror != null) tvMirror.setText(Lang.str(this, R.string.mirror_viewers, svc.mirrorViewers()) + (svc.cameraOn() ? "  ·  📷 " + svc.cameraViewers() : ""));
+    }
+
+    private void drawQr(LinearLayout into, String url) {
+        if (url == null) { hint(into, R.string.mirror_no_wifi); return; }
+        hint(into, R.string.mirror_open);
+        android.graphics.Bitmap qr = qr(url);
+        if (qr != null) {
+            android.widget.ImageView iv = new android.widget.ImageView(this);
+            android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), qr);
+            d.setFilterBitmap(false);          // keep the squares sharp
+            iv.setImageDrawable(d);
+            iv.setContentDescription(url);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(250), dp(250));   // the long code makes a denser picture
+            lp.topMargin = dp(10);
+            into.addView(iv, lp);
+        }
+        TextView tv = new TextView(this);
+        tv.setText(url.replace("http://", "")); tv.setTextColor(C_ACCENT); tv.setTextSize(15); tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+        tv.setTextIsSelectable(true); tv.setTextDirection(View.TEXT_DIRECTION_LTR); tv.setGravity(android.view.Gravity.CENTER);
+        tv.setPadding(0, dp(10), 0, dp(4));
+        into.addView(tv);
     }
 
     private static android.graphics.Bitmap qr(String text) {
@@ -2114,6 +2157,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         double now = java.lang.System.nanoTime() / 1e9;
         if (tvMoveDelay != null) tvMoveDelay.setText(svc.moveDelayReadout(this));
         if (page == P_SETTINGS) showMirror();
+        askCamera();
         if (svc.cageMode()) {
             updateCageStatus();
             tvBpm.setText("▣ " + svc.cageNote(this));

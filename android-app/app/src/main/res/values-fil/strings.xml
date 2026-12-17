@@ -196,7 +196,7 @@
     <string name="dip_opossum">Tumitira ang Opossum sa pagbaba ng katawan</string>
     <string name="tab_cage">▣ CHALK CAGE</string>
     <string name="sec_cage">Chalk Cage · manatili sa loob ng kahon</string>
-    <string name="cage_hint">Ilagay ang phone sa tripod na nakaharap sa player, saka gumuhit ng kahon sa paligid ng player sa preview at i-lock ito. Puwedeng nakatayo, nakaluhod, o nakahiga; katawan ang hinahanap ng app, hindi kailanman mukha. Kapag lumabas sa kahon, may countdown na magbababala; kapag nanatili sa labas, mangunguryente ang Coyote. Walang anuman mula sa camera ang sine-save o ipinapadala.</string>
+    <string name="cage_hint">Ilagay ang phone sa tripod na nakaharap sa player, saka gumuhit ng kahon sa paligid ng player sa preview at i-lock ito. Puwedeng nakatayo, nakaluhod, o nakahiga; katawan ang hinahanap ng app, hindi kailanman mukha. Kapag lumabas sa kahon, may countdown na magbababala; kapag nanatili sa labas, mangunguryente ang Coyote. Walang anuman mula sa camera ang sine-save, at ipinapadala lang kung ipapakita mo ito sa ibang screen.</string>
     <string name="cage_lock">I-LOCK ANG KAHON</string>
     <string name="cage_unlock">I-EDIT ANG KAHON</string>
     <string name="cage_pause">I-PAUSE LAHAT</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Ikonekta ang phone na ito sa Wi-Fi o buksan ang hotspot nito.</string>
     <string name="mirror_viewers">Mga screen na nanonood: %d</string>
     <string name="mirror_lost">Naputol ang koneksyon. Kumokonekta muli…</string>
+    <string name="mirror_cam">Ipakita rin doon ang camera</string>
+    <string name="mirror_cam_cage">Ipakita ang camera sa ibang screen</string>
+    <string name="x_mirror_cam">Ipinapadala ang kuha ng camera ng chalk cage sa isa mo pang screen, mga 10 larawan bawat segundo, sa Wi-Fi mo lang. Dapat munang payagan ang bawat screen sa teleponong ito. Naka-encrypt ang mga larawan gamit ang key na nasa QR code at walang sine-save. Naka-off ulit tuwing bubuksan ang app.</string>
+    <string name="mirror_qr">Ipakita ang QR code</string>
+    <string name="cam_ask">Ipakita ang camera sa screen na ito?</string>
+    <string name="cam_ask_text">May ibang screen na gustong makita ang camera. Payagan lang kung ipinapakita nito ang numerong %d.</string>
+    <string name="cam_allow">Payagan</string>
+    <string name="cam_deny">Huwag payagan</string>
+    <string name="cam_wait">Payagan ang screen na ito sa telepono. Numero:</string>
+    <string name="cam_no">Hindi pinayagan ng telepono ang kuha ng camera.</string>
+    <string name="cam_nokey">I-scan ulit ang QR code para makita ang camera.</string>
     <string name="update_none">Nasa iyo ang pinakabagong bersyon</string>
     <string name="update_available">May bersyon %s na. I-download</string>
     <string name="gest_title">Gayahin ang mga pose</string>

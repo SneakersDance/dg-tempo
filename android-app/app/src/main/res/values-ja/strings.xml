@@ -196,7 +196,7 @@
     <string name="dip_opossum">Opossum は沈みで発火</string>
     <string name="tab_cage">▣ 結界</string>
     <string name="sec_cage">結界 · 枠の中にいること</string>
-    <string name="cage_hint">スマホを三脚に置いてプレイヤーに向け、プレビュー上でプレイヤーを囲む枠を描いてロックします。立っても膝立ちでも寝ていても可。アプリは体を探すだけで顔は見ません。枠の外に出るとカウントダウンで警告、出たままなら Coyote が刺激します。カメラの映像は保存も送信もしません。</string>
+    <string name="cage_hint">スマホを三脚に置いてプレイヤーに向け、プレビュー上でプレイヤーを囲む枠を描いてロックします。立っても膝立ちでも寝ていても可。アプリは体を探すだけで顔は見ません。枠の外に出るとカウントダウンで警告、出たままなら Coyote が刺激します。カメラの映像は保存されず、別の画面に表示するときだけ送信されます。</string>
     <string name="cage_lock">枠をロック</string>
     <string name="cage_unlock">枠を編集</string>
     <string name="cage_pause">すべて一時停止</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">このスマホを Wi-Fi に接続するか、テザリングをオンにしてください。</string>
     <string name="mirror_viewers">表示中の画面：%d</string>
     <string name="mirror_lost">接続が切れました。再接続中…</string>
+    <string name="mirror_cam">カメラの映像も表示</string>
+    <string name="mirror_cam_cage">別の画面にカメラを表示</string>
+    <string name="x_mirror_cam">チョークケージのカメラ映像を、毎秒約10枚、自分の Wi-Fi の中だけで別の画面に送ります。画面ごとにこのスマホで許可が必要です。映像は QR コード内の鍵で暗号化され、保存されません。アプリを起動するたびにオフに戻ります。</string>
+    <string name="mirror_qr">QR コードを表示</string>
+    <string name="cam_ask">この画面にカメラを表示しますか？</string>
+    <string name="cam_ask_text">別の画面がカメラを見ようとしています。その画面に数字 %d が出ているときだけ許可してください。</string>
+    <string name="cam_allow">許可</string>
+    <string name="cam_deny">許可しない</string>
+    <string name="cam_wait">スマホでこの画面を許可してください。数字：</string>
+    <string name="cam_no">スマホがカメラの表示を許可しませんでした。</string>
+    <string name="cam_nokey">カメラを見るには QR コードをもう一度読み取ってください。</string>
     <string name="update_none">最新バージョンです</string>
     <string name="update_available">新しいバージョン %s があります。ダウンロード</string>
     <string name="gest_title">ポーズをまねる</string>

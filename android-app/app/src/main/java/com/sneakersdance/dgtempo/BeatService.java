@@ -372,6 +372,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private void cageTick(double now) {
         boolean camOk = cage != null && cage.running;
         if (cage != null) cage.poseOn = wantPose();
+        cameraTick();
         double e = settings.cageGest ? gestureTick(now, camOk) : liveFollowError(now);
         followErr = settings.cageGest ? e : Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
         CageLogic.Out o = cageLogic.step(now, cageConfig(), live() && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
@@ -1364,6 +1365,34 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** Address for the second screen, null while it is off or the phone has no Wi-Fi / hotspot. */
     volatile String mirrorUrl;
 
+    private volatile CameraShare camera;               // null while the second screen is off
+
+    boolean cameraOn() { CameraShare c = camera; return c != null && c.on(); }
+    int cameraViewers() { MirrorServer m = mirror; return m == null ? 0 : m.cameraViewers(); }
+    CameraShare.Ask cameraAsking() { MirrorServer m = mirror; return m == null ? null : m.asking(); }
+    void answerCamera(CameraShare.Ask a, boolean allow) {
+        CameraShare c = camera;
+        if (c != null) c.answer(a.id, allow);
+        log("second screen " + a.number + ": camera " + (allow ? "allowed" : "refused"));
+    }
+
+    /** Off every time, like the second screen itself, which it switches on if needed. */
+    void setCamera(boolean on) {
+        if (on == cameraOn()) return;
+        if (on) setMirror(true);
+        camera.set(on);
+        log("second screen: camera " + (on ? "on" : "off"));
+    }
+
+    /** Pictures are only made while an allowed screen is watching. */
+    private void cameraTick() {
+        CageDetector c = cage; MirrorServer m = mirror;
+        if (c == null) return;
+        c.boxColor = !settings.cageLocked ? 0xFF00E5FF : cageOut.state == CageLogic.SHOCK ? 0xFFFF2A4A : cageOut.state == CageLogic.WARNING ? 0xFFFFB300
+                : !cageOut.detected ? 0xFF8B97AB : cageOut.inside ? 0xFF4DFF88 : 0xFFFF2A4A;
+        c.picture = m != null && m.cameraViewers() > 0 ? m::picture : null;
+    }
+
     boolean mirrorOn() { return mirrorWatch != null; }
     int mirrorViewers() { MirrorServer m = mirror; return m == null ? 0 : m.viewers(); }
 
@@ -1373,11 +1402,15 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (on) {
             String code = MirrorServer.newCode();
             if (mirrorExec == null) mirrorExec = Executors.newSingleThreadScheduledExecutor();
-            mirrorWatch = mirrorExec.scheduleWithFixedDelay(() -> mirrorCheck(code), 0, 2, TimeUnit.SECONDS);
+            CameraShare share = camera = new CameraShare();
+            mirrorWatch = mirrorExec.scheduleWithFixedDelay(() -> mirrorCheck(code, share), 0, 2, TimeUnit.SECONDS);
             log("second screen: on");
         } else {
             mirrorWatch.cancel(false);
             mirrorWatch = null;
+            camera.set(false);
+            camera = null;
+            if (cage != null) cage.picture = null;
             mirrorExec.execute(this::mirrorClose);
             mirrorUrl = null;
             log("second screen: off");
@@ -1387,13 +1420,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private void mirrorClose() { if (mirror != null) mirror.stop(); mirror = null; mirrorAddr = null; mirrorUrl = null; }
 
     /** Follows the phone from one network to the next (same code, new address). */
-    private void mirrorCheck(String code) {
+    private void mirrorCheck(String code, CameraShare share) {
         try {
             java.net.InetAddress a = MirrorServer.lanAddress();
             if (java.util.Objects.equals(a, mirrorAddr)) return;
             mirrorClose();
             if (a == null) return;
-            MirrorServer m = new MirrorServer(code, mirrorPage(), this::liveJson);
+            MirrorServer m = new MirrorServer(code, mirrorPage(), share, this::liveJson);
             m.start(a, MirrorServer.PORT);
             mirror = m; mirrorAddr = a; mirrorUrl = m.url();
         } catch (java.io.IOException | RuntimeException e) { log("second screen: " + e.getMessage()); }
@@ -1408,7 +1441,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Context ui = Lang.localized(this);
         boolean rtl = ui.getResources().getConfiguration().getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
         return b.toString("UTF-8").replace("{{LANG}}", ui.getString(R.string.lang_tag)).replace("{{RTL}}", String.valueOf(rtl))
-                .replace("{{SOUND}}", MirrorServer.quote(ui.getString(R.string.mirror_sound))).replace("{{LOST}}", MirrorServer.quote(ui.getString(R.string.mirror_lost)));
+                .replace("{{SOUND}}", MirrorServer.quote(ui.getString(R.string.mirror_sound))).replace("{{CAM}}", "[" + MirrorServer.quote(ui.getString(R.string.cam_wait)) + "," + MirrorServer.quote(ui.getString(R.string.cam_no)) + "," + MirrorServer.quote(ui.getString(R.string.cam_nokey)) + "]")
+                .replace("{{LOST}}", MirrorServer.quote(ui.getString(R.string.mirror_lost)));
     }
 
     public String cageNote(Context ui) {

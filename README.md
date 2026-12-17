@@ -95,7 +95,12 @@ over a WebSocket ([MirrorServer.java](android-app/app/src/main/java/com/sneakers
 It is view only, off until switched on, and stops when the app quits. The address ends in a 128-bit random code,
 new each time, and wrong guesses are limited to one per second. The connection is plain HTTP, so use a network you trust.
 In Chalk Cage the page also shows the current command, the gesture to copy with its countdown, and can speak
-them after one tap on _Tap for sound_. It does not show the camera picture.
+them after one tap on _Tap for sound_. _Show the camera on
+another screen_ adds the camera picture (about 10 a second). It is a separate switch, off at every start, and each
+screen has to be allowed on the phone by comparing a number. The pictures are encrypted (ChaCha20) with a key in the
+part of the link after `#`, which browsers do not send, so someone recording the Wi-Fi traffic cannot see them
+([CameraShare.java](android-app/app/src/main/java/com/sneakersdance/dgtempo/CameraShare.java)). Someone able to alter
+the traffic could still change the page itself: only HTTPS prevents that.
 
 **Gestures (Chalk Cage).** _Follow the gestures_ shows poses picked from a library (basic,
 playful, challenging, discipline). Each has a time limit (3 s by default); a miss shocks for the set time, and further misses

@@ -196,7 +196,7 @@
     <string name="dip_opossum">يهتز Opossum عند الهبوط</string>
     <string name="tab_cage">▣ القفص</string>
     <string name="sec_cage">قفص الطباشير · ابقَ داخل المربع</string>
-    <string name="cage_hint">ضع الهاتف على حامل ثلاثي موجّهًا نحو من يلعب، ثم ارسم مربعًا حوله على المعاينة وثبّته. يصلح الوقوف أو الركوع أو الاستلقاء؛ يبحث التطبيق عن جسم، لا عن وجه أبدًا. عند الخروج من المربع يحذّرك عدّ تنازلي؛ وإذا بقيت خارجه يوجّه Coyote صعقة كهربائية. لا يُخزَّن أي شيء من الكاميرا ولا يُرسَل.</string>
+    <string name="cage_hint">ضع الهاتف على حامل ثلاثي موجّهًا نحو من يلعب، ثم ارسم مربعًا حوله على المعاينة وثبّته. يصلح الوقوف أو الركوع أو الاستلقاء؛ يبحث التطبيق عن جسم، لا عن وجه أبدًا. عند الخروج من المربع يحذّرك عدّ تنازلي؛ وإذا بقيت خارجه يوجّه Coyote صعقة كهربائية. لا يُخزَّن أي شيء من الكاميرا، ولا يُرسَل إلا إذا عرضتها على شاشة أخرى.</string>
     <string name="cage_lock">تثبيت المربع</string>
     <string name="cage_unlock">تعديل المربع</string>
     <string name="cage_pause">إيقاف الكل مؤقتًا</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">صِل هذا الهاتف بشبكة Wi-Fi أو شغّل نقطة الاتصال فيه.</string>
     <string name="mirror_viewers">الشاشات المشاهِدة: %d</string>
     <string name="mirror_lost">انقطع الاتصال. جارٍ إعادة الاتصال…</string>
+    <string name="mirror_cam">عرض الكاميرا هناك أيضًا</string>
+    <string name="mirror_cam_cage">عرض الكاميرا على شاشة أخرى</string>
+    <string name="x_mirror_cam">يرسل صورة كاميرا قفص الطباشير إلى شاشتك الأخرى، نحو 10 صور في الثانية، عبر شبكة Wi-Fi لديك فقط. يجب أولًا السماح لكل شاشة من هذا الهاتف. الصور مشفّرة بمفتاح داخل رمز QR ولا يُخزَّن شيء. يعود إلى الإيقاف كلما بدأ التطبيق.</string>
+    <string name="mirror_qr">عرض رمز QR</string>
+    <string name="cam_ask">عرض الكاميرا على هذه الشاشة؟</string>
+    <string name="cam_ask_text">تريد شاشة أخرى رؤية الكاميرا. اسمح فقط إذا كانت تعرض الرقم %d.</string>
+    <string name="cam_allow">سماح</string>
+    <string name="cam_deny">عدم السماح</string>
+    <string name="cam_wait">اسمح لهذه الشاشة من الهاتف. الرقم:</string>
+    <string name="cam_no">لم يسمح الهاتف بصورة الكاميرا.</string>
+    <string name="cam_nokey">امسح رمز QR مجددًا لرؤية الكاميرا.</string>
     <string name="update_none">لديك أحدث إصدار</string>
     <string name="update_available">الإصدار %s متاح. تنزيل</string>
     <string name="gest_title">قلّد الوضعيات</string>

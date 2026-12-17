@@ -196,7 +196,7 @@
     <string name="dip_opossum">L’Opossum se déclenche sur les descentes</string>
     <string name="tab_cage">▣ CAGE</string>
     <string name="sec_cage">Cage de craie · reste dans le cadre</string>
-    <string name="cage_hint">Pose le téléphone sur un trépied face à la personne qui joue, puis trace un cadre autour d’elle sur l’aperçu et fixe-le. Debout, à genoux ou au sol, tout fonctionne ; l’appli cherche un corps, jamais un visage. Si tu sors du cadre, un compte à rebours t’avertit ; si tu restes dehors, le Coyote envoie une décharge. Rien de ce que voit la caméra n’est enregistré ni envoyé.</string>
+    <string name="cage_hint">Pose le téléphone sur un trépied face à la personne qui joue, puis trace un cadre autour d’elle sur l’aperçu et fixe-le. Debout, à genoux ou au sol, tout fonctionne ; l’appli cherche un corps, jamais un visage. Si tu sors du cadre, un compte à rebours t’avertit ; si tu restes dehors, le Coyote envoie une décharge. Rien de ce que voit la caméra n\'est enregistré, et rien n\'est envoyé sauf si vous la montrez sur un autre écran.</string>
     <string name="cage_lock">FIXER LE CADRE</string>
     <string name="cage_unlock">MODIFIER LE CADRE</string>
     <string name="cage_pause">PAUSE TOTALE</string>
@@ -407,6 +407,17 @@
     <string name="mirror_no_wifi">Connectez ce téléphone au Wi-Fi ou activez son partage de connexion.</string>
     <string name="mirror_viewers">Écrans connectés : %d</string>
     <string name="mirror_lost">Connexion perdue. Reconnexion…</string>
+    <string name="mirror_cam">Y montrer aussi la caméra</string>
+    <string name="mirror_cam_cage">Montrer la caméra sur un autre écran</string>
+    <string name="x_mirror_cam">Envoie l\'image de la caméra de la cage à votre autre écran, environ 10 images par seconde, uniquement par votre Wi-Fi. Chaque écran doit d\'abord être autorisé sur ce téléphone. Les images sont chiffrées avec une clé du code QR et rien n\'est enregistré. Se désactive à chaque démarrage de l\'appli.</string>
+    <string name="mirror_qr">Afficher le code QR</string>
+    <string name="cam_ask">Montrer la caméra sur cet écran ?</string>
+    <string name="cam_ask_text">Un autre écran veut voir la caméra. Autorisez-le seulement s\'il affiche le numéro %d.</string>
+    <string name="cam_allow">Autoriser</string>
+    <string name="cam_deny">Refuser</string>
+    <string name="cam_wait">Autorisez cet écran sur le téléphone. Numéro :</string>
+    <string name="cam_no">Le téléphone n\'a pas autorisé l\'image de la caméra.</string>
+    <string name="cam_nokey">Scannez à nouveau le code QR pour voir la caméra.</string>
     <string name="update_none">Vous avez la dernière version</string>
     <string name="update_available">Version %s disponible. Télécharger</string>
     <string name="gest_title">Imiter les gestes</string>
