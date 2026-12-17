@@ -481,4 +481,8 @@
         <item>Cachorrinho, patas para cima</item>
         <item>Agachamento, mãos atrás da cabeça</item>
     </string-array>
+    <string name="sim_add">EXPERIMENTAR SEM DISPOSITIVO</string>
+    <string name="sim_remove">REMOVER OS DISPOSITIVOS SIMULADOS</string>
+    <string name="sim_state">simulado, nada é enviado</string>
+    <string name="sim_hint">Adiciona um Coyote, um YokoNex e um Opossum simulados. O app funciona como com os reais, assim você pode explorar antes a jaula de giz, os gestos e a segunda tela. Eles somem quando o app é fechado.</string>
 </resources>

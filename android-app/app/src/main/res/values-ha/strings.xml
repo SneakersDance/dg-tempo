@@ -481,4 +481,8 @@
         <item>Ɗan kare, ƙafafu sama</item>
         <item>Tsuguna, hannaye bayan kai</item>
     </string-array>
+    <string name="sim_add">GWADA BA TARE DA NA\'URA BA</string>
+    <string name="sim_remove">CIRE NA\'URORIN KWAIKWAYO</string>
+    <string name="sim_state">na kwaikwayo, ba a aika komai</string>
+    <string name="sim_hint">Yana ƙara Coyote, YokoNex da Opossum na kwaikwayo, ɗaya-ɗaya. Manhajar tana aiki kamar da na\'urori na gaske, don haka za ka iya fara gwada kejin alli, motsin jiki da allo na biyu. Suna ɓacewa idan aka rufe manhajar.</string>
 </resources>

@@ -481,4 +481,8 @@
         <item>Tuta, taas ang paa</item>
         <item>Squat, kamay sa likod ng ulo</item>
     </string-array>
+    <string name="sim_add">SUBUKAN NANG WALANG DEVICE</string>
+    <string name="sim_remove">ALISIN ANG MGA SIMULATED NA DEVICE</string>
+    <string name="sim_state">simulated, walang ipinapadala</string>
+    <string name="sim_hint">Nagdaragdag ng tig-isang simulated na Coyote, YokoNex at Opossum. Gumagana ang app gaya ng sa totoong device, kaya masusubukan mo muna ang chalk cage, mga pose at ikalawang screen. Nawawala ang mga ito kapag isinara ang app.</string>
 </resources>

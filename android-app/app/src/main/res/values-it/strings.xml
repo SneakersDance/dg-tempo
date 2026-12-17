@@ -481,4 +481,8 @@
         <item>Cucciolo, zampe su</item>
         <item>Accosciata, mani dietro la testa</item>
     </string-array>
+    <string name="sim_add">PROVA SENZA DISPOSITIVO</string>
+    <string name="sim_remove">RIMUOVI I DISPOSITIVI SIMULATI</string>
+    <string name="sim_state">simulato, non viene inviato nulla</string>
+    <string name="sim_hint">Aggiunge un Coyote, uno YokoNex e un Opossum simulati. L\'app funziona come con quelli veri, così puoi esplorare prima la gabbia di gesso, i gesti e il secondo schermo. Spariscono alla chiusura dell\'app.</string>
 </resources>

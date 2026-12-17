@@ -76,7 +76,11 @@ public abstract class BleDevice {
         strengthNorm = sn; slotNow = inten[3];
     }
 
-    public String address() { return device.getAddress(); }
+    public String address() { return cfg.addr; }
+    /** No box behind it: everything runs as usual, but the frames end here. */
+    public boolean sim() { return device == null; }
+    /** What a real box would answer to this write, null = nothing. */
+    protected byte[] simReply(byte[] written) { return null; }
 
     public abstract int cap();
     /** Strength for one channel given the 0..1 tempo/random position and that channel's dials. */
@@ -110,19 +114,32 @@ public abstract class BleDevice {
         this.ctx = ctx;
         settings = s;
         userDisconnect = false;
+        if (sim()) { up(": simulated, nothing is sent"); return; }
         waiting = auto;
         listener.onLog(label + (auto ? ": waiting for " : ": connecting ") + device.getAddress()
                 + (device.getBondState() == BluetoothDevice.BOND_BONDED ? " (paired)" : ""));
         gatt = device.connectGatt(ctx, auto, callback, BluetoothDevice.TRANSPORT_LE);
     }
 
-    public boolean bonded() { return device.getBondState() == BluetoothDevice.BOND_BONDED; }
+    private void up(String how) {
+        retries = 0;
+        waiting = false;
+        connected = true;
+        wasUp = true;
+        bondIfWanted();
+        strength = -1;
+        afterConnect();
+        listener.onLog(label + how);
+        listener.onConnected(this);
+    }
+
+    public boolean bonded() { return !sim() && device.getBondState() == BluetoothDevice.BOND_BONDED; }
 
     /** Ask Android to pair (Just Works). A paired device keeps our identity key and still recognises this
      *  phone after its Bluetooth address rotates - without that, DG-Lab boxes only accept the last address
      *  they saw and must be reset before every new session. */
     private void bondIfWanted() {
-        if (settings == null || !settings.bleBond || !wantsBond()) return;
+        if (sim() || settings == null || !settings.bleBond || !wantsBond()) return;
         int st = device.getBondState();
         if (st != BluetoothDevice.BOND_NONE) return;
         boolean ok = false;
@@ -147,6 +164,13 @@ public abstract class BleDevice {
     public void disconnect() {
         userDisconnect = true;
         waiting = false;
+        if (sim()) {
+            if (connected) sendOff();
+            connected = false;
+            onLinkDown();
+            listener.onDisconnected(this);
+            return;
+        }
         BluetoothGatt g = gatt;
         if (g == null) return;
         if (!connected) {                                  // pending / background connect: just drop it
@@ -168,6 +192,12 @@ public abstract class BleDevice {
 
     /** Queue a write. Old waveform frames are dropped if the queue backs up (keeps latency bounded). */
     protected void enqueue(byte[] data) {
+        if (sim()) {
+            frames++;
+            byte[] r = simReply(data);
+            if (r != null) onNotify(r);
+            return;
+        }
         synchronized (queue) {
             if (queue.size() >= 6) {
                 queue.removeIf(this::isFrame);
@@ -294,16 +324,8 @@ public abstract class BleDevice {
         }
 
         private void finishConnect() {
-            retries = 0;
-            waiting = false;
-            connected = true;
-            wasUp = true;
-            bondIfWanted();
-            strength = -1;
-            afterConnect();
-            listener.onLog(label + ": connected, battery " + (battery < 0 ? "?" : battery + "%")
+            up(": connected, battery " + (battery < 0 ? "?" : battery + "%")
                     + (writeType == BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE ? ", write-no-rsp" : ", write-rsp"));
-            listener.onConnected(BleDevice.this);
         }
 
         @Override

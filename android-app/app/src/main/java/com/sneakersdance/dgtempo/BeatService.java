@@ -114,6 +114,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         startForegroundCompat(projection != null);          // re-declare types incl. camera
         cage.box = new android.graphics.RectF(settings.cageL, settings.cageT, settings.cageR, settings.cageB);
         cage.listener = (area, share, cx, cy, motion) -> { cageArea = area; cageOutsideShare = share; cageCx = cx; cageCy = cy; cageMotion = motion; };
+        cage.onBound = () -> log("cage: " + cage.sizes);
         cage.setZoom(settings.cageZoomX10 / 10f);
         cage.debugMask = settings.cageDebug;
         cage.poseOn = wantPose();
@@ -1944,13 +1945,31 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (old != null) old.disconnect();
         if (c == null) c = settings.device(f.kind, address, f.name);
         String name = f != null ? f.name : c.btName;
-        BleDevice d = "coyote".equals(c.kind) ? new CoyoteDevice(c, dev, this)
-                : "yokonex".equals(c.kind) ? new YokonexDevice(c, dev, this, name) : new OpossumDevice(c, dev, this);
-        d.name = name;
+        BleDevice d = box(c, dev, name);
         setDevice(address, d);
         main.postDelayed(() -> { if (devices.get(address) == d) d.connect(this, settings, auto); }, 300);
         postDevices();
     }
+
+    private BleDevice box(DeviceCfg c, BluetoothDevice dev, String name) {
+        BleDevice d = "coyote".equals(c.kind) ? new CoyoteDevice(c, dev, this)
+                : "yokonex".equals(c.kind) ? new YokonexDevice(c, dev, this, name) : new OpossumDevice(c, dev, this);
+        d.name = name;
+        return d;
+    }
+
+    /** One simulated box of each kind, to try the app without hardware. Needs no Bluetooth; gone when the app ends. */
+    public void simulate(boolean on) {
+        for (String kind : Settings.KINDS) {
+            String addr = DeviceCfg.simAddr(kind);
+            if (!on) { disconnect(addr); continue; }
+            if (devices.containsKey(addr)) continue;
+            BleDevice d = box(settings.device(kind, addr, ""), null, "");
+            setDevice(addr, d);
+            d.connect(this, settings);
+        }
+    }
+    public boolean simulating() { return devices.values().stream().anyMatch(BleDevice::sim); }
 
     private BluetoothDevice adapterDevice(String address) {
         try { return getSystemService(BluetoothManager.class).getAdapter().getRemoteDevice(address); }
@@ -2032,7 +2051,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         d.wasUp = false;
         if (devices.get(d.address()) == d && !d.waiting) {
             setDevice(d.address(), null);
-            if (!d.cfg.known) settings.drop(d.address());       // never got through: do not keep a number for it
+            if (!d.cfg.known || d.sim()) settings.drop(d.address());       // never got through: do not keep a number for it
         }
         if (was && armed) {                                     // a live box is gone: everything stops
             armed = false;

@@ -12,6 +12,9 @@ public final class OpossumDevice extends BleDevice {
     }
 
     @Override protected void afterConnect() {}
+    @Override protected byte[] simReply(byte[] d) {
+        return (d[0] & 0xFF) == 0xB3 ? new byte[]{d[0], d[1], (d[2] & 0xFF) == 0xFF ? (byte) actualB : d[2]} : null;
+    }
 
     @Override
     protected void onNotify(byte[] data) {

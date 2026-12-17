@@ -70,6 +70,43 @@ public class DevicesTest {
         }
     }
 
+    @Test public void simulatedBoxesAreNeverSavedAndTakeNoNumber() {
+        Settings s = new Settings();
+        DeviceCfg sim = known(s, "coyote", DeviceCfg.simAddr("coyote")), real = known(s, "coyote", A);
+        assertEquals("Coyote SIM", sim.title()); assertEquals("C-SIM", sim.tag()); assertEquals("C1", real.tag());
+        assertEquals(Arrays.asList(real, sim), s.known());
+        assertTrue(s.fresh().find(sim.addr).sim());
+        Prefs p = new Prefs();
+        s.save(p);
+        assertNull(Settings.load(p).find(sim.addr));
+        assertTrue(p.m.keySet().stream().noneMatch(k -> k.contains("sim-")));
+    }
+
+    @Test public void aSimulatedBoxConnectsTakesFramesAndLeaves() {
+        List<String> seen = new ArrayList<>();
+        BleDevice.Listener l = new BleDevice.Listener() {
+            @Override public void onLog(String m) {}
+            @Override public void onConnected(BleDevice d) { seen.add("up " + d.kind); }
+            @Override public void onDisconnected(BleDevice d) { seen.add("down " + d.kind); }
+        };
+        Settings s = new Settings();
+        for (String kind : Settings.KINDS) {
+            DeviceCfg c = s.device(kind, DeviceCfg.simAddr(kind), "");
+            BleDevice d = "coyote".equals(kind) ? new CoyoteDevice(c, null, l) : "yokonex".equals(kind) ? new YokonexDevice(c, null, l, "") : new OpossumDevice(c, null, l);
+            d.connect(null, s);
+            assertTrue(d.connected && d.sim() && !d.bonded());
+            int[] on = {100, 100, 100, 100}, f = {10, 10, 10, 10};
+            d.sendFrame(2, 1, true, f, on, f, on);
+            assertEquals(2, d.strength);
+            assertTrue("answered at once, like a real box", d.strengthChangeAllowed());
+            if (!"yokonex".equals(kind)) { assertEquals(2, d.actualA); assertEquals(1, d.actualB); }
+            d.disconnect();
+            assertFalse(d.connected);
+            assertEquals(Arrays.asList("up " + kind, "down " + kind), seen);
+            seen.clear();
+        }
+    }
+
     @Test public void copyFeelNeverCopiesStrength() {
         DeviceCfg a = new DeviceCfg("coyote", A), b = new DeviceCfg("coyote", B);
         a.a.max = 180; a.a.min = 90; a.a.manual = 99; a.a.randomLevel = false; a.a.wave = "BREATHING"; a.a.burstMs = 700; a.cageLevel = 120;

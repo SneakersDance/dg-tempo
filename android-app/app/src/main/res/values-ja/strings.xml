@@ -481,4 +481,8 @@
         <item>子犬、お手上げ</item>
         <item>しゃがんで頭の後ろに手</item>
     </string-array>
+    <string name="sim_add">デバイスなしで試す</string>
+    <string name="sim_remove">模擬デバイスを削除</string>
+    <string name="sim_state">模擬デバイス（何も送信しません）</string>
+    <string name="sim_hint">模擬の Coyote、YokoNex、Opossum を1台ずつ追加します。アプリは本物をつないだときと同じように動くので、チョークケージ、ポーズ、別画面を先に試せます。アプリを終了すると消えます。</string>
 </resources>

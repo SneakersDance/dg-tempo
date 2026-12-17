@@ -481,4 +481,8 @@
         <item>توله‌سگ، پنجه‌ها بالا</item>
         <item>چمباتمه، دست‌ها پشت سر</item>
     </string-array>
+    <string name="sim_add">امتحان بدون دستگاه</string>
+    <string name="sim_remove">حذف دستگاه‌های شبیه‌سازی‌شده</string>
+    <string name="sim_state">شبیه‌سازی‌شده، چیزی فرستاده نمی‌شود</string>
+    <string name="sim_hint">یک Coyote، یک YokoNex و یک Opossum شبیه‌سازی‌شده اضافه می‌کند. برنامه مثل دستگاه‌های واقعی کار می‌کند، پس می‌توانید اول قفس گچی، ژست‌ها و صفحه دوم را امتحان کنید. با بستن برنامه ناپدید می‌شوند.</string>
 </resources>

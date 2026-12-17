@@ -481,4 +481,8 @@
         <item>Cachorro, patitas arriba</item>
         <item>En cuclillas, manos tras la cabeza</item>
     </string-array>
+    <string name="sim_add">PROBAR SIN DISPOSITIVO</string>
+    <string name="sim_remove">QUITAR LOS DISPOSITIVOS SIMULADOS</string>
+    <string name="sim_state">simulado, no se envía nada</string>
+    <string name="sim_hint">Añade un Coyote, un YokoNex y un Opossum simulados. La app funciona como con los reales, así puedes explorar antes la jaula de tiza, los gestos y la segunda pantalla. Desaparecen al cerrar la app.</string>
 </resources>

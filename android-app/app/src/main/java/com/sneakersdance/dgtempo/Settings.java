@@ -72,6 +72,7 @@ public final class Settings {
                 d = new DeviceCfg(kind, addr);
                 java.util.Set<Integer> used = new java.util.HashSet<>();
                 for (DeviceCfg o : devs.values()) if (o.kind.equals(kind) && !o.addr.equals(addr)) used.add(o.num);
+                if (d.sim()) d.num = 1000;                     // listed last, and takes no number from a real box
                 while (used.contains(d.num)) d.num++;
                 devs.put(addr, d);
             }
@@ -300,7 +301,7 @@ public final class Settings {
 
     void save(SharedPreferences.Editor e) {
         StringBuilder list = new StringBuilder();
-        for (DeviceCfg d : known()) { d.save(e); list.append(list.length() == 0 ? "" : ",").append(d.addr); }
+        for (DeviceCfg d : known()) if (!d.sim()) { d.save(e); list.append(list.length() == 0 ? "" : ",").append(d.addr); }
         e.putString("devs", list.toString());
         e
                 .putInt("mode", mode).putInt("tiltDeadDeg", tiltDeadDeg).putInt("tiltMaxDeg", tiltMaxDeg)

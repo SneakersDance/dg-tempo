@@ -481,4 +481,8 @@
         <item>Anak anjing, cakar ke atas</item>
         <item>Jongkok, tangan di belakang kepala</item>
     </string-array>
+    <string name="sim_add">COBA TANPA PERANGKAT</string>
+    <string name="sim_remove">HAPUS PERANGKAT SIMULASI</string>
+    <string name="sim_state">simulasi, tidak ada yang dikirim</string>
+    <string name="sim_hint">Menambahkan Coyote, YokoNex, dan Opossum simulasi. Aplikasi bekerja seperti dengan perangkat asli, jadi kamu bisa menjelajahi kandang kapur, gerakan, dan layar kedua lebih dulu. Semuanya hilang saat aplikasi ditutup.</string>
 </resources>

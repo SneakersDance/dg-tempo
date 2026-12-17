@@ -481,4 +481,8 @@
         <item>Щенок, лапки вверх</item>
         <item>Присед, руки за головой</item>
     </string-array>
+    <string name="sim_add">ПОПРОБОВАТЬ БЕЗ УСТРОЙСТВА</string>
+    <string name="sim_remove">УБРАТЬ ИМИТАЦИИ УСТРОЙСТВ</string>
+    <string name="sim_state">имитация, ничего не отправляется</string>
+    <string name="sim_hint">Добавляет имитации Coyote, YokoNex и Opossum. Приложение работает так же, как с настоящими, поэтому можно заранее изучить «меловую клетку», позы и второй экран. Они исчезают при закрытии приложения.</string>
 </resources>

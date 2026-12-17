@@ -481,4 +481,8 @@
         <item>小狗舉手</item>
         <item>踎低抱頭</item>
     </string-array>
+    <string name="sim_add">冇裝置都可以試玩</string>
+    <string name="sim_remove">移除模擬裝置</string>
+    <string name="sim_state">模擬裝置，唔會傳送任何訊號</string>
+    <string name="sim_hint">加入模擬嘅 Coyote、YokoNex 同 Opossum 各一部。App 嘅運作同連接真裝置時一樣，你可以先體驗粉筆牢籠、姿勢同第二螢幕。閂咗 App 之後佢哋會消失。</string>
 </resources>

@@ -481,4 +481,8 @@
         <item>पपी, पंजे ऊपर</item>
         <item>उकड़ूँ, हाथ सिर के पीछे</item>
     </string-array>
+    <string name="sim_add">बिना डिवाइस के आज़माएँ</string>
+    <string name="sim_remove">नकली डिवाइस हटाएँ</string>
+    <string name="sim_state">नकली, कुछ भी नहीं भेजा जाता</string>
+    <string name="sim_hint">एक-एक नकली Coyote, YokoNex और Opossum जोड़ता है। ऐप असली डिवाइस की तरह ही काम करता है, इसलिए आप पहले चॉक केज, मुद्राएँ और दूसरी स्क्रीन आज़मा सकते हैं। ऐप बंद होने पर ये हट जाते हैं।</string>
 </resources>

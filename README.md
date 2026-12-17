@@ -28,6 +28,9 @@ moment the music stops, and a small picture-in-picture window keeps the BPM, the
 开启手机内部音频后，它还能"看"视频画面，随舞者的动作触发。硬上限会直接写入郊狼主机，每个设备都有独立的开关，
 音乐一停输出立刻停止，小窗（画中画）则会在你继续刷视频时一直显示 BPM、下一次的强度和"即将电击"的进度条。
 
+**No device yet?** _Try without a device_ on the Connect page adds a simulated Coyote, YokoNex and Opossum. They run
+through the same code as real ones, up to the Bluetooth link, where the frames are dropped. They are never saved.
+
 No web layer: a foreground service owns the audio thread, the tempo tracker and the 100 ms BLE frame loop, so it keeps pulsing while you watch
 videos in other apps or the screen is off. UI in 28 languages,
 the same set as sneakersdance.com: follows the phone's language, or pick one top-right.

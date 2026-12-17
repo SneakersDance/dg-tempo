@@ -481,4 +481,8 @@
         <item>Mbwa mdogo, miguu juu</item>
         <item>Chuchumaa, mikono nyuma ya kichwa</item>
     </string-array>
+    <string name="sim_add">JARIBU BILA KIFAA</string>
+    <string name="sim_remove">ONDOA VIFAA VYA KUIGA</string>
+    <string name="sim_state">cha kuiga, hakuna kinachotumwa</string>
+    <string name="sim_hint">Huongeza Coyote, YokoNex na Opossum za kuiga, moja ya kila aina. Programu hufanya kazi kama na vifaa halisi, hivyo unaweza kwanza kujaribu kizimba cha chaki, mikao na skrini ya pili. Hutoweka programu inapofungwa.</string>
 </resources>

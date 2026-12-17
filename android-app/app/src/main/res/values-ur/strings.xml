@@ -481,4 +481,8 @@
         <item>پپی، پنجے اوپر</item>
         <item>اکڑوں، ہاتھ سر کے پیچھے</item>
     </string-array>
+    <string name="sim_add">ڈیوائس کے بغیر آزمائیں</string>
+    <string name="sim_remove">نقلی ڈیوائسز ہٹائیں</string>
+    <string name="sim_state">نقلی، کچھ نہیں بھیجا جاتا</string>
+    <string name="sim_hint">ایک ایک نقلی Coyote، YokoNex اور Opossum شامل کرتا ہے۔ ایپ اصلی ڈیوائسز کی طرح کام کرتی ہے، اس لیے آپ پہلے چاک کیج، پوز اور دوسری اسکرین آزما سکتے ہیں۔ ایپ بند ہونے پر یہ ختم ہو جاتی ہیں۔</string>
 </resources>

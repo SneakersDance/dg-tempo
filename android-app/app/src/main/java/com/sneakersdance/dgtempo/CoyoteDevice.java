@@ -16,6 +16,10 @@ public final class CoyoteDevice extends BleDevice {
     @Override
     protected void afterConnect() { writeCap(); }
 
+    @Override protected byte[] simReply(byte[] d) {
+        return (d[0] & 0xFF) == 0xB0 && (d[1] & 0x0F) != 0 ? new byte[]{(byte) 0xB1, (byte) ((d[1] & 0xFF) >> 4), d[2], d[3]} : null;
+    }
+
     private static int capB(DeviceCfg c) { return c.second ? c.chan(1).max : 0; }
 
     /** BF soft caps (A and B separately); rewritten on every (re)connect and whenever a max changes. */

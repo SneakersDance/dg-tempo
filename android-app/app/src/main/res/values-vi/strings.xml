@@ -481,4 +481,8 @@
         <item>Cún con giơ chân</item>
         <item>Ngồi xổm, tay sau đầu</item>
     </string-array>
+    <string name="sim_add">DÙNG THỬ KHÔNG CẦN THIẾT BỊ</string>
+    <string name="sim_remove">GỠ THIẾT BỊ MÔ PHỎNG</string>
+    <string name="sim_state">mô phỏng, không gửi gì</string>
+    <string name="sim_hint">Thêm Coyote, YokoNex và Opossum mô phỏng, mỗi loại một cái. Ứng dụng hoạt động như với thiết bị thật, nên bạn có thể khám phá trước lồng phấn, các tư thế và màn hình thứ hai. Chúng biến mất khi đóng ứng dụng.</string>
 </resources>

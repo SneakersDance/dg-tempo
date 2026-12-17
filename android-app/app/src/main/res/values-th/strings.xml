@@ -481,4 +481,8 @@
         <item>ลูกหมายกอุ้งเท้า</item>
         <item>นั่งยอง มือหลังศีรษะ</item>
     </string-array>
+    <string name="sim_add">ลองใช้โดยไม่มีอุปกรณ์</string>
+    <string name="sim_remove">นำอุปกรณ์จำลองออก</string>
+    <string name="sim_state">จำลอง ไม่มีการส่งสัญญาณ</string>
+    <string name="sim_hint">เพิ่ม Coyote, YokoNex และ Opossum จำลองอย่างละหนึ่งเครื่อง แอปทำงานเหมือนใช้อุปกรณ์จริง คุณจึงลองกรงชอล์ก ท่าทาง และหน้าจอที่สองได้ก่อน อุปกรณ์จำลองจะหายไปเมื่อปิดแอป</string>
 </resources>

@@ -481,4 +481,8 @@
         <item>Welpe, Pfoten hoch</item>
         <item>Hocke, Hände hinter den Kopf</item>
     </string-array>
+    <string name="sim_add">OHNE GERÄT AUSPROBIEREN</string>
+    <string name="sim_remove">SIMULIERTE GERÄTE ENTFERNEN</string>
+    <string name="sim_state">simuliert, es wird nichts gesendet</string>
+    <string name="sim_hint">Fügt je ein simuliertes Coyote, YokoNex und Opossum hinzu. Die App arbeitet wie mit echten Geräten, so kannst du Kreidekäfig, Gesten und den zweiten Bildschirm vorab erkunden. Beim Schließen der App verschwinden sie.</string>
 </resources>

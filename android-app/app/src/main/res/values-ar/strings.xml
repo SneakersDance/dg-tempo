@@ -481,4 +481,8 @@
         <item>جرو يرفع كفّيه</item>
         <item>قرفصاء واليدان خلف الرأس</item>
     </string-array>
+    <string name="sim_add">جرّب بدون جهاز</string>
+    <string name="sim_remove">إزالة الأجهزة المُحاكاة</string>
+    <string name="sim_state">محاكاة، لا يُرسَل شيء</string>
+    <string name="sim_hint">يضيف أجهزة Coyote وYokoNex وOpossum مُحاكاة، واحدًا من كل نوع. يعمل التطبيق كما يعمل مع الأجهزة الحقيقية، فيمكنك أولًا استكشاف قفص الطباشير والوضعيات والشاشة الثانية. تختفي عند إغلاق التطبيق.</string>
 </resources>
