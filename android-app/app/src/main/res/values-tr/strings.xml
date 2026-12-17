@@ -481,4 +481,8 @@
         <item>Yavru köpek, patiler yukarı</item>
         <item>Çömel, eller başın arkasında</item>
     </string-array>
+    <string name="sim_add">CİHAZ OLMADAN DENE</string>
+    <string name="sim_remove">SİMÜLE CİHAZLARI KALDIR</string>
+    <string name="sim_state">simülasyon, hiçbir şey gönderilmez</string>
+    <string name="sim_hint">Birer simüle Coyote, YokoNex ve Opossum ekler. Uygulama gerçek cihazlardaki gibi çalışır; tebeşir kafesini, hareketleri ve ikinci ekranı önceden keşfedebilirsin. Uygulama kapanınca kaybolurlar.</string>
 </resources>

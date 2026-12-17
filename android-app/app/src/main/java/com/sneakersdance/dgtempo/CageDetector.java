@@ -59,6 +59,8 @@ public final class CageDetector {
     private long lastAt = 0;
     public volatile java.util.function.Consumer<byte[]> picture;       // gets each analysed frame as a JPEG, like the preview: upright, mirrored, with the box
     public volatile float aspect = 0;                                  // width / height of the upright picture, 0 = none seen yet
+    public volatile String sizes = "";                                  // what the camera gave us, for the log
+    public Runnable onBound;
     public volatile int boxColor = 0xFF00E5FF;
     private volatile Preview.SurfaceProvider pendingSurface;
     private androidx.camera.core.Camera camera;
@@ -80,6 +82,14 @@ public final class CageDetector {
         }, androidx.core.content.ContextCompat.getMainExecutor(ctx));
     }
 
+    private static androidx.camera.core.resolutionselector.ResolutionSelector shape(android.util.Size size) {
+        androidx.camera.core.resolutionselector.ResolutionSelector.Builder b = new androidx.camera.core.resolutionselector.ResolutionSelector.Builder()
+                .setAspectRatioStrategy(androidx.camera.core.resolutionselector.AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY);
+        if (size != null) b.setResolutionStrategy(new androidx.camera.core.resolutionselector.ResolutionStrategy(size,
+                androidx.camera.core.resolutionselector.ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER));
+        return b.build();
+    }
+
     private void bind() {
         if (provider == null) return;
         provider.unbindAll();
@@ -89,10 +99,12 @@ public final class CageDetector {
                     .enableRawSizeMask()
                     .build());
         }
-        preview = new Preview.Builder().build();
+        // Both streams in the same shape: the box is drawn over the preview and measured on the analysed picture. (A plain
+        // target resolution is turned with the phone, and could end up as a square picture under a 4:3 preview.)
+        preview = new Preview.Builder().setResolutionSelector(shape(null)).build();
         if (pendingSurface != null) preview.setSurfaceProvider(pendingSurface);
         ImageAnalysis analysis = new ImageAnalysis.Builder()
-                .setTargetResolution(new android.util.Size(480, 360))
+                .setResolutionSelector(shape(new android.util.Size(640, 480)))
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build();
         analysis.setAnalyzer(exec, this::analyze);
@@ -100,6 +112,9 @@ public final class CageDetector {
         try {
             camera = provider.bindToLifecycle(owner, sel, preview, analysis);
             running = true;
+            if (preview.getResolutionInfo() != null && analysis.getResolutionInfo() != null)
+                sizes = "preview " + preview.getResolutionInfo().getResolution() + ", judged " + analysis.getResolutionInfo().getResolution();
+            if (onBound != null) onBound.run();
             androidx.camera.core.ZoomState z = camera.getCameraInfo().getZoomState().getValue();
             if (z != null) { zoomMin = z.getMinZoomRatio(); zoomMax = z.getMaxZoomRatio(); }
             setZoom(wantedZoom);

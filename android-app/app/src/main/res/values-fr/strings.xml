@@ -481,4 +481,8 @@
         <item>Chiot, pattes levées</item>
         <item>Accroupi, mains derrière la tête</item>
     </string-array>
+    <string name="sim_add">ESSAYER SANS APPAREIL</string>
+    <string name="sim_remove">RETIRER LES APPAREILS SIMULÉS</string>
+    <string name="sim_state">simulé, rien n\'est envoyé</string>
+    <string name="sim_hint">Ajoute un Coyote, un YokoNex et un Opossum simulés. L\'appli fonctionne comme avec de vrais appareils : vous pouvez d\'abord découvrir la cage à la craie, les gestes et le second écran. Ils disparaissent à la fermeture de l\'appli.</string>
 </resources>

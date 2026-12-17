@@ -481,4 +481,8 @@
         <item>강아지, 앞발 들기</item>
         <item>쪼그려 머리 뒤에 손</item>
     </string-array>
+    <string name="sim_add">기기 없이 체험하기</string>
+    <string name="sim_remove">가상 기기 제거</string>
+    <string name="sim_state">가상 기기, 아무것도 전송하지 않음</string>
+    <string name="sim_hint">가상 Coyote, YokoNex, Opossum을 하나씩 추가합니다. 앱은 실제 기기를 연결했을 때처럼 작동하므로 초크 케이지, 포즈, 두 번째 화면을 먼저 체험할 수 있습니다. 앱을 닫으면 사라집니다.</string>
 </resources>

@@ -481,4 +481,8 @@
         <item>ਕਤੂਰਾ, ਪੰਜੇ ਉੱਪਰ</item>
         <item>ਉਕੜੂੰ, ਹੱਥ ਸਿਰ ਪਿੱਛੇ</item>
     </string-array>
+    <string name="sim_add">ਡਿਵਾਈਸ ਤੋਂ ਬਿਨਾਂ ਅਜ਼ਮਾਓ</string>
+    <string name="sim_remove">ਨਕਲੀ ਡਿਵਾਈਸ ਹਟਾਓ</string>
+    <string name="sim_state">ਨਕਲੀ, ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ</string>
+    <string name="sim_hint">ਇੱਕ-ਇੱਕ ਨਕਲੀ Coyote, YokoNex ਅਤੇ Opossum ਜੋੜਦਾ ਹੈ। ਐਪ ਅਸਲੀ ਡਿਵਾਈਸਾਂ ਵਾਂਗ ਹੀ ਕੰਮ ਕਰਦੀ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਪਹਿਲਾਂ ਚਾਕ ਕੇਜ, ਪੋਜ਼ ਅਤੇ ਦੂਜੀ ਸਕ੍ਰੀਨ ਅਜ਼ਮਾ ਸਕਦੇ ਹੋ। ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਇਹ ਹਟ ਜਾਂਦੇ ਹਨ।</string>
 </resources>

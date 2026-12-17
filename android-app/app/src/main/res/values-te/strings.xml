@@ -481,4 +481,8 @@
         <item>కుక్కపిల్ల, పాదాలు పైకి</item>
         <item>గొంతుకూర్చుని చేతులు తల వెనుక</item>
     </string-array>
+    <string name="sim_add">పరికరం లేకుండా ప్రయత్నించండి</string>
+    <string name="sim_remove">అనుకరణ పరికరాలను తీసివేయి</string>
+    <string name="sim_state">అనుకరణ, ఏదీ పంపబడదు</string>
+    <string name="sim_hint">అనుకరణ Coyote, YokoNex, Opossum ఒక్కొక్కటి జోడిస్తుంది. యాప్ నిజమైన పరికరాలతో పనిచేసినట్లే పనిచేస్తుంది, కాబట్టి ముందుగా చాక్ కేజ్, భంగిమలు, రెండో స్క్రీన్‌ను ప్రయత్నించవచ్చు. యాప్ మూసివేస్తే ఇవి పోతాయి.</string>
 </resources>

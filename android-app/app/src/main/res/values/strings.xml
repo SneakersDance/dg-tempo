@@ -482,4 +482,8 @@
         <item>Puppy, paws up</item>
         <item>Squat, hands behind head</item>
     </string-array>
+    <string name="sim_add">TRY WITHOUT A DEVICE</string>
+    <string name="sim_remove">REMOVE THE SIMULATED DEVICES</string>
+    <string name="sim_state">simulated, nothing is sent</string>
+    <string name="sim_hint">Adds a simulated Coyote, YokoNex and Opossum. The app works as it does with real ones, so you can explore Chalk Cage, the gestures and the second screen first. They are gone when the app is closed.</string>
 </resources>

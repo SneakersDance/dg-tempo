@@ -231,6 +231,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         });
         findViewById(R.id.btnPip).setOnClickListener(v -> enterPip(true));
         findViewById(R.id.btnScan).setOnClickListener(v -> { if (svc != null) svc.startScan(); });
+        findViewById(R.id.btnSim).setOnClickListener(v -> { if (svc != null) svc.simulate(!svc.simulating()); });
         btnPhoneAudio = findViewById(R.id.btnPhoneAudio);
         btnMic = findViewById(R.id.btnMic);
         btnPhoneAudio.setOnClickListener(v -> requestPhoneAudio());
@@ -1429,6 +1430,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private String deviceInfo(DeviceCfg c, BleDevice d) {
         String id = " · …" + c.addr.substring(Math.max(0, c.addr.length() - 5));
         if (d == null) return getString(R.string.remembered) + id;
+        if (d.sim()) return "✓ " + getString(R.string.sim_state);
         if (d.connected) return "✓ " + getString(R.string.connected) + (d.battery >= 0 ? " " + d.battery + "%" : "") + (d.bonded() ? " · " + getString(R.string.paired) : "") + id;
         return getString(d.waiting ? R.string.waiting_dev : R.string.connecting) + id;
     }
@@ -2009,7 +2011,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         scan.setEnabled(!svc.scanning);
         llDevices.removeAllViews();
         List<DeviceCfg> known = svc.settings.known();
-        int up = svc.connected().size();
+        int up = (int) svc.connected().stream().filter(d -> !d.sim()).count();
+        ((Button) findViewById(R.id.btnSim)).setText(svc.simulating() ? R.string.sim_remove : R.string.sim_add);
         // connected boxes first, then the remembered ones, then what the scan found
         boolean head = false;
         for (int pass = 0; pass < 2; pass++) {

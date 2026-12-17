@@ -36,9 +36,9 @@ public final class DeviceCfg {
     public int scale() { return "yokonex".equals(kind) ? YokonexProtocol.MAX_LEVEL : 200; }
 
     public static String kindName(String kind) { return "coyote".equals(kind) ? "Coyote" : "yokonex".equals(kind) ? "YokoNex" : "Opossum"; }
-    public String label() { return kindName(kind) + " " + num; }
+    public String label() { return kindName(kind) + " " + (sim() ? "SIM" : num); }
     /** "C1", "Y2", "O1": for tight spots. */
-    public String tag() { return kindName(kind).charAt(0) + String.valueOf(num); }
+    public String tag() { return kindName(kind).charAt(0) + (sim() ? "-SIM" : String.valueOf(num)); }
     public String title() { return nick.trim().isEmpty() ? label() : label() + " · " + nick.trim(); }
 
     /** Take over how another box of the same kind feels. Strength stays as it is. */
@@ -75,6 +75,11 @@ public final class DeviceCfg {
                 .putInt(key(addr, "cage"), cageLevel).putInt(key(addr, "dance"), danceLevel);
         a.save(e, "_" + addr + "_A"); b.save(e, "_" + addr + "_B");
     }
+
+    /** Address of the simulated box of a kind. */
+    static String simAddr(String kind) { return "sim-" + kind; }
+    /** Not a real box: nothing is sent, nothing is remembered. */
+    public boolean sim() { return addr.startsWith("sim-"); }
 
     static String kindOf(SharedPreferences p, String addr) { return p.getString(key(addr, "kind"), ""); }
 }

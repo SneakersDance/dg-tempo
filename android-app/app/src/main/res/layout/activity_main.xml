@@ -75,6 +75,8 @@
                 <LinearLayout android:id="@+id/llDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
                 <TextView android:id="@+id/tvCount" style="@style/Hint"/>
                 <TextView android:id="@+id/tvLimit" style="@style/Hint" android:textColor="@color/danger" android:visibility="gone"/>
+                <Button android:id="@+id/btnSim" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/sim_add"/>
+                <TextView style="@style/Hint" android:text="@string/sim_hint"/>
                 <Button android:id="@+id/btnHelp" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/help_show"/>
                 <LinearLayout android:id="@+id/llHelp" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                     <TextView style="@style/Hint" android:text="@string/help_coyote"/>

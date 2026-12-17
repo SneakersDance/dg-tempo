@@ -481,4 +481,8 @@
         <item>কুকুরছানা, থাবা উপরে</item>
         <item>উবু হয়ে হাত মাথার পেছনে</item>
     </string-array>
+    <string name="sim_add">ডিভাইস ছাড়াই চেষ্টা করুন</string>
+    <string name="sim_remove">নকল ডিভাইস সরান</string>
+    <string name="sim_state">নকল, কিছুই পাঠানো হয় না</string>
+    <string name="sim_hint">একটি করে নকল Coyote, YokoNex ও Opossum যোগ করে। অ্যাপ আসল ডিভাইসের মতোই কাজ করে, তাই আগে চক কেজ, ভঙ্গি ও দ্বিতীয় স্ক্রিন ঘুরে দেখতে পারেন। অ্যাপ বন্ধ করলে এগুলো চলে যায়।</string>
 </resources>

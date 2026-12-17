@@ -481,4 +481,8 @@
         <item>पपी, पंजे वर</item>
         <item>उकिडवे, हात डोक्यामागे</item>
     </string-array>
+    <string name="sim_add">डिव्हाइसशिवाय वापरून पहा</string>
+    <string name="sim_remove">नकली डिव्हाइस काढा</string>
+    <string name="sim_state">नकली, काहीही पाठवले जात नाही</string>
+    <string name="sim_hint">एक-एक नकली Coyote, YokoNex आणि Opossum जोडते. ॲप खऱ्या डिव्हाइससारखेच चालते, त्यामुळे तुम्ही आधी चॉक केज, मुद्रा आणि दुसरी स्क्रीन वापरून पाहू शकता. ॲप बंद केल्यावर ती निघून जातात.</string>
 </resources>
