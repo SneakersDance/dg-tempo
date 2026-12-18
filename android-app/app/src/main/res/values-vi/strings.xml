@@ -33,7 +33,7 @@
     <string name="connecting">đang kết nối…</string>
     <string name="btn_connect">KẾT NỐI</string>
     <string name="btn_disconnect">NGẮT KẾT NỐI</string>
-    <string name="help_coyote">Không tìm thấy Coyote hoặc không kết nối được? Đóng ứng dụng DG-Lab, rồi khởi động lại hộp: TẮT máy, BẬT máy, và xoay hai núm A và B ngược chiều nhau cho đến khi đèn mắt sói nháy 5 lần, đó là chế độ ghép đôi. Sau đó chạm QUÉT.</string>
+    <string name="help_coyote">Không tìm thấy Coyote hoặc không kết nối được? Đóng ứng dụng DG-Lab, rồi khởi động lại hộp: TẮT máy, BẬT máy, và xoay hai núm A và B ngược chiều nhau cho đến khi đèn mắt sói nháy 5 lần, đó là chế độ ghép đôi. Sau đó chạm QUÉT. Vẫn không thấy? Cách cuối cùng là đặt lại Bluetooth: TẮT máy, BẬT máy, rồi xoay cả hai núm xuống dưới mà không nhấn. Ứng dụng DG-Lab cũng sẽ quên hộp này, nên bạn phải ghép đôi lại trong đó.</string>
     <string name="help_opossum">Không tìm thấy Opossum? Nhấn nút nguồn 5 lần cho đến khi biểu tượng Bluetooth chuyển sang màu vàng, rồi chạm QUÉT.</string>
 
     <string name="step3">Bước 3 · Điều khiển từng thiết bị</string>

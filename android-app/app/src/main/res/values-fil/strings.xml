@@ -33,7 +33,7 @@
     <string name="connecting">kumokonekta…</string>
     <string name="btn_connect">IKONEKTA</string>
     <string name="btn_disconnect">IDISKONEKTA</string>
-    <string name="help_coyote">Hindi makita o ayaw kumonekta ng Coyote? Isara ang DG-Lab app, saka i-restart ang box: i-OFF, i-ON, at pihitin ang A at B wheel sa magkasalungat na direksyon hanggang kumurap nang 5 beses ang ilaw na mata ng lobo — iyon ang pairing mode. Pagkatapos, i-tap ang I-SCAN.</string>
+    <string name="help_coyote">Hindi makita o ayaw kumonekta ng Coyote? Isara ang DG-Lab app, saka i-restart ang box: i-OFF, i-ON, at pihitin ang A at B wheel sa magkasalungat na direksyon hanggang kumurap nang 5 beses ang ilaw na mata ng lobo — iyon ang pairing mode. Pagkatapos, i-tap ang I-SCAN. Hindi pa rin makita? Bilang huling paraan, i-reset ang Bluetooth nito: i-OFF, i-ON, saka pihitin pababa ang dalawang wheel nang hindi pinipindot. Makakalimutan din ito ng DG-Lab app, kaya kailangan mo itong i-pair ulit doon.</string>
     <string name="help_opossum">Hindi makita ang Opossum? Pindutin nang 5 beses ang power button nito hanggang maging dilaw ang icon ng Bluetooth, saka i-tap ang I-SCAN.</string>
 
     <string name="step3">Hakbang 3 · Kontrolin ang bawat device</string>

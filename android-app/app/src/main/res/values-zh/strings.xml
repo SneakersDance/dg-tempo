@@ -33,7 +33,7 @@
     <string name="connecting">连接中…</string>
     <string name="btn_connect">连接</string>
     <string name="btn_disconnect">断开</string>
-    <string name="help_coyote">找不到郊狼或无法连接？先关闭 DG-Lab 官方 App，然后重启主机：关机，再开机，把 A、B 两个旋钮向相反方向转动，直到狼眼闪烁 5 次 — 即进入配对模式。然后点击“搜索”。</string>
+    <string name="help_coyote">找不到郊狼或无法连接？先关闭 DG-Lab 官方 App，然后重启主机：关机，再开机，把 A、B 两个旋钮向相反方向转动，直到狼眼闪烁 5 次 — 即进入配对模式。然后点击“搜索”。还是不行？最后的办法是重置它的蓝牙：关机，再开机，然后把两个旋钮都向下转，不要按下。这样 DG-Lab 官方 App 也会忘记这台主机，需要在那里重新配对。</string>
     <string name="help_opossum">找不到负鼠？连按 5 次电源键，直到蓝牙图标变为黄色，然后点击“搜索”。</string>
 
     <string name="step3">第 3 步 · 控制每台设备</string>
@@ -409,7 +409,7 @@
     <string name="mirror_lost">连接已断开，正在重连…</string>
     <string name="mirror_cam">同时显示摄像头画面</string>
     <string name="mirror_cam_cage">在另一个屏幕上显示摄像头</string>
-    <string name="x_mirror_cam">把粉笔牢笼的摄像头画面发送到你的另一个屏幕，每秒约 10 张，只经过你的 Wi-Fi。每个屏幕都要先在这台手机上允许。画面用二维码里的密钥加密，不会保存。每次启动应用都会恢复为关闭。</string>
+    <string name="x_mirror_cam">把画地为牢的摄像头画面发送到你的另一个屏幕，每秒约 10 张，只经过你的 Wi-Fi。每个屏幕都要先在这台手机上允许。画面用二维码里的密钥加密，不会保存。每次启动应用都会恢复为关闭。</string>
     <string name="mirror_qr">显示二维码</string>
     <string name="cam_ask">在这个屏幕上显示摄像头吗？</string>
     <string name="cam_ask_text">另一个屏幕想看摄像头画面。只有它显示数字 %d 时才允许。</string>
@@ -484,5 +484,5 @@
     <string name="sim_add">没有设备也能试用</string>
     <string name="sim_remove">移除模拟设备</string>
     <string name="sim_state">模拟设备，不发送任何信号</string>
-    <string name="sim_hint">添加模拟的 Coyote、YokoNex 和 Opossum 各一台。应用的运作与连接真实设备时一样，你可以先体验粉笔牢笼、姿势和第二屏幕。关闭应用后它们会消失。</string>
+    <string name="sim_hint">添加模拟的 Coyote、YokoNex 和 Opossum 各一台。应用的运作与连接真实设备时一样，你可以先体验画地为牢、姿势和第二屏幕。关闭应用后它们会消失。</string>
 </resources>

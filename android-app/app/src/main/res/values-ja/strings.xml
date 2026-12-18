@@ -33,7 +33,7 @@
     <string name="connecting">接続中…</string>
     <string name="btn_connect">接続</string>
     <string name="btn_disconnect">切断</string>
-    <string name="help_coyote">Coyote が見つからない／接続できない場合：まず DG-Lab 公式アプリを終了し、本体を再起動します。電源を切り、入れ直し、A と B のダイヤルを逆方向に回して、オオカミの目が 5 回点滅したらペアリングモードです。その後「検索」をタップ。</string>
+    <string name="help_coyote">Coyote が見つからない／接続できない場合：まず DG-Lab 公式アプリを終了し、本体を再起動します。電源を切り、入れ直し、A と B のダイヤルを逆方向に回して、オオカミの目が 5 回点滅したらペアリングモードです。その後「検索」をタップ。それでも見つからない場合の最終手段：電源を切って入れ直し、両方のダイヤルを押し込まずに下へ回すと Bluetooth がリセットされます。DG-Lab 公式アプリも本体を忘れるので、そちらで再度ペアリングが必要です。</string>
     <string name="help_opossum">Opossum が見つからない場合：電源ボタンを 5 回押して Bluetooth アイコンが黄色になったら「検索」をタップ。</string>
 
     <string name="step3">ステップ 3 · デバイスごとに操作</string>

@@ -33,7 +33,7 @@
     <string name="connecting">inaunganisha…</string>
     <string name="btn_connect">UNGANISHA</string>
     <string name="btn_disconnect">TENGANISHA</string>
-    <string name="help_coyote">Coyote haipatikani au haiunganishwi? Funga programu ya DG-Lab, kisha zima na uwashe kifaa upya: KIZIME, KIWASHE, halafu zungusha magurudumu ya A na B kuelekea pande zinazopingana hadi taa ya jicho la mbwa mwitu imulike mara 5 — hiyo ndiyo hali ya kuoanisha. Kisha gusa TAFUTA VIFAA.</string>
+    <string name="help_coyote">Coyote haipatikani au haiunganishwi? Funga programu ya DG-Lab, kisha zima na uwashe kifaa upya: KIZIME, KIWASHE, halafu zungusha magurudumu ya A na B kuelekea pande zinazopingana hadi taa ya jicho la mbwa mwitu imulike mara 5 — hiyo ndiyo hali ya kuoanisha. Kisha gusa TAFUTA VIFAA. Bado haipatikani? Kama njia ya mwisho, weka upya Bluetooth yake: KIZIME, KIWASHE, kisha zungusha magurudumu yote mawili kuelekea chini bila kuyabonyeza. Programu ya DG-Lab nayo itakisahau kifaa, kwa hivyo utahitaji kukioanisha tena huko.</string>
     <string name="help_opossum">Opossum haipatikani? Bonyeza kitufe chake cha kuwasha mara 5 hadi ikoni ya Bluetooth iwe ya njano, kisha gusa TAFUTA VIFAA.</string>
 
     <string name="step3">Hatua ya 3 · Dhibiti kila kifaa</string>

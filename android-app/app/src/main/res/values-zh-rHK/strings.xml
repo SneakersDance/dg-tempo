@@ -33,7 +33,7 @@
     <string name="connecting">連接中…</string>
     <string name="btn_connect">連接</string>
     <string name="btn_disconnect">中斷連接</string>
-    <string name="help_coyote">找不到郊狼或連接不到？請先關閉 DG-Lab 應用程式，再重新開啟主機：關機，再開機，然後將 A、B 兩個轉輪向相反方向轉動，直至狼眼燈閃爍 5 次，這就是配對模式。之後按「搜尋裝置」。</string>
+    <string name="help_coyote">找不到郊狼或連接不到？請先關閉 DG-Lab 應用程式，再重新開啟主機：關機，再開機，然後將 A、B 兩個轉輪向相反方向轉動，直至狼眼燈閃爍 5 次，這就是配對模式。之後按「搜尋裝置」。仲係唔得？最後辦法係重設佢嘅藍牙：關機，再開機，然後將兩個轉輪都向下轉，唔好撳落去。咁樣 DG-Lab 應用程式都會唔記得部主機，要喺嗰度重新配對。</string>
     <string name="help_opossum">找不到負鼠？連按電源鍵 5 次，直至藍牙圖示變成黃色，再按「搜尋裝置」。</string>
 
     <string name="step3">第 3 步 · 控制每部裝置</string>
@@ -409,7 +409,7 @@
     <string name="mirror_lost">連線中斷，正在重新連線…</string>
     <string name="mirror_cam">同時顯示相機畫面</string>
     <string name="mirror_cam_cage">喺另一個螢幕顯示相機</string>
-    <string name="x_mirror_cam">將粉筆牢籠嘅相機畫面傳去你另一個螢幕，每秒大約 10 張，只經過你嘅 Wi-Fi。每個螢幕都要先喺呢部手機允許。畫面用 QR 碼入面嘅密鑰加密，唔會儲存。每次開 App 都會變返關閉。</string>
+    <string name="x_mirror_cam">將畫地為牢嘅相機畫面傳去你另一個螢幕，每秒大約 10 張，只經過你嘅 Wi-Fi。每個螢幕都要先喺呢部手機允許。畫面用 QR 碼入面嘅密鑰加密，唔會儲存。每次開 App 都會變返關閉。</string>
     <string name="mirror_qr">顯示 QR 碼</string>
     <string name="cam_ask">喺呢個螢幕顯示相機？</string>
     <string name="cam_ask_text">另一個螢幕想睇相機畫面。佢顯示數字 %d 先好允許。</string>
@@ -484,5 +484,5 @@
     <string name="sim_add">冇裝置都可以試玩</string>
     <string name="sim_remove">移除模擬裝置</string>
     <string name="sim_state">模擬裝置，唔會傳送任何訊號</string>
-    <string name="sim_hint">加入模擬嘅 Coyote、YokoNex 同 Opossum 各一部。App 嘅運作同連接真裝置時一樣，你可以先體驗粉筆牢籠、姿勢同第二螢幕。閂咗 App 之後佢哋會消失。</string>
+    <string name="sim_hint">加入模擬嘅 Coyote、YokoNex 同 Opossum 各一部。App 嘅運作同連接真裝置時一樣，你可以先體驗畫地為牢、姿勢同第二螢幕。閂咗 App 之後佢哋會消失。</string>
 </resources>

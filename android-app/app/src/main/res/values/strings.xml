@@ -33,7 +33,7 @@
     <string name="connecting">connecting…</string>
     <string name="btn_connect">CONNECT</string>
     <string name="btn_disconnect">DISCONNECT</string>
-    <string name="help_coyote">Coyote not found or won\'t connect? Close the DG-Lab app, then power-cycle the box: turn it OFF, turn it ON, and turn the A and B wheels in opposite directions until the wolf eye blinks 5 times — that is pairing mode. Then SCAN.</string>
+    <string name="help_coyote">Coyote not found or won\'t connect? Close the DG-Lab app, then power-cycle the box: turn it OFF, turn it ON, and turn the A and B wheels in opposite directions until the wolf eye blinks 5 times — that is pairing mode. Then SCAN. Still not found? As a last resort, reset its Bluetooth: turn it OFF, turn it ON, then turn both wheels downward without pressing them in. This also makes the DG-Lab app forget the box, so you will have to pair it there again.</string>
     <string name="help_opossum">Opossum not found? Press its power button 5 times until the Bluetooth icon turns yellow, then SCAN.</string>
 
     <string name="step3">Step 3 · Control each device</string>

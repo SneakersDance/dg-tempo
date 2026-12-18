@@ -33,7 +33,7 @@
     <string name="connecting">menghubungkan…</string>
     <string name="btn_connect">HUBUNGKAN</string>
     <string name="btn_disconnect">PUTUSKAN</string>
-    <string name="help_coyote">Coyote tidak ditemukan atau tidak mau terhubung? Tutup aplikasi DG-Lab, lalu nyalakan ulang kotaknya: MATIKAN, NYALAKAN, dan putar roda A dan B ke arah yang berlawanan sampai lampu mata serigala berkedip 5 kali — itulah mode pemasangan. Lalu ketuk PINDAI.</string>
+    <string name="help_coyote">Coyote tidak ditemukan atau tidak mau terhubung? Tutup aplikasi DG-Lab, lalu nyalakan ulang kotaknya: MATIKAN, NYALAKAN, dan putar roda A dan B ke arah yang berlawanan sampai lampu mata serigala berkedip 5 kali — itulah mode pemasangan. Lalu ketuk PINDAI. Masih tidak ditemukan? Sebagai upaya terakhir, reset Bluetooth-nya: MATIKAN, NYALAKAN, lalu putar kedua roda ke bawah tanpa menekannya. Aplikasi DG-Lab juga akan melupakan kotak ini, jadi kamu perlu memasangkannya lagi di sana.</string>
     <string name="help_opossum">Opossum tidak ditemukan? Tekan tombol dayanya 5 kali sampai ikon Bluetooth berubah kuning, lalu ketuk PINDAI.</string>
 
     <string name="step3">Langkah 3 · Kontrol tiap perangkat</string>

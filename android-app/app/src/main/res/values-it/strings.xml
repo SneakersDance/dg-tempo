@@ -33,7 +33,7 @@
     <string name="connecting">connessione…</string>
     <string name="btn_connect">CONNETTI</string>
     <string name="btn_disconnect">DISCONNETTI</string>
-    <string name="help_coyote">Il Coyote non si trova o non si connette? Chiudi l’app DG-Lab, poi riavvia il box: SPEGNILO, ACCENDILO e gira le rotelle A e B in direzioni opposte finché l’occhio di lupo (la luce del Coyote) lampeggia 5 volte: è la modalità di associazione. Poi tocca CERCA DISPOSITIVI.</string>
+    <string name="help_coyote">Il Coyote non si trova o non si connette? Chiudi l’app DG-Lab, poi riavvia il box: SPEGNILO, ACCENDILO e gira le rotelle A e B in direzioni opposte finché l’occhio di lupo (la luce del Coyote) lampeggia 5 volte: è la modalità di associazione. Poi tocca CERCA DISPOSITIVI. Ancora niente? Come ultima risorsa, reimposta il suo Bluetooth: SPEGNILO, ACCENDILO, poi gira entrambe le rotelle verso il basso senza premerle. Anche l’app DG-Lab dimenticherà il box: dovrai associarlo di nuovo lì.</string>
     <string name="help_opossum">L’Opossum non si trova? Premi 5 volte il suo pulsante di accensione finché l’icona Bluetooth diventa gialla, poi tocca CERCA DISPOSITIVI.</string>
 
     <string name="step3">Passo 3 · Controlla ogni dispositivo</string>

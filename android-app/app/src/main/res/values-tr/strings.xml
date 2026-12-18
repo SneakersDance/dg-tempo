@@ -33,7 +33,7 @@
     <string name="connecting">bağlanıyor…</string>
     <string name="btn_connect">BAĞLAN</string>
     <string name="btn_disconnect">BAĞLANTIYI KES</string>
-    <string name="help_coyote">Coyote bulunamıyor veya bağlanmıyor mu? DG-Lab uygulamasını kapat, sonra kutuyu yeniden başlat: KAPAT, AÇ ve kurt gözü ışığı 5 kez yanıp sönene kadar A ve B tekerleklerini zıt yönlere çevir — bu, eşleştirme modudur. Sonra CİHAZ ARA’ya dokun.</string>
+    <string name="help_coyote">Coyote bulunamıyor veya bağlanmıyor mu? DG-Lab uygulamasını kapat, sonra kutuyu yeniden başlat: KAPAT, AÇ ve kurt gözü ışığı 5 kez yanıp sönene kadar A ve B tekerleklerini zıt yönlere çevir — bu, eşleştirme modudur. Sonra CİHAZ ARA’ya dokun. Hâlâ bulunamıyor mu? Son çare olarak Bluetooth’unu sıfırla: KAPAT, AÇ, sonra iki tekerleği de bastırmadan aşağı doğru çevir. DG-Lab uygulaması da kutuyu unutur, orada yeniden eşleştirmen gerekir.</string>
     <string name="help_opossum">Opossum bulunamıyor mu? Bluetooth simgesi sarıya dönene kadar güç düğmesine 5 kez bas, sonra CİHAZ ARA’ya dokun.</string>
 
     <string name="step3">Adım 3 · Her cihazı kontrol et</string>

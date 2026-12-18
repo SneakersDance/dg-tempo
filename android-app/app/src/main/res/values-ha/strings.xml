@@ -33,7 +33,7 @@
     <string name="connecting">ana haɗawa…</string>
     <string name="btn_connect">HAƊA</string>
     <string name="btn_disconnect">CIRE HAƊI</string>
-    <string name="help_coyote">Ba a samu Coyote ba ko ta ƙi haɗuwa? Rufe manhajar DG-Lab, sannan ka sake kunna na’urar: KASHE ta, KUNNA ta, sannan ka juya ƙafafun A da B zuwa ɓangarori masu saɓani har sai fitilar idon kerkeci ta ƙifta sau 5 — wannan shi ne yanayin ƙulla haɗi. Sannan ka taɓa NEMO NA’URORI.</string>
+    <string name="help_coyote">Ba a samu Coyote ba ko ta ƙi haɗuwa? Rufe manhajar DG-Lab, sannan ka sake kunna na’urar: KASHE ta, KUNNA ta, sannan ka juya ƙafafun A da B zuwa ɓangarori masu saɓani har sai fitilar idon kerkeci ta ƙifta sau 5 — wannan shi ne yanayin ƙulla haɗi. Sannan ka taɓa NEMO NA’URORI. Har yanzu ba a samu ba? A matsayin mafita ta ƙarshe, sake saita Bluetooth ɗinta: KASHE ta, KUNNA ta, sannan ka juya ƙafafun biyu ƙasa ba tare da danna su ba. Manhajar DG-Lab ma za ta manta da na’urar, don haka sai ka sake haɗa ta a can.</string>
     <string name="help_opossum">Ba a samu Opossum ba? Danna maɓallin kunnawarta sau 5 har sai alamar Bluetooth ta zama rawaya, sannan ka taɓa NEMO NA’URORI.</string>
 
     <string name="step3">Mataki na 3 · Sarrafa kowace na’ura</string>
