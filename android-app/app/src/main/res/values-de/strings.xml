@@ -33,7 +33,7 @@
     <string name="connecting">verbindet…</string>
     <string name="btn_connect">VERBINDEN</string>
     <string name="btn_disconnect">TRENNEN</string>
-    <string name="help_coyote">Coyote nicht gefunden oder keine Verbindung? Schließe die DG-Lab-App und starte dann die Box neu: AUSSCHALTEN, EINSCHALTEN und die Räder A und B in entgegengesetzte Richtungen drehen, bis das Wolfsauge (die Leuchte) 5-mal blinkt – das ist der Kopplungsmodus. Dann GERÄTE SUCHEN.</string>
+    <string name="help_coyote">Coyote nicht gefunden oder keine Verbindung? Schließe die DG-Lab-App und starte dann die Box neu: AUSSCHALTEN, EINSCHALTEN und die Räder A und B in entgegengesetzte Richtungen drehen, bis das Wolfsauge (die Leuchte) 5-mal blinkt – das ist der Kopplungsmodus. Dann GERÄTE SUCHEN. Immer noch nicht gefunden? Als letzter Ausweg das Bluetooth zurücksetzen: AUSSCHALTEN, EINSCHALTEN und dann beide Räder nach unten drehen, ohne sie zu drücken. Auch die DG-Lab-App vergisst die Box dann, du musst sie dort neu koppeln.</string>
     <string name="help_opossum">Opossum nicht gefunden? Drücke 5-mal die Einschalttaste, bis das Bluetooth-Symbol gelb wird, dann GERÄTE SUCHEN.</string>
 
     <string name="step3">Schritt 3 · Jedes Gerät steuern</string>

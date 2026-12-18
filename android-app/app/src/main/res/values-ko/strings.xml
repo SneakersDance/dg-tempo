@@ -33,7 +33,7 @@
     <string name="connecting">연결 중…</string>
     <string name="btn_connect">연결</string>
     <string name="btn_disconnect">연결 해제</string>
-    <string name="help_coyote">Coyote를 찾을 수 없거나 연결되지 않나요? DG-Lab 앱을 닫은 다음 본체를 껐다 켜세요. 전원을 끄고, 다시 켠 뒤, 늑대 눈 표시등이 5번 깜박일 때까지 A와 B 휠을 서로 반대 방향으로 돌리세요. 이것이 페어링 모드입니다. 그런 다음 ‘기기 검색’을 누르세요.</string>
+    <string name="help_coyote">Coyote를 찾을 수 없거나 연결되지 않나요? DG-Lab 앱을 닫은 다음 본체를 껐다 켜세요. 전원을 끄고, 다시 켠 뒤, 늑대 눈 표시등이 5번 깜박일 때까지 A와 B 휠을 서로 반대 방향으로 돌리세요. 이것이 페어링 모드입니다. 그런 다음 ‘기기 검색’을 누르세요. 그래도 안 되나요? 최후의 방법으로 블루투스를 초기화하세요. 전원을 끄고, 다시 켠 뒤, 두 휠을 누르지 말고 아래쪽으로 돌리세요. DG-Lab 앱도 기기를 잊어버리므로 그 앱에서 다시 페어링해야 합니다.</string>
     <string name="help_opossum">Opossum을 찾을 수 없나요? Bluetooth 아이콘이 노란색으로 바뀔 때까지 전원 버튼을 5번 누른 다음 ‘기기 검색’을 누르세요.</string>
 
     <string name="step3">3단계 · 기기별로 제어</string>

@@ -33,7 +33,7 @@
     <string name="connecting">connexion…</string>
     <string name="btn_connect">CONNECTER</string>
     <string name="btn_disconnect">DÉCONNECTER</string>
-    <string name="help_coyote">Coyote introuvable ou connexion impossible ? Ferme l’appli DG-Lab, puis redémarre le boîtier : ÉTEINS-le, RALLUME-le et tourne les molettes A et B en sens opposés jusqu’à ce que l’œil de loup (le voyant du Coyote) clignote 5 fois : c’est le mode d’association. Touche ensuite RECHERCHER DES APPAREILS.</string>
+    <string name="help_coyote">Coyote introuvable ou connexion impossible ? Ferme l’appli DG-Lab, puis redémarre le boîtier : ÉTEINS-le, RALLUME-le et tourne les molettes A et B en sens opposés jusqu’à ce que l’œil de loup (le voyant du Coyote) clignote 5 fois : c’est le mode d’association. Touche ensuite RECHERCHER DES APPAREILS. Toujours introuvable ? En dernier recours, réinitialise son Bluetooth : ÉTEINS-le, RALLUME-le, puis tourne les deux molettes vers le bas sans appuyer dessus. L’appli DG-Lab oubliera aussi le boîtier : il faudra l’y associer à nouveau.</string>
     <string name="help_opossum">Opossum introuvable ? Appuie 5 fois sur son bouton d’alimentation jusqu’à ce que l’icône Bluetooth devienne jaune, puis touche RECHERCHER DES APPAREILS.</string>
 
     <string name="step3">Étape 3 · Contrôle chaque appareil</string>

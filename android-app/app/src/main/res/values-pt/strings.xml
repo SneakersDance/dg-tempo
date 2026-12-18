@@ -33,7 +33,7 @@
     <string name="connecting">conectando…</string>
     <string name="btn_connect">CONECTAR</string>
     <string name="btn_disconnect">DESCONECTAR</string>
-    <string name="help_coyote">O Coyote não aparece ou não conecta? Feche o app da DG-Lab e reinicie a caixa: DESLIGUE, LIGUE e gire as rodas A e B em sentidos opostos até o olho de lobo (a luz do Coyote) piscar 5 vezes: esse é o modo de pareamento. Depois toque em BUSCAR APARELHOS.</string>
+    <string name="help_coyote">O Coyote não aparece ou não conecta? Feche o app da DG-Lab e reinicie a caixa: DESLIGUE, LIGUE e gire as rodas A e B em sentidos opostos até o olho de lobo (a luz do Coyote) piscar 5 vezes: esse é o modo de pareamento. Depois toque em BUSCAR APARELHOS. Ainda não aparece? Como último recurso, redefina o Bluetooth dele: DESLIGUE, LIGUE e gire as duas rodas para baixo sem pressioná-las. O app da DG-Lab também vai esquecer a caixa, então será preciso parear de novo nele.</string>
     <string name="help_opossum">O Opossum não aparece? Aperte o botão liga/desliga dele 5 vezes até o ícone do Bluetooth ficar amarelo e toque em BUSCAR APARELHOS.</string>
 
     <string name="step3">Passo 3 · Controle cada aparelho</string>

@@ -54,7 +54,8 @@ bottom of every page.
 **Step 1 — connect.** Close the DG-Lab app, SCAN, CONNECT each device. Each connected device
 has a _Pulses ON/OFF_ switch so you can mute one while keeping it connected. The app shows the
 pairing recipes: Coyote → power off, on, turn wheels A and B in opposite directions until the
-wolf eye blinks 5×; Opossum → press power 5× until the Bluetooth icon is yellow. Connects retry
+wolf eye blinks 5×. If that still fails, as a last resort: power off, on, and turn both wheels
+downward without pressing them in. That resets the Coyote's Bluetooth, so the DG-Lab app forgets it too. Opossum → press power 5× until the Bluetooth icon is yellow. Connects retry
 3× automatically and the log decodes GATT status codes (133 = scan running / held elsewhere).
 
 Several boxes can run at once, including several of the same kind. They are numbered (Coyote 1,
