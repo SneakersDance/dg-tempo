@@ -66,8 +66,10 @@ public final class CageDetector {
     private androidx.camera.core.Camera camera;
     public volatile float zoomMin = 1f, zoomMax = 1f, zoom = 1f;
     private float wantedZoom = 1f;
+    final ChalkRecorder recorder;
+    private volatile boolean recordWanted = false;     // bind a VideoCapture (with the overlay effect) next to the others
 
-    public CageDetector(Context ctx, LifecycleOwner owner) { this.ctx = ctx; this.owner = owner; }
+    public CageDetector(Context ctx, LifecycleOwner owner) { this.ctx = ctx; this.owner = owner; recorder = new ChalkRecorder(ctx); }
 
     public void start(boolean frontCamera) {
         this.front = frontCamera;
@@ -110,7 +112,13 @@ public final class CageDetector {
         analysis.setAnalyzer(exec, this::analyze);
         CameraSelector sel = front ? CameraSelector.DEFAULT_FRONT_CAMERA : CameraSelector.DEFAULT_BACK_CAMERA;
         try {
-            camera = provider.bindToLifecycle(owner, sel, preview, analysis);
+            if (recordWanted) {
+                // Three streams; CameraX 1.4 shares one between preview and video on cameras that can't run three.
+                androidx.camera.core.UseCaseGroup g = new androidx.camera.core.UseCaseGroup.Builder()
+                        .addUseCase(preview).addUseCase(analysis).addUseCase(recorder.capture())
+                        .addEffect(recorder.effect()).build();
+                camera = provider.bindToLifecycle(owner, sel, g);
+            } else camera = provider.bindToLifecycle(owner, sel, preview, analysis);
             running = true;
             if (preview.getResolutionInfo() != null && analysis.getResolutionInfo() != null)
                 sizes = "preview " + preview.getResolutionInfo().getResolution() + ", judged " + analysis.getResolutionInfo().getResolution();
@@ -121,8 +129,29 @@ public final class CageDetector {
         } catch (Exception e) {
             android.util.Log.e("CageDetector", "bind", e);
             running = false;
+            if (recordWanted) { recordWanted = false; bindError = e.getMessage(); bind(); }    // record failed: keep the game going
         }
     }
+    private String bindError;
+
+    /** Main thread. Rebinds with video, then starts writing; `done` runs on the main thread. */
+    public void startRecording(java.io.File out, boolean audio, ChalkRecorder.Done done) {
+        if (provider == null || recorder.recording()) { done.onDone(null, 0, "camera not ready"); return; }
+        recordWanted = true;
+        bindError = null;
+        bind();
+        if (!recordWanted) { recorder.release(); done.onDone(null, 0, "this camera can't record: " + bindError); return; }
+        recorder.start(out, audio, (f, ms, err) -> {
+            recordWanted = false;
+            recorder.release();
+            bind();                                              // back to preview + analysis only
+            done.onDone(f, ms, err);
+        });
+    }
+
+    public void stopRecording() { recorder.stop(); }
+
+    public boolean isRecording() { return recorder.recording(); }
 
     /** The activity hands over its PreviewView surface when the tab is visible (null to detach). */
     public void attachPreview(Preview.SurfaceProvider sp) {

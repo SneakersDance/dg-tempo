@@ -171,7 +171,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             svc.log(svc.settings.cagePaused ? "cage: PAUSED" : "cage: resumed");
             refreshCageButtons();
         });
-        findViewById(R.id.btnCageFlip).setOnClickListener(v -> { if (svc != null) svc.setCageFront(!svc.settings.cageFront); });
+        findViewById(R.id.btnCageFlip).setOnClickListener(v -> { if (svc != null) { if (recorder != null) recorder.stopIfRecording(); svc.setCageFront(!svc.settings.cageFront); } });
         fullCage = findViewById(R.id.fullCage);
         fullPreview = findViewById(R.id.fullPreview);
         fullPreview.setScaleType(androidx.camera.view.PreviewView.ScaleType.FIT_CENTER);
@@ -198,6 +198,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         setupVideoPaneGestures();
         moveVideoTo(cageVideoBox);
         findViewById(R.id.btnFullExit).setOnClickListener(v -> exitFullCage());
+        recorder = new RecordController(this, fullCage, fullOverlay, new TextView[]{fullTL, fullBL, fullBR},
+                findViewById(R.id.btnFullRec), findViewById(R.id.fullRec), () -> svc == null ? null : svc.cage);
+        findViewById(R.id.btnAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.btnRecOptions).setOnClickListener(v -> recorder.options(null));
+        cleanRecordings();
         findViewById(R.id.btnFullLock).setOnClickListener(v -> { btnCageLock.performClick(); showFullBar(); });
         findViewById(R.id.btnFullArm).setOnClickListener(v -> { btnArm.performClick(); showFullBar(); });
         findViewById(R.id.btnFullPause).setOnClickListener(v -> { btnCagePause.performClick(); showFullBar(); });
@@ -351,6 +356,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     @Override
     protected void onResume() {
+        offerPendingUpload();
         super.onResume();
         refreshPipParams();
         reportSelfWindow();
@@ -794,6 +800,31 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         try { startActivityForResult(i, REQ_VIDEO); } catch (Exception e) { note("no file picker available: " + e.getMessage()); }
     }
 
+    private RecordController recorder;
+
+    /** Recordings kept for an upload that never happened are removed after a week. */
+    private void cleanRecordings() {
+        java.io.File[] fs = new java.io.File(getFilesDir(), "recordings").listFiles();
+        if (fs == null) return;
+        String keep = getSharedPreferences(UploadService.PREFS, MODE_PRIVATE).getString("file", "");
+        for (java.io.File f : fs)
+            if (!f.getAbsolutePath().equals(keep) && f.lastModified() < System.currentTimeMillis() - 7 * 86_400_000L) f.delete();
+    }
+
+    /** An upload that stopped (no network, app closed): offer to carry on. */
+    private void offerPendingUpload() {
+        String title = UploadService.pendingTitle(this);
+        if (title == null || pendingAsked || UploadService.active) return;
+        pendingAsked = true;
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.up_title)
+                .setMessage(getString(R.string.up_resume, title))
+                .setPositiveButton(R.string.up_resume_yes, (d, w) -> UploadService.resume(this))
+                .setNegativeButton(R.string.up_discard, (d, w) -> UploadService.discard(this))
+                .show();
+    }
+    private boolean pendingAsked = false;
+
     private void enterFullCage() {
         if (svc == null || svc.cage == null || inFullCage) return;
         inFullCage = true;
@@ -814,6 +845,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     private void exitFullCage() {
         if (!inFullCage) return;
+        recorder.stopIfRecording();
         inFullCage = false;
         fullCage.setVisibility(View.GONE);
         mainRoot.setVisibility(View.VISIBLE);
