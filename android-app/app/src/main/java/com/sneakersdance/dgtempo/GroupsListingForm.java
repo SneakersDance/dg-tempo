@@ -94,9 +94,13 @@ final class GroupsListingForm extends GroupsScreen {
         EditText desc = ui.field(body, R.string.li_f_description_hint, true, GroupsApi.LISTING_BODY_MAX, in.body);
         desc.setMinLines(5);
 
-        if (editing == null && GroupsTab.mediaOn && g != null) {
+        // Editing: pictures can be added while the listing has room (up to 10 pictures or one video in all).
+        if (GroupsTab.mediaOn && g != null && (editing == null || GroupsApi.roomForMedia(editing))) {
             ui.section(body, a.getString(R.string.cm_pictures));
-            if (media == null) media = new GroupsMediaPicker(this, "post", "none", null, g.name);
+            if (media == null) {
+                media = new GroupsMediaPicker(this, "post", "none", null, g.name);
+                if (editing != null) media.alreadyOnPost(editing.media);
+            }
             body.addView(media.view());
         }
 
@@ -116,7 +120,11 @@ final class GroupsListingForm extends GroupsScreen {
             if (media != null && !media.isEmpty() && media.blocker() != 0) { ui.toast(media.blocker()); return; }
             java.util.List<String> ids = media == null ? null : media.mediaIds();
             v.setEnabled(false);
-            run(GroupsMediaPicker.retrying(() -> editing == null ? api.newListing(g.slug, in, ids) : api.editListing(editing.id, in)), p -> {
+            run(GroupsMediaPicker.retrying(() -> {
+                if (editing == null) return api.newListing(g.slug, in, ids);
+                GroupsApi.Post p = api.editListing(editing.id, in);
+                return ids == null || ids.isEmpty() ? p : api.addPostMedia(editing.id, ids);
+            }), p -> {
                 if (media != null) media.sent();
                 tab.markStale();
                 if (editing == null && p != null && p.id != null) tab.replace(new GroupsPost(tab, p.id));

@@ -5,10 +5,10 @@ import android.widget.EditText;
 import java.util.List;
 
 /**
- * New post in a group, or editing one's own post: text up to 10,000 characters, and on a new post
- * up to 10 pictures or one video (phase 3, when the site has media on). With media the text may be
- * empty. Editing changes the text only (empty is fine when the post has media); pictures are removed
- * from the post screen.
+ * New post in a group, or editing one's own post: text up to 10,000 characters, and up to 10
+ * pictures or one video for the post as a whole (phase 3, when the site has media on). With media
+ * the text may be empty. Editing changes the text and can add pictures or a video while there is
+ * room; pictures are removed from the post screen.
  */
 final class GroupsCompose extends GroupsScreen {
     private final GroupsApi.Group g;
@@ -24,8 +24,11 @@ final class GroupsCompose extends GroupsScreen {
         EditText text = ui.field(body, R.string.gr_post_hint, true, 10000, editing == null ? null : editing.body);
         text.setMinLines(8);
         text.requestFocus();
-        if (editing == null && GroupsTab.mediaOn && g != null) {
-            if (media == null) media = new GroupsMediaPicker(this, "post", null, null, g.name);
+        if (GroupsTab.mediaOn && g != null && (editing == null || GroupsApi.roomForMedia(editing))) {
+            if (media == null) {
+                media = new GroupsMediaPicker(this, "post", null, null, g.name);
+                if (editing != null) media.alreadyOnPost(editing.media);
+            }
             body.addView(media.view());
         }
         ui.wide(body, editing == null ? R.string.gr_publish : R.string.acct_save, true, v -> {
@@ -36,7 +39,11 @@ final class GroupsCompose extends GroupsScreen {
             if (hasMedia && media != null && media.blocker() != 0) { ui.toast(media.blocker()); return; }
             List<String> ids = media == null ? null : media.mediaIds();
             v.setEnabled(false);
-            run(GroupsMediaPicker.retrying(() -> editing == null ? api.newPost(g.slug, t, ids) : api.editPost(editing.id, t)), p -> {
+            run(GroupsMediaPicker.retrying(() -> {
+                if (editing == null) return api.newPost(g.slug, t, ids);
+                GroupsApi.Post p = api.editPost(editing.id, t);
+                return ids == null || ids.isEmpty() ? p : api.addPostMedia(editing.id, ids);
+            }), p -> {
                 if (media != null) media.sent();
                 tab.markStale();
                 if (editing == null && p != null && p.id != null && ids != null && !ids.isEmpty()) tab.replace(new GroupsPost(tab, p.id));

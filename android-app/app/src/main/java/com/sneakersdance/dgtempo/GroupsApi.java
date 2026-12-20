@@ -774,6 +774,20 @@ final class GroupsApi {
         return Post.from(send("POST", g(slug) + "/posts", withMedia(obj("body", body), mediaIds)));
     }
 
+    /** The author adds uploaded pictures or a video to their own post or open listing; returns the post. */
+    Post addPostMedia(String postId, List<String> mediaIds) throws Account.ApiError {
+        return Post.from(send("POST", p(postId) + "/media", withMedia(new JSONObject(), mediaIds)));
+    }
+
+    /** Whether the author can still add media to this post: no video on it, fewer than 10 pictures, and an open listing. */
+    static boolean roomForMedia(Post p) {
+        if (p == null) return false;
+        if (p.listing != null && !"open".equals(p.listing.status) && !"reserved".equals(p.listing.status)) return false;
+        int images = 0, videos = 0;
+        if (p.media != null) for (Media m : p.media) { if (m.video()) videos++; else images++; }
+        return picturesLeft(images, videos) > 0;
+    }
+
     /** Adds `mediaIds` when there are any. */
     static JSONObject withMedia(JSONObject o, List<String> mediaIds) {
         if (mediaIds == null || mediaIds.isEmpty()) return o;
