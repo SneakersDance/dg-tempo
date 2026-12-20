@@ -1027,7 +1027,6 @@
     <string name="msg_removed">سائٹ نے ہٹا دیا</string>
     <string name="msg_empty">ابھی کوئی پیغام نہیں۔</string>
     <string name="msg_older">پرانے پیغامات</string>
-    <string name="msg_not_encrypted">پیغامات اینڈ ٹو اینڈ انکرپٹڈ نہیں ہیں۔ سائٹ کے ایڈمنز سائٹ کو محفوظ رکھنے کے لیے انہیں پڑھ سکتے ہیں۔</string>
     <string name="msg_long_press">کسی پیغام کی رپورٹ کرنے، یا اپنا پیغام 24 گھنٹوں کے اندر حذف کرنے کے لیے اسے دبائے رکھیں۔</string>
     <string name="msg_request_from">%1$s آپ کو پیغام بھیجنا چاہتے ہیں۔</string>
     <string name="msg_delete_request_q">یہ درخواست حذف کریں؟ انہیں نہیں بتایا جائے گا۔</string>

@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Tinanggal ng site</string>
     <string name="msg_empty">Wala pang mensahe.</string>
     <string name="msg_older">Mga naunang mensahe</string>
-    <string name="msg_not_encrypted">Hindi end-to-end encrypted ang mga mensahe. Puwedeng basahin ng mga site admin ang mga ito para mapanatiling ligtas ang site.</string>
     <string name="msg_long_press">Pindutin nang matagal ang isang mensahe para i-report ito, o para burahin ang sarili mong mensahe sa loob ng 24 na oras.</string>
     <string name="msg_request_from">Gustong mag-message sa iyo ni %1$s.</string>
     <string name="msg_delete_request_q">Burahin ang request na ito? Hindi sila sasabihan.</string>

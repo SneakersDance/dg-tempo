@@ -1027,7 +1027,6 @@
     <string name="msg_removed">توسط سایت حذف شد</string>
     <string name="msg_empty">هنوز پیامی نیست.</string>
     <string name="msg_older">پیام‌های قبلی</string>
-    <string name="msg_not_encrypted">پیام‌ها رمزگذاری سرتاسری ندارند. مدیران سایت برای حفظ امنیت سایت می‌توانند آن‌ها را بخوانند.</string>
     <string name="msg_long_press">روی پیامی انگشت نگه دارید تا آن را گزارش کنید، یا پیام‌های خودتان را تا 24 ساعت حذف کنید.</string>
     <string name="msg_request_from">%1$s می‌خواهد به شما پیام دهد.</string>
     <string name="msg_delete_request_q">این درخواست حذف شود؟ به او اطلاع داده نمی‌شود.</string>

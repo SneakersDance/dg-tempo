@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Umeondolewa na tovuti</string>
     <string name="msg_empty">Bado hakuna jumbe.</string>
     <string name="msg_older">Jumbe za awali</string>
-    <string name="msg_not_encrypted">Jumbe hazijasimbwa kwa njia fiche kutoka mwanzo hadi mwisho. Wasimamizi wa tovuti wanaweza kuzisoma ili kuweka tovuti salama.</string>
     <string name="msg_long_press">Bonyeza ujumbe kwa muda mrefu ili kuuripoti, au ili kufuta ujumbe wako ndani ya saa 24.</string>
     <string name="msg_request_from">%1$s anataka kukutumia ujumbe.</string>
     <string name="msg_delete_request_q">Ufute ombi hili? Hataarifiwa.</string>

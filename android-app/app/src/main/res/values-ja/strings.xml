@@ -1027,7 +1027,6 @@
     <string name="msg_removed">サイトにより削除されました</string>
     <string name="msg_empty">まだメッセージはありません。</string>
     <string name="msg_older">以前のメッセージ</string>
-    <string name="msg_not_encrypted">メッセージはエンドツーエンドで暗号化されていません。サイトの安全を守るため、サイト管理者がメッセージを読むことがあります。</string>
     <string name="msg_long_press">メッセージを長押しすると報告できます。自分のメッセージは24時間以内なら削除できます。</string>
     <string name="msg_request_from">%1$s さんがあなたにメッセージを送りたいと思っています。</string>
     <string name="msg_delete_request_q">このリクエストを削除しますか？相手には通知されません。</string>

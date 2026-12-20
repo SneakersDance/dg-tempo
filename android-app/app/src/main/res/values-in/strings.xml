@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Dihapus oleh situs</string>
     <string name="msg_empty">Belum ada pesan.</string>
     <string name="msg_older">Pesan sebelumnya</string>
-    <string name="msg_not_encrypted">Pesan tidak terenkripsi ujung ke ujung. Admin situs dapat membacanya untuk menjaga keamanan situs.</string>
     <string name="msg_long_press">Tekan lama sebuah pesan untuk melaporkannya, atau untuk menghapus pesanmu sendiri dalam 24 jam.</string>
     <string name="msg_request_from">%1$s ingin mengirimimu pesan.</string>
     <string name="msg_delete_request_q">Hapus permintaan ini? Mereka tidak akan diberi tahu.</string>

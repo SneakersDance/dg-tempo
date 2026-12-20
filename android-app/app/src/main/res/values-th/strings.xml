@@ -1027,7 +1027,6 @@
     <string name="msg_removed">ถูกลบโดยเว็บไซต์</string>
     <string name="msg_empty">ยังไม่มีข้อความ</string>
     <string name="msg_older">ข้อความก่อนหน้า</string>
-    <string name="msg_not_encrypted">ข้อความไม่ได้เข้ารหัสแบบต้นทางถึงปลายทาง ผู้ดูแลเว็บไซต์สามารถอ่านข้อความได้เพื่อรักษาความปลอดภัยของเว็บไซต์</string>
     <string name="msg_long_press">กดค้างที่ข้อความเพื่อรายงาน หรือเพื่อลบข้อความของคุณเองภายใน 24 ชั่วโมง</string>
     <string name="msg_request_from">%1$s อยากส่งข้อความถึงคุณ</string>
     <string name="msg_delete_request_q">ลบคำขอนี้ไหม อีกฝ่ายจะไม่ได้รับแจ้ง</string>

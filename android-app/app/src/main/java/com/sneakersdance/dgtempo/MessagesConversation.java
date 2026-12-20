@@ -212,12 +212,9 @@ final class MessagesConversation extends GroupsScreen {
             ui.scamWarning(head);
         }
 
-        TextView e2e = ui.text(head, a.getString(R.string.msg_not_encrypted), 12, ui.cMuted);
-        e2e.setGravity(Gravity.CENTER_HORIZONTAL);
-        e2e.setPadding(ui.dp(8), ui.dp(8), ui.dp(8), ui.dp(2));
         TextView tip = ui.text(head, a.getString(R.string.msg_long_press), 11, ui.cDim);
         tip.setGravity(Gravity.CENTER_HORIZONTAL);
-        tip.setPadding(0, 0, 0, ui.dp(8));
+        tip.setPadding(0, ui.dp(8), 0, ui.dp(8));
     }
 
     private void closeAndRefresh() {
@@ -432,8 +429,6 @@ final class MessagesConversation extends GroupsScreen {
         }
         EditText text = ui.field(box, R.string.msg_hint, true, GroupsApi.MESSAGE_MAX, null);
         ui.muted(box, s.a.getString(R.string.msg_request_note));
-        TextView e2e = ui.text(box, s.a.getString(R.string.msg_not_encrypted), 12, ui.cMuted);
-        e2e.setPadding(0, ui.dp(6), 0, 0);
         final EditText whoF = who;
         AlertDialog d = new AlertDialog.Builder(s.a).setTitle(R.string.msg_new).setView(hold[0])
                 .setPositiveButton(R.string.gr_send, null).setNegativeButton(R.string.up_cancel, null).create();

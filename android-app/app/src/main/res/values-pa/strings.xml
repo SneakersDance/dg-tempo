@@ -1027,7 +1027,6 @@
     <string name="msg_removed">ਸਾਈਟ ਨੇ ਹਟਾਇਆ</string>
     <string name="msg_empty">ਅਜੇ ਕੋਈ ਮੈਸੇਜ ਨਹੀਂ।</string>
     <string name="msg_older">ਪਹਿਲਾਂ ਦੇ ਮੈਸੇਜ</string>
-    <string name="msg_not_encrypted">ਮੈਸੇਜ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਨਹੀਂ ਹਨ। ਸਾਈਟ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਸਾਈਟ ਐਡਮਿਨ ਇਨ੍ਹਾਂ ਨੂੰ ਪੜ੍ਹ ਸਕਦੇ ਹਨ।</string>
     <string name="msg_long_press">ਕਿਸੇ ਮੈਸੇਜ ਦੀ ਰਿਪੋਰਟ ਕਰਨ ਲਈ, ਜਾਂ 24 ਘੰਟਿਆਂ ਦੇ ਅੰਦਰ ਆਪਣਾ ਮੈਸੇਜ ਮਿਟਾਉਣ ਲਈ, ਉਸਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ।</string>
     <string name="msg_request_from">%1$s ਤੁਹਾਨੂੰ ਮੈਸੇਜ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਨ।</string>
     <string name="msg_delete_request_q">ਕੀ ਇਹ ਬੇਨਤੀ ਮਿਟਾਉਣੀ ਹੈ? ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸਿਆ ਨਹੀਂ ਜਾਵੇਗਾ।</string>
