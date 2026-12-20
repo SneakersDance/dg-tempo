@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">لقد حظرت هذا العضو.</string>
     <string name="gr_err_last_media">أضف نصًا قبل إزالة آخر صورة أو فيديو، أو احذف المنشور.</string>
     <string name="cm_video_upload_failed">لم يُرفع الفيديو. أزله وأضفه مرة أخرى.</string>
+    <string name="se_hint">ابحث عن أعضاء ومجموعات ومنشورات وعروض</string>
+    <string name="se_see_all">عرض الكل</string>
+    <string name="se_min_chars">اكتب حرفين على الأقل للبحث.</string>
+    <string name="se_none">لم يتم العثور على شيء لـ «%1$s».</string>
+    <string name="se_closed">البحث غير متاح بعد.</string>
 </resources>

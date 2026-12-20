@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Umemzuia mwanachama huyu.</string>
     <string name="gr_err_last_media">Ongeza maandishi kabla ya kuondoa picha au video ya mwisho, au futa chapisho.</string>
     <string name="cm_video_upload_failed">Video haikupakiwa. Iondoe na uiongeze tena.</string>
+    <string name="se_hint">Tafuta wanachama, vikundi, machapisho na matangazo</string>
+    <string name="se_see_all">Ona yote</string>
+    <string name="se_min_chars">Andika angalau herufi 2 ili kutafuta.</string>
+    <string name="se_none">Hakuna kilichopatikana kwa “%1$s”.</string>
+    <string name="se_closed">Utafutaji bado haujafunguliwa.</string>
 </resources>

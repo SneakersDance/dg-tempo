@@ -616,6 +616,61 @@ final class GroupsApi {
         }
     }
 
+    /** GET /search (website src/lib/search/search.ts, SearchResult). */
+    static final class SearchResult {
+        /** One member: the public profile (as GET /users/{handle}) and their trust facts (may be null). */
+        static final class MemberHit {
+            Profile profile; String bio;
+            Trust trust;
+            static MemberHit from(JSONObject o) {
+                MemberHit m = new MemberHit();
+                m.profile = Profile.from(o); m.bio = str(o, "bio"); m.trust = Trust.from(o.optJSONObject("trust"));
+                return m;
+            }
+        }
+        String q, nextCursor;
+        List<MemberHit> members = new ArrayList<>();
+        List<Group> groups = new ArrayList<>();
+        List<Post> posts = new ArrayList<>(), listings = new ArrayList<>();
+        /** Which sections exist for me; all true when an older answer has no `sections`. */
+        boolean membersOn = true, groupsOn = true, postsOn = true, listingsOn = true;
+        static SearchResult from(JSONObject o) {
+            SearchResult r = new SearchResult();
+            r.q = o.optString("q", ""); r.nextCursor = str(o, "nextCursor");
+            r.members = list(o.optJSONArray("members"), MemberHit::from);
+            r.groups = list(o.optJSONArray("groups"), Group::from);
+            r.posts = list(o.optJSONArray("posts"), Post::from);
+            r.listings = list(o.optJSONArray("listings"), Post::from);
+            JSONObject s = o.optJSONObject("sections");
+            if (s != null) {
+                r.membersOn = s.optBoolean("members"); r.groupsOn = s.optBoolean("groups");
+                r.postsOn = s.optBoolean("posts"); r.listingsOn = s.optBoolean("listings");
+            }
+            return r;
+        }
+        /** Whether the section of this type (SearchQuery.TYPES) exists; "all" always does. */
+        boolean on(String type) {
+            switch (type) {
+                case SearchQuery.MEMBERS: return membersOn;
+                case SearchQuery.GROUPS: return groupsOn;
+                case SearchQuery.POSTS: return postsOn;
+                case SearchQuery.LISTINGS: return listingsOn;
+                default: return true;
+            }
+        }
+        /** How many results came back for one type. */
+        int count(String type) {
+            switch (type) {
+                case SearchQuery.MEMBERS: return members.size();
+                case SearchQuery.GROUPS: return groups.size();
+                case SearchQuery.POSTS: return posts.size();
+                case SearchQuery.LISTINGS: return listings.size();
+                default: return members.size() + groups.size() + posts.size() + listings.size();
+            }
+        }
+        boolean empty() { return count(SearchQuery.ALL) == 0; }
+    }
+
     /** {likes, liked} after a like or unlike. */
     static final class Likes {
         final int likes; final boolean liked;
@@ -846,6 +901,11 @@ final class GroupsApi {
     }
     static String messagesPath(String id, String after, String before, String since) {
         return q(cv(id) + "/messages", "after", after, "before", before, "since", since);
+    }
+
+    /** Members, groups, posts and listings in one search; type all, members, groups, posts or listings (SearchQuery). */
+    SearchResult search(String query, String type, String cursor) throws Account.ApiError {
+        return SearchResult.from(get(SearchQuery.path(query, type, cursor)));
     }
 
     /** A member's profile by handle; NOT_FOUND also when they blocked me. */

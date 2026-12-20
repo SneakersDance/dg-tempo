@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">你已封鎖此成員。</string>
     <string name="gr_err_last_media">請先加入文字再移除最後一張圖片或影片，或刪除這則貼文。</string>
     <string name="cm_video_upload_failed">影片未上傳成功。請移除後重新加入。</string>
+    <string name="se_hint">搜尋成員、社團、貼文和二手物</string>
+    <string name="se_see_all">查看全部</string>
+    <string name="se_min_chars">請至少輸入 2 個字元來搜尋。</string>
+    <string name="se_none">找不到與「%1$s」相關的結果。</string>
+    <string name="se_closed">搜尋尚未開放。</string>
 </resources>

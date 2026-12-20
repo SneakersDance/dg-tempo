@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Bu üyeyi engellediniz.</string>
     <string name="gr_err_last_media">Son fotoğrafı veya videoyu kaldırmadan önce metin ekleyin ya da gönderiyi silin.</string>
     <string name="cm_video_upload_failed">Video yüklenmedi. Kaldırıp yeniden ekleyin.</string>
+    <string name="se_hint">Üye, grup, gönderi ve ilan ara</string>
+    <string name="se_see_all">Tümünü gör</string>
+    <string name="se_min_chars">Aramak için en az 2 karakter yazın.</string>
+    <string name="se_none">“%1$s” için sonuç bulunamadı.</string>
+    <string name="se_closed">Arama henüz açılmadı.</string>
 </resources>

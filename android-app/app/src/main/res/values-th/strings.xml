@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">คุณบล็อกสมาชิกคนนี้แล้ว</string>
     <string name="gr_err_last_media">เพิ่มข้อความก่อนลบรูปหรือวิดีโอสุดท้าย หรือลบโพสต์</string>
     <string name="cm_video_upload_failed">วิดีโอไม่ได้อัปโหลด ลบออกแล้วเพิ่มใหม่อีกครั้ง</string>
+    <string name="se_hint">ค้นหาสมาชิก กลุ่ม โพสต์ และประกาศ</string>
+    <string name="se_see_all">ดูทั้งหมด</string>
+    <string name="se_min_chars">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</string>
+    <string name="se_none">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
+    <string name="se_closed">การค้นหายังไม่เปิดให้ใช้</string>
 </resources>

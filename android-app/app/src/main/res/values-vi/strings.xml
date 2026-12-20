@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Bạn đã chặn thành viên này.</string>
     <string name="gr_err_last_media">Hãy thêm chữ trước khi gỡ ảnh hoặc video cuối cùng, hoặc xóa bài viết.</string>
     <string name="cm_video_upload_failed">Video chưa được tải lên. Hãy gỡ và thêm lại.</string>
+    <string name="se_hint">Tìm thành viên, nhóm, bài đăng và tin rao</string>
+    <string name="se_see_all">Xem tất cả</string>
+    <string name="se_min_chars">Nhập ít nhất 2 ký tự để tìm.</string>
+    <string name="se_none">Không tìm thấy kết quả cho “%1$s”.</string>
+    <string name="se_closed">Tính năng tìm kiếm chưa mở.</string>
 </resources>

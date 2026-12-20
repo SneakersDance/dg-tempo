@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">このメンバーをブロックしています。</string>
     <string name="gr_err_last_media">最後の写真や動画を削除する前にテキストを追加するか、投稿を削除してください。</string>
     <string name="cm_video_upload_failed">動画をアップロードできませんでした。削除してもう一度追加してください。</string>
+    <string name="se_hint">メンバー、グループ、投稿、出品を検索</string>
+    <string name="se_see_all">すべて表示</string>
+    <string name="se_min_chars">2文字以上入力して検索してください。</string>
+    <string name="se_none">「%1$s」に一致するものはありません。</string>
+    <string name="se_closed">検索はまだ利用できません。</string>
 </resources>

@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Ka toshe wannan memba.</string>
     <string name="gr_err_last_media">Ƙara rubutu kafin cire hoto ko bidiyo na ƙarshe, ko share rubutun.</string>
     <string name="cm_video_upload_failed">Bidiyon bai loda ba. Cire shi ka sake ƙara shi.</string>
+    <string name="se_hint">Nemo mambobi, ƙungiyoyi, rubuce-rubuce da tallace-tallace</string>
+    <string name="se_see_all">Duba duka</string>
+    <string name="se_min_chars">Rubuta aƙalla haruffa 2 don nema.</string>
+    <string name="se_none">Ba a sami komai ba don “%1$s”.</string>
+    <string name="se_closed">Ba a buɗe nema ba tukuna.</string>
 </resources>

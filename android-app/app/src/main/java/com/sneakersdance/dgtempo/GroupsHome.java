@@ -91,8 +91,13 @@ final class GroupsHome extends GroupsScreen {
     }
 
     /** A group in a list: name, type and size, unread count; opens the group. */
-    void groupRow(LinearLayout list, GroupsApi.Group g) {
-        LinearLayout card = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+    void groupRow(LinearLayout list, GroupsApi.Group g) { groupRow(this, list, g); }
+
+    /** The same row on any screen (Search). */
+    static void groupRow(GroupsScreen s, LinearLayout list, GroupsApi.Group g) {
+        GroupsUi ui = s.ui;
+        android.app.Activity a = s.a;
+        LinearLayout card = ui.tapCard(list, v -> s.open(new GroupsGroup(s.tab, g.slug, g.name)));
         LinearLayout c = card;
         if (g.coverUrl != null) {              // the cover as a small square to the left of the name
             card.setOrientation(LinearLayout.HORIZONTAL);

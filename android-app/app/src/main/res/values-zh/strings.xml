@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">你已屏蔽此成员。</string>
     <string name="gr_err_last_media">请先添加文字再移除最后一张图片或视频，或删除该帖子。</string>
     <string name="cm_video_upload_failed">视频未上传成功。请移除后重新添加。</string>
+    <string name="se_hint">搜索成员、群组、帖子和闲置</string>
+    <string name="se_see_all">查看全部</string>
+    <string name="se_min_chars">请至少输入 2 个字符进行搜索。</string>
+    <string name="se_none">没有找到与“%1$s”相关的结果。</string>
+    <string name="se_closed">搜索尚未开放。</string>
 </resources>

@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">آپ نے اس رکن کو بلاک کیا ہے۔</string>
     <string name="gr_err_last_media">آخری تصویر یا ویڈیو ہٹانے سے پہلے کچھ متن شامل کریں، یا پوسٹ حذف کریں۔</string>
     <string name="cm_video_upload_failed">ویڈیو اپ لوڈ نہیں ہوئی۔ اسے ہٹا کر دوبارہ شامل کریں۔</string>
+    <string name="se_hint">اراکین، گروپس، پوسٹس اور لسٹنگز تلاش کریں</string>
+    <string name="se_see_all">سب دیکھیں</string>
+    <string name="se_min_chars">تلاش کے لیے کم از کم 2 حروف لکھیں۔</string>
+    <string name="se_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
+    <string name="se_closed">تلاش ابھی کھلی نہیں ہے۔</string>
 </resources>

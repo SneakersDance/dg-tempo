@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Вы заблокировали этого участника.</string>
     <string name="gr_err_last_media">Добавьте текст, прежде чем удалять последнее фото или видео, или удалите публикацию.</string>
     <string name="cm_video_upload_failed">Видео не загрузилось. Удалите его и добавьте снова.</string>
+    <string name="se_hint">Поиск участников, групп, публикаций и объявлений</string>
+    <string name="se_see_all">Все</string>
+    <string name="se_min_chars">Введите хотя бы 2 символа для поиска.</string>
+    <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
+    <string name="se_closed">Поиск пока не открыт.</string>
 </resources>

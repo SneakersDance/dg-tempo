@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">तुम्ही या सदस्याला ब्लॉक केले आहे.</string>
     <string name="gr_err_last_media">शेवटचा फोटो किंवा व्हिडिओ काढण्यापूर्वी काही मजकूर जोडा, किंवा पोस्ट हटवा.</string>
     <string name="cm_video_upload_failed">व्हिडिओ अपलोड झाला नाही. तो काढा आणि पुन्हा जोडा.</string>
+    <string name="se_hint">सदस्य, ग्रुप, पोस्ट आणि लिस्टिंग शोधा</string>
+    <string name="se_see_all">सर्व पहा</string>
+    <string name="se_min_chars">शोधण्यासाठी किमान 2 अक्षरे लिहा.</string>
+    <string name="se_none">“%1$s” साठी काहीही सापडले नाही.</string>
+    <string name="se_closed">शोध अजून सुरू झालेला नाही.</string>
 </resources>

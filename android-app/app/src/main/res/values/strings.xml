@@ -1126,4 +1126,9 @@
     <string name="pr_blocked_note">You blocked this member.</string>
     <string name="gr_err_last_media">Add some text before removing the last picture or video, or delete the post.</string>
     <string name="cm_video_upload_failed">The video didn’t upload. Remove it and add it again.</string>
+    <string name="se_hint">Search members, groups, posts and listings</string>
+    <string name="se_see_all">See all</string>
+    <string name="se_min_chars">Type at least 2 characters to search.</string>
+    <string name="se_none">Nothing found for “%1$s”.</string>
+    <string name="se_closed">Search isn’t open yet.</string>
 </resources>

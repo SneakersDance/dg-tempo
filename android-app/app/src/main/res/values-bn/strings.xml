@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">আপনি এই সদস্যকে ব্লক করেছেন।</string>
     <string name="gr_err_last_media">শেষ ছবি বা ভিডিও সরানোর আগে কিছু লেখা যোগ করুন, অথবা পোস্টটি মুছুন।</string>
     <string name="cm_video_upload_failed">ভিডিওটি আপলোড হয়নি। সরিয়ে আবার যোগ করুন।</string>
+    <string name="se_hint">সদস্য, গ্রুপ, পোস্ট ও লিস্টিং খুঁজুন</string>
+    <string name="se_see_all">সব দেখুন</string>
+    <string name="se_min_chars">খুঁজতে অন্তত ২টি অক্ষর লিখুন।</string>
+    <string name="se_none">“%1$s”-এর জন্য কিছু পাওয়া যায়নি।</string>
+    <string name="se_closed">সার্চ এখনও চালু হয়নি।</string>
 </resources>

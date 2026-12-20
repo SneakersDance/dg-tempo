@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">మీరు ఈ సభ్యుడిని బ్లాక్ చేశారు.</string>
     <string name="gr_err_last_media">చివరి ఫోటో లేదా వీడియోను తీసివేసే ముందు కొంత టెక్స్ట్ జోడించండి, లేదా పోస్ట్‌ను తొలగించండి.</string>
     <string name="cm_video_upload_failed">వీడియో అప్‌లోడ్ కాలేదు. దాన్ని తీసివేసి మళ్లీ జోడించండి.</string>
+    <string name="se_hint">సభ్యులు, గ్రూప్‌లు, పోస్ట్‌లు, లిస్టింగ్‌లను వెతకండి</string>
+    <string name="se_see_all">అన్నీ చూడండి</string>
+    <string name="se_min_chars">వెతకడానికి కనీసం 2 అక్షరాలు టైప్ చేయండి.</string>
+    <string name="se_none">“%1$s” కోసం ఏమీ కనుగొనబడలేదు.</string>
+    <string name="se_closed">శోధన ఇంకా తెరవబడలేదు.</string>
 </resources>
