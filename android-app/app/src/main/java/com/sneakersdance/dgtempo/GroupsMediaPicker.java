@@ -132,8 +132,18 @@ final class GroupsMediaPicker implements UploadService.Listener {
         return root;
     }
 
-    private int images() { int n = 0; for (Item i : items) if (!i.video) n++; return n; }
-    private int videos() { int n = 0; for (Item i : items) if (i.video) n++; return n; }
+    /** Media already on the post being edited: the limits are for the post as a whole. */
+    private int onPostImages = 0, onPostVideos = 0;
+
+    /** Editing a published post: count what it already has. */
+    GroupsMediaPicker alreadyOnPost(List<GroupsApi.Media> media) {
+        onPostImages = 0; onPostVideos = 0;
+        if (media != null) for (GroupsApi.Media m : media) { if (m.video()) onPostVideos++; else onPostImages++; }
+        return this;
+    }
+
+    private int images() { int n = onPostImages; for (Item i : items) if (!i.video) n++; return n; }
+    private int videos() { int n = onPostVideos; for (Item i : items) if (i.video) n++; return n; }
 
     private void refresh() {
         if (released || root == null) return;

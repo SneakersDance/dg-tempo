@@ -216,4 +216,18 @@ public class GroupsTest {
         assertEquals(4000, small.failure());
         assertEquals(5000, small.failure());
     }
+
+    @Test public void roomForMediaWhenEditing() throws Exception {
+        String head = "{\"id\":\"p\",\"group\":{\"id\":\"g\",\"slug\":\"s\",\"name\":\"n\"},\"author\":{\"id\":\"me\",\"name\":\"Me\"},";
+        org.junit.Assert.assertTrue(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + "\"media\":[]}"))));
+        org.junit.Assert.assertTrue(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + "\"media\":[{\"id\":\"m\",\"kind\":\"image\"}]}"))));
+        org.junit.Assert.assertFalse(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + "\"media\":[{\"id\":\"m\",\"kind\":\"video\"}]}"))));
+        StringBuilder ten = new StringBuilder();
+        for (int i = 0; i < 10; i++) ten.append(i == 0 ? "" : ",").append("{\"id\":\"m").append(i).append("\",\"kind\":\"image\"}");
+        org.junit.Assert.assertFalse(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + "\"media\":[" + ten + "]}"))));
+        String listing = "\"kind\":\"listing\",\"listing\":{\"type\":\"giveaway\",\"category\":\"sneakers\",\"title\":\"t\",\"status\":\"";
+        org.junit.Assert.assertTrue(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + listing + "open\"},\"media\":[]}"))));
+        org.junit.Assert.assertFalse(GroupsApi.roomForMedia(GroupsApi.Post.from(j(head + listing + "done\"},\"media\":[]}"))));
+        org.junit.Assert.assertFalse(GroupsApi.roomForMedia(null));
+    }
 }
