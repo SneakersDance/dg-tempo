@@ -107,6 +107,7 @@ final class GroupsPost extends GroupsScreen {
         TextView t = ui.userText(c, p.body, 16);
         t.setPadding(0, ui.dp(6), 0, ui.dp(6));
         if (p.body == null || p.body.isEmpty()) t.setVisibility(View.GONE);
+        GroupsMedia.grid(ui, c, p.media, 0, p.mine && p.visible() ? m -> act(() -> api.removePostMedia(p.id, m.id), null) : null);
         if (!p.visible()) removedNote(c, "post", p.id, p.status, p.removedReason, p.mine);
 
         LinearLayout b = ui.buttons(c);

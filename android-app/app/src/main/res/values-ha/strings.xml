@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Rubuta saƙo (har haruffa 4,000).</string>
     <string name="msg_err_limit_messages">Ka aika iyakar saƙonnin da aka yarda yau. Sake gwadawa gobe.</string>
     <string name="msg_err_limit_conversations">Ka fara iyakar sababbin tattaunawa da aka yarda yau. Sake gwadawa gobe.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Hotuna</string>
+    <string name="cm_camera">Kyamara</string>
+    <string name="cm_video">Bidiyo</string>
+    <string name="cm_recording">Rikodin DG Tempo</string>
+    <string name="cm_attach">Ƙara hotuna ko bidiyo</string>
+    <string name="cm_consent_title">Kafin ka raba hotuna ko bidiyo</string>
+    <string name="cm_people">Mutanen da ke ciki</string>
+    <string name="cm_upload">Ɗora</string>
+    <string name="cm_preparing">Ana shiryawa…</string>
+    <string name="cm_remove">Cire</string>
+    <string name="cm_remove_q">Cire wannan daga rubutunka? Ba za a iya dawo da shi ba.</string>
+    <string name="cm_processing">Ana sarrafawa…</string>
+    <string name="cm_video_failed">Ba a iya sarrafa wannan bidiyon ba.</string>
+    <string name="cm_wait">Jira har hotunan su gama ɗoruwa.</string>
+    <string name="cm_video_background">Bidiyon zai ci gaba da ɗoruwa a bayan fage, har bayan ka wallafa.</string>
+    <string name="cm_play">Kunna bidiyo</string>
+    <string name="cm_picture_n">Hoto %1$d cikin %2$d</string>
+    <string name="cm_close">Rufe</string>
+    <string name="cm_camera_denied">Ba da izinin kyamara don ɗaukar hoto.</string>
+    <string name="cm_no_recordings">Babu rikodin DG Tempo a wannan wayar.</string>
+    <string name="cm_pick_recording">Zaɓi rikodi</string>
+    <string name="cm_cover">Hoton bango</string>
+    <string name="cm_cover_choose">Zaɓi hoton bango</string>
+    <string name="cm_cover_remove">Cire hoton bango</string>
+    <string name="cm_cover_remove_q">Cire hoton bangon ƙungiyar?</string>
+    <string name="cm_err_not_ready">Har yanzu ana ɗora wani hoto. Sake gwadawa nan da ɗan lokaci.</string>
+    <string name="cm_err_closed">An kashe hotuna da bidiyo a yanzu.</string>
+    <string name="cm_err_blocked">An toshe ɗorawa a wannan asusun.</string>
+    <string name="cm_err_consent">Sake duba bayanan, sannan ka sake ƙara hotunan.</string>
+    <string name="cm_err_limit">Ka ɗora iyakar hotuna ko bidiyon da aka yarda yau. Sake gwadawa gobe.</string>
+    <string name="cm_err_big">Bidiyo zai iya kai minti 10 da 1 GB.</string>
+    <string name="cm_err_count">Har hotuna 10 ko bidiyo 1, ba duka biyun ba.</string>
+    <string name="cm_err_used">An riga an yi amfani da wannan ɗorawar. Cire ta ka sake ƙarawa.</string>
+    <string name="cm_err_failed">Wata ɗorawa ta gaza. Cire ta ka sake gwadawa.</string>
+    <string name="cm_err_expired">Ɗorawar ta ɗauki lokaci mai tsawo. Sake ƙara bidiyon.</string>
+    <string name="cm_err_file">Ba a iya karanta wannan fayil ɗin ba.</string>
 </resources>

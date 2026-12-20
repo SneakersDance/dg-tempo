@@ -663,7 +663,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false); featuresAt = 0; return; }
+        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; return; }
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
@@ -679,7 +679,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     ((TextView) findViewById(R.id.meName)).setText(name);
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");
-                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"));
+                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
                 });
             } catch (Account.ApiError e) {
                 runOnUiThread(() -> { if (!new Account(this).signedIn()) refreshMe(); });
@@ -692,8 +692,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
      * `features.messages` (app-navigation.md). The last answer is kept so the tabs don't blink at
      * start; every /me fetch updates it.
      */
-    private void setCommunityTabs(boolean groups, boolean messages) {
-        getSharedPreferences("account", MODE_PRIVATE).edit().putBoolean("features_groups", groups).putBoolean("features_messages", messages).apply();
+    private void setCommunityTabs(boolean groups, boolean messages, boolean media) {
+        getSharedPreferences("account", MODE_PRIVATE).edit().putBoolean("features_groups", groups).putBoolean("features_messages", messages)
+                .putBoolean("features_media", media).apply();
         featuresAt = System.currentTimeMillis();
         applyCommunityTabs();
     }
@@ -704,6 +705,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean messages = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_messages", false);
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
+        GroupsTab.mediaOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_media", false);
         boolean resumed = getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED);
         if (messagesTab != null) {
             if (messages && resumed) messagesTab.startBadge();
@@ -728,7 +730,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         new Thread(() -> {
             try {
                 org.json.JSONObject f = acct.me().optJSONObject("features");
-                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages")); });
+                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media")); });
             } catch (Account.ApiError e) {
                 featuresAt = 0;
                 runOnUiThread(() -> { if (!isDestroyed()) applyCommunityTabs(); });

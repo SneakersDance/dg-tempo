@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">請輸入訊息（最多 4,000 個字元）。</string>
     <string name="msg_err_limit_messages">你今天傳送的訊息已達上限，請明天再試。</string>
     <string name="msg_err_limit_conversations">你今天開始的新對話已達上限，請明天再試。</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">相片</string>
+    <string name="cm_camera">相機</string>
+    <string name="cm_video">影片</string>
+    <string name="cm_recording">DG Tempo 錄影</string>
+    <string name="cm_attach">加入相片或影片</string>
+    <string name="cm_consent_title">分享相片或影片之前</string>
+    <string name="cm_people">當中的人</string>
+    <string name="cm_upload">上載</string>
+    <string name="cm_preparing">正在準備…</string>
+    <string name="cm_remove">移除</string>
+    <string name="cm_remove_q">要從你的貼文中移除嗎？移除後無法復原。</string>
+    <string name="cm_processing">正在處理…</string>
+    <string name="cm_video_failed">無法處理這段影片。</string>
+    <string name="cm_wait">請等相片上載完成。</string>
+    <string name="cm_video_background">發佈後，影片亦會在背景繼續上載。</string>
+    <string name="cm_play">播放影片</string>
+    <string name="cm_picture_n">第 %1$d 張，共 %2$d 張</string>
+    <string name="cm_close">關閉</string>
+    <string name="cm_camera_denied">請允許使用相機來拍照。</string>
+    <string name="cm_no_recordings">這部手機上沒有 DG Tempo 錄影。</string>
+    <string name="cm_pick_recording">選擇錄影</string>
+    <string name="cm_cover">封面相片</string>
+    <string name="cm_cover_choose">選擇封面</string>
+    <string name="cm_cover_remove">移除封面</string>
+    <string name="cm_cover_remove_q">要移除群組的封面相片嗎？</string>
+    <string name="cm_err_not_ready">仍有相片正在上載，請稍後再試。</string>
+    <string name="cm_err_closed">相片和影片功能暫時關閉。</string>
+    <string name="cm_err_blocked">此帳戶已被禁止上載。</string>
+    <string name="cm_err_consent">請重新剔選聲明，然後再加入相片。</string>
+    <string name="cm_err_limit">你今天上載的相片或影片已達上限，請明天再試。</string>
+    <string name="cm_err_big">影片最長 10 分鐘，最大 1 GB。</string>
+    <string name="cm_err_count">最多 10 張相片或 1 段影片，不能同時加入。</string>
+    <string name="cm_err_used">這項上載已被使用。請移除後再加入。</string>
+    <string name="cm_err_failed">有一項上載失敗。請移除後再試。</string>
+    <string name="cm_err_expired">上載時間過長。請重新加入影片。</string>
+    <string name="cm_err_file">無法讀取這個檔案。</string>
 </resources>

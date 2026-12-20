@@ -84,6 +84,7 @@ final class GroupsListings extends GroupsScreen {
         GroupsApi.Listing l = p.listing;
         LinearLayout c = ui.tapCard(list, v -> s.open(new GroupsPost(s.tab, p.id)));
         badges(ui, c, l, p);
+        GroupsMedia.cardPicture(ui, c, p.media);
         TextView t = ui.text(c, l.title, 16, ui.cText);
         t.setTypeface(null, android.graphics.Typeface.BOLD);
         t.setMaxLines(2); t.setEllipsize(TextUtils.TruncateAt.END);

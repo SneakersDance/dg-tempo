@@ -10,13 +10,15 @@ import java.util.function.Consumer;
 /**
  * New listing in a group, or editing one's own (docs/groups/listings.md, "Fields"): type, category,
  * title, size, condition, country and city, handover, what they look for (trade and swap), and the
- * description. No price: selling for money isn't allowed. Phase 2 has no pictures yet.
+ * description. No price: selling for money isn't allowed. A new listing takes up to 10 pictures or
+ * one video (phase 3); the people statement defaults to "There are no people in it" (item photos).
  */
 final class GroupsListingForm extends GroupsScreen {
     private final GroupsApi.Group g;
     private final GroupsApi.Post editing;
     private final GroupsApi.ListingInput in = new GroupsApi.ListingInput();
     private LinearLayout lookingRow;
+    private GroupsMediaPicker media;
 
     GroupsListingForm(GroupsTab t, GroupsApi.Group g, GroupsApi.Post editing) {
         super(t);
@@ -92,6 +94,12 @@ final class GroupsListingForm extends GroupsScreen {
         EditText desc = ui.field(body, R.string.li_f_description_hint, true, GroupsApi.LISTING_BODY_MAX, in.body);
         desc.setMinLines(5);
 
+        if (editing == null && GroupsTab.mediaOn && g != null) {
+            ui.section(body, a.getString(R.string.cm_pictures));
+            if (media == null) media = new GroupsMediaPicker(this, "post", "none", null, g.name);
+            body.addView(media.view());
+        }
+
         ui.section(body, a.getString(R.string.li_rules_title));
         ui.text(body, a.getString(R.string.li_rules_allowed), 13, ui.cText);
         ui.text(body, a.getString(R.string.li_rules_not_allowed), 13, ui.cText);
@@ -105,14 +113,19 @@ final class GroupsListingForm extends GroupsScreen {
             in.body = desc.getText().toString().trim();
             String bad = in.problem();
             if (bad != null) { ui.toast(problemText(bad)); return; }
+            if (media != null && !media.isEmpty() && media.blocker() != 0) { ui.toast(media.blocker()); return; }
+            java.util.List<String> ids = media == null ? null : media.mediaIds();
             v.setEnabled(false);
-            run(() -> editing == null ? api.newListing(g.slug, in) : api.editListing(editing.id, in), p -> {
+            run(GroupsMediaPicker.retrying(() -> editing == null ? api.newListing(g.slug, in, ids) : api.editListing(editing.id, in)), p -> {
+                if (media != null) media.sent();
                 tab.markStale();
                 if (editing == null && p != null && p.id != null) tab.replace(new GroupsPost(tab, p.id));
                 else tab.pop();
             }, e -> { v.setEnabled(true); ui.toast(ui.error(e)); });
         });
     }
+
+    @Override void onClosed() { if (media != null) media.release(); }
 
     private String countryLabel() { return in.country == null ? a.getString(R.string.li_country_pick) : ui.country(in.country); }
 

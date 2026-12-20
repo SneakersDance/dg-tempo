@@ -443,7 +443,12 @@ final class GroupsUi {
             case "REQUEST_PENDING": return a.getString(R.string.msg_err_pending);
             case "REQUEST_DECLINED": return a.getString(R.string.msg_err_declined);
             case "REQUESTS_OFF": return a.getString(R.string.msg_err_requests_off);
+            case "CONSENT_REQUIRED": return a.getString(R.string.cm_err_consent);
+            case "MEDIA_NOT_READY": return a.getString(R.string.cm_err_not_ready);
+            case "MEDIA_CLOSED": return a.getString(R.string.cm_err_closed);
+            case "UPLOADS_BLOCKED": return a.getString(R.string.cm_err_blocked);
             case "INVALID":
+                if (e.detail("problem") != null) return mediaProblem(e.detail("problem"));
                 if (field == null) return a.getString(R.string.acct_err_invalid);
                 switch (field) {
                     case "name": return a.getString(R.string.gr_err_name);
@@ -461,15 +466,28 @@ final class GroupsUi {
                     case "lookingFor": return a.getString(R.string.li_err_looking_for);
                     case "otherUserId": return a.getString(R.string.li_err_other);
                     case "listingPostId": return a.getString(R.string.gr_err_not_found);
+                    case "mediaIds": return a.getString(R.string.cm_err_failed);
                     default: return a.getString(R.string.acct_err_invalid);
                 }
             default: return AccountActivity.errorText(a, e);
         }
     }
 
+    /** The server's attach problems (src/lib/groups/media-rules.ts, AttachProblem). */
+    String mediaProblem(String problem) {
+        switch (problem) {
+            case "too_many_images": case "too_many_videos": case "mixed": case "cover_image_only": return a.getString(R.string.cm_err_count);
+            case "already_used": return a.getString(R.string.cm_err_used);
+            case "wrong_consent": return a.getString(R.string.cm_err_consent);
+            default: return a.getString(R.string.cm_err_failed);
+        }
+    }
+
     private String limit(String which) {
         if (which == null) return a.getString(R.string.gr_err_limit);
         switch (which) {
+            case "images_per_day": case "videos_per_day": return a.getString(R.string.cm_err_limit);
+            case "size": case "duration": return a.getString(R.string.cm_err_big);
             case "groups_owned": return a.getString(R.string.gr_err_limit_groups);
             case "posts_per_day": return a.getString(R.string.gr_err_limit_posts);
             case "comments_per_day": return a.getString(R.string.gr_err_limit_comments);

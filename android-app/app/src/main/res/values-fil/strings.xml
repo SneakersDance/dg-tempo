@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Sumulat ng mensahe (hanggang 4,000 character).</string>
     <string name="msg_err_limit_messages">Naipadala mo na ang pinakamaraming mensaheng puwede ngayong araw. Subukan ulit bukas.</string>
     <string name="msg_err_limit_conversations">Nakapagsimula ka na ng pinakamaraming bagong usapang puwede ngayong araw. Subukan ulit bukas.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Mga larawan</string>
+    <string name="cm_camera">Camera</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">Recording ng DG Tempo</string>
+    <string name="cm_attach">Magdagdag ng mga larawan o video</string>
+    <string name="cm_consent_title">Bago ka magbahagi ng mga larawan o video</string>
+    <string name="cm_people">Mga tao rito</string>
+    <string name="cm_upload">I-upload</string>
+    <string name="cm_preparing">Inihahanda…</string>
+    <string name="cm_remove">Alisin</string>
+    <string name="cm_remove_q">Alisin ito sa post mo? Hindi na ito maibabalik.</string>
+    <string name="cm_processing">Pinoproseso…</string>
+    <string name="cm_video_failed">Hindi naproseso ang video na ito.</string>
+    <string name="cm_wait">Hintaying ma-upload ang mga larawan.</string>
+    <string name="cm_video_background">Patuloy na mag-a-upload ang video sa background, kahit naka-post na.</string>
+    <string name="cm_play">I-play ang video</string>
+    <string name="cm_picture_n">Larawan %1$d ng %2$d</string>
+    <string name="cm_close">Isara</string>
+    <string name="cm_camera_denied">Payagan ang camera para kumuha ng larawan.</string>
+    <string name="cm_no_recordings">Walang recording ng DG Tempo sa phone na ito.</string>
+    <string name="cm_pick_recording">Pumili ng recording</string>
+    <string name="cm_cover">Cover na larawan</string>
+    <string name="cm_cover_choose">Pumili ng cover</string>
+    <string name="cm_cover_remove">Alisin ang cover</string>
+    <string name="cm_cover_remove_q">Alisin ang cover na larawan ng grupo?</string>
+    <string name="cm_err_not_ready">May larawang nag-a-upload pa. Subukan ulit maya-maya.</string>
+    <string name="cm_err_closed">Naka-off muna ang mga larawan at video.</string>
+    <string name="cm_err_blocked">Naka-block ang pag-upload sa account na ito.</string>
+    <string name="cm_err_consent">Lagyan ulit ng tsek ang mga pahayag, saka idagdag ulit ang mga larawan.</string>
+    <string name="cm_err_limit">Naabot mo na ang pinakamaraming larawan o video na puwede ngayong araw. Subukan ulit bukas.</string>
+    <string name="cm_err_big">Hanggang 10 minuto at 1 GB ang mga video.</string>
+    <string name="cm_err_count">Hanggang 10 larawan o 1 video, hindi pareho.</string>
+    <string name="cm_err_used">Nagamit na ang upload na iyan. Alisin at idagdag ulit.</string>
+    <string name="cm_err_failed">May upload na pumalya. Alisin at subukan ulit.</string>
+    <string name="cm_err_expired">Masyadong natagalan ang upload. Idagdag ulit ang video.</string>
+    <string name="cm_err_file">Hindi mabasa ang file na iyan.</string>
 </resources>

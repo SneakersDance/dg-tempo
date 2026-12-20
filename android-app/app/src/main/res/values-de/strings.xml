@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Schreib eine Nachricht (bis zu 4.000 Zeichen).</string>
     <string name="msg_err_limit_messages">Du hast heute die maximale Anzahl an Nachrichten gesendet. Versuch es morgen wieder.</string>
     <string name="msg_err_limit_conversations">Du hast heute die maximale Anzahl neuer Unterhaltungen begonnen. Versuch es morgen wieder.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Bilder</string>
+    <string name="cm_camera">Kamera</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">DG-Tempo-Aufnahme</string>
+    <string name="cm_attach">Bilder oder ein Video hinzufügen</string>
+    <string name="cm_consent_title">Bevor du Bilder oder ein Video teilst</string>
+    <string name="cm_people">Personen darauf</string>
+    <string name="cm_upload">Hochladen</string>
+    <string name="cm_preparing">Wird vorbereitet …</string>
+    <string name="cm_remove">Entfernen</string>
+    <string name="cm_remove_q">Aus deinem Beitrag entfernen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="cm_processing">Wird verarbeitet …</string>
+    <string name="cm_video_failed">Dieses Video konnte nicht verarbeitet werden.</string>
+    <string name="cm_wait">Warte, bis die Bilder hochgeladen sind.</string>
+    <string name="cm_video_background">Das Video wird im Hintergrund weiter hochgeladen, auch nachdem du gepostet hast.</string>
+    <string name="cm_play">Video abspielen</string>
+    <string name="cm_picture_n">Bild %1$d von %2$d</string>
+    <string name="cm_close">Schließen</string>
+    <string name="cm_camera_denied">Erlaube die Kamera, um ein Foto aufzunehmen.</string>
+    <string name="cm_no_recordings">Keine DG-Tempo-Aufnahmen auf diesem Handy.</string>
+    <string name="cm_pick_recording">Aufnahme wählen</string>
+    <string name="cm_cover">Titelbild</string>
+    <string name="cm_cover_choose">Titelbild wählen</string>
+    <string name="cm_cover_remove">Titelbild entfernen</string>
+    <string name="cm_cover_remove_q">Das Titelbild der Gruppe entfernen?</string>
+    <string name="cm_err_not_ready">Ein Bild wird noch hochgeladen. Versuch es gleich noch einmal.</string>
+    <string name="cm_err_closed">Bilder und Videos sind gerade ausgeschaltet.</string>
+    <string name="cm_err_blocked">Hochladen ist für dieses Konto gesperrt.</string>
+    <string name="cm_err_consent">Hake die Erklärungen noch einmal an und füge die Bilder erneut hinzu.</string>
+    <string name="cm_err_limit">Du hast heute die maximale Anzahl an Bildern oder Videos hochgeladen. Versuch es morgen wieder.</string>
+    <string name="cm_err_big">Videos dürfen bis zu 10 Minuten lang und 1 GB groß sein.</string>
+    <string name="cm_err_count">Bis zu 10 Bilder oder 1 Video, nicht beides.</string>
+    <string name="cm_err_used">Dieser Upload wurde schon verwendet. Entferne ihn und füge ihn erneut hinzu.</string>
+    <string name="cm_err_failed">Ein Upload ist fehlgeschlagen. Entferne ihn und versuch es noch einmal.</string>
+    <string name="cm_err_expired">Der Upload hat zu lange gedauert. Füge das Video erneut hinzu.</string>
+    <string name="cm_err_file">Diese Datei konnte nicht gelesen werden.</string>
 </resources>

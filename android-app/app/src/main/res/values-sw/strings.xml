@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Andika ujumbe (hadi herufi 4,000).</string>
     <string name="msg_err_limit_messages">Umefikia kikomo cha jumbe unazoruhusiwa kutuma leo. Jaribu tena kesho.</string>
     <string name="msg_err_limit_conversations">Umefikia kikomo cha mazungumzo mapya unayoruhusiwa kuanzisha leo. Jaribu tena kesho.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Picha</string>
+    <string name="cm_camera">Kamera</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">Rekodi ya DG Tempo</string>
+    <string name="cm_attach">Ongeza picha au video</string>
+    <string name="cm_consent_title">Kabla ya kushiriki picha au video</string>
+    <string name="cm_people">Watu walioko ndani</string>
+    <string name="cm_upload">Pakia</string>
+    <string name="cm_preparing">Inaandaliwa…</string>
+    <string name="cm_remove">Ondoa</string>
+    <string name="cm_remove_q">Uondoe hiki kwenye chapisho lako? Hakiwezi kurudishwa.</string>
+    <string name="cm_processing">Inachakatwa…</string>
+    <string name="cm_video_failed">Video hii haikuweza kuchakatwa.</string>
+    <string name="cm_wait">Subiri hadi picha zipakiwe.</string>
+    <string name="cm_video_background">Video itaendelea kupakiwa chinichini, hata baada ya kuchapisha.</string>
+    <string name="cm_play">Cheza video</string>
+    <string name="cm_picture_n">Picha %1$d kati ya %2$d</string>
+    <string name="cm_close">Funga</string>
+    <string name="cm_camera_denied">Ruhusu kamera ili upige picha.</string>
+    <string name="cm_no_recordings">Hakuna rekodi za DG Tempo kwenye simu hii.</string>
+    <string name="cm_pick_recording">Chagua rekodi</string>
+    <string name="cm_cover">Picha ya jalada</string>
+    <string name="cm_cover_choose">Chagua jalada</string>
+    <string name="cm_cover_remove">Ondoa jalada</string>
+    <string name="cm_cover_remove_q">Uondoe picha ya jalada ya kikundi?</string>
+    <string name="cm_err_not_ready">Picha bado inapakiwa. Jaribu tena baada ya muda mfupi.</string>
+    <string name="cm_err_closed">Picha na video zimezimwa kwa sasa.</string>
+    <string name="cm_err_blocked">Kupakia kumezuiwa kwenye akaunti hii.</string>
+    <string name="cm_err_consent">Weka tiki kwenye kauli tena, kisha ongeza picha tena.</string>
+    <string name="cm_err_limit">Umefikia kikomo cha picha au video unazoruhusiwa kupakia leo. Jaribu tena kesho.</string>
+    <string name="cm_err_big">Video zinaweza kuwa hadi dakika 10 na GB 1.</string>
+    <string name="cm_err_count">Hadi picha 10 au video 1, si vyote viwili.</string>
+    <string name="cm_err_used">Upakiaji huo umeshatumika. Uondoe kisha uongeze tena.</string>
+    <string name="cm_err_failed">Upakiaji mmoja umeshindikana. Uondoe kisha ujaribu tena.</string>
+    <string name="cm_err_expired">Upakiaji ulichukua muda mrefu mno. Ongeza video tena.</string>
+    <string name="cm_err_file">Haikuweza kusoma faili hiyo.</string>
 </resources>

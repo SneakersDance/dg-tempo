@@ -1072,4 +1072,42 @@
     <string name="msg_err_body">Write a message (up to 4,000 characters).</string>
     <string name="msg_err_limit_messages">You sent the most messages allowed today. Try again tomorrow.</string>
     <string name="msg_err_limit_conversations">You started the most new conversations allowed today. Try again tomorrow.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Pictures</string>
+    <string name="cm_camera">Camera</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">DG Tempo recording</string>
+    <string name="cm_attach">Add pictures or a video</string>
+    <string name="cm_consent_title">Before you share pictures or a video</string>
+    <string name="cm_people">People in it</string>
+    <string name="cm_upload">Upload</string>
+    <string name="cm_preparing">Preparing…</string>
+    <string name="cm_remove">Remove</string>
+    <string name="cm_remove_q">Remove this from your post? It can’t be put back.</string>
+    <string name="cm_processing">Processing…</string>
+    <string name="cm_video_failed">This video couldn’t be processed.</string>
+    <string name="cm_wait">Wait until the pictures have uploaded.</string>
+    <string name="cm_video_background">The video keeps uploading in the background, also after you post.</string>
+    <string name="cm_play">Play video</string>
+    <string name="cm_picture_n">Picture %1$d of %2$d</string>
+    <string name="cm_close">Close</string>
+    <string name="cm_camera_denied">Allow the camera to take a picture.</string>
+    <string name="cm_no_recordings">No DG Tempo recordings on this phone.</string>
+    <string name="cm_pick_recording">Choose a recording</string>
+    <string name="cm_cover">Cover picture</string>
+    <string name="cm_cover_choose">Choose a cover</string>
+    <string name="cm_cover_remove">Remove cover</string>
+    <string name="cm_cover_remove_q">Remove the group’s cover picture?</string>
+    <string name="cm_err_not_ready">A picture is still uploading. Try again in a moment.</string>
+    <string name="cm_err_closed">Pictures and video are switched off for now.</string>
+    <string name="cm_err_blocked">Uploading is blocked on this account.</string>
+    <string name="cm_err_consent">Tick the statements again, then add the pictures again.</string>
+    <string name="cm_err_limit">You uploaded the most pictures or videos allowed today. Try again tomorrow.</string>
+    <string name="cm_err_big">Videos can be up to 10 minutes and 1 GB.</string>
+    <string name="cm_err_count">Up to 10 pictures or 1 video, not both.</string>
+    <string name="cm_err_used">That upload was already used. Remove it and add it again.</string>
+    <string name="cm_err_failed">An upload failed. Remove it and try again.</string>
+    <string name="cm_err_expired">The upload took too long. Add the video again.</string>
+    <string name="cm_err_file">Couldn’t read that file.</string>
 </resources>

@@ -73,6 +73,15 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- the camera app writes a picture for a group post or message here (GroupsMediaPicker) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/media_paths" />
+        </provider>
+
         <activity
             android:name=".AccountActivity"
             android:exported="false"

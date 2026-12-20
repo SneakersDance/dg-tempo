@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">پیغام لکھیں (زیادہ سے زیادہ 4,000 حروف)۔</string>
     <string name="msg_err_limit_messages">آپ آج کی اجازت کے مطابق زیادہ سے زیادہ پیغامات بھیج چکے ہیں۔ کل دوبارہ کوشش کریں۔</string>
     <string name="msg_err_limit_conversations">آپ آج کی اجازت کے مطابق زیادہ سے زیادہ نئی گفتگوئیں شروع کر چکے ہیں۔ کل دوبارہ کوشش کریں۔</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">تصاویر</string>
+    <string name="cm_camera">کیمرا</string>
+    <string name="cm_video">ویڈیو</string>
+    <string name="cm_recording">DG Tempo ریکارڈنگ</string>
+    <string name="cm_attach">تصاویر یا ویڈیو شامل کریں</string>
+    <string name="cm_consent_title">تصاویر یا ویڈیو شیئر کرنے سے پہلے</string>
+    <string name="cm_people">اس میں موجود لوگ</string>
+    <string name="cm_upload">اپ لوڈ کریں</string>
+    <string name="cm_preparing">تیاری ہو رہی ہے…</string>
+    <string name="cm_remove">ہٹائیں</string>
+    <string name="cm_remove_q">اسے اپنی پوسٹ سے ہٹائیں؟ یہ واپس نہیں لایا جا سکتا۔</string>
+    <string name="cm_processing">پروسیس ہو رہی ہے…</string>
+    <string name="cm_video_failed">اس ویڈیو کو پروسیس نہیں کیا جا سکا۔</string>
+    <string name="cm_wait">تصاویر اپ لوڈ ہونے تک انتظار کریں۔</string>
+    <string name="cm_video_background">ویڈیو پس منظر میں اپ لوڈ ہوتی رہے گی، پوسٹ کرنے کے بعد بھی۔</string>
+    <string name="cm_play">ویڈیو چلائیں</string>
+    <string name="cm_picture_n">تصویر %1$d از %2$d</string>
+    <string name="cm_close">بند کریں</string>
+    <string name="cm_camera_denied">تصویر لینے کے لیے کیمرے کی اجازت دیں۔</string>
+    <string name="cm_no_recordings">اس فون پر کوئی DG Tempo ریکارڈنگ نہیں۔</string>
+    <string name="cm_pick_recording">ریکارڈنگ منتخب کریں</string>
+    <string name="cm_cover">کور تصویر</string>
+    <string name="cm_cover_choose">کور منتخب کریں</string>
+    <string name="cm_cover_remove">کور ہٹائیں</string>
+    <string name="cm_cover_remove_q">گروپ کی کور تصویر ہٹائیں؟</string>
+    <string name="cm_err_not_ready">ایک تصویر ابھی اپ لوڈ ہو رہی ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="cm_err_closed">تصاویر اور ویڈیو فی الحال بند ہیں۔</string>
+    <string name="cm_err_blocked">اس اکاؤنٹ پر اپ لوڈ کرنا بند ہے۔</string>
+    <string name="cm_err_consent">بیانات پر دوبارہ نشان لگائیں، پھر تصاویر دوبارہ شامل کریں۔</string>
+    <string name="cm_err_limit">آپ آج کی اجازت کے مطابق زیادہ سے زیادہ تصاویر یا ویڈیوز اپ لوڈ کر چکے ہیں۔ کل دوبارہ کوشش کریں۔</string>
+    <string name="cm_err_big">ویڈیو زیادہ سے زیادہ 10 منٹ اور 1 GB کی ہو سکتی ہے۔</string>
+    <string name="cm_err_count">زیادہ سے زیادہ 10 تصاویر یا 1 ویڈیو، دونوں نہیں۔</string>
+    <string name="cm_err_used">یہ اپ لوڈ پہلے ہی استعمال ہو چکا ہے۔ اسے ہٹا کر دوبارہ شامل کریں۔</string>
+    <string name="cm_err_failed">ایک اپ لوڈ ناکام ہو گیا۔ اسے ہٹا کر دوبارہ کوشش کریں۔</string>
+    <string name="cm_err_expired">اپ لوڈ میں بہت دیر لگ گئی۔ ویڈیو دوبارہ شامل کریں۔</string>
+    <string name="cm_err_file">یہ فائل پڑھی نہیں جا سکی۔</string>
 </resources>

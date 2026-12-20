@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">เขียนข้อความ (ไม่เกิน 4,000 ตัวอักษร)</string>
     <string name="msg_err_limit_messages">วันนี้คุณส่งข้อความครบจำนวนสูงสุดแล้ว ลองอีกครั้งพรุ่งนี้</string>
     <string name="msg_err_limit_conversations">วันนี้คุณเริ่มการสนทนาใหม่ครบจำนวนสูงสุดแล้ว ลองอีกครั้งพรุ่งนี้</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">รูปภาพ</string>
+    <string name="cm_camera">กล้อง</string>
+    <string name="cm_video">วิดีโอ</string>
+    <string name="cm_recording">การบันทึก DG Tempo</string>
+    <string name="cm_attach">เพิ่มรูปภาพหรือวิดีโอ</string>
+    <string name="cm_consent_title">ก่อนแชร์รูปภาพหรือวิดีโอ</string>
+    <string name="cm_people">บุคคลในภาพ</string>
+    <string name="cm_upload">อัปโหลด</string>
+    <string name="cm_preparing">กำลังเตรียม…</string>
+    <string name="cm_remove">นำออก</string>
+    <string name="cm_remove_q">นำรายการนี้ออกจากโพสต์ของคุณใช่ไหม ไม่สามารถนำกลับมาได้</string>
+    <string name="cm_processing">กำลังประมวลผล…</string>
+    <string name="cm_video_failed">ไม่สามารถประมวลผลวิดีโอนี้ได้</string>
+    <string name="cm_wait">รอจนกว่ารูปภาพจะอัปโหลดเสร็จ</string>
+    <string name="cm_video_background">วิดีโอจะอัปโหลดต่อในเบื้องหลัง แม้หลังจากโพสต์แล้ว</string>
+    <string name="cm_play">เล่นวิดีโอ</string>
+    <string name="cm_picture_n">รูปที่ %1$d จาก %2$d</string>
+    <string name="cm_close">ปิด</string>
+    <string name="cm_camera_denied">อนุญาตให้ใช้กล้องเพื่อถ่ายรูป</string>
+    <string name="cm_no_recordings">ไม่มีการบันทึก DG Tempo ในโทรศัพท์เครื่องนี้</string>
+    <string name="cm_pick_recording">เลือกการบันทึก</string>
+    <string name="cm_cover">รูปภาพหน้าปก</string>
+    <string name="cm_cover_choose">เลือกหน้าปก</string>
+    <string name="cm_cover_remove">นำหน้าปกออก</string>
+    <string name="cm_cover_remove_q">นำรูปภาพหน้าปกของกลุ่มออกใช่ไหม</string>
+    <string name="cm_err_not_ready">ยังมีรูปภาพกำลังอัปโหลดอยู่ ลองอีกครั้งในอีกสักครู่</string>
+    <string name="cm_err_closed">ขณะนี้ปิดรูปภาพและวิดีโอไว้</string>
+    <string name="cm_err_blocked">บัญชีนี้ถูกบล็อกการอัปโหลด</string>
+    <string name="cm_err_consent">ทำเครื่องหมายคำยืนยันอีกครั้ง แล้วเพิ่มรูปภาพใหม่</string>
+    <string name="cm_err_limit">วันนี้คุณอัปโหลดรูปภาพหรือวิดีโอครบจำนวนสูงสุดแล้ว ลองอีกครั้งพรุ่งนี้</string>
+    <string name="cm_err_big">วิดีโอยาวได้ไม่เกิน 10 นาทีและ 1 GB</string>
+    <string name="cm_err_count">ไม่เกิน 10 รูปหรือวิดีโอ 1 รายการ ไม่ใช่ทั้งสองอย่าง</string>
+    <string name="cm_err_used">การอัปโหลดนั้นถูกใช้ไปแล้ว นำออกแล้วเพิ่มใหม่</string>
+    <string name="cm_err_failed">การอัปโหลดรายการหนึ่งล้มเหลว นำออกแล้วลองอีกครั้ง</string>
+    <string name="cm_err_expired">การอัปโหลดใช้เวลานานเกินไป เพิ่มวิดีโออีกครั้ง</string>
+    <string name="cm_err_file">อ่านไฟล์นั้นไม่ได้</string>
 </resources>

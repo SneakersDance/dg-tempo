@@ -30,6 +30,8 @@ import java.util.List;
 final class GroupsTab {
     /** Whether the site has messages switched on (MainActivity sets it from /api/v1/me): shows "Message" on listings. */
     static boolean messagesOn = false;
+    /** Whether the site has community pictures and video switched on (`features.media`): shows the media pickers. */
+    static boolean mediaOn = false;
 
     final boolean messages;
     final Activity a;

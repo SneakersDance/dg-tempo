@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Hãy viết tin nhắn (tối đa 4.000 ký tự).</string>
     <string name="msg_err_limit_messages">Hôm nay bạn đã gửi số tin nhắn tối đa. Hãy thử lại vào ngày mai.</string>
     <string name="msg_err_limit_conversations">Hôm nay bạn đã bắt đầu số cuộc trò chuyện mới tối đa. Hãy thử lại vào ngày mai.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Ảnh</string>
+    <string name="cm_camera">Máy ảnh</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">Bản ghi DG Tempo</string>
+    <string name="cm_attach">Thêm ảnh hoặc một video</string>
+    <string name="cm_consent_title">Trước khi bạn chia sẻ ảnh hoặc video</string>
+    <string name="cm_people">Người xuất hiện</string>
+    <string name="cm_upload">Tải lên</string>
+    <string name="cm_preparing">Đang chuẩn bị…</string>
+    <string name="cm_remove">Gỡ</string>
+    <string name="cm_remove_q">Gỡ mục này khỏi bài viết của bạn? Không thể khôi phục.</string>
+    <string name="cm_processing">Đang xử lý…</string>
+    <string name="cm_video_failed">Không thể xử lý video này.</string>
+    <string name="cm_wait">Hãy đợi ảnh tải lên xong.</string>
+    <string name="cm_video_background">Video vẫn tiếp tục tải lên ở chế độ nền, kể cả sau khi bạn đăng.</string>
+    <string name="cm_play">Phát video</string>
+    <string name="cm_picture_n">Ảnh %1$d / %2$d</string>
+    <string name="cm_close">Đóng</string>
+    <string name="cm_camera_denied">Hãy cho phép máy ảnh để chụp ảnh.</string>
+    <string name="cm_no_recordings">Không có bản ghi DG Tempo nào trên điện thoại này.</string>
+    <string name="cm_pick_recording">Chọn một bản ghi</string>
+    <string name="cm_cover">Ảnh bìa</string>
+    <string name="cm_cover_choose">Chọn ảnh bìa</string>
+    <string name="cm_cover_remove">Gỡ ảnh bìa</string>
+    <string name="cm_cover_remove_q">Gỡ ảnh bìa của nhóm?</string>
+    <string name="cm_err_not_ready">Một ảnh vẫn đang tải lên. Hãy thử lại sau giây lát.</string>
+    <string name="cm_err_closed">Ảnh và video hiện đang tắt.</string>
+    <string name="cm_err_blocked">Tài khoản này bị chặn tải lên.</string>
+    <string name="cm_err_consent">Hãy đánh dấu lại các cam kết, rồi thêm ảnh lại.</string>
+    <string name="cm_err_limit">Hôm nay bạn đã tải lên số ảnh hoặc video tối đa. Hãy thử lại vào ngày mai.</string>
+    <string name="cm_err_big">Video dài tối đa 10 phút và 1 GB.</string>
+    <string name="cm_err_count">Tối đa 10 ảnh hoặc 1 video, không cả hai.</string>
+    <string name="cm_err_used">Tệp tải lên đó đã được dùng. Hãy gỡ và thêm lại.</string>
+    <string name="cm_err_failed">Một lượt tải lên thất bại. Hãy gỡ và thử lại.</string>
+    <string name="cm_err_expired">Tải lên mất quá lâu. Hãy thêm lại video.</string>
+    <string name="cm_err_file">Không đọc được tệp đó.</string>
 </resources>

@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Escribe un mensaje (hasta 4000 caracteres).</string>
     <string name="msg_err_limit_messages">Hoy ya enviaste el máximo de mensajes permitidos. Vuelve a intentarlo mañana.</string>
     <string name="msg_err_limit_conversations">Hoy ya iniciaste el máximo de conversaciones nuevas permitidas. Vuelve a intentarlo mañana.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Fotos</string>
+    <string name="cm_camera">Cámara</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">Grabación de DG Tempo</string>
+    <string name="cm_attach">Añadir fotos o un video</string>
+    <string name="cm_consent_title">Antes de compartir fotos o un video</string>
+    <string name="cm_people">Personas que aparecen</string>
+    <string name="cm_upload">Subir</string>
+    <string name="cm_preparing">Preparando…</string>
+    <string name="cm_remove">Quitar</string>
+    <string name="cm_remove_q">¿Quitar esto de tu publicación? No se puede deshacer.</string>
+    <string name="cm_processing">Procesando…</string>
+    <string name="cm_video_failed">No se pudo procesar este video.</string>
+    <string name="cm_wait">Espera a que se suban las fotos.</string>
+    <string name="cm_video_background">El video se sigue subiendo en segundo plano, también después de publicar.</string>
+    <string name="cm_play">Reproducir video</string>
+    <string name="cm_picture_n">Foto %1$d de %2$d</string>
+    <string name="cm_close">Cerrar</string>
+    <string name="cm_camera_denied">Permite el acceso a la cámara para tomar una foto.</string>
+    <string name="cm_no_recordings">No hay grabaciones de DG Tempo en este teléfono.</string>
+    <string name="cm_pick_recording">Elige una grabación</string>
+    <string name="cm_cover">Foto de portada</string>
+    <string name="cm_cover_choose">Elegir portada</string>
+    <string name="cm_cover_remove">Quitar portada</string>
+    <string name="cm_cover_remove_q">¿Quitar la foto de portada del grupo?</string>
+    <string name="cm_err_not_ready">Todavía se está subiendo una foto. Vuelve a intentarlo en un momento.</string>
+    <string name="cm_err_closed">Las fotos y los videos están desactivados por ahora.</string>
+    <string name="cm_err_blocked">La subida está bloqueada en esta cuenta.</string>
+    <string name="cm_err_consent">Vuelve a marcar las declaraciones y añade las fotos otra vez.</string>
+    <string name="cm_err_limit">Hoy ya subiste el máximo de fotos o videos permitidos. Vuelve a intentarlo mañana.</string>
+    <string name="cm_err_big">Los videos pueden durar hasta 10 minutos y pesar 1 GB.</string>
+    <string name="cm_err_count">Hasta 10 fotos o 1 video, no ambos.</string>
+    <string name="cm_err_used">Esa subida ya se usó. Quítala y añádela otra vez.</string>
+    <string name="cm_err_failed">Falló una subida. Quítala y vuelve a intentarlo.</string>
+    <string name="cm_err_expired">La subida tardó demasiado. Añade el video otra vez.</string>
+    <string name="cm_err_file">No se pudo leer ese archivo.</string>
 </resources>

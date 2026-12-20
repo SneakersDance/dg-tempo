@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">मेसेज लिहा (4,000 अक्षरांपर्यंत).</string>
     <string name="msg_err_limit_messages">आज परवानगी असलेले सर्व मेसेज तुम्ही पाठवले आहेत. उद्या पुन्हा प्रयत्न करा.</string>
     <string name="msg_err_limit_conversations">आज परवानगी असलेली सर्व नवीन संभाषणे तुम्ही सुरू केली आहेत. उद्या पुन्हा प्रयत्न करा.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">फोटो</string>
+    <string name="cm_camera">कॅमेरा</string>
+    <string name="cm_video">व्हिडिओ</string>
+    <string name="cm_recording">DG Tempo रेकॉर्डिंग</string>
+    <string name="cm_attach">फोटो किंवा व्हिडिओ जोडा</string>
+    <string name="cm_consent_title">फोटो किंवा व्हिडिओ शेअर करण्यापूर्वी</string>
+    <string name="cm_people">यात दिसणारे लोक</string>
+    <string name="cm_upload">अपलोड करा</string>
+    <string name="cm_preparing">तयारी सुरू आहे…</string>
+    <string name="cm_remove">काढून टाका</string>
+    <string name="cm_remove_q">हे तुमच्या पोस्टमधून काढायचे? हे परत आणता येणार नाही.</string>
+    <string name="cm_processing">प्रक्रिया सुरू आहे…</string>
+    <string name="cm_video_failed">या व्हिडिओवर प्रक्रिया करता आली नाही.</string>
+    <string name="cm_wait">फोटो अपलोड होईपर्यंत थांबा.</string>
+    <string name="cm_video_background">पोस्ट केल्यानंतरही व्हिडिओ बॅकग्राउंडमध्ये अपलोड होत राहील.</string>
+    <string name="cm_play">व्हिडिओ चालवा</string>
+    <string name="cm_picture_n">फोटो %1$d / %2$d</string>
+    <string name="cm_close">बंद करा</string>
+    <string name="cm_camera_denied">फोटो काढण्यासाठी कॅमेऱ्याला परवानगी द्या.</string>
+    <string name="cm_no_recordings">या फोनवर DG Tempo रेकॉर्डिंग नाहीत.</string>
+    <string name="cm_pick_recording">रेकॉर्डिंग निवडा</string>
+    <string name="cm_cover">कव्हर फोटो</string>
+    <string name="cm_cover_choose">कव्हर निवडा</string>
+    <string name="cm_cover_remove">कव्हर काढा</string>
+    <string name="cm_cover_remove_q">ग्रुपचा कव्हर फोटो काढायचा?</string>
+    <string name="cm_err_not_ready">एक फोटो अजून अपलोड होत आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="cm_err_closed">फोटो आणि व्हिडिओ सध्या बंद आहेत.</string>
+    <string name="cm_err_blocked">या खात्यावर अपलोड करणे बंद केले आहे.</string>
+    <string name="cm_err_consent">विधानांवर पुन्हा खूण करा, मग फोटो पुन्हा जोडा.</string>
+    <string name="cm_err_limit">आज परवानगी असलेले सर्व फोटो किंवा व्हिडिओ तुम्ही अपलोड केले आहेत. उद्या पुन्हा प्रयत्न करा.</string>
+    <string name="cm_err_big">व्हिडिओ जास्तीत जास्त 10 मिनिटे आणि 1 GB असू शकतो.</string>
+    <string name="cm_err_count">जास्तीत जास्त 10 फोटो किंवा 1 व्हिडिओ, दोन्ही नाही.</string>
+    <string name="cm_err_used">हा अपलोड आधीच वापरला गेला आहे. तो काढून पुन्हा जोडा.</string>
+    <string name="cm_err_failed">एक अपलोड अयशस्वी झाला. तो काढून पुन्हा प्रयत्न करा.</string>
+    <string name="cm_err_expired">अपलोडला खूप वेळ लागला. व्हिडिओ पुन्हा जोडा.</string>
+    <string name="cm_err_file">ही फाइल वाचता आली नाही.</string>
 </resources>

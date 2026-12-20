@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Écris un message (jusqu’à 4 000 caractères).</string>
     <string name="msg_err_limit_messages">Tu as envoyé le nombre maximal de messages autorisé aujourd’hui. Réessaie demain.</string>
     <string name="msg_err_limit_conversations">Tu as commencé le nombre maximal de nouvelles conversations autorisé aujourd’hui. Réessaie demain.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Photos</string>
+    <string name="cm_camera">Appareil photo</string>
+    <string name="cm_video">Vidéo</string>
+    <string name="cm_recording">Enregistrement DG Tempo</string>
+    <string name="cm_attach">Ajouter des photos ou une vidéo</string>
+    <string name="cm_consent_title">Avant de partager des photos ou une vidéo</string>
+    <string name="cm_people">Personnes visibles</string>
+    <string name="cm_upload">Envoyer</string>
+    <string name="cm_preparing">Préparation…</string>
+    <string name="cm_remove">Retirer</string>
+    <string name="cm_remove_q">Retirer ceci de ta publication ? Ce sera définitif.</string>
+    <string name="cm_processing">Traitement en cours…</string>
+    <string name="cm_video_failed">Cette vidéo n’a pas pu être traitée.</string>
+    <string name="cm_wait">Attends que les photos soient envoyées.</string>
+    <string name="cm_video_background">La vidéo continue de s’envoyer en arrière-plan, même après ta publication.</string>
+    <string name="cm_play">Lire la vidéo</string>
+    <string name="cm_picture_n">Photo %1$d sur %2$d</string>
+    <string name="cm_close">Fermer</string>
+    <string name="cm_camera_denied">Autorise l’appareil photo pour prendre une photo.</string>
+    <string name="cm_no_recordings">Aucun enregistrement DG Tempo sur ce téléphone.</string>
+    <string name="cm_pick_recording">Choisir un enregistrement</string>
+    <string name="cm_cover">Photo de couverture</string>
+    <string name="cm_cover_choose">Choisir une couverture</string>
+    <string name="cm_cover_remove">Retirer la couverture</string>
+    <string name="cm_cover_remove_q">Retirer la photo de couverture du groupe ?</string>
+    <string name="cm_err_not_ready">Une photo est encore en cours d’envoi. Réessaie dans un instant.</string>
+    <string name="cm_err_closed">Les photos et vidéos sont désactivées pour le moment.</string>
+    <string name="cm_err_blocked">L’envoi est bloqué sur ce compte.</string>
+    <string name="cm_err_consent">Coche à nouveau les déclarations, puis ajoute à nouveau les photos.</string>
+    <string name="cm_err_limit">Tu as envoyé le nombre maximal de photos ou vidéos autorisé aujourd’hui. Réessaie demain.</string>
+    <string name="cm_err_big">Les vidéos peuvent durer jusqu’à 10 minutes et peser 1 Go.</string>
+    <string name="cm_err_count">Jusqu’à 10 photos ou 1 vidéo, pas les deux.</string>
+    <string name="cm_err_used">Cet envoi a déjà été utilisé. Retire-le et ajoute-le à nouveau.</string>
+    <string name="cm_err_failed">Un envoi a échoué. Retire-le et réessaie.</string>
+    <string name="cm_err_expired">L’envoi a pris trop de temps. Ajoute à nouveau la vidéo.</string>
+    <string name="cm_err_file">Impossible de lire ce fichier.</string>
 </resources>

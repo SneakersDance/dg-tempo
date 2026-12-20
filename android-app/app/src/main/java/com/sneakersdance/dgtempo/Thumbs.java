@@ -37,6 +37,51 @@ final class Thumbs {
         });
     }
 
+    /** Full-screen pictures: a separate cache so they don't push out every thumbnail; decoded no larger than maxPx. */
+    private static final LruCache<String, Bitmap> big = new LruCache<String, Bitmap>(24 * 1024 * 1024) {
+        @Override protected int sizeOf(String k, Bitmap b) { return b.getByteCount(); }
+    };
+
+    static void loadBig(ImageView v, String key, String url, int maxPx) {
+        v.setTag(key);
+        Bitmap b = big.get(key);
+        v.setImageBitmap(b);
+        if (b != null || url == null || url.isEmpty()) return;
+        pool.execute(() -> {
+            Bitmap got = fetchScaled(url, maxPx);
+            if (got == null) return;
+            big.put(key, got);
+            main.post(() -> { if (key.equals(v.getTag())) v.setImageBitmap(got); });
+        });
+    }
+
+    private static Bitmap fetchScaled(String url, int maxPx) {
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(15000); c.setReadTimeout(30000);
+            c.setRequestProperty("User-Agent", "DGTempo");
+            if (c.getResponseCode() != 200) return null;
+            byte[] bytes;
+            try (InputStream in = c.getInputStream()) {
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                for (int r; (r = in.read(buf)) > 0; ) o.write(buf, 0, r);
+                bytes = o.toByteArray();
+            }
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.length, o);
+            int sample = 1;
+            while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= maxPx) sample *= 2;
+            BitmapFactory.Options d = new BitmapFactory.Options();
+            d.inSampleSize = sample;
+            return BitmapFactory.decodeByteArray(bytes, 0, bytes.length, d);
+        } catch (Exception | OutOfMemoryError e) {
+            return null;
+        } finally { if (c != null) c.disconnect(); }
+    }
+
     private static Bitmap fetch(String url) {
         HttpURLConnection c = null;
         try {

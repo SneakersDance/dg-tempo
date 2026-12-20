@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">একটি মেসেজ লিখুন (4,000 অক্ষর পর্যন্ত)।</string>
     <string name="msg_err_limit_messages">আজকের জন্য অনুমোদিত সর্বোচ্চ সংখ্যক মেসেজ আপনি পাঠিয়ে ফেলেছেন। কাল আবার চেষ্টা করুন।</string>
     <string name="msg_err_limit_conversations">আজকের জন্য অনুমোদিত সর্বোচ্চ সংখ্যক নতুন কথোপকথন আপনি শুরু করে ফেলেছেন। কাল আবার চেষ্টা করুন।</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">ছবি</string>
+    <string name="cm_camera">ক্যামেরা</string>
+    <string name="cm_video">ভিডিও</string>
+    <string name="cm_recording">DG Tempo রেকর্ডিং</string>
+    <string name="cm_attach">ছবি বা একটি ভিডিও যোগ করুন</string>
+    <string name="cm_consent_title">ছবি বা ভিডিও শেয়ার করার আগে</string>
+    <string name="cm_people">এতে থাকা মানুষ</string>
+    <string name="cm_upload">আপলোড করুন</string>
+    <string name="cm_preparing">প্রস্তুত হচ্ছে…</string>
+    <string name="cm_remove">সরান</string>
+    <string name="cm_remove_q">আপনার পোস্ট থেকে এটি সরাবেন? এটি আর ফেরানো যাবে না।</string>
+    <string name="cm_processing">প্রসেস হচ্ছে…</string>
+    <string name="cm_video_failed">এই ভিডিওটি প্রসেস করা যায়নি।</string>
+    <string name="cm_wait">ছবিগুলো আপলোড হওয়া পর্যন্ত অপেক্ষা করুন।</string>
+    <string name="cm_video_background">পোস্ট করার পরেও ভিডিওটি ব্যাকগ্রাউন্ডে আপলোড হতে থাকবে।</string>
+    <string name="cm_play">ভিডিও চালান</string>
+    <string name="cm_picture_n">ছবি %1$d / %2$d</string>
+    <string name="cm_close">বন্ধ করুন</string>
+    <string name="cm_camera_denied">ছবি তুলতে ক্যামেরার অনুমতি দিন।</string>
+    <string name="cm_no_recordings">এই ফোনে কোনো DG Tempo রেকর্ডিং নেই।</string>
+    <string name="cm_pick_recording">একটি রেকর্ডিং বেছে নিন</string>
+    <string name="cm_cover">কভার ছবি</string>
+    <string name="cm_cover_choose">কভার বেছে নিন</string>
+    <string name="cm_cover_remove">কভার সরান</string>
+    <string name="cm_cover_remove_q">গ্রুপের কভার ছবি সরাবেন?</string>
+    <string name="cm_err_not_ready">একটি ছবি এখনও আপলোড হচ্ছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="cm_err_closed">ছবি ও ভিডিও এখন বন্ধ আছে।</string>
+    <string name="cm_err_blocked">এই অ্যাকাউন্টে আপলোড করা বন্ধ করা হয়েছে।</string>
+    <string name="cm_err_consent">বিবৃতিগুলোতে আবার টিক দিন, তারপর ছবিগুলো আবার যোগ করুন।</string>
+    <string name="cm_err_limit">আজকের জন্য অনুমোদিত সর্বোচ্চ সংখ্যক ছবি বা ভিডিও আপনি আপলোড করে ফেলেছেন। কাল আবার চেষ্টা করুন।</string>
+    <string name="cm_err_big">ভিডিও সর্বোচ্চ ১০ মিনিট ও ১ GB হতে পারে।</string>
+    <string name="cm_err_count">সর্বোচ্চ ১০টি ছবি বা ১টি ভিডিও, দুটো একসাথে নয়।</string>
+    <string name="cm_err_used">এই আপলোডটি আগেই ব্যবহার হয়েছে। এটি সরিয়ে আবার যোগ করুন।</string>
+    <string name="cm_err_failed">একটি আপলোড ব্যর্থ হয়েছে। এটি সরিয়ে আবার চেষ্টা করুন।</string>
+    <string name="cm_err_expired">আপলোডে খুব বেশি সময় লেগেছে। ভিডিওটি আবার যোগ করুন।</string>
+    <string name="cm_err_file">ফাইলটি পড়া যায়নি।</string>
 </resources>

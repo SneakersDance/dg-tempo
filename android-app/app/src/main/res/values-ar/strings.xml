@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">اكتب رسالة (حتى 4,000 حرف).</string>
     <string name="msg_err_limit_messages">لقد أرسلت الحد الأقصى المسموح به من الرسائل اليوم. حاول مجددًا غدًا.</string>
     <string name="msg_err_limit_conversations">لقد بدأت الحد الأقصى المسموح به من المحادثات الجديدة اليوم. حاول مجددًا غدًا.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">صور</string>
+    <string name="cm_camera">الكاميرا</string>
+    <string name="cm_video">فيديو</string>
+    <string name="cm_recording">تسجيل DG Tempo</string>
+    <string name="cm_attach">إضافة صور أو فيديو</string>
+    <string name="cm_consent_title">قبل أن تشارك صورًا أو فيديو</string>
+    <string name="cm_people">الأشخاص الظاهرون فيه</string>
+    <string name="cm_upload">رفع</string>
+    <string name="cm_preparing">جارٍ التحضير…</string>
+    <string name="cm_remove">إزالة</string>
+    <string name="cm_remove_q">هل تريد إزالة هذا من منشورك؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="cm_processing">جارٍ المعالجة…</string>
+    <string name="cm_video_failed">تعذّرت معالجة هذا الفيديو.</string>
+    <string name="cm_wait">انتظر حتى يكتمل رفع الصور.</string>
+    <string name="cm_video_background">يستمر رفع الفيديو في الخلفية، حتى بعد النشر.</string>
+    <string name="cm_play">تشغيل الفيديو</string>
+    <string name="cm_picture_n">الصورة %1$d من %2$d</string>
+    <string name="cm_close">إغلاق</string>
+    <string name="cm_camera_denied">اسمح باستخدام الكاميرا لالتقاط صورة.</string>
+    <string name="cm_no_recordings">لا توجد تسجيلات DG Tempo على هذا الهاتف.</string>
+    <string name="cm_pick_recording">اختر تسجيلًا</string>
+    <string name="cm_cover">صورة الغلاف</string>
+    <string name="cm_cover_choose">اختيار غلاف</string>
+    <string name="cm_cover_remove">إزالة الغلاف</string>
+    <string name="cm_cover_remove_q">هل تريد إزالة صورة غلاف المجموعة؟</string>
+    <string name="cm_err_not_ready">لا تزال صورة قيد الرفع. حاول مجددًا بعد لحظة.</string>
+    <string name="cm_err_closed">الصور والفيديو متوقفة حاليًا.</string>
+    <string name="cm_err_blocked">الرفع محظور على هذا الحساب.</string>
+    <string name="cm_err_consent">ضع علامة على الإقرارات مجددًا، ثم أضف الصور مرة أخرى.</string>
+    <string name="cm_err_limit">لقد رفعت الحد الأقصى المسموح به من الصور أو الفيديوهات اليوم. حاول مجددًا غدًا.</string>
+    <string name="cm_err_big">يمكن أن يصل طول الفيديو إلى 10 دقائق وحجمه إلى 1 غيغابايت.</string>
+    <string name="cm_err_count">حتى 10 صور أو فيديو واحد، وليس كليهما.</string>
+    <string name="cm_err_used">تم استخدام هذا الرفع من قبل. أزله ثم أضفه مرة أخرى.</string>
+    <string name="cm_err_failed">فشل أحد عمليات الرفع. أزله وحاول مجددًا.</string>
+    <string name="cm_err_expired">استغرق الرفع وقتًا طويلًا. أضف الفيديو مرة أخرى.</string>
+    <string name="cm_err_file">تعذّرت قراءة هذا الملف.</string>
 </resources>

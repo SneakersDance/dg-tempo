@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">请输入消息（最多 4,000 个字符）。</string>
     <string name="msg_err_limit_messages">你今天发送的消息已达上限，请明天再试。</string>
     <string name="msg_err_limit_conversations">你今天发起的新对话已达上限，请明天再试。</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">图片</string>
+    <string name="cm_camera">相机</string>
+    <string name="cm_video">视频</string>
+    <string name="cm_recording">DG Tempo 录像</string>
+    <string name="cm_attach">添加图片或视频</string>
+    <string name="cm_consent_title">分享图片或视频之前</string>
+    <string name="cm_people">其中的人</string>
+    <string name="cm_upload">上传</string>
+    <string name="cm_preparing">正在准备…</string>
+    <string name="cm_remove">移除</string>
+    <string name="cm_remove_q">从你的帖子中移除？移除后无法恢复。</string>
+    <string name="cm_processing">正在处理…</string>
+    <string name="cm_video_failed">此视频无法处理。</string>
+    <string name="cm_wait">请等待图片上传完成。</string>
+    <string name="cm_video_background">发布后，视频也会在后台继续上传。</string>
+    <string name="cm_play">播放视频</string>
+    <string name="cm_picture_n">第 %1$d 张，共 %2$d 张</string>
+    <string name="cm_close">关闭</string>
+    <string name="cm_camera_denied">请允许使用相机来拍照。</string>
+    <string name="cm_no_recordings">这部手机上没有 DG Tempo 录像。</string>
+    <string name="cm_pick_recording">选择录像</string>
+    <string name="cm_cover">封面图片</string>
+    <string name="cm_cover_choose">选择封面</string>
+    <string name="cm_cover_remove">移除封面</string>
+    <string name="cm_cover_remove_q">移除群组的封面图片？</string>
+    <string name="cm_err_not_ready">还有图片正在上传，请稍后再试。</string>
+    <string name="cm_err_closed">图片和视频功能暂时关闭。</string>
+    <string name="cm_err_blocked">此账号已被禁止上传。</string>
+    <string name="cm_err_consent">请重新勾选声明，然后重新添加图片。</string>
+    <string name="cm_err_limit">你今天上传的图片或视频已达上限，请明天再试。</string>
+    <string name="cm_err_big">视频最长 10 分钟，最大 1 GB。</string>
+    <string name="cm_err_count">最多 10 张图片或 1 个视频，不能同时添加。</string>
+    <string name="cm_err_used">该上传已被使用。请移除后重新添加。</string>
+    <string name="cm_err_failed">有一项上传失败。请移除后重试。</string>
+    <string name="cm_err_expired">上传耗时过长。请重新添加视频。</string>
+    <string name="cm_err_file">无法读取该文件。</string>
 </resources>

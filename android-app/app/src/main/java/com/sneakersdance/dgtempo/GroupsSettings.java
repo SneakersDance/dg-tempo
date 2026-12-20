@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Group settings for the owner (as on the website, phase 1 without the cover picture): name,
- * description, rules, open / invite-only; offer ownership to a member (who must accept); delete.
+ * Group settings for the owner (as on the website): name, description, rules, open / invite-only,
+ * the cover picture (phase 3, when the site has media on); offer ownership to a member (who must
+ * accept); delete.
  */
 final class GroupsSettings extends GroupsScreen {
     private final GroupsApi.Group g;
+    private GroupsMediaPicker coverPicker;
 
     GroupsSettings(GroupsTab t, GroupsApi.Group g) { super(t); this.g = g; }
 
@@ -32,6 +34,7 @@ final class GroupsSettings extends GroupsScreen {
                 }, e -> { v.setEnabled(true); ui.toast(ui.error(e)); });
             });
         }
+        if (g.me.canEdit && GroupsTab.mediaOn) cover();
         if (!g.me.canOwn) return;
 
         ui.section(body, a.getString(R.string.gr_ownership));
@@ -51,6 +54,32 @@ final class GroupsSettings extends GroupsScreen {
                     return ok;
                 }, typed -> act(() -> api.delete(g.slug), () -> { ui.toast(R.string.gr_deleted); tab.popToRoot(); })));
     }
+
+    /** The cover: one picture, shown wherever the group is listed. Saved as soon as it has uploaded. */
+    private void cover() {
+        ui.section(body, a.getString(R.string.cm_cover));
+        if (g.coverUrl != null) {
+            android.widget.ImageView iv = GroupsMedia.cover(ui, body, g, false);
+            if (iv != null) {                        // cover() adds at the top: move it under the section label
+                body.removeView(iv);
+                body.addView(iv);
+            }
+        }
+        if (coverPicker != null) coverPicker.release();
+        coverPicker = new GroupsMediaPicker(this, "cover", null, null, g.name);
+        coverPicker.onCoverReady = id -> run(GroupsMediaPicker.retrying(() -> api.setCover(g.slug, id)), ng -> {
+            coverPicker.sent();
+            if (ng != null) g.coverUrl = ng.coverUrl;
+            ui.toast(R.string.acct_saved);
+            tab.markStale();
+            reload();
+        }, e -> ui.toast(ui.error(e)));
+        body.addView(coverPicker.view());
+        if (g.coverUrl != null) ui.wide(body, R.string.cm_cover_remove, false, v -> ui.confirm(a.getString(R.string.cm_cover_remove_q), R.string.cm_cover_remove,
+                () -> run(() -> api.setCover(g.slug, null), ng -> { g.coverUrl = null; tab.markStale(); reload(); })));
+    }
+
+    @Override void onClosed() { if (coverPicker != null) coverPicker.release(); }
 
     private void pickNewOwner() {
         run(() -> api.members(g.slug, "active"), ms -> {

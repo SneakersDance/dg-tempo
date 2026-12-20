@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Tulis pesan (maksimal 4.000 karakter).</string>
     <string name="msg_err_limit_messages">Kamu sudah mencapai batas pesan hari ini. Coba lagi besok.</string>
     <string name="msg_err_limit_conversations">Kamu sudah mencapai batas percakapan baru hari ini. Coba lagi besok.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Foto</string>
+    <string name="cm_camera">Kamera</string>
+    <string name="cm_video">Video</string>
+    <string name="cm_recording">Rekaman DG Tempo</string>
+    <string name="cm_attach">Tambahkan foto atau video</string>
+    <string name="cm_consent_title">Sebelum kamu membagikan foto atau video</string>
+    <string name="cm_people">Orang di dalamnya</string>
+    <string name="cm_upload">Unggah</string>
+    <string name="cm_preparing">Menyiapkan…</string>
+    <string name="cm_remove">Hapus</string>
+    <string name="cm_remove_q">Hapus ini dari postinganmu? Tidak bisa dikembalikan.</string>
+    <string name="cm_processing">Memproses…</string>
+    <string name="cm_video_failed">Video ini tidak bisa diproses.</string>
+    <string name="cm_wait">Tunggu sampai foto selesai diunggah.</string>
+    <string name="cm_video_background">Video terus diunggah di latar belakang, juga setelah kamu memposting.</string>
+    <string name="cm_play">Putar video</string>
+    <string name="cm_picture_n">Foto %1$d dari %2$d</string>
+    <string name="cm_close">Tutup</string>
+    <string name="cm_camera_denied">Izinkan kamera untuk mengambil foto.</string>
+    <string name="cm_no_recordings">Tidak ada rekaman DG Tempo di ponsel ini.</string>
+    <string name="cm_pick_recording">Pilih rekaman</string>
+    <string name="cm_cover">Foto sampul</string>
+    <string name="cm_cover_choose">Pilih sampul</string>
+    <string name="cm_cover_remove">Hapus sampul</string>
+    <string name="cm_cover_remove_q">Hapus foto sampul grup?</string>
+    <string name="cm_err_not_ready">Sebuah foto masih diunggah. Coba lagi sebentar lagi.</string>
+    <string name="cm_err_closed">Foto dan video sedang dimatikan.</string>
+    <string name="cm_err_blocked">Pengunggahan diblokir di akun ini.</string>
+    <string name="cm_err_consent">Centang lagi pernyataannya, lalu tambahkan fotonya lagi.</string>
+    <string name="cm_err_limit">Kamu sudah mencapai batas foto atau video hari ini. Coba lagi besok.</string>
+    <string name="cm_err_big">Video bisa sampai 10 menit dan 1 GB.</string>
+    <string name="cm_err_count">Maksimal 10 foto atau 1 video, tidak keduanya.</string>
+    <string name="cm_err_used">Unggahan itu sudah dipakai. Hapus lalu tambahkan lagi.</string>
+    <string name="cm_err_failed">Sebuah unggahan gagal. Hapus lalu coba lagi.</string>
+    <string name="cm_err_expired">Unggahan terlalu lama. Tambahkan videonya lagi.</string>
+    <string name="cm_err_file">Tidak bisa membaca file itu.</string>
 </resources>

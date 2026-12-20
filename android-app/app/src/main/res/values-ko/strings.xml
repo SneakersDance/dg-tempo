@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">메시지를 입력하세요(최대 4,000자).</string>
     <string name="msg_err_limit_messages">오늘 보낼 수 있는 메시지 수를 모두 사용했어요. 내일 다시 시도하세요.</string>
     <string name="msg_err_limit_conversations">오늘 시작할 수 있는 새 대화 수를 모두 사용했어요. 내일 다시 시도하세요.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">사진</string>
+    <string name="cm_camera">카메라</string>
+    <string name="cm_video">동영상</string>
+    <string name="cm_recording">DG Tempo 녹화</string>
+    <string name="cm_attach">사진 또는 동영상 추가</string>
+    <string name="cm_consent_title">사진이나 동영상을 공유하기 전에</string>
+    <string name="cm_people">등장하는 사람</string>
+    <string name="cm_upload">업로드</string>
+    <string name="cm_preparing">준비 중…</string>
+    <string name="cm_remove">삭제</string>
+    <string name="cm_remove_q">게시물에서 삭제할까요? 되돌릴 수 없어요.</string>
+    <string name="cm_processing">처리 중…</string>
+    <string name="cm_video_failed">이 동영상을 처리하지 못했어요.</string>
+    <string name="cm_wait">사진 업로드가 끝날 때까지 기다리세요.</string>
+    <string name="cm_video_background">동영상은 게시한 뒤에도 백그라운드에서 계속 업로드돼요.</string>
+    <string name="cm_play">동영상 재생</string>
+    <string name="cm_picture_n">사진 %1$d/%2$d</string>
+    <string name="cm_close">닫기</string>
+    <string name="cm_camera_denied">사진을 찍으려면 카메라를 허용하세요.</string>
+    <string name="cm_no_recordings">이 휴대폰에 DG Tempo 녹화가 없어요.</string>
+    <string name="cm_pick_recording">녹화 선택</string>
+    <string name="cm_cover">커버 사진</string>
+    <string name="cm_cover_choose">커버 선택</string>
+    <string name="cm_cover_remove">커버 삭제</string>
+    <string name="cm_cover_remove_q">그룹의 커버 사진을 삭제할까요?</string>
+    <string name="cm_err_not_ready">사진이 아직 업로드 중이에요. 잠시 후 다시 시도하세요.</string>
+    <string name="cm_err_closed">사진과 동영상이 지금은 꺼져 있어요.</string>
+    <string name="cm_err_blocked">이 계정은 업로드가 차단되었어요.</string>
+    <string name="cm_err_consent">진술에 다시 체크한 다음 사진을 다시 추가하세요.</string>
+    <string name="cm_err_limit">오늘 올릴 수 있는 사진이나 동영상 수를 모두 사용했어요. 내일 다시 시도하세요.</string>
+    <string name="cm_err_big">동영상은 최대 10분, 1GB까지 가능해요.</string>
+    <string name="cm_err_count">사진 최대 10장 또는 동영상 1개, 둘 다는 안 돼요.</string>
+    <string name="cm_err_used">이미 사용된 업로드예요. 삭제하고 다시 추가하세요.</string>
+    <string name="cm_err_failed">업로드에 실패했어요. 삭제하고 다시 시도하세요.</string>
+    <string name="cm_err_expired">업로드가 너무 오래 걸렸어요. 동영상을 다시 추가하세요.</string>
+    <string name="cm_err_file">파일을 읽을 수 없어요.</string>
 </resources>

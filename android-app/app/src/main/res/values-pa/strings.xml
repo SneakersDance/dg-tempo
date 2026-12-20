@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">ਮੈਸੇਜ ਲਿਖੋ (4,000 ਅੱਖਰਾਂ ਤੱਕ)।</string>
     <string name="msg_err_limit_messages">ਅੱਜ ਲਈ ਜਿੰਨੇ ਮੈਸੇਜਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਤੁਸੀਂ ਭੇਜ ਚੁੱਕੇ ਹੋ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="msg_err_limit_conversations">ਅੱਜ ਲਈ ਜਿੰਨੀਆਂ ਨਵੀਆਂ ਗੱਲਬਾਤਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਤੁਸੀਂ ਸ਼ੁਰੂ ਕਰ ਚੁੱਕੇ ਹੋ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">ਤਸਵੀਰਾਂ</string>
+    <string name="cm_camera">ਕੈਮਰਾ</string>
+    <string name="cm_video">ਵੀਡੀਓ</string>
+    <string name="cm_recording">DG Tempo ਰਿਕਾਰਡਿੰਗ</string>
+    <string name="cm_attach">ਤਸਵੀਰਾਂ ਜਾਂ ਵੀਡੀਓ ਜੋੜੋ</string>
+    <string name="cm_consent_title">ਤਸਵੀਰਾਂ ਜਾਂ ਵੀਡੀਓ ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ</string>
+    <string name="cm_people">ਇਸ ਵਿੱਚ ਦਿਸਦੇ ਲੋਕ</string>
+    <string name="cm_upload">ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="cm_preparing">ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="cm_remove">ਹਟਾਓ</string>
+    <string name="cm_remove_q">ਕੀ ਇਸਨੂੰ ਆਪਣੀ ਪੋਸਟ ਤੋਂ ਹਟਾਉਣਾ ਹੈ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਆ ਸਕਦਾ।</string>
+    <string name="cm_processing">ਪ੍ਰੋਸੈੱਸ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="cm_video_failed">ਇਹ ਵੀਡੀਓ ਪ੍ਰੋਸੈੱਸ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="cm_wait">ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਹੋਣ ਤੱਕ ਰੁਕੋ।</string>
+    <string name="cm_video_background">ਪੋਸਟ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਵੀਡੀਓ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਅੱਪਲੋਡ ਹੁੰਦੀ ਰਹੇਗੀ।</string>
+    <string name="cm_play">ਵੀਡੀਓ ਚਲਾਓ</string>
+    <string name="cm_picture_n">ਤਸਵੀਰ %1$d / %2$d</string>
+    <string name="cm_close">ਬੰਦ ਕਰੋ</string>
+    <string name="cm_camera_denied">ਤਸਵੀਰ ਖਿੱਚਣ ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="cm_no_recordings">ਇਸ ਫ਼ੋਨ \'ਤੇ ਕੋਈ DG Tempo ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ ਹੈ।</string>
+    <string name="cm_pick_recording">ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ</string>
+    <string name="cm_cover">ਕਵਰ ਤਸਵੀਰ</string>
+    <string name="cm_cover_choose">ਕਵਰ ਚੁਣੋ</string>
+    <string name="cm_cover_remove">ਕਵਰ ਹਟਾਓ</string>
+    <string name="cm_cover_remove_q">ਕੀ ਗਰੁੱਪ ਦੀ ਕਵਰ ਤਸਵੀਰ ਹਟਾਉਣੀ ਹੈ?</string>
+    <string name="cm_err_not_ready">ਇੱਕ ਤਸਵੀਰ ਅਜੇ ਅੱਪਲੋਡ ਹੋ ਰਹੀ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="cm_err_closed">ਤਸਵੀਰਾਂ ਅਤੇ ਵੀਡੀਓ ਹਾਲੇ ਬੰਦ ਹਨ।</string>
+    <string name="cm_err_blocked">ਇਸ ਖਾਤੇ \'ਤੇ ਅੱਪਲੋਡ ਕਰਨਾ ਬੰਦ ਹੈ।</string>
+    <string name="cm_err_consent">ਬਿਆਨਾਂ \'ਤੇ ਦੁਬਾਰਾ ਨਿਸ਼ਾਨ ਲਗਾਓ, ਫਿਰ ਤਸਵੀਰਾਂ ਦੁਬਾਰਾ ਜੋੜੋ।</string>
+    <string name="cm_err_limit">ਅੱਜ ਲਈ ਜਿੰਨੀਆਂ ਤਸਵੀਰਾਂ ਜਾਂ ਵੀਡੀਓ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਤੁਸੀਂ ਅੱਪਲੋਡ ਕਰ ਚੁੱਕੇ ਹੋ। ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="cm_err_big">ਵੀਡੀਓ ਵੱਧ ਤੋਂ ਵੱਧ 10 ਮਿੰਟ ਅਤੇ 1 GB ਦੀ ਹੋ ਸਕਦੀ ਹੈ।</string>
+    <string name="cm_err_count">ਵੱਧ ਤੋਂ ਵੱਧ 10 ਤਸਵੀਰਾਂ ਜਾਂ 1 ਵੀਡੀਓ, ਦੋਵੇਂ ਨਹੀਂ।</string>
+    <string name="cm_err_used">ਇਹ ਅੱਪਲੋਡ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਇਸਨੂੰ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਜੋੜੋ।</string>
+    <string name="cm_err_failed">ਇੱਕ ਅੱਪਲੋਡ ਅਸਫਲ ਰਿਹਾ। ਇਸਨੂੰ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="cm_err_expired">ਅੱਪਲੋਡ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੱਗ ਗਿਆ। ਵੀਡੀਓ ਦੁਬਾਰਾ ਜੋੜੋ।</string>
+    <string name="cm_err_file">ਇਹ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
 </resources>

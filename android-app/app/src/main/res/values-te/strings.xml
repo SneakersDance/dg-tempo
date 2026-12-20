@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">మెసేజ్ రాయండి (4,000 అక్షరాల వరకు).</string>
     <string name="msg_err_limit_messages">ఈ రోజు అనుమతించిన గరిష్ఠ సంఖ్యలో మెసేజ్‌లను మీరు పంపారు. రేపు మళ్లీ ప్రయత్నించండి.</string>
     <string name="msg_err_limit_conversations">ఈ రోజు అనుమతించిన గరిష్ఠ సంఖ్యలో కొత్త సంభాషణలను మీరు ప్రారంభించారు. రేపు మళ్లీ ప్రయత్నించండి.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">చిత్రాలు</string>
+    <string name="cm_camera">కెమెరా</string>
+    <string name="cm_video">వీడియో</string>
+    <string name="cm_recording">DG Tempo రికార్డింగ్</string>
+    <string name="cm_attach">చిత్రాలు లేదా ఒక వీడియో జోడించండి</string>
+    <string name="cm_consent_title">చిత్రాలు లేదా వీడియో షేర్ చేసే ముందు</string>
+    <string name="cm_people">ఇందులో ఉన్నవారు</string>
+    <string name="cm_upload">అప్‌లోడ్ చేయండి</string>
+    <string name="cm_preparing">సిద్ధం చేస్తోంది…</string>
+    <string name="cm_remove">తీసివేయండి</string>
+    <string name="cm_remove_q">దీన్ని మీ పోస్ట్ నుండి తీసివేయాలా? దీన్ని తిరిగి తేలేరు.</string>
+    <string name="cm_processing">ప్రాసెస్ అవుతోంది…</string>
+    <string name="cm_video_failed">ఈ వీడియోను ప్రాసెస్ చేయలేకపోయాం.</string>
+    <string name="cm_wait">చిత్రాలు అప్‌లోడ్ అయ్యే వరకు వేచి ఉండండి.</string>
+    <string name="cm_video_background">పోస్ట్ చేసిన తర్వాత కూడా వీడియో బ్యాక్‌గ్రౌండ్‌లో అప్‌లోడ్ అవుతూనే ఉంటుంది.</string>
+    <string name="cm_play">వీడియో ప్లే చేయండి</string>
+    <string name="cm_picture_n">చిత్రం %1$d / %2$d</string>
+    <string name="cm_close">మూసివేయండి</string>
+    <string name="cm_camera_denied">ఫోటో తీయడానికి కెమెరాను అనుమతించండి.</string>
+    <string name="cm_no_recordings">ఈ ఫోన్‌లో DG Tempo రికార్డింగ్‌లు లేవు.</string>
+    <string name="cm_pick_recording">ఒక రికార్డింగ్ ఎంచుకోండి</string>
+    <string name="cm_cover">కవర్ చిత్రం</string>
+    <string name="cm_cover_choose">కవర్ ఎంచుకోండి</string>
+    <string name="cm_cover_remove">కవర్ తీసివేయండి</string>
+    <string name="cm_cover_remove_q">గ్రూప్ కవర్ చిత్రాన్ని తీసివేయాలా?</string>
+    <string name="cm_err_not_ready">ఒక చిత్రం ఇంకా అప్‌లోడ్ అవుతోంది. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="cm_err_closed">చిత్రాలు మరియు వీడియో ప్రస్తుతం ఆఫ్‌లో ఉన్నాయి.</string>
+    <string name="cm_err_blocked">ఈ ఖాతాలో అప్‌లోడ్ చేయడం నిరోధించబడింది.</string>
+    <string name="cm_err_consent">ప్రకటనలను మళ్లీ టిక్ చేసి, ఆపై చిత్రాలను మళ్లీ జోడించండి.</string>
+    <string name="cm_err_limit">ఈ రోజు అనుమతించిన గరిష్ఠ సంఖ్యలో చిత్రాలు లేదా వీడియోలను మీరు అప్‌లోడ్ చేశారు. రేపు మళ్లీ ప్రయత్నించండి.</string>
+    <string name="cm_err_big">వీడియోలు గరిష్ఠంగా 10 నిమిషాలు, 1 GB వరకు ఉండవచ్చు.</string>
+    <string name="cm_err_count">గరిష్ఠంగా 10 చిత్రాలు లేదా 1 వీడియో, రెండూ కాదు.</string>
+    <string name="cm_err_used">ఆ అప్‌లోడ్ ఇప్పటికే ఉపయోగించబడింది. దాన్ని తీసివేసి మళ్లీ జోడించండి.</string>
+    <string name="cm_err_failed">ఒక అప్‌లోడ్ విఫలమైంది. దాన్ని తీసివేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="cm_err_expired">అప్‌లోడ్‌కు చాలా సమయం పట్టింది. వీడియోను మళ్లీ జోడించండి.</string>
+    <string name="cm_err_file">ఆ ఫైల్‌ను చదవలేకపోయాం.</string>
 </resources>

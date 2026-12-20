@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">پیامی بنویسید (حداکثر 4,000 نویسه).</string>
     <string name="msg_err_limit_messages">امروز به سقف مجاز ارسال پیام رسیده‌اید. فردا دوباره امتحان کنید.</string>
     <string name="msg_err_limit_conversations">امروز به سقف مجاز شروع گفتگوی جدید رسیده‌اید. فردا دوباره امتحان کنید.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">عکس‌ها</string>
+    <string name="cm_camera">دوربین</string>
+    <string name="cm_video">ویدیو</string>
+    <string name="cm_recording">ضبط DG Tempo</string>
+    <string name="cm_attach">افزودن عکس یا ویدیو</string>
+    <string name="cm_consent_title">پیش از اشتراک‌گذاری عکس یا ویدیو</string>
+    <string name="cm_people">افراد حاضر در آن</string>
+    <string name="cm_upload">بارگذاری</string>
+    <string name="cm_preparing">در حال آماده‌سازی…</string>
+    <string name="cm_remove">برداشتن</string>
+    <string name="cm_remove_q">این مورد از پستتان برداشته شود؟ قابل بازگشت نیست.</string>
+    <string name="cm_processing">در حال پردازش…</string>
+    <string name="cm_video_failed">این ویدیو پردازش نشد.</string>
+    <string name="cm_wait">صبر کنید تا بارگذاری عکس‌ها تمام شود.</string>
+    <string name="cm_video_background">ویدیو در پس‌زمینه به بارگذاری ادامه می‌دهد، حتی پس از ارسال پست.</string>
+    <string name="cm_play">پخش ویدیو</string>
+    <string name="cm_picture_n">عکس %1$d از %2$d</string>
+    <string name="cm_close">بستن</string>
+    <string name="cm_camera_denied">برای گرفتن عکس، اجازهٔ دسترسی به دوربین را بدهید.</string>
+    <string name="cm_no_recordings">هیچ ضبطی از DG Tempo روی این گوشی نیست.</string>
+    <string name="cm_pick_recording">یک ضبط انتخاب کنید</string>
+    <string name="cm_cover">عکس جلد</string>
+    <string name="cm_cover_choose">انتخاب جلد</string>
+    <string name="cm_cover_remove">برداشتن جلد</string>
+    <string name="cm_cover_remove_q">عکس جلد گروه برداشته شود؟</string>
+    <string name="cm_err_not_ready">یک عکس هنوز در حال بارگذاری است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="cm_err_closed">عکس و ویدیو فعلاً خاموش است.</string>
+    <string name="cm_err_blocked">بارگذاری برای این حساب مسدود شده است.</string>
+    <string name="cm_err_consent">دوباره تعهدها را تیک بزنید و سپس عکس‌ها را دوباره اضافه کنید.</string>
+    <string name="cm_err_limit">امروز به سقف مجاز بارگذاری عکس یا ویدیو رسیده‌اید. فردا دوباره امتحان کنید.</string>
+    <string name="cm_err_big">ویدیو حداکثر می‌تواند ۱۰ دقیقه و ۱ گیگابایت باشد.</string>
+    <string name="cm_err_count">حداکثر ۱۰ عکس یا ۱ ویدیو، نه هر دو.</string>
+    <string name="cm_err_used">این بارگذاری قبلاً استفاده شده است. آن را بردارید و دوباره اضافه کنید.</string>
+    <string name="cm_err_failed">یک بارگذاری ناموفق بود. آن را بردارید و دوباره امتحان کنید.</string>
+    <string name="cm_err_expired">بارگذاری بیش از حد طول کشید. ویدیو را دوباره اضافه کنید.</string>
+    <string name="cm_err_file">خواندن این فایل ممکن نشد.</string>
 </resources>

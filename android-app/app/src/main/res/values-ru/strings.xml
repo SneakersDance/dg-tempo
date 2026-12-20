@@ -1070,4 +1070,42 @@
     <string name="msg_err_body">Напишите сообщение (до 4000 символов).</string>
     <string name="msg_err_limit_messages">Вы отправили максимум сообщений на сегодня. Попробуйте завтра.</string>
     <string name="msg_err_limit_conversations">Вы начали максимум новых диалогов на сегодня. Попробуйте завтра.</string>
+
+    <!-- Community media (phase 3): pictures and video in posts, listings, messages, group covers -->
+    <string name="cm_pictures">Фото</string>
+    <string name="cm_camera">Камера</string>
+    <string name="cm_video">Видео</string>
+    <string name="cm_recording">Запись DG Tempo</string>
+    <string name="cm_attach">Добавить фото или видео</string>
+    <string name="cm_consent_title">Прежде чем делиться фото или видео</string>
+    <string name="cm_people">Люди на нём</string>
+    <string name="cm_upload">Загрузить</string>
+    <string name="cm_preparing">Подготовка…</string>
+    <string name="cm_remove">Убрать</string>
+    <string name="cm_remove_q">Убрать это из публикации? Вернуть будет нельзя.</string>
+    <string name="cm_processing">Обработка…</string>
+    <string name="cm_video_failed">Не удалось обработать это видео.</string>
+    <string name="cm_wait">Подождите, пока загрузятся фото.</string>
+    <string name="cm_video_background">Видео продолжит загружаться в фоне, даже после публикации.</string>
+    <string name="cm_play">Воспроизвести видео</string>
+    <string name="cm_picture_n">Фото %1$d из %2$d</string>
+    <string name="cm_close">Закрыть</string>
+    <string name="cm_camera_denied">Разрешите доступ к камере, чтобы сделать фото.</string>
+    <string name="cm_no_recordings">На этом телефоне нет записей DG Tempo.</string>
+    <string name="cm_pick_recording">Выберите запись</string>
+    <string name="cm_cover">Обложка</string>
+    <string name="cm_cover_choose">Выбрать обложку</string>
+    <string name="cm_cover_remove">Убрать обложку</string>
+    <string name="cm_cover_remove_q">Убрать обложку группы?</string>
+    <string name="cm_err_not_ready">Фото ещё загружается. Попробуйте через минуту.</string>
+    <string name="cm_err_closed">Фото и видео сейчас отключены.</string>
+    <string name="cm_err_blocked">Загрузка для этого аккаунта заблокирована.</string>
+    <string name="cm_err_consent">Отметьте заявления ещё раз и снова добавьте фото.</string>
+    <string name="cm_err_limit">Вы загрузили максимум фото или видео на сегодня. Попробуйте завтра.</string>
+    <string name="cm_err_big">Видео может длиться до 10 минут и весить до 1 ГБ.</string>
+    <string name="cm_err_count">До 10 фото или 1 видео, но не вместе.</string>
+    <string name="cm_err_used">Эта загрузка уже использована. Уберите её и добавьте снова.</string>
+    <string name="cm_err_failed">Загрузка не удалась. Уберите её и попробуйте снова.</string>
+    <string name="cm_err_expired">Загрузка заняла слишком много времени. Добавьте видео снова.</string>
+    <string name="cm_err_file">Не удалось прочитать этот файл.</string>
 </resources>

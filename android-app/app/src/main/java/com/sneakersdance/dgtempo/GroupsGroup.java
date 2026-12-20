@@ -40,6 +40,7 @@ final class GroupsGroup extends GroupsScreen {
 
     private void render() {
         LinearLayout head = ui.card(body);
+        GroupsMedia.cover(ui, head, g, false);
         ui.heading(head, g.name);
         ui.muted(head, ui.meta(g));
         if (!g.description.isEmpty()) {
@@ -167,6 +168,8 @@ final class GroupsGroup extends GroupsScreen {
         TextView t = ui.text(c, p.body, 15, ui.cText);
         t.setMaxLines(8); t.setEllipsize(TextUtils.TruncateAt.END);
         t.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        if (p.body == null || p.body.isEmpty()) t.setVisibility(View.GONE);
+        GroupsMedia.cardPicture(ui, c, p.media);
         ui.muted(c, ui.s(R.string.gr_likes_comments, p.likes, p.comments) + (p.editedAt != null ? " · " + s.a.getString(R.string.gr_edited) : ""));
     }
 }
