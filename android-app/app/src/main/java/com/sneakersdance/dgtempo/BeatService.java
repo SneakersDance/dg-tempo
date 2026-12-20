@@ -485,6 +485,19 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             }
             sb.append("]}");
         }
+        java.util.List<PawChip> chips = pawChips(ui);
+        if (!chips.isEmpty()) {
+            sb.append(",\"paws\":[");
+            String[] said = {ui.getString(R.string.paw_moving), ui.getString(R.string.paw_still), ui.getString(R.string.paw_lost)};
+            for (int i = 0; i < chips.size(); i++) {
+                PawChip p = chips.get(i);
+                sb.append(i == 0 ? "{" : ",{").append("\"n\":").append(MirrorServer.quote(p.name))
+                        .append(",\"c\":\"").append(String.format(java.util.Locale.ROOT, "#%06X", p.color & 0xFFFFFF)).append('"')
+                        .append(",\"s\":").append(p.state).append(",\"t\":").append(MirrorServer.quote(said[p.state]))
+                        .append(",\"v\":").append(String.format(java.util.Locale.ROOT, "%.2f", p.score)).append('}');
+            }
+            sb.append(']');
+        }
         return sb.append('}').toString();
     }
 
@@ -557,7 +570,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private void ensureSensors() {
         if (needSensors()) {
             if (motionSensors == null) { motionSensors = new MotionSensors(this); }
-            motionSensors.dipListener = this::onDip;
+            motionSensors.dipListener = t -> { if (!settings.pawHit) onDip(t); };
             motionSensors.dipThreshold = settings.dipThrX10 / 10.0;
             if (!motionSensors.running && !motionSensors.start()) log("gyro: no accelerometer on this phone");
         } else if (motionSensors != null) {
@@ -680,7 +693,43 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public boolean pawsInUse() {
         if (gyroMode()) return settings.pawGyro;
         if (cageMode()) return settings.pawCage && settings.cageDance;
-        return settings.pawMove && settings.moveDelayOn;
+        return settings.pawMove && settings.moveDelayOn || settings.pawHit && settings.dipMode != 0;
+    }
+
+    // ---- body hits: at least N chosen buttons spike together, in place of the phone's dip
+    private final HitDetector hits = new HitDetector();
+    public volatile long pawHits = 0;
+
+    private void onPawSpike(String addr, double t) {
+        if (!settings.pawHit || settings.dipMode == 0 || gyroMode() || cageMode()) return;
+        ButtonRule.Result r = pawRule;
+        if (r.paused) return;                                  // nothing to judge: no hits, as no shocks
+        java.util.Set<String> chosen;
+        synchronized (settings.pawChosen) { chosen = new java.util.HashSet<>(settings.pawChosen); }
+        if (hits.spike(addr, t, chosen, r.need)) { pawHits++; onDip(t); }
+    }
+
+    /** One chosen button as the cage screen, the recording and the second screen show it. */
+    public static final class PawChip {
+        public final String name; public final int color, state; public final double score;
+        public static final int MOVING = 0, STILL = 1, LOST = 2;
+        PawChip(String name, int color, int state, double score) { this.name = name; this.color = color; this.state = state; this.score = score; }
+    }
+
+    /** Chips for the chosen buttons, while Chalk Cage dance mode judges with them; empty otherwise. */
+    public java.util.List<PawChip> pawChips(Context ui) {
+        java.util.List<PawChip> out = new java.util.ArrayList<>();
+        if (!cageMode() || !settings.pawCage || !settings.cageDance) return out;
+        ButtonRule.Result r = pawRule;
+        double thr = settings.pawSensPct / 100.0;
+        for (PawCfg c : settings.knownPaws()) {
+            if (!settings.pawChosen.contains(c.addr)) continue;
+            PawDevice d = paws.get(c.addr);
+            double sc = d == null ? 0 : d.score();
+            int st = r.lost.contains(c.addr) || d == null ? PawChip.LOST : sc >= thr ? PawChip.MOVING : PawChip.STILL;
+            out.add(new PawChip(c.title(ui), PawProtocol.argb(c.color), st, sc));
+        }
+        return out;
     }
 
     private ButtonRule.Result judgeButtons(double now) {
@@ -2042,6 +2091,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (old != null) old.disconnect();
         PawCfg c = settings.paw(address);
         PawDevice d = new PawDevice(c, dev, this);
+        d.onSpike = this::onPawSpike;
         d.name = f != null ? f.name : PawProtocol.NAME;
         setPaw(address, d);
         long others = paws.values().stream().filter(x -> x.connected || x == d).count();
@@ -2092,6 +2142,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (!paws.containsKey(pa)) {
             PawCfg c = settings.paw(pa);
             PawDevice d = new PawDevice(c, null, this);
+            d.onSpike = this::onPawSpike;
             setPaw(pa, d);
             d.connect(this, settings);
         }

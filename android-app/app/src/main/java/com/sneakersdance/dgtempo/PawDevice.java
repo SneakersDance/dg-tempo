@@ -13,6 +13,9 @@ public final class PawDevice extends BleDevice {
     public volatile long missed = 0;
     /** Simulated button only: how hard it "moves", 0..1, set from its row in the device list. */
     public volatile double simLevel = 0;
+    /** Called with (address, time) when a reading rises above this button's dance level: one spike for hit detection. */
+    volatile java.util.function.BiConsumer<String, Double> onSpike;
+    private final HitDetector.Edge edge = new HitDetector.Edge();
     private java.util.concurrent.ScheduledExecutorService simTicker;
 
     PawDevice(PawCfg paw, BluetoothDevice device, Listener l) {
@@ -36,7 +39,7 @@ public final class PawDevice extends BleDevice {
 
     @Override
     protected void afterConnect() {
-        lastSeq = -1; missed = 0; meter.clear();
+        lastSeq = -1; missed = 0; meter.clear(); edge.reset();
         // The button disconnects unless a 0x50 follows the connect at once: "no trigger" first, then raw readings.
         enqueue(PawProtocol.noTrigger(paw.color));
         enqueue(PawProtocol.rawMode(paw.color));
@@ -55,7 +58,11 @@ public final class PawDevice extends BleDevice {
         if (r == null) return;
         missed += PawProtocol.missed(lastSeq, r.seq);
         lastSeq = r.seq;
-        meter.add(System.nanoTime() / 1e9, r.accel);           // the button state is ignored: a press does nothing
+        double now = System.nanoTime() / 1e9;
+        meter.add(now, r.accel);                                // the button state is ignored: a press does nothing
+        double level = paw.dance >= 0 ? paw.dance : ButtonRule.DEFAULT_DANCE;
+        java.util.function.BiConsumer<String, Double> s = onSpike;
+        if (edge.step(r.accel, level) && s != null) s.accept(address(), now);
     }
 
     /** Flash the shoulder lights for a few seconds, to see which button is which. */

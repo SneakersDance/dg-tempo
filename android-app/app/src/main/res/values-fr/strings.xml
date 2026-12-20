@@ -667,4 +667,8 @@
     <string name="paw_cal_hardly">%1$s a à peine bougé : est-il bien attaché ?</string>
     <string name="paw_cal_need">Connecte d’abord un bouton (étape 1).</string>
     <string name="help_pawprints">Bouton PawPrints introuvable ? 1) Ferme l’app DG-Lab ou désactive le Bluetooth de tout autre téléphone avec lequel il a été utilisé : un bouton ne se connecte qu’à une app à la fois. 2) Allume le bouton, puis maintiens-le appuyé jusqu’à ce que les voyants de ses épaules clignotent en blanc et bleu : c’est le mode d’appairage. Puis RECHERCHER DES APPAREILS. 3) Toujours introuvable ou il ne se connecte pas ? Éteins et rallume le bouton, puis refais l’étape 2. S’il a déjà été appairé, touche OUBLIER sur ce bouton ici et supprime-le aussi dans Paramètres Android → Bluetooth, puis relance la recherche. 4) Un bouton nommé 47L120100 est en version 1.0 : mets d’abord à jour son firmware dans l’app DG-Lab (Paramètres → Mettre à jour le firmware de l’accessoire). L’app retient chaque bouton après sa première connexion et le reconnecte toute seule.</string>
+    <string name="paw_lost">perdu</string>
+    <string name="paw_use_hit">Descentes : impact du corps au lieu du téléphone</string>
+    <string name="x_paw_hit">En mode musique, « Téléphone qui descend = premier temps » utilise les boutons à la place : un impact, c’est au moins le nombre choisi de boutons qui sautent au-dessus de leur niveau en danse en 0,2 s. Les boutons ne distinguent pas le haut du bas, donc tout impact brusque compte. Le vote et le déclenchement fonctionnent comme avant.</string>
+    <string name="dip_by_paws">Les descentes viennent des boutons PawPrints (impact du corps) : voir Réglages → Boutons de mouvement.</string>
 </resources>

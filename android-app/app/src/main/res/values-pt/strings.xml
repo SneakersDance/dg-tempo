@@ -667,4 +667,8 @@
     <string name="paw_cal_hardly">%1$s quase não se mexeu: está bem preso?</string>
     <string name="paw_cal_need">Conecte um botão primeiro (passo 1).</string>
     <string name="help_pawprints">O botão PawPrints não aparece? 1) Feche o app DG-Lab ou desligue o Bluetooth de qualquer outro celular com que ele foi usado: um botão se conecta a um app de cada vez. 2) Ligue o botão e depois mantenha-o pressionado até as luzes dos ombros piscarem em branco e azul: esse é o modo de pareamento. Então toque em BUSCAR APARELHOS. 3) Ainda não aparece ou não conecta? Desligue e ligue o botão de novo e repita o passo 2. Se ele já foi pareado antes, toque em ESQUECER nele aqui e remova-o também em Configurações do Android → Bluetooth; depois busque de novo. 4) Um botão chamado 47L120100 é a versão 1.0: primeiro atualize o firmware dele no app DG-Lab (Configurações → Atualizar firmware do acessório). O app lembra de cada botão depois da primeira conexão e reconecta sozinho.</string>
+    <string name="paw_lost">perdido</string>
+    <string name="paw_use_hit">Descidas: impacto do corpo em vez do celular</string>
+    <string name="x_paw_hit">No modo música, “Celular descendo = primeiro tempo” usa os botões no lugar: um impacto é quando pelo menos o número escolhido de botões salta acima do nível dançando em 0,2 s. Os botões não distinguem cima de baixo, então qualquer impacto brusco conta. Votar e Disparar funcionam como antes.</string>
+    <string name="dip_by_paws">As descidas vêm dos botões PawPrints (impacto do corpo): veja Ajustes → Botões de movimento.</string>
 </resources>

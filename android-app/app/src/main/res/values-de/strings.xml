@@ -667,4 +667,8 @@
     <string name="paw_cal_hardly">%1$s hat sich kaum bewegt: Ist sie befestigt?</string>
     <string name="paw_cal_need">Verbinde zuerst eine Taste (Schritt 1).</string>
     <string name="help_pawprints">PawPrints-Taste nicht gefunden? 1) Schließe die DG-Lab-App oder schalte Bluetooth an jedem anderen Handy aus, mit dem sie benutzt wurde: Eine Taste verbindet sich immer nur mit einer App. 2) Schalte die Taste ein und halte sie dann gedrückt, bis die Schulterleuchten weiß und blau blinken: Das ist der Kopplungsmodus. Dann GERÄTE SUCHEN. 3) Immer noch nicht gefunden oder keine Verbindung? Schalte die Taste aus und wieder ein und wiederhole Schritt 2. Wenn sie schon einmal gekoppelt war, tippe hier bei ihr auf VERGESSEN, entferne sie auch unter Android-Einstellungen → Bluetooth und suche dann erneut. 4) Eine Taste namens 47L120100 ist Version 1.0: Aktualisiere zuerst ihre Firmware in der DG-Lab-App (Einstellungen → Zubehör-Firmware aktualisieren). Die App merkt sich jede Taste nach der ersten Verbindung und verbindet sie danach von selbst wieder.</string>
+    <string name="paw_lost">verloren</string>
+    <string name="paw_use_hit">Runtergehen: Körperstoß statt Handy</string>
+    <string name="x_paw_hit">Im Musikmodus nutzt „Handy geht nach unten = die Eins“ stattdessen die Tasten: Ein Stoß liegt vor, wenn mindestens die gewählte Anzahl Tasten innerhalb von 0,2 s über ihren Tanzwert springt. Die Tasten unterscheiden nicht zwischen oben und unten, daher zählt jeder scharfe Stoß. Abstimmen und Feuern funktionieren wie bisher.</string>
+    <string name="dip_by_paws">Das Runtergehen kommt von den PawPrints-Tasten (Körperstoß): siehe Optionen → Bewegungstasten.</string>
 </resources>
