@@ -16,7 +16,7 @@ final class TempoCategory {
     static final String CHALK_CAGE = "chalk_cage", VIDEO = "video";
 
     /** LIMITS on the website: 10 minutes, 1 GiB. The server checks too; this only warns first. */
-    static final long MAX_DURATION_MS = 10 * 60 * 1000L;
+    static final long MAX_DURATION_MS = 30 * 60 * 1000L;
     static final long MAX_BYTES = 1024L * 1024 * 1024;
 
     /** "chalk_cage" or "video"; anything else (missing, unknown, old server) counts as "video". */

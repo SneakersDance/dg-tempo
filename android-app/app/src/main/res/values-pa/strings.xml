@@ -562,7 +562,7 @@
     <string name="up_started">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ ਐਪ ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ।</string>
     <string name="up_err_closed">ਸ਼ੇਅਰਿੰਗ ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ।</string>
     <string name="up_err_blocked">ਇਸ ਖਾਤੇ \'ਤੇ ਅੱਪਲੋਡ ਕਰਨਾ ਬਲੌਕ ਹੈ।</string>
-    <string name="up_err_limit">ਅੱਪਲੋਡ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ (10 ਮਿੰਟ, 1 GB, ਰੋਜ਼ਾਨਾ 10, ਕੁੱਲ 100 ਵੀਡੀਓ)।</string>
+    <string name="up_err_limit">ਅੱਪਲੋਡ ਸੀਮਾ ਪੂਰੀ ਹੋ ਗਈ (30 ਮਿੰਟ, 1 GB, ਰੋਜ਼ਾਨਾ 10, ਕੁੱਲ 100 ਵੀਡੀਓ)।</string>
     <string name="up_err_consent">ਤਿੰਨਾਂ ਬਿਆਨਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋ।</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">ਸਿਰਫ਼ Wi-Fi \'ਤੇ ਅੱਪਲੋਡ ਕਰੋ</string>

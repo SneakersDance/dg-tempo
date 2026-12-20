@@ -562,7 +562,7 @@
     <string name="up_started">Inapakia chinichini. Unaweza kuendelea kutumia programu.</string>
     <string name="up_err_closed">Kushiriki bado hakujafunguliwa.</string>
     <string name="up_err_blocked">Upakiaji umezuiwa kwenye akaunti hii.</string>
-    <string name="up_err_limit">Kikomo cha upakiaji kimefikiwa (dakika 10, 1 GB, 10 kwa siku, video 100).</string>
+    <string name="up_err_limit">Kikomo cha upakiaji kimefikiwa (dakika 30, 1 GB, 10 kwa siku, video 100).</string>
     <string name="up_err_consent">Weka alama kwenye kauli zote tatu.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Pakia kupitia Wi-Fi tu</string>

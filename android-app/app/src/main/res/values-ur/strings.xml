@@ -562,7 +562,7 @@
     <string name="up_started">پس منظر میں اپ لوڈ ہو رہا ہے۔ آپ ایپ استعمال کرتے رہ سکتے ہیں۔</string>
     <string name="up_err_closed">شیئرنگ ابھی کھلی نہیں ہے۔</string>
     <string name="up_err_blocked">اس اکاؤنٹ پر اپ لوڈ کرنا بند ہے۔</string>
-    <string name="up_err_limit">اپ لوڈ کی حد پوری ہو گئی (10 منٹ، 1 GB، روزانہ 10، کل 100 ویڈیوز)۔</string>
+    <string name="up_err_limit">اپ لوڈ کی حد پوری ہو گئی (30 منٹ، 1 GB، روزانہ 10، کل 100 ویڈیوز)۔</string>
     <string name="up_err_consent">تینوں بیانات پر نشان لگائیں۔</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">صرف Wi-Fi پر اپ لوڈ کریں</string>

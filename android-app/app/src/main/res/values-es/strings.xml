@@ -562,7 +562,7 @@
     <string name="up_started">Subiendo en segundo plano. Puedes seguir usando la app.</string>
     <string name="up_err_closed">Compartir aún no está abierto.</string>
     <string name="up_err_blocked">La subida está bloqueada en esta cuenta.</string>
-    <string name="up_err_limit">Límite de subida alcanzado (10 minutos, 1 GB, 10 al día, 100 vídeos).</string>
+    <string name="up_err_limit">Límite de subida alcanzado (30 minutos, 1 GB, 10 al día, 100 vídeos).</string>
     <string name="up_err_consent">Marca las tres declaraciones.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Subir solo con Wi-Fi</string>
