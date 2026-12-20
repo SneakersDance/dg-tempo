@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s”에 대한 결과가 없습니다.</string>
     <string name="se_closed">검색은 아직 열리지 않았습니다.</string>
     <string name="gr_saving">저장 중…</string>
+    <string name="gr_cancel_invite">초대 취소</string>
+    <string name="gr_cancel_invite_q">이 초대를 취소할까요?</string>
+    <string name="gr_log_cancel_invite">초대를 취소했습니다</string>
 </resources>

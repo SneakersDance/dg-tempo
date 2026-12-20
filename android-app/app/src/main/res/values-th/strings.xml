@@ -1141,4 +1141,7 @@
     <string name="se_none">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
     <string name="se_closed">การค้นหายังไม่เปิดให้ใช้</string>
     <string name="gr_saving">กำลังบันทึก…</string>
+    <string name="gr_cancel_invite">ยกเลิกคำเชิญ</string>
+    <string name="gr_cancel_invite_q">ถอนคำเชิญนี้ใช่ไหม</string>
+    <string name="gr_log_cancel_invite">ถอนคำเชิญ</string>
 </resources>

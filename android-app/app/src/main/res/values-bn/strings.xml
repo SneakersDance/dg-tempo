@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s”-এর জন্য কিছু পাওয়া যায়নি।</string>
     <string name="se_closed">সার্চ এখনও চালু হয়নি।</string>
     <string name="gr_saving">সংরক্ষণ করা হচ্ছে…</string>
+    <string name="gr_cancel_invite">আমন্ত্রণ বাতিল করুন</string>
+    <string name="gr_cancel_invite_q">এই আমন্ত্রণ ফিরিয়ে নেবেন?</string>
+    <string name="gr_log_cancel_invite">একটি আমন্ত্রণ ফিরিয়ে নিয়েছেন</string>
 </resources>

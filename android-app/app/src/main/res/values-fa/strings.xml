@@ -1141,4 +1141,7 @@
     <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
     <string name="se_closed">جستجو هنوز باز نشده است.</string>
     <string name="gr_saving">در حال ذخیره…</string>
+    <string name="gr_cancel_invite">لغو دعوت</string>
+    <string name="gr_cancel_invite_q">این دعوت پس گرفته شود؟</string>
+    <string name="gr_log_cancel_invite">یک دعوت را پس گرفت</string>
 </resources>

@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
     <string name="se_closed">تلاش ابھی کھلی نہیں ہے۔</string>
     <string name="gr_saving">محفوظ ہو رہا ہے…</string>
+    <string name="gr_cancel_invite">دعوت منسوخ کریں</string>
+    <string name="gr_cancel_invite_q">یہ دعوت واپس لیں؟</string>
+    <string name="gr_log_cancel_invite">ایک دعوت واپس لی</string>
 </resources>

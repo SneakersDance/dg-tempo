@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” için sonuç bulunamadı.</string>
     <string name="se_closed">Arama henüz açılmadı.</string>
     <string name="gr_saving">Kaydediliyor…</string>
+    <string name="gr_cancel_invite">Daveti iptal et</string>
+    <string name="gr_cancel_invite_q">Bu davet geri alınsın mı?</string>
+    <string name="gr_log_cancel_invite">bir daveti geri aldı</string>
 </resources>

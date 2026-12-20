@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” ਲਈ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</string>
     <string name="se_closed">ਖੋਜ ਅਜੇ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।</string>
     <string name="gr_saving">ਸੇਵ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="gr_cancel_invite">ਸੱਦਾ ਰੱਦ ਕਰੋ</string>
+    <string name="gr_cancel_invite_q">ਇਹ ਸੱਦਾ ਵਾਪਸ ਲੈਣਾ ਹੈ?</string>
+    <string name="gr_log_cancel_invite">ਇੱਕ ਸੱਦਾ ਵਾਪਸ ਲਿਆ</string>
 </resources>

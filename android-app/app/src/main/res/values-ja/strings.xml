@@ -1141,4 +1141,7 @@
     <string name="se_none">「%1$s」に一致するものはありません。</string>
     <string name="se_closed">検索はまだ利用できません。</string>
     <string name="gr_saving">保存中…</string>
+    <string name="gr_cancel_invite">招待を取り消す</string>
+    <string name="gr_cancel_invite_q">この招待を取り消しますか？</string>
+    <string name="gr_log_cancel_invite">招待を取り消しました</string>
 </resources>

@@ -1141,4 +1141,7 @@
     <string name="se_none">Nichts gefunden für „%1$s“.</string>
     <string name="se_closed">Die Suche ist noch nicht freigeschaltet.</string>
     <string name="gr_saving">Wird gespeichert…</string>
+    <string name="gr_cancel_invite">Einladung zurückziehen</string>
+    <string name="gr_cancel_invite_q">Diese Einladung zurückziehen?</string>
+    <string name="gr_log_cancel_invite">hat eine Einladung zurückgezogen</string>
 </resources>

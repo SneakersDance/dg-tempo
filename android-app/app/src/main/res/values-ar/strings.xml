@@ -1141,4 +1141,7 @@
     <string name="se_none">لم يتم العثور على شيء لـ «%1$s».</string>
     <string name="se_closed">البحث غير متاح بعد.</string>
     <string name="gr_saving">جارٍ الحفظ…</string>
+    <string name="gr_cancel_invite">إلغاء الدعوة</string>
+    <string name="gr_cancel_invite_q">سحب هذه الدعوة؟</string>
+    <string name="gr_log_cancel_invite">سحب دعوة</string>
 </resources>

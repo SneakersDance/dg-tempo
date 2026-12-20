@@ -1141,4 +1141,7 @@
     <string name="se_none">Hakuna kilichopatikana kwa “%1$s”.</string>
     <string name="se_closed">Utafutaji bado haujafunguliwa.</string>
     <string name="gr_saving">Inahifadhi…</string>
+    <string name="gr_cancel_invite">Ghairi mwaliko</string>
+    <string name="gr_cancel_invite_q">Kuondoa mwaliko huu?</string>
+    <string name="gr_log_cancel_invite">aliondoa mwaliko</string>
 </resources>

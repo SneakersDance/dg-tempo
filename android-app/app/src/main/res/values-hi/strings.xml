@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” के लिए कुछ नहीं मिला।</string>
     <string name="se_closed">खोज अभी शुरू नहीं हुई है।</string>
     <string name="gr_saving">सहेजा जा रहा है…</string>
+    <string name="gr_cancel_invite">आमंत्रण रद्द करें</string>
+    <string name="gr_cancel_invite_q">यह आमंत्रण वापस लें?</string>
+    <string name="gr_log_cancel_invite">एक आमंत्रण वापस लिया</string>
 </resources>
