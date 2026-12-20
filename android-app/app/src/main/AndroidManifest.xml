@@ -102,6 +102,10 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".AccountDeleteActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
             android:name=".WatchActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />

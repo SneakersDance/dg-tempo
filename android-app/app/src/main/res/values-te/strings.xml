@@ -504,7 +504,6 @@
     <string name="acct_forgot">పాస్‌వర్డ్ మర్చిపోయారా (వెబ్‌సైట్ తెరుచుకుంటుంది)</string>
     <string name="acct_shared_site">వెబ్‌సైట్‌లో షేర్ చేసిన వీడియోలు</string>
     <string name="acct_log_out">లాగ్ అవుట్</string>
-    <string name="acct_delete">ఖాతాను తొలగించండి (వెబ్‌సైట్ తెరుచుకుంటుంది)</string>
     <string name="acct_signed_in_as">%1$sగా లాగిన్ అయ్యారు</string>
     <string name="acct_unverified">మీ ఇమెయిల్ ఇంకా ధృవీకరించబడలేదు. వీడియోలు షేర్ చేయడానికి ధృవీకరించిన ఇమెయిల్ అవసరం.</string>
     <string name="acct_resend">ధృవీకరణ ఇమెయిల్‌ను మళ్లీ పంపండి</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">వెతకడానికి కనీసం 2 అక్షరాలు టైప్ చేయండి.</string>
     <string name="se_none">“%1$s” కోసం ఏమీ కనుగొనబడలేదు.</string>
     <string name="se_closed">శోధన ఇంకా తెరవబడలేదు.</string>
+    <string name="del_row">ఖాతాను తొలగించు</string>
+    <string name="del_title">మీ ఖాతాను తొలగించండి</string>
+    <string name="del_intro">ఖాతాను తొలగిస్తే ఇలా జరుగుతుంది:</string>
+    <string name="del_p_signout">మీరు అన్ని చోట్ల నుండి లాగ్ అవుట్ అవుతారు, మీ ప్రొఫైల్ వెంటనే దాచబడుతుంది.</string>
+    <string name="del_p_30days">మనసు మార్చుకోవడానికి మీకు 30 రోజులు ఉన్నాయి: మళ్లీ లాగిన్ అయితే చాలు.</string>
+    <string name="del_p_erased">ఆ తర్వాత మీ పోస్ట్‌లు, వ్యాఖ్యలు, సందేశాలు, చిత్రాలు, వీడియోలు, ప్రొఫైల్ తుడిచివేయబడతాయి.</string>
+    <string name="del_p_groups">మీకు చెందిన గ్రూప్‌లు ఒక మోడరేటర్‌కు వెళ్తాయి, ఎవరూ లేకపోతే ఆర్కైవ్ చేయబడతాయి.</string>
+    <string name="del_p_payments">చెల్లింపు రికార్డులు మీ పేరు లేకుండా ఉంచబడతాయి.</string>
+    <string name="del_p_pass">యాక్టివ్ పాస్ డబ్బు తిరిగి ఇవ్వబడదు.</string>
+    <string name="del_password">మీ పాస్‌వర్డ్</string>
+    <string name="del_confirm">నాకు అర్థమైంది. నా ఖాతాను తొలగించు.</string>
+    <string name="del_button">నా ఖాతాను తొలగించు</string>
+    <string name="del_wrong_password">ఆ పాస్‌వర్డ్ సరైనది కాదు.</string>
+    <string name="del_admin">సైట్ అడ్మిన్ ఖాతాలను ఇక్కడ తొలగించలేరు. ముందుగా మీ అడ్మిన్ పాత్రను తీసివేయమని మరో అడ్మిన్‌ను అడగండి.</string>
+    <string name="del_done_title">మీ ఖాతా తొలగించబడుతుంది</string>
+    <string name="del_done">ఇది %1$s న తొలగించబడుతుంది. రద్దు చేయడానికి అంతకు ముందే లాగిన్ అవ్వండి.</string>
+    <string name="del_done_nodate">ఇది 30 రోజుల్లో తొలగించబడుతుంది. రద్దు చేయడానికి అంతకు ముందే లాగిన్ అవ్వండి.</string>
 </resources>

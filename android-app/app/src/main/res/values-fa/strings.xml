@@ -504,7 +504,6 @@
     <string name="acct_forgot">فراموشی رمز عبور (وب‌سایت را باز می‌کند)</string>
     <string name="acct_shared_site">ویدیوهای اشتراک‌گذاشته‌شده در وب‌سایت</string>
     <string name="acct_log_out">خروج</string>
-    <string name="acct_delete">حذف حساب (وب‌سایت را باز می‌کند)</string>
     <string name="acct_signed_in_as">وارد شده با %1$s</string>
     <string name="acct_unverified">ایمیل شما هنوز تأیید نشده است. برای اشتراک‌گذاری ویدیو به ایمیل تأییدشده نیاز دارید.</string>
     <string name="acct_resend">ارسال دوباره ایمیل تأیید</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">برای جستجو دست‌کم ۲ نویسه بنویسید.</string>
     <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
     <string name="se_closed">جستجو هنوز باز نشده است.</string>
+    <string name="del_row">حذف حساب</string>
+    <string name="del_title">حذف حساب شما</string>
+    <string name="del_intro">اگر حسابتان را حذف کنید این اتفاق‌ها می‌افتد:</string>
+    <string name="del_p_signout">از همه‌جا خارج می‌شوید و نمایه‌تان فوراً پنهان می‌شود.</string>
+    <string name="del_p_30days">۳۰ روز فرصت دارید نظرتان را عوض کنید: کافی است دوباره وارد شوید.</string>
+    <string name="del_p_erased">پس از آن، پست‌ها، دیدگاه‌ها، پیام‌ها، تصویرها، ویدیوها و نمایه‌تان پاک می‌شوند.</string>
+    <string name="del_p_groups">گروه‌هایی که مالکشان هستید به یکی از ناظران می‌رسند، یا اگر ناظری نباشد بایگانی می‌شوند.</string>
+    <string name="del_p_payments">سوابق پرداخت نگه داشته می‌شوند، بدون نام شما.</string>
+    <string name="del_p_pass">مبلغ اشتراک فعال بازپرداخت نمی‌شود.</string>
+    <string name="del_password">رمز عبور شما</string>
+    <string name="del_confirm">متوجه شدم. حسابم را حذف کن.</string>
+    <string name="del_button">حذف حسابم</string>
+    <string name="del_wrong_password">این رمز عبور درست نیست.</string>
+    <string name="del_admin">حساب مدیران سایت را نمی‌توان از اینجا حذف کرد. اول از مدیر دیگری بخواهید نقش مدیریت را از شما بگیرد.</string>
+    <string name="del_done_title">حساب شما حذف خواهد شد</string>
+    <string name="del_done">در تاریخ %1$s حذف می‌شود. برای لغو، پیش از آن وارد شوید.</string>
+    <string name="del_done_nodate">ظرف ۳۰ روز حذف می‌شود. برای لغو، پیش از آن وارد شوید.</string>
 </resources>

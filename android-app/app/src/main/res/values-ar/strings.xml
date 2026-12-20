@@ -504,7 +504,6 @@
     <string name="acct_forgot">نسيت كلمة المرور (يفتح الموقع)</string>
     <string name="acct_shared_site">الفيديوهات المشتركة على الموقع</string>
     <string name="acct_log_out">تسجيل الخروج</string>
-    <string name="acct_delete">حذف الحساب (يفتح الموقع)</string>
     <string name="acct_signed_in_as">مسجّل الدخول باسم %1$s</string>
     <string name="acct_unverified">لم يتم التحقق من بريدك الإلكتروني بعد. تحتاج إلى بريد موثَّق لمشاركة الفيديوهات.</string>
     <string name="acct_resend">إرسال رسالة التحقق مرة أخرى</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">اكتب حرفين على الأقل للبحث.</string>
     <string name="se_none">لم يتم العثور على شيء لـ «%1$s».</string>
     <string name="se_closed">البحث غير متاح بعد.</string>
+    <string name="del_row">حذف الحساب</string>
+    <string name="del_title">احذف حسابك</string>
+    <string name="del_intro">هذا ما يحدث إذا حذفت حسابك:</string>
+    <string name="del_p_signout">يتم تسجيل خروجك من كل مكان، ويُخفى ملفك الشخصي فورًا.</string>
+    <string name="del_p_30days">لديك 30 يومًا لتغيير رأيك: ما عليك سوى تسجيل الدخول مجددًا.</string>
+    <string name="del_p_erased">بعد ذلك تُمحى منشوراتك وتعليقاتك ورسائلك وصورك وفيديوهاتك وملفك الشخصي.</string>
+    <string name="del_p_groups">المجموعات التي تملكها تنتقل إلى أحد المشرفين، أو تُؤرشف إن لم يوجد مشرف.</string>
+    <string name="del_p_payments">تُحفظ سجلات الدفع، دون اسمك.</string>
+    <string name="del_p_pass">لا يُسترد ثمن الاشتراك النشط.</string>
+    <string name="del_password">كلمة المرور</string>
+    <string name="del_confirm">فهمت. احذف حسابي.</string>
+    <string name="del_button">احذف حسابي</string>
+    <string name="del_wrong_password">كلمة المرور هذه غير صحيحة.</string>
+    <string name="del_admin">لا يمكن حذف حسابات مشرفي الموقع من هنا. اطلب من مشرف آخر إزالة صلاحية المشرف عنك أولًا.</string>
+    <string name="del_done_title">سيُحذف حسابك</string>
+    <string name="del_done">سيُحذف في %1$s. سجّل الدخول قبل ذلك لإلغاء الحذف.</string>
+    <string name="del_done_nodate">سيُحذف خلال 30 يومًا. سجّل الدخول قبل ذلك لإلغاء الحذف.</string>
 </resources>

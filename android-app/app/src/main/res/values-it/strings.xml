@@ -504,7 +504,6 @@
     <string name="acct_forgot">Password dimenticata (apre il sito)</string>
     <string name="acct_shared_site">Video condivisi sul sito</string>
     <string name="acct_log_out">Esci</string>
-    <string name="acct_delete">Elimina account (apre il sito)</string>
     <string name="acct_signed_in_as">Accesso eseguito come %1$s</string>
     <string name="acct_unverified">La tua email non è ancora verificata. Per condividere video serve un\'email verificata.</string>
     <string name="acct_resend">Invia di nuovo l\'email di verifica</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Scrivi almeno 2 caratteri per cercare.</string>
     <string name="se_none">Nessun risultato per «%1$s».</string>
     <string name="se_closed">La ricerca non è ancora aperta.</string>
+    <string name="del_row">Elimina account</string>
+    <string name="del_title">Elimina il tuo account</string>
+    <string name="del_intro">Ecco cosa succede se elimini il tuo account:</string>
+    <string name="del_p_signout">Vieni disconnesso ovunque e il tuo profilo viene nascosto subito.</string>
+    <string name="del_p_30days">Hai 30 giorni per cambiare idea: basta accedere di nuovo.</string>
+    <string name="del_p_erased">Dopo, i tuoi post, commenti, messaggi, immagini, video e il profilo vengono cancellati.</string>
+    <string name="del_p_groups">I gruppi di cui sei proprietario passano a un moderatore, o vengono archiviati se non ce n’è nessuno.</string>
+    <string name="del_p_payments">Le registrazioni dei pagamenti vengono conservate, senza il tuo nome.</string>
+    <string name="del_p_pass">Un pass attivo non viene rimborsato.</string>
+    <string name="del_password">La tua password</string>
+    <string name="del_confirm">Ho capito. Elimina il mio account.</string>
+    <string name="del_button">Elimina il mio account</string>
+    <string name="del_wrong_password">Questa password non è corretta.</string>
+    <string name="del_admin">Gli account degli amministratori del sito non si possono eliminare qui. Chiedi prima a un altro amministratore di toglierti il ruolo di amministratore.</string>
+    <string name="del_done_title">Il tuo account sarà eliminato</string>
+    <string name="del_done">Sarà eliminato il %1$s. Accedi prima di allora per annullare.</string>
+    <string name="del_done_nodate">Sarà eliminato tra 30 giorni. Accedi prima di allora per annullare.</string>
 </resources>

@@ -504,7 +504,6 @@
     <string name="acct_forgot">He olvidado la contraseña (abre la web)</string>
     <string name="acct_shared_site">Vídeos compartidos en la web</string>
     <string name="acct_log_out">Cerrar sesión</string>
-    <string name="acct_delete">Eliminar cuenta (abre la web)</string>
     <string name="acct_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="acct_unverified">Tu correo aún no está verificado. Necesitas un correo verificado para compartir vídeos.</string>
     <string name="acct_resend">Volver a enviar el correo de verificación</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Escribe al menos 2 caracteres para buscar.</string>
     <string name="se_none">No se encontró nada para «%1$s».</string>
     <string name="se_closed">La búsqueda aún no está abierta.</string>
+    <string name="del_row">Eliminar cuenta</string>
+    <string name="del_title">Eliminar tu cuenta</string>
+    <string name="del_intro">Esto es lo que pasa si eliminas tu cuenta:</string>
+    <string name="del_p_signout">Se cierra tu sesión en todas partes y tu perfil se oculta al instante.</string>
+    <string name="del_p_30days">Tienes 30 días para cambiar de idea: solo tienes que iniciar sesión de nuevo.</string>
+    <string name="del_p_erased">Después se borran tus publicaciones, comentarios, mensajes, imágenes, vídeos y tu perfil.</string>
+    <string name="del_p_groups">Los grupos que te pertenecen pasan a un moderador, o se archivan si no hay ninguno.</string>
+    <string name="del_p_payments">Los registros de pago se conservan, sin tu nombre.</string>
+    <string name="del_p_pass">Un pase activo no se reembolsa.</string>
+    <string name="del_password">Tu contraseña</string>
+    <string name="del_confirm">Lo entiendo. Eliminar mi cuenta.</string>
+    <string name="del_button">Eliminar mi cuenta</string>
+    <string name="del_wrong_password">Esa contraseña no es correcta.</string>
+    <string name="del_admin">Las cuentas de administradores del sitio no se pueden eliminar aquí. Pide antes a otro administrador que te quite el rol de administrador.</string>
+    <string name="del_done_title">Tu cuenta se eliminará</string>
+    <string name="del_done">Se eliminará el %1$s. Inicia sesión antes de esa fecha para cancelarlo.</string>
+    <string name="del_done_nodate">Se eliminará dentro de 30 días. Inicia sesión antes para cancelarlo.</string>
 </resources>

@@ -504,7 +504,6 @@
     <string name="acct_forgot">Umesahau nenosiri (hufungua tovuti)</string>
     <string name="acct_shared_site">Video zilizoshirikiwa kwenye tovuti</string>
     <string name="acct_log_out">Toka</string>
-    <string name="acct_delete">Futa akaunti (hufungua tovuti)</string>
     <string name="acct_signed_in_as">Umeingia kama %1$s</string>
     <string name="acct_unverified">Barua pepe yako bado haijathibitishwa. Unahitaji barua pepe iliyothibitishwa ili kushiriki video.</string>
     <string name="acct_resend">Tuma tena barua pepe ya uthibitisho</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Andika angalau herufi 2 ili kutafuta.</string>
     <string name="se_none">Hakuna kilichopatikana kwa “%1$s”.</string>
     <string name="se_closed">Utafutaji bado haujafunguliwa.</string>
+    <string name="del_row">Futa akaunti</string>
+    <string name="del_title">Futa akaunti yako</string>
+    <string name="del_intro">Hiki ndicho kinachotokea ukifuta akaunti yako:</string>
+    <string name="del_p_signout">Unatolewa kila mahali, na wasifu wako unafichwa mara moja.</string>
+    <string name="del_p_30days">Una siku 30 za kubadili nia: ingia tena tu.</string>
+    <string name="del_p_erased">Baada ya hapo, machapisho, maoni, ujumbe, picha, video na wasifu wako vinafutwa.</string>
+    <string name="del_p_groups">Vikundi unavyomiliki vinakabidhiwa kwa msimamizi, au vinahifadhiwa kwenye kumbukumbu kama hayupo.</string>
+    <string name="del_p_payments">Rekodi za malipo zinahifadhiwa, bila jina lako.</string>
+    <string name="del_p_pass">Pasi inayotumika hairejeshewi pesa.</string>
+    <string name="del_password">Nenosiri lako</string>
+    <string name="del_confirm">Ninaelewa. Futa akaunti yangu.</string>
+    <string name="del_button">Futa akaunti yangu</string>
+    <string name="del_wrong_password">Nenosiri hilo si sahihi.</string>
+    <string name="del_admin">Akaunti za wasimamizi wa tovuti haziwezi kufutwa hapa. Kwanza muombe msimamizi mwingine akuondolee jukumu la msimamizi.</string>
+    <string name="del_done_title">Akaunti yako itafutwa</string>
+    <string name="del_done">Itafutwa tarehe %1$s. Ingia kabla ya hapo ili kughairi.</string>
+    <string name="del_done_nodate">Itafutwa baada ya siku 30. Ingia kabla ya hapo ili kughairi.</string>
 </resources>

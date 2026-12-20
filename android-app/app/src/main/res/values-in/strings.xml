@@ -504,7 +504,6 @@
     <string name="acct_forgot">Lupa kata sandi (membuka situs web)</string>
     <string name="acct_shared_site">Video yang dibagikan di situs web</string>
     <string name="acct_log_out">Keluar</string>
-    <string name="acct_delete">Hapus akun (membuka situs web)</string>
     <string name="acct_signed_in_as">Masuk sebagai %1$s</string>
     <string name="acct_unverified">Email-mu belum diverifikasi. Kamu perlu email terverifikasi untuk membagikan video.</string>
     <string name="acct_resend">Kirim ulang email verifikasi</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Ketik minimal 2 karakter untuk mencari.</string>
     <string name="se_none">Tidak ada hasil untuk “%1$s”.</string>
     <string name="se_closed">Pencarian belum dibuka.</string>
+    <string name="del_row">Hapus akun</string>
+    <string name="del_title">Hapus akun Anda</string>
+    <string name="del_intro">Ini yang terjadi jika Anda menghapus akun:</string>
+    <string name="del_p_signout">Anda keluar dari semua perangkat, dan profil Anda langsung disembunyikan.</string>
+    <string name="del_p_30days">Anda punya 30 hari untuk berubah pikiran: cukup masuk lagi.</string>
+    <string name="del_p_erased">Setelah itu, postingan, komentar, pesan, gambar, video, dan profil Anda dihapus.</string>
+    <string name="del_p_groups">Grup milik Anda diserahkan ke moderator, atau diarsipkan jika tidak ada.</string>
+    <string name="del_p_payments">Catatan pembayaran disimpan, tanpa nama Anda.</string>
+    <string name="del_p_pass">Pass yang masih aktif tidak dikembalikan dananya.</string>
+    <string name="del_password">Kata sandi Anda</string>
+    <string name="del_confirm">Saya mengerti. Hapus akun saya.</string>
+    <string name="del_button">Hapus akun saya</string>
+    <string name="del_wrong_password">Kata sandi itu salah.</string>
+    <string name="del_admin">Akun admin situs tidak bisa dihapus di sini. Minta admin lain mencabut peran admin Anda terlebih dahulu.</string>
+    <string name="del_done_title">Akun Anda akan dihapus</string>
+    <string name="del_done">Akun akan dihapus pada %1$s. Masuk sebelum tanggal itu untuk membatalkan.</string>
+    <string name="del_done_nodate">Akun akan dihapus dalam 30 hari. Masuk sebelum itu untuk membatalkan.</string>
 </resources>

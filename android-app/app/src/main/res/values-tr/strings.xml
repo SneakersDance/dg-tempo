@@ -504,7 +504,6 @@
     <string name="acct_forgot">Şifremi unuttum (web sitesini açar)</string>
     <string name="acct_shared_site">Web sitesinde paylaşılan videolar</string>
     <string name="acct_log_out">Çıkış yap</string>
-    <string name="acct_delete">Hesabı sil (web sitesini açar)</string>
     <string name="acct_signed_in_as">%1$s olarak giriş yapıldı</string>
     <string name="acct_unverified">E-postan henüz doğrulanmadı. Video paylaşmak için doğrulanmış bir e-posta gerekir.</string>
     <string name="acct_resend">Doğrulama e-postasını yeniden gönder</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Aramak için en az 2 karakter yazın.</string>
     <string name="se_none">“%1$s” için sonuç bulunamadı.</string>
     <string name="se_closed">Arama henüz açılmadı.</string>
+    <string name="del_row">Hesabı sil</string>
+    <string name="del_title">Hesabını sil</string>
+    <string name="del_intro">Hesabını silersen şunlar olur:</string>
+    <string name="del_p_signout">Her yerde oturumun kapanır ve profilin hemen gizlenir.</string>
+    <string name="del_p_30days">Fikrini değiştirmek için 30 günün var: yeniden giriş yapman yeterli.</string>
+    <string name="del_p_erased">Sonrasında gönderilerin, yorumların, mesajların, resimlerin, videoların ve profilin silinir.</string>
+    <string name="del_p_groups">Sahibi olduğun gruplar bir moderatöre geçer, moderatör yoksa arşivlenir.</string>
+    <string name="del_p_payments">Ödeme kayıtları adın olmadan saklanır.</string>
+    <string name="del_p_pass">Etkin bir pasın ücreti iade edilmez.</string>
+    <string name="del_password">Şifren</string>
+    <string name="del_confirm">Anlıyorum. Hesabımı sil.</string>
+    <string name="del_button">Hesabımı sil</string>
+    <string name="del_wrong_password">Bu şifre doğru değil.</string>
+    <string name="del_admin">Site yöneticisi hesapları burada silinemez. Önce başka bir yöneticiden yönetici rolünü kaldırmasını iste.</string>
+    <string name="del_done_title">Hesabın silinecek</string>
+    <string name="del_done">%1$s tarihinde silinecek. İptal etmek için bu tarihten önce giriş yap.</string>
+    <string name="del_done_nodate">30 gün içinde silinecek. İptal etmek için bundan önce giriş yap.</string>
 </resources>

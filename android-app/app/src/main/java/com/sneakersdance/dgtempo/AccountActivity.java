@@ -20,8 +20,9 @@ import androidx.core.content.ContextCompat;
 import org.json.JSONObject;
 
 /**
- * Settings → Account: sign up, log in, the public profile, the Terms step, log out. Password reset,
- * email verification and account deletion open the website's own pages (accounts.md).
+ * Settings → Account: sign up, log in, the public profile, the Terms step, log out, delete the
+ * account (AccountDeleteActivity). Password reset and email verification open the website's own
+ * pages (accounts.md).
  */
 public final class AccountActivity extends AppCompatActivity {
     private Account acct;
@@ -41,6 +42,14 @@ public final class AccountActivity extends AppCompatActivity {
         sv.addView(root);
         setContentView(sv);
         render();
+    }
+
+    /** Back from Delete account: signed out there, so show the signed-out form. */
+    @Override protected void onRestart() {
+        super.onRestart();
+        boolean was = acct.signedIn();
+        acct = new Account(this);
+        if (was != acct.signedIn()) render();
     }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
@@ -159,7 +168,8 @@ public final class AccountActivity extends AppCompatActivity {
         }, null);
         button(R.string.acct_shared_site, false, v -> openSite("/tempo"));
         button(R.string.acct_log_out, false, v -> async(acct::signOut, this::render));
-        button(R.string.acct_delete, false, v -> openSite("/account"));
+        button(R.string.del_row, false, v -> startActivity(new Intent(this, AccountDeleteActivity.class)))
+                .setTextColor(ContextCompat.getColor(this, R.color.danger));
     }
 
     private void showProfile(TextView status, JSONObject me) {

@@ -504,7 +504,6 @@
     <string name="acct_forgot">Забыли пароль? (откроется сайт)</string>
     <string name="acct_shared_site">Опубликованные видео на сайте</string>
     <string name="acct_log_out">Выйти</string>
-    <string name="acct_delete">Удалить аккаунт (откроется сайт)</string>
     <string name="acct_signed_in_as">Вы вошли как %1$s</string>
     <string name="acct_unverified">Ваша почта ещё не подтверждена. Чтобы публиковать видео, нужна подтверждённая почта.</string>
     <string name="acct_resend">Отправить письмо для подтверждения ещё раз</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Введите хотя бы 2 символа для поиска.</string>
     <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="se_closed">Поиск пока не открыт.</string>
+    <string name="del_row">Удалить аккаунт</string>
+    <string name="del_title">Удаление аккаунта</string>
+    <string name="del_intro">Вот что произойдёт, если вы удалите аккаунт:</string>
+    <string name="del_p_signout">Вы выйдете из аккаунта везде, а ваш профиль сразу скроется.</string>
+    <string name="del_p_30days">У вас есть 30 дней, чтобы передумать: просто войдите снова.</string>
+    <string name="del_p_erased">После этого ваши посты, комментарии, сообщения, изображения, видео и профиль будут стёрты.</string>
+    <string name="del_p_groups">Группы, которыми вы владеете, перейдут к модератору, а если его нет, будут архивированы.</string>
+    <string name="del_p_payments">Записи о платежах сохраняются, но без вашего имени.</string>
+    <string name="del_p_pass">Деньги за активный пропуск не возвращаются.</string>
+    <string name="del_password">Ваш пароль</string>
+    <string name="del_confirm">Я понимаю. Удалить мой аккаунт.</string>
+    <string name="del_button">Удалить мой аккаунт</string>
+    <string name="del_wrong_password">Неверный пароль.</string>
+    <string name="del_admin">Аккаунты администраторов сайта здесь удалить нельзя. Сначала попросите другого администратора снять с вас роль администратора.</string>
+    <string name="del_done_title">Ваш аккаунт будет удалён</string>
+    <string name="del_done">Он будет удалён %1$s. Войдите до этой даты, чтобы отменить удаление.</string>
+    <string name="del_done_nodate">Он будет удалён через 30 дней. Войдите раньше, чтобы отменить удаление.</string>
 </resources>

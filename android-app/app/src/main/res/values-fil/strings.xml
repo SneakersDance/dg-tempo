@@ -504,7 +504,6 @@
     <string name="acct_forgot">Nakalimutan ang password (bubuksan ang website)</string>
     <string name="acct_shared_site">Mga ibinahaging video sa website</string>
     <string name="acct_log_out">Mag-log out</string>
-    <string name="acct_delete">Burahin ang account (bubuksan ang website)</string>
     <string name="acct_signed_in_as">Naka-log in bilang %1$s</string>
     <string name="acct_unverified">Hindi pa verified ang email mo. Kailangan mo ng verified na email para makapagbahagi ng mga video.</string>
     <string name="acct_resend">Ipadala ulit ang verification email</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Mag-type ng kahit 2 character para maghanap.</string>
     <string name="se_none">Walang nahanap para sa “%1$s”.</string>
     <string name="se_closed">Hindi pa bukas ang paghahanap.</string>
+    <string name="del_row">I-delete ang account</string>
+    <string name="del_title">I-delete ang iyong account</string>
+    <string name="del_intro">Ito ang mangyayari kapag na-delete mo ang iyong account:</string>
+    <string name="del_p_signout">Mala-log out ka kahit saan, at agad na itatago ang iyong profile.</string>
+    <string name="del_p_30days">May 30 araw ka para magbago ang isip: mag-log in ka lang ulit.</string>
+    <string name="del_p_erased">Pagkatapos noon, buburahin ang iyong mga post, komento, mensahe, larawan, video at profile.</string>
+    <string name="del_p_groups">Ang mga grupong pag-aari mo ay mapupunta sa isang moderator, o ia-archive kung wala.</string>
+    <string name="del_p_payments">Itatago ang mga rekord ng bayad, nang wala ang iyong pangalan.</string>
+    <string name="del_p_pass">Hindi ire-refund ang aktibong pass.</string>
+    <string name="del_password">Ang iyong password</string>
+    <string name="del_confirm">Naiintindihan ko. I-delete ang aking account.</string>
+    <string name="del_button">I-delete ang aking account</string>
+    <string name="del_wrong_password">Mali ang password na iyan.</string>
+    <string name="del_admin">Hindi maaaring i-delete dito ang mga account ng admin ng site. Hilingin muna sa ibang admin na alisin ang iyong admin role.</string>
+    <string name="del_done_title">Ide-delete ang iyong account</string>
+    <string name="del_done">Ide-delete ito sa %1$s. Mag-log in bago noon para kanselahin.</string>
+    <string name="del_done_nodate">Ide-delete ito sa loob ng 30 araw. Mag-log in bago noon para kanselahin.</string>
 </resources>

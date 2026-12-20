@@ -585,6 +585,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.btnMeLogin).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
         findViewById(R.id.btnMeEdit).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
         findViewById(R.id.meAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.meDelete).setOnClickListener(v -> startActivity(new Intent(this, AccountDeleteActivity.class)));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
         findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
         findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());

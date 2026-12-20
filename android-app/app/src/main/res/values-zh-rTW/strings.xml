@@ -504,7 +504,6 @@
     <string name="acct_forgot">忘記密碼（開啟網站）</string>
     <string name="acct_shared_site">在網站上分享的影片</string>
     <string name="acct_log_out">登出</string>
-    <string name="acct_delete">刪除帳號（開啟網站）</string>
     <string name="acct_signed_in_as">已登入：%1$s</string>
     <string name="acct_unverified">你的電子郵件尚未驗證。分享影片需要已驗證的電子郵件。</string>
     <string name="acct_resend">重新寄送驗證信</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">請至少輸入 2 個字元來搜尋。</string>
     <string name="se_none">找不到與「%1$s」相關的結果。</string>
     <string name="se_closed">搜尋尚未開放。</string>
+    <string name="del_row">刪除帳號</string>
+    <string name="del_title">刪除你的帳號</string>
+    <string name="del_intro">刪除帳號後會發生以下情況：</string>
+    <string name="del_p_signout">你會在所有裝置上登出，你的個人檔案會立即隱藏。</string>
+    <string name="del_p_30days">你有 30 天可以改變主意：只要重新登入即可。</string>
+    <string name="del_p_erased">之後，你的貼文、留言、訊息、圖片、影片和個人檔案都會被清除。</string>
+    <string name="del_p_groups">你擁有的群組會轉交給一位管理員；沒有管理員的群組會被封存。</string>
+    <string name="del_p_payments">付款紀錄會保留，但不含你的姓名。</string>
+    <string name="del_p_pass">有效的通行證不予退款。</string>
+    <string name="del_password">你的密碼</string>
+    <string name="del_confirm">我了解。刪除我的帳號。</string>
+    <string name="del_button">刪除我的帳號</string>
+    <string name="del_wrong_password">密碼不正確。</string>
+    <string name="del_admin">網站管理員帳號無法在這裡刪除。請先請另一位管理員移除你的管理員角色。</string>
+    <string name="del_done_title">你的帳號將被刪除</string>
+    <string name="del_done">將於 %1$s 刪除。在此之前登入即可取消。</string>
+    <string name="del_done_nodate">將在 30 天後刪除。在此之前登入即可取消。</string>
 </resources>

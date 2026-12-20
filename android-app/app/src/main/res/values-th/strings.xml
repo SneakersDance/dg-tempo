@@ -504,7 +504,6 @@
     <string name="acct_forgot">ลืมรหัสผ่าน (เปิดเว็บไซต์)</string>
     <string name="acct_shared_site">วิดีโอที่แชร์บนเว็บไซต์</string>
     <string name="acct_log_out">ออกจากระบบ</string>
-    <string name="acct_delete">ลบบัญชี (เปิดเว็บไซต์)</string>
     <string name="acct_signed_in_as">เข้าสู่ระบบในชื่อ %1$s</string>
     <string name="acct_unverified">อีเมลของคุณยังไม่ได้ยืนยัน ต้องใช้อีเมลที่ยืนยันแล้วจึงจะแชร์วิดีโอได้</string>
     <string name="acct_resend">ส่งอีเมลยืนยันอีกครั้ง</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</string>
     <string name="se_none">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
     <string name="se_closed">การค้นหายังไม่เปิดให้ใช้</string>
+    <string name="del_row">ลบบัญชี</string>
+    <string name="del_title">ลบบัญชีของคุณ</string>
+    <string name="del_intro">สิ่งที่จะเกิดขึ้นเมื่อคุณลบบัญชี:</string>
+    <string name="del_p_signout">คุณจะออกจากระบบทุกที่ และโปรไฟล์ของคุณจะถูกซ่อนทันที</string>
+    <string name="del_p_30days">คุณมีเวลา 30 วันในการเปลี่ยนใจ: แค่เข้าสู่ระบบอีกครั้ง</string>
+    <string name="del_p_erased">หลังจากนั้น โพสต์ ความคิดเห็น ข้อความ รูปภาพ วิดีโอ และโปรไฟล์ของคุณจะถูกลบ</string>
+    <string name="del_p_groups">กลุ่มที่คุณเป็นเจ้าของจะส่งต่อให้ผู้ดูแลกลุ่ม หรือถูกเก็บถาวรหากไม่มีผู้ดูแล</string>
+    <string name="del_p_payments">บันทึกการชำระเงินจะถูกเก็บไว้ โดยไม่มีชื่อของคุณ</string>
+    <string name="del_p_pass">พาสที่ยังใช้งานอยู่จะไม่ได้รับเงินคืน</string>
+    <string name="del_password">รหัสผ่านของคุณ</string>
+    <string name="del_confirm">ฉันเข้าใจแล้ว ลบบัญชีของฉัน</string>
+    <string name="del_button">ลบบัญชีของฉัน</string>
+    <string name="del_wrong_password">รหัสผ่านไม่ถูกต้อง</string>
+    <string name="del_admin">บัญชีผู้ดูแลเว็บไซต์ลบที่นี่ไม่ได้ โปรดขอให้ผู้ดูแลคนอื่นถอดบทบาทผู้ดูแลของคุณก่อน</string>
+    <string name="del_done_title">บัญชีของคุณจะถูกลบ</string>
+    <string name="del_done">บัญชีจะถูกลบในวันที่ %1$s เข้าสู่ระบบก่อนวันนั้นเพื่อยกเลิก</string>
+    <string name="del_done_nodate">บัญชีจะถูกลบภายใน 30 วัน เข้าสู่ระบบก่อนนั้นเพื่อยกเลิก</string>
 </resources>
