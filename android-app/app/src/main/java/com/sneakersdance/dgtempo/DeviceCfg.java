@@ -35,7 +35,7 @@ public final class DeviceCfg {
     public int burstMs() { return second ? Math.max(a.burstMs, chan(1).burstMs) : a.burstMs; }
     public int scale() { return "yokonex".equals(kind) ? YokonexProtocol.MAX_LEVEL : 200; }
 
-    public static String kindName(String kind) { return "coyote".equals(kind) ? "Coyote" : "yokonex".equals(kind) ? "YokoNex" : "Opossum"; }
+    public static String kindName(String kind) { return "coyote".equals(kind) ? "Coyote" : "yokonex".equals(kind) ? "YokoNex" : "pawprints".equals(kind) ? "PawPrints" : "Opossum"; }
     public String label() { return kindName(kind) + " " + (sim() ? "SIM" : num); }
     /** "C1", "Y2", "O1": for tight spots. */
     public String tag() { return kindName(kind).charAt(0) + (sim() ? "-SIM" : String.valueOf(num)); }

@@ -62,6 +62,42 @@ public final class Settings {
     }
     public static final List<String> KINDS = java.util.Arrays.asList("coyote", "yokonex", "opossum");
 
+    // ---- PawPrints buttons (docs/dg-tempo/pawprints.md): movement sensors, never outputs
+    private final java.util.LinkedHashMap<String, PawCfg> paws = new java.util.LinkedHashMap<>();
+    /** Buttons the rule judges, by address. A button is chosen when it first connects. */
+    public final java.util.Set<String> pawChosen = java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>());
+    public int pawNeed = 0;                 // at least this many chosen buttons must move; 0 = all of them
+    public int pawSensPct = 30;             // a button moves at this share of the way from its rest to its dance level
+    public boolean pawCage = false;         // Chalk Cage dance mode: buttons instead of the camera's movement check
+    public boolean pawMove = false;         // keep-moving game: buttons instead of the phone
+    public boolean pawGyro = false;         // gyro mode: movement from the buttons (tilt still from the phone)
+
+    /** Buttons that have connected at least once, by number. */
+    public List<PawCfg> knownPaws() {
+        List<PawCfg> out = new ArrayList<>();
+        synchronized (paws) { for (PawCfg c : paws.values()) if (c.known) out.add(c); }
+        out.sort(Comparator.comparingInt((PawCfg c) -> c.num));
+        return out;
+    }
+    public PawCfg findPaw(String addr) { synchronized (paws) { return paws.get(addr); } }
+    /** The profile of a button; one never seen before gets the lowest free number and the next free colour. */
+    public PawCfg paw(String addr) {
+        synchronized (paws) {
+            PawCfg c = paws.get(addr);
+            if (c != null) return c;
+            c = new PawCfg(addr);
+            java.util.Set<Integer> used = new java.util.HashSet<>();
+            java.util.Set<Integer> colors = new java.util.HashSet<>();
+            for (PawCfg o : paws.values()) { used.add(o.num); colors.add(o.color); }
+            if (c.sim()) c.num = 1000;
+            while (used.contains(c.num)) c.num++;
+            for (int col : PawProtocol.COLORS) if (!colors.contains(col)) { c.color = col; break; }
+            paws.put(addr, c);
+            return c;
+        }
+    }
+    public void dropPaw(String addr) { synchronized (paws) { paws.remove(addr); } pawChosen.remove(addr); }
+
     public DeviceCfg find(String addr) { synchronized (devs) { return devs.get(addr); } }
 
     /** The profile of a box; a box never seen before gets the lowest free number of its kind and fresh defaults. */
@@ -187,6 +223,8 @@ public final class Settings {
     Settings fresh() {
         Settings s = new Settings();
         s.gestMine = gestMine;
+        synchronized (paws) { s.paws.putAll(paws); }                // buttons keep their names, colours and calibration
+        s.pawChosen.addAll(pawChosen);
         synchronized (devs) {
             for (DeviceCfg o : devs.values()) {
                 DeviceCfg d = new DeviceCfg(o.kind, o.addr);
@@ -213,6 +251,15 @@ public final class Settings {
             s.migrate(p, "opossum", "opossumAddr", "opossumName", "_oA", "_oB", "vibLink", "vibBothMotors", "opossumEnabled", "vibFollowTempo", "", "");
             s.migrate(p, "yokonex", "ykAddr", "ykName", "_yA", "_yB", "ykLink", "ykChannelB", "ykEnabled", "autoStrength", "ykCageLevel", "ykDanceLevel");
         }
+        for (String addr : p.getString("paws", "").split(",")) {
+            if (addr.isEmpty()) continue;
+            PawCfg c = new PawCfg(addr);
+            c.load(p);
+            s.paws.put(addr, c);
+        }
+        for (String addr : p.getString("pawChosen", "").split(",")) if (!addr.isEmpty()) s.pawChosen.add(addr);
+        s.pawNeed = p.getInt("pawNeed", 0); s.pawSensPct = p.getInt("pawSensPct", 30);
+        s.pawCage = p.getBoolean("pawCage", false); s.pawMove = p.getBoolean("pawMove", false); s.pawGyro = p.getBoolean("pawGyro", false);
         s.mode = p.getInt("mode", 0);
         s.tiltDeadDeg = p.getInt("tiltDeadDeg", s.tiltDeadDeg); s.tiltMaxDeg = p.getInt("tiltMaxDeg", s.tiltMaxDeg);
         s.moveFullX10 = p.getInt("moveFullX10", s.moveFullX10); s.gyroFullX10 = p.getInt("gyroFullX10", s.gyroFullX10);
@@ -303,6 +350,12 @@ public final class Settings {
         StringBuilder list = new StringBuilder();
         for (DeviceCfg d : known()) if (!d.sim()) { d.save(e); list.append(list.length() == 0 ? "" : ",").append(d.addr); }
         e.putString("devs", list.toString());
+        StringBuilder pl = new StringBuilder(), chosen = new StringBuilder();
+        for (PawCfg c : knownPaws()) if (!c.sim()) { c.save(e); pl.append(pl.length() == 0 ? "" : ",").append(c.addr); }
+        synchronized (pawChosen) { for (String a : pawChosen) if (!a.startsWith("sim-")) chosen.append(chosen.length() == 0 ? "" : ",").append(a); }
+        e.putString("paws", pl.toString()).putString("pawChosen", chosen.toString())
+                .putInt("pawNeed", pawNeed).putInt("pawSensPct", pawSensPct)
+                .putBoolean("pawCage", pawCage).putBoolean("pawMove", pawMove).putBoolean("pawGyro", pawGyro);
         e
                 .putInt("mode", mode).putInt("tiltDeadDeg", tiltDeadDeg).putInt("tiltMaxDeg", tiltMaxDeg)
                 .putInt("moveFullX10", moveFullX10).putInt("gyroFullX10", gyroFullX10)

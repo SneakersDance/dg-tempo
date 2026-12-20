@@ -119,6 +119,7 @@
                     <TextView style="@style/Hint" android:text="@string/help_coyote"/>
                     <TextView style="@style/Hint" android:text="@string/help_yokonex"/>
                     <TextView style="@style/Hint" android:text="@string/help_opossum"/>
+                    <TextView style="@style/Hint" android:text="@string/help_pawprints"/>
                 </LinearLayout>
                 <Button android:id="@+id/btnHow1" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/how_title"/>
             </LinearLayout>
@@ -219,6 +220,10 @@
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/SectionTitle" android:text="@string/sec_recording"/>
                     <Button android:id="@+id/btnRecOptions" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="@string/rec_opt_title"/>
+                </LinearLayout>
+                <LinearLayout style="@style/Card">
+                    <TextView style="@style/SectionTitle" android:text="@string/sec_paws"/>
+                    <LinearLayout android:id="@+id/llPaws" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
                     <TextView style="@style/SectionTitle" android:text="@string/step4"/>
