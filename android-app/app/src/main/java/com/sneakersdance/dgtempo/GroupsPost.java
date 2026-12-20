@@ -151,7 +151,8 @@ final class GroupsPost extends GroupsScreen {
         if (!mine) return;
         LinearLayout b = ui.buttons(parent);
         Button ap = ui.button(b, R.string.gr_appeal, false, null);
-        if (appealed.contains(id)) { ap.setEnabled(false); ap.setText(R.string.gr_appeal_sent); }
+        boolean used = appealed.contains(id) || ("post".equals(kind) && thread != null && thread.post.id.equals(id) && thread.post.appealed);
+        if (used) { ap.setEnabled(false); ap.setText(R.string.gr_appeal_sent); }
         ap.setOnClickListener(v -> ui.ask(a.getString(R.string.gr_appeal), a.getString(R.string.gr_appeal_hint), R.string.gr_appeal_note, true, 1000, null,
                 R.string.gr_appeal_send, null, note -> run(() -> {
                     if ("post".equals(kind)) api.appealPost(id, note.isEmpty() ? null : note); else api.appealComment(id, note.isEmpty() ? null : note);

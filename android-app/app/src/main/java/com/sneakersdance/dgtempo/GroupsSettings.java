@@ -37,7 +37,10 @@ final class GroupsSettings extends GroupsScreen {
         ui.section(body, a.getString(R.string.gr_ownership));
         ui.muted(body, a.getString(R.string.gr_ownership_note));
         ui.wide(body, R.string.gr_offer_ownership, false, v -> pickNewOwner());
-        ui.wide(body, R.string.gr_withdraw_offer, false, v -> act(() -> api.cancelOwnership(g.slug), () -> ui.toast(R.string.gr_offer_withdrawn)));
+        if (g.transferTo != null) {
+            ui.muted(body, ui.s(R.string.gr_offer_sent, ui.who(g.transferTo)));
+            ui.wide(body, R.string.gr_withdraw_offer, false, v -> act(() -> api.cancelOwnership(g.slug), () -> ui.toast(R.string.gr_offer_withdrawn)));
+        }
 
         ui.section(body, a.getString(R.string.gr_delete_group));
         ui.muted(body, a.getString(R.string.gr_delete_group_note));

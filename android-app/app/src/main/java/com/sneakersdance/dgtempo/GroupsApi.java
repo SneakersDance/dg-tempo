@@ -74,6 +74,10 @@ final class GroupsApi {
         String id, slug, name, description, rules, rulesUpdatedAt, type, status, createdAt;
         int members, unread = -1;      // unread: only in "My groups", -1 elsewhere
         Profile owner;
+        /** Null from an older server without the field; then the app asks the members list. */
+        List<Profile> moderators;
+        /** The pending ownership offer; only sent to the owner and site admins. */
+        Profile transferTo;
         Me me;
         static Group from(JSONObject o) {
             Group g = new Group();
@@ -82,6 +86,12 @@ final class GroupsApi {
             g.type = o.optString("type", "open"); g.status = o.optString("status", "active"); g.createdAt = str(o, "createdAt");
             g.members = o.optInt("members"); g.unread = o.has("unread") && !o.isNull("unread") ? o.optInt("unread") : -1;
             g.owner = Profile.from(o.optJSONObject("owner"));
+            JSONArray mods = o.optJSONArray("moderators");
+            if (mods != null) {
+                g.moderators = new ArrayList<>();
+                for (int i = 0; i < mods.length(); i++) { Profile p = Profile.from(mods.optJSONObject(i)); if (p != null) g.moderators.add(p); }
+            }
+            g.transferTo = Profile.from(o.optJSONObject("transferTo"));
             g.me = Me.from(o.optJSONObject("me"));
             return g;
         }
@@ -92,7 +102,7 @@ final class GroupsApi {
     static final class Post {
         String id, groupId, groupSlug, groupName, kind, body, status, removedReason, editedAt, createdAt;
         Profile author;
-        boolean pinned, liked, mine, canEdit, canModerate;
+        boolean pinned, liked, mine, canEdit, canModerate, appealed;
         int comments, likes;
         static Post from(JSONObject o) {
             Post p = new Post();
@@ -105,6 +115,7 @@ final class GroupsApi {
             p.editedAt = str(o, "editedAt"); p.createdAt = str(o, "createdAt");
             p.comments = o.optInt("comments"); p.likes = o.optInt("likes"); p.liked = o.optBoolean("liked");
             p.mine = o.optBoolean("mine"); p.canEdit = o.optBoolean("canEdit"); p.canModerate = o.optBoolean("canModerate");
+            p.appealed = o.optBoolean("appealed");
             return p;
         }
         boolean visible() { return "visible".equals(status); }

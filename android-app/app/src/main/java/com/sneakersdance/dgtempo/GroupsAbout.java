@@ -28,6 +28,11 @@ final class GroupsAbout extends GroupsScreen {
         ui.section(c, a.getString(R.string.gr_moderators));
         LinearLayout mods = ui.vertical();
         c.addView(mods);
+        if (g.moderators != null) {                 // the server lists them (anyone who can read the group)
+            ui.text(mods, ui.who(g.owner) + " · " + ui.roleLabel("owner"), 14, ui.cText);
+            for (GroupsApi.Profile p : g.moderators) ui.text(mods, ui.who(p) + " · " + ui.roleLabel("moderator"), 14, ui.cText);
+            return;
+        }
         if (!(g.me.active() || g.me.siteAdmin())) {
             // The member list is for members; others see the owner only.
             ui.text(mods, ui.who(g.owner) + " · " + ui.roleLabel("owner"), 14, ui.cText);
