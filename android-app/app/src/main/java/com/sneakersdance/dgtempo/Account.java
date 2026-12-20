@@ -219,9 +219,11 @@ final class Account {
     void deleteVideo(String videoId) throws ApiError { call("DELETE", "/api/v1/tempo/videos/" + videoId, null); }
 
     /** One page of a list: "feed", "saved" or "mine". {items, nextCursor, …}. */
-    JSONObject videos(String list, String cursor) throws ApiError {
-        String q = cursor == null ? "" : "?cursor=" + android.net.Uri.encode(cursor);
-        return call("GET", "/api/v1/tempo/" + list + q, null).json;
+    JSONObject videos(String list, String cursor) throws ApiError { return videos(list, null, cursor); }
+
+    /** category: "chalk_cage", "video" or null (all); only the feed filters by it. */
+    JSONObject videos(String list, String category, String cursor) throws ApiError {
+        return call("GET", TempoCategory.listPath(list, category, cursor), null).json;
     }
 
     JSONObject video(String id) throws ApiError { return call("GET", "/api/v1/tempo/videos/" + id, null).json; }

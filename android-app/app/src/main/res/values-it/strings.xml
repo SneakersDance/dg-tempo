@@ -622,7 +622,6 @@
     <string name="upl_title">Carica una registrazione</string>
     <string name="upl_record_new">Registrane una nuova nella Gabbia di gesso</string>
     <string name="upl_on_phone">Registrazioni su questo telefono</string>
-    <string name="upl_only_ours">Si possono condividere solo le registrazioni fatte in DG Tempo. Poi scegli un titolo e chi può guardare, e spunti le tre dichiarazioni di consenso.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Ripartito dall’inizio: il link di caricamento era scaduto.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Continua a caricare</string>
     <string name="upl_none">Nessuna registrazione su questo telefono. Registrane una nella Gabbia di gesso a schermo intero.</string>
     <string name="upl_kept_until">Eliminato dall’app il %1$s</string>
+    <string name="upl_pick_phone">Scegli un video da questo telefono</string>
+    <string name="upl_kinds">Le registrazioni fatte nella Gabbia di gesso vengono condivise come Gabbia di gesso. Qualsiasi altro video del telefono viene condiviso come Video. Poi scegli un titolo e chi può guardarlo, e spunti le tre dichiarazioni di consenso.</string>
+    <string name="cat_chalk_cage">Gabbia di gesso</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Tutti</string>
+    <string name="vid_cat_videos">Video</string>
+    <string name="vid_empty_cat">Ancora nessun video in questa categoria.</string>
+    <string name="up_category">Categoria: %1$s</string>
+    <string name="upl_too_long">Questo video dura %1$s. I video possono durare fino a %2$s.</string>
+    <string name="upl_too_large">Questo video pesa %1$s. I video possono pesare fino a %2$s.</string>
+    <string name="upl_unreadable">Impossibile leggere questo video. Prova con un altro.</string>
+    <string name="up_copying">Preparazione del video… %1$d%%</string>
+    <string name="up_err_space">Spazio libero insufficiente su questo telefono per preparare il video.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Pulsanti PawPrints</string>
     <string name="paw_default_name">Pulsante %1$d</string>

@@ -622,7 +622,6 @@
     <string name="upl_title">Subir una grabación</string>
     <string name="upl_record_new">Grabar una nueva en la Jaula de tiza</string>
     <string name="upl_on_phone">Grabaciones en este teléfono</string>
-    <string name="upl_only_ours">Solo se pueden compartir grabaciones hechas en DG Tempo. Después eliges un título y quién puede verla, y marcas las tres declaraciones de consentimiento.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Reiniciada desde el principio: el enlace de subida había caducado.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Seguir subiendo</string>
     <string name="upl_none">No hay grabaciones en este teléfono. Graba una en la Jaula de tiza a pantalla completa.</string>
     <string name="upl_kept_until">Se borra de la app el %1$s</string>
+    <string name="upl_pick_phone">Elegir un video de este teléfono</string>
+    <string name="upl_kinds">Las grabaciones hechas en la Jaula de tiza se comparten como Jaula de tiza. Cualquier otro video de tu teléfono se comparte como Video. Luego eliges un título y quién puede verlo, y marcas las tres declaraciones de consentimiento.</string>
+    <string name="cat_chalk_cage">Jaula de tiza</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Todos</string>
+    <string name="vid_cat_videos">Videos</string>
+    <string name="vid_empty_cat">Todavía no hay videos en esta categoría.</string>
+    <string name="up_category">Categoría: %1$s</string>
+    <string name="upl_too_long">Este video dura %1$s. Los videos pueden durar hasta %2$s.</string>
+    <string name="upl_too_large">Este video ocupa %1$s. Los videos pueden ocupar hasta %2$s.</string>
+    <string name="upl_unreadable">No se puede leer este video. Prueba con otro.</string>
+    <string name="up_copying">Preparando el video… %1$d%%</string>
+    <string name="up_err_space">No hay suficiente espacio libre en este teléfono para preparar este video.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Botones PawPrints</string>
     <string name="paw_default_name">Botón %1$d</string>

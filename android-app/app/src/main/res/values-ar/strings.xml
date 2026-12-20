@@ -622,7 +622,6 @@
     <string name="upl_title">رفع تسجيل</string>
     <string name="upl_record_new">سجّل واحدًا جديدًا في قفص الطباشير</string>
     <string name="upl_on_phone">التسجيلات على هذا الهاتف</string>
-    <string name="upl_only_ours">يمكن مشاركة التسجيلات المصنوعة في DG Tempo فقط. بعد ذلك تختار عنوانًا ومن يمكنه المشاهدة، وتحدّد إقرارات الموافقة الثلاثة.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">أُعيد البدء من الأول: انتهت صلاحية رابط الرفع.</string>
     <string name="upl_dismiss">حسنًا</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">متابعة الرفع</string>
     <string name="upl_none">لا توجد تسجيلات على هذا الهاتف. سجّل واحدًا في قفص الطباشير بملء الشاشة.</string>
     <string name="upl_kept_until">يُحذف من التطبيق في %1$s</string>
+    <string name="upl_pick_phone">اختر فيديو من هذا الهاتف</string>
+    <string name="upl_kinds">تُشارك التسجيلات المصنوعة في قفص الطباشير ضمن فئة قفص الطباشير. أي فيديو آخر من هاتفك يُشارك ضمن فئة فيديو. بعد ذلك تختار عنوانًا ومن يمكنه المشاهدة، وتحدد بيانات الموافقة الثلاثة.</string>
+    <string name="cat_chalk_cage">قفص الطباشير</string>
+    <string name="cat_video">فيديو</string>
+    <string name="vid_cat_all">الكل</string>
+    <string name="vid_cat_videos">فيديوهات</string>
+    <string name="vid_empty_cat">لا توجد فيديوهات في هذه الفئة بعد.</string>
+    <string name="up_category">الفئة: %1$s</string>
+    <string name="upl_too_long">مدة هذا الفيديو %1$s. الحد الأقصى للفيديو %2$s.</string>
+    <string name="upl_too_large">حجم هذا الفيديو %1$s. الحد الأقصى للفيديو %2$s.</string>
+    <string name="upl_unreadable">تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.</string>
+    <string name="up_copying">جارٍ تجهيز الفيديو… %1$d%%</string>
+    <string name="up_err_space">لا توجد مساحة كافية على هذا الهاتف لتجهيز هذا الفيديو.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">أزرار PawPrints</string>
     <string name="paw_default_name">الزر %1$d</string>

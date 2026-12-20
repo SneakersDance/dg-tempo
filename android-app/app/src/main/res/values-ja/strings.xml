@@ -622,7 +622,6 @@
     <string name="upl_title">録画をアップロード</string>
     <string name="upl_record_new">結界で新しく録画する</string>
     <string name="upl_on_phone">この端末の録画</string>
-    <string name="upl_only_ours">共有できるのは DG Tempo で撮った録画だけです。次にタイトルと視聴できる人を選び、3つの同意の声明にチェックを入れます。</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">アップロード用リンクの期限が切れたため、最初からやり直しました。</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">アップロードを続ける</string>
     <string name="upl_none">この端末に録画がありません。結界の全画面で録画してください。</string>
     <string name="upl_kept_until">%1$s にアプリから削除されます</string>
+    <string name="upl_pick_phone">この端末から動画を選ぶ</string>
+    <string name="upl_kinds">結界で録画した動画は「結界」として共有されます。端末内のそれ以外の動画は「動画」として共有されます。次にタイトルと公開範囲を選び、3つの同意事項にチェックします。</string>
+    <string name="cat_chalk_cage">結界</string>
+    <string name="cat_video">動画</string>
+    <string name="vid_cat_all">すべて</string>
+    <string name="vid_cat_videos">動画</string>
+    <string name="vid_empty_cat">このカテゴリにはまだ動画がありません。</string>
+    <string name="up_category">カテゴリ: %1$s</string>
+    <string name="upl_too_long">この動画の長さは%1$sです。動画は%2$sまでです。</string>
+    <string name="upl_too_large">この動画のサイズは%1$sです。動画は%2$sまでです。</string>
+    <string name="upl_unreadable">この動画を読み込めません。別の動画を試してください。</string>
+    <string name="up_copying">動画を準備中… %1$d%%</string>
+    <string name="up_err_space">この動画を準備するための空き容量が端末にありません。</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints ボタン</string>
     <string name="paw_default_name">ボタン %1$d</string>

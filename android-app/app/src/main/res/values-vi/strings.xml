@@ -622,7 +622,6 @@
     <string name="upl_title">Tải lên bản ghi</string>
     <string name="upl_record_new">Ghi bản mới trong Lồng Phấn</string>
     <string name="upl_on_phone">Bản ghi trên điện thoại này</string>
-    <string name="upl_only_ours">Chỉ có thể chia sẻ bản ghi được tạo trong DG Tempo. Tiếp theo bạn chọn tiêu đề và ai được xem, rồi đánh dấu ba tuyên bố đồng ý.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Đã bắt đầu lại từ đầu: liên kết tải lên đã hết hạn.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Tiếp tục tải lên</string>
     <string name="upl_none">Không có bản ghi nào trên điện thoại này. Hãy ghi một bản trong Lồng Phấn ở chế độ toàn màn hình.</string>
     <string name="upl_kept_until">Sẽ bị xóa khỏi ứng dụng vào %1$s</string>
+    <string name="upl_pick_phone">Chọn một video từ điện thoại này</string>
+    <string name="upl_kinds">Bản ghi làm trong Lồng Phấn được chia sẻ ở mục Lồng Phấn. Mọi video khác trên điện thoại được chia sẻ ở mục Video. Tiếp theo, bạn chọn tiêu đề và ai được xem, rồi đánh dấu ba tuyên bố đồng ý.</string>
+    <string name="cat_chalk_cage">Lồng Phấn</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Tất cả</string>
+    <string name="vid_cat_videos">Video</string>
+    <string name="vid_empty_cat">Chưa có video nào trong mục này.</string>
+    <string name="up_category">Mục: %1$s</string>
+    <string name="upl_too_long">Video này dài %1$s. Video tối đa %2$s.</string>
+    <string name="upl_too_large">Video này nặng %1$s. Video tối đa %2$s.</string>
+    <string name="upl_unreadable">Không đọc được video này. Hãy thử video khác.</string>
+    <string name="up_copying">Đang chuẩn bị video… %1$d%%</string>
+    <string name="up_err_space">Điện thoại không đủ dung lượng trống để chuẩn bị video này.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Nút PawPrints</string>
     <string name="paw_default_name">Nút %1$d</string>

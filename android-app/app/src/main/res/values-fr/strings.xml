@@ -622,7 +622,6 @@
     <string name="upl_title">Envoyer un enregistrement</string>
     <string name="upl_record_new">En enregistrer un nouveau dans la Cage de craie</string>
     <string name="upl_on_phone">Enregistrements sur ce téléphone</string>
-    <string name="upl_only_ours">Seuls les enregistrements faits dans DG Tempo peuvent être partagés. Ensuite, tu choisis un titre et qui peut regarder, et tu coches les trois déclarations de consentement.</string>
     <string name="upl_pct">%1$d %%</string>
     <string name="upl_restarted">Reparti depuis le début : le lien d’envoi avait expiré.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Continuer l’envoi</string>
     <string name="upl_none">Aucun enregistrement sur ce téléphone. Enregistres-en un dans la Cage de craie en plein écran.</string>
     <string name="upl_kept_until">Supprimé de l’appli le %1$s</string>
+    <string name="upl_pick_phone">Choisir une vidéo de ce téléphone</string>
+    <string name="upl_kinds">Les enregistrements faits dans la Cage de craie sont partagés comme Cage de craie. Toute autre vidéo de ton téléphone est partagée comme Vidéo. Ensuite tu choisis un titre et qui peut regarder, et tu coches les trois déclarations de consentement.</string>
+    <string name="cat_chalk_cage">Cage de craie</string>
+    <string name="cat_video">Vidéo</string>
+    <string name="vid_cat_all">Tout</string>
+    <string name="vid_cat_videos">Vidéos</string>
+    <string name="vid_empty_cat">Pas encore de vidéos dans cette catégorie.</string>
+    <string name="up_category">Catégorie : %1$s</string>
+    <string name="upl_too_long">Cette vidéo dure %1$s. Les vidéos peuvent durer jusqu’à %2$s.</string>
+    <string name="upl_too_large">Cette vidéo fait %1$s. Les vidéos peuvent faire jusqu’à %2$s.</string>
+    <string name="upl_unreadable">Impossible de lire cette vidéo. Essaie une autre.</string>
+    <string name="up_copying">Préparation de la vidéo… %1$d%%</string>
+    <string name="up_err_space">Pas assez d’espace libre sur ce téléphone pour préparer cette vidéo.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Boutons PawPrints</string>
     <string name="paw_default_name">Bouton %1$d</string>

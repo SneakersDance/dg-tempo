@@ -1053,10 +1053,13 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     /** Recordings kept for an upload that never happened are removed after a week. */
     private void cleanRecordings() {
         java.io.File[] fs = new java.io.File(getFilesDir(), "recordings").listFiles();
-        if (fs == null) return;
         java.util.Set<String> keep = UploadService.filesInUse(this);
-        for (java.io.File f : fs)
+        if (fs != null) for (java.io.File f : fs)
             if (!keep.contains(f.getAbsolutePath()) && f.lastModified() < System.currentTimeMillis() - 7 * 86_400_000L) f.delete();
+        // Copies of phone videos whose upload never started (the app was closed mid-copy).
+        java.io.File[] picked = new java.io.File(getFilesDir(), UploadService.PICKED_DIR).listFiles();
+        if (picked != null) for (java.io.File f : picked)
+            if (!keep.contains(f.getAbsolutePath()) && f.lastModified() < System.currentTimeMillis() - 3_600_000L) f.delete();
     }
 
 

@@ -228,7 +228,7 @@ public final class UploadService extends Service {
         boolean running = active && !jobs(c).isEmpty() && jobs(c).get(0).id.equals(id);
         Job j = job(c, id);
         boolean media = j != null && j.media();
-        if (!running) { remove(app, id); cancelled.remove(id); if (media) dropCopy(j); }
+        if (!running) { remove(app, id); cancelled.remove(id); if (j != null) dropCopy(j); }
         // A community video that is never attached is purged by the server after 24 hours.
         if (!media) new Thread(() -> { try { new Account(app).deleteVideo(id); } catch (Account.ApiError ignored) {} }, "upload-cancel").start();
         nudge(c);
@@ -312,7 +312,7 @@ public final class UploadService extends Service {
             } catch (Cancelled c) {
                 rejects = 0;
                 remove(this, j.id);
-                if (j.media()) dropCopy(j);
+                dropCopy(j);
             } catch (Expired e) {
                 if (j.media()) {                     // no renewal for community videos: pick it again
                     j.state = UploadProgress.FAILED; j.error = Lang.str(this, R.string.cm_err_expired);
@@ -346,17 +346,22 @@ public final class UploadService extends Service {
     /** Removes the job, remembers how it ended and leaves a notification that can be swiped away. */
     private void finish(Job j) {
         remove(this, j.id);
-        if (j.media()) dropCopy(j);
+        dropCopy(j);
         if (j.media() && UploadProgress.FAILED.equals(j.state)) markMediaFailed(this, j.id);
         setLast(this, j);
         getSystemService(NotificationManager.class).notify(NOTE + 1, note(j, false));
     }
 
-    /** Community videos are copied into files/community for the upload; the copy goes once it is done. */
-    private static void dropCopy(Job j) {
+    /**
+     * Videos picked from the phone are copied into files/community (community posts) or files/picked
+     * (the share section) for the upload; the copy goes once it is done. Chalk Cage recordings stay.
+     */
+    static final String PICKED_DIR = "picked";
+
+    static void dropCopy(Job j) {
         File f = new File(j.file);
         File dir = f.getParentFile();
-        if (dir != null && "community".equals(dir.getName())) f.delete();
+        if (dir != null && ("community".equals(dir.getName()) || PICKED_DIR.equals(dir.getName()))) f.delete();
     }
 
     private void sleep(long ms) {

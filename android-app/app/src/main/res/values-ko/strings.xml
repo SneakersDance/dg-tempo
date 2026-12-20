@@ -622,7 +622,6 @@
     <string name="upl_title">녹화 업로드</string>
     <string name="upl_record_new">분필 감옥에서 새로 녹화하기</string>
     <string name="upl_on_phone">이 폰의 녹화</string>
-    <string name="upl_only_ours">DG Tempo에서 만든 녹화만 공유할 수 있습니다. 다음 단계에서 제목과 시청할 수 있는 사람을 고르고 세 가지 동의 진술을 선택합니다.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">업로드 링크가 만료되어 처음부터 다시 시작했습니다.</string>
     <string name="upl_dismiss">확인</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">계속 업로드</string>
     <string name="upl_none">이 폰에 녹화가 없습니다. 분필 감옥 전체 화면에서 녹화하세요.</string>
     <string name="upl_kept_until">%1$s에 앱에서 삭제됨</string>
+    <string name="upl_pick_phone">이 폰에서 동영상 선택</string>
+    <string name="upl_kinds">분필 감옥에서 녹화한 영상은 분필 감옥으로 공유됩니다. 폰에 있는 다른 동영상은 동영상으로 공유됩니다. 다음으로 제목과 볼 수 있는 사람을 고르고 세 가지 동의 문항에 체크하세요.</string>
+    <string name="cat_chalk_cage">분필 감옥</string>
+    <string name="cat_video">동영상</string>
+    <string name="vid_cat_all">전체</string>
+    <string name="vid_cat_videos">동영상</string>
+    <string name="vid_empty_cat">이 카테고리에는 아직 동영상이 없습니다.</string>
+    <string name="up_category">카테고리: %1$s</string>
+    <string name="upl_too_long">이 동영상의 길이는 %1$s입니다. 동영상은 최대 %2$s까지 가능합니다.</string>
+    <string name="upl_too_large">이 동영상의 크기는 %1$s입니다. 동영상은 최대 %2$s까지 가능합니다.</string>
+    <string name="upl_unreadable">이 동영상을 읽을 수 없습니다. 다른 동영상을 선택하세요.</string>
+    <string name="up_copying">동영상 준비 중… %1$d%%</string>
+    <string name="up_err_space">이 동영상을 준비할 여유 공간이 폰에 부족합니다.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 버튼</string>
     <string name="paw_default_name">버튼 %1$d</string>

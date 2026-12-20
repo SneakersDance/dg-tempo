@@ -622,7 +622,6 @@
     <string name="upl_title">上傳錄影</string>
     <string name="upl_record_new">在畫地為牢中錄一段新的</string>
     <string name="upl_on_phone">這支手機上的錄影</string>
-    <string name="upl_only_ours">只能分享用 DG Tempo 錄製的錄影。接下來你要選擇標題和誰可以觀看，並勾選三項同意聲明。</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">已從頭重新開始：上傳連結已過期。</string>
     <string name="upl_dismiss">確定</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">繼續上傳</string>
     <string name="upl_none">這支手機上沒有錄影。在畫地為牢全螢幕模式下錄一段吧。</string>
     <string name="upl_kept_until">將於 %1$s 從應用程式中刪除</string>
+    <string name="upl_pick_phone">從這支手機選擇影片</string>
+    <string name="upl_kinds">在畫地為牢中錄製的影片會歸入「畫地為牢」分類。手機裡的其他影片歸入「影片」分類。接下來選擇標題和誰可以觀看，並勾選三項同意聲明。</string>
+    <string name="cat_chalk_cage">畫地為牢</string>
+    <string name="cat_video">影片</string>
+    <string name="vid_cat_all">全部</string>
+    <string name="vid_cat_videos">影片</string>
+    <string name="vid_empty_cat">這個分類還沒有影片。</string>
+    <string name="up_category">分類：%1$s</string>
+    <string name="upl_too_long">這段影片長 %1$s。影片最長 %2$s。</string>
+    <string name="upl_too_large">這段影片大小為 %1$s。影片最大 %2$s。</string>
+    <string name="upl_unreadable">無法讀取這段影片，請換一段試試。</string>
+    <string name="up_copying">正在準備影片… %1$d%%</string>
+    <string name="up_err_space">手機剩餘空間不足，無法準備這段影片。</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 按鈕</string>
     <string name="paw_default_name">按鈕 %1$d</string>

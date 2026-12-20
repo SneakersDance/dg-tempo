@@ -622,7 +622,6 @@
     <string name="upl_title">อัปโหลดคลิป</string>
     <string name="upl_record_new">บันทึกคลิปใหม่ในกรงชอล์ก</string>
     <string name="upl_on_phone">คลิปในมือถือเครื่องนี้</string>
-    <string name="upl_only_ours">แชร์ได้เฉพาะคลิปที่บันทึกใน DG Tempo เท่านั้น ขั้นต่อไปคุณจะเลือกชื่อและผู้ที่ดูได้ แล้วติ๊กข้อความยินยอมทั้งสามข้อ</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">เริ่มใหม่ตั้งแต่ต้น: ลิงก์อัปโหลดหมดอายุแล้ว</string>
     <string name="upl_dismiss">ตกลง</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">อัปโหลดต่อ</string>
     <string name="upl_none">ไม่มีคลิปในมือถือเครื่องนี้ บันทึกคลิปในกรงชอล์กแบบเต็มจอ</string>
     <string name="upl_kept_until">จะถูกลบออกจากแอปในวันที่ %1$s</string>
+    <string name="upl_pick_phone">เลือกวิดีโอจากมือถือเครื่องนี้</string>
+    <string name="upl_kinds">คลิปที่บันทึกในกรงชอล์กจะแชร์ในหมวดกรงชอล์ก วิดีโออื่นจากมือถือของคุณจะแชร์ในหมวดวิดีโอ จากนั้นเลือกชื่อและผู้ที่ดูได้ แล้วติ๊กคำยินยอมทั้งสามข้อ</string>
+    <string name="cat_chalk_cage">กรงชอล์ก</string>
+    <string name="cat_video">วิดีโอ</string>
+    <string name="vid_cat_all">ทั้งหมด</string>
+    <string name="vid_cat_videos">วิดีโอ</string>
+    <string name="vid_empty_cat">ยังไม่มีวิดีโอในหมวดนี้</string>
+    <string name="up_category">หมวด: %1$s</string>
+    <string name="upl_too_long">วิดีโอนี้ยาว %1$s วิดีโอยาวได้สูงสุด %2$s</string>
+    <string name="upl_too_large">วิดีโอนี้มีขนาด %1$s วิดีโอมีขนาดได้สูงสุด %2$s</string>
+    <string name="upl_unreadable">อ่านวิดีโอนี้ไม่ได้ ลองเลือกวิดีโออื่น</string>
+    <string name="up_copying">กำลังเตรียมวิดีโอ… %1$d%%</string>
+    <string name="up_err_space">พื้นที่ว่างในมือถือเครื่องนี้ไม่พอสำหรับเตรียมวิดีโอนี้</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">ปุ่ม PawPrints</string>
     <string name="paw_default_name">ปุ่ม %1$d</string>

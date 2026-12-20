@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.media.MediaMetadataRetriever;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -16,6 +18,10 @@ import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -31,11 +37,15 @@ import java.util.Set;
 /**
  * Videos → Upload: the running and queued uploads with their percentage and state, the result of
  * the last one, and the recordings on this phone that can be shared (docs/dg-tempo/app-navigation.md).
+ * Chalk Cage recordings are shared as "Chalk Cage"; any other video from the phone, chosen with the
+ * system photo picker, as "Video" (TempoCategory).
  */
 public final class UploadActivity extends AppCompatActivity implements UploadService.Listener {
     private LinearLayout jobsBox, lastBox, filesBox;
     private final Map<String, View[]> jobViews = new HashMap<>();     // id → {card, title, bar, pct, state, cancel}
     private int cText, cMuted, cAccent;
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideo =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> { if (uri != null) picked(uri); });
 
     private int dp(int x) { return Math.round(x * getResources().getDisplayMetrics().density); }
 
@@ -85,8 +95,22 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
             finish();
         });
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, dp(52));
-        rp.bottomMargin = dp(14);
+        rp.bottomMargin = dp(10);
         body.addView(rec, rp);
+
+        Button pick = new Button(this, null, 0, R.style.BtnGhost);
+        pick.setText(R.string.upl_pick_phone);
+        pick.setOnClickListener(x -> {
+            try {
+                pickVideo.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE).build());
+            } catch (android.content.ActivityNotFoundException e) {
+                android.widget.Toast.makeText(this, R.string.upl_unreadable, android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, dp(52));
+        pp.bottomMargin = dp(14);
+        body.addView(pick, pp);
 
         TextView sec = new TextView(this, null, 0, R.style.SectionTitle);
         sec.setText(R.string.upl_on_phone);
@@ -94,7 +118,7 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
         filesBox = new LinearLayout(this); filesBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(filesBox);
         TextView hint = new TextView(this, null, 0, R.style.Hint);
-        hint.setText(R.string.upl_only_ours);
+        hint.setText(R.string.upl_kinds);
         body.addView(hint);
         setContentView(root);
     }
@@ -263,5 +287,42 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
             });
         }, "rec-meta").start();
         return row;
+    }
+
+    // ---------------------------------------------------------------- a video from the phone
+
+    /** Reads the picked video's length and size, says so if it is over the limits, then opens the form. */
+    private void picked(Uri uri) {
+        new Thread(() -> {
+            long size = -1, ms = 0;
+            String name = null;
+            try (android.database.Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.SIZE, OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (c != null && c.moveToFirst()) {
+                    if (!c.isNull(0)) size = c.getLong(0);
+                    if (!c.isNull(1)) name = c.getString(1);
+                }
+            } catch (Exception ignored) {}
+            MediaMetadataRetriever r = new MediaMetadataRetriever();
+            try {
+                r.setDataSource(this, uri);
+                String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+                ms = d == null ? 0 : Long.parseLong(d);
+            } catch (Exception ignored) {
+            } finally { try { r.release(); } catch (Exception ignored) {} }
+            final long fSize = size, fMs = ms;
+            final String fName = name == null || name.isEmpty() ? "video.mp4" : name;
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                String broken = fSize <= 0 || fMs <= 0 ? "unreadable" : TempoCategory.limitBroken(fMs, fSize);
+                if (broken == null) { UploadForm.show(this, uri, fMs, fSize, fName); return; }
+                String msg;
+                if ("duration".equals(broken)) msg = Lang.str(this, R.string.upl_too_long,
+                        DateUtils.formatElapsedTime(fMs / 1000), DateUtils.formatElapsedTime(TempoCategory.MAX_DURATION_MS / 1000));
+                else if ("size".equals(broken)) msg = Lang.str(this, R.string.upl_too_large,
+                        TempoCategory.sizeLabel(fSize), TempoCategory.sizeLabel(TempoCategory.MAX_BYTES));
+                else msg = getString(R.string.upl_unreadable);
+                new AlertDialog.Builder(this).setMessage(msg).setPositiveButton(R.string.upl_dismiss, null).show();
+            });
+        }, "picked-meta").start();
     }
 }

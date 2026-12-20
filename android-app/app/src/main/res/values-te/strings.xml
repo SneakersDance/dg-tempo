@@ -622,7 +622,6 @@
     <string name="upl_title">రికార్డింగ్‌ను అప్‌లోడ్ చేయండి</string>
     <string name="upl_record_new">సుద్ద బోనులో కొత్తది రికార్డ్ చేయండి</string>
     <string name="upl_on_phone">ఈ ఫోన్‌లోని రికార్డింగ్‌లు</string>
-    <string name="upl_only_ours">DG Tempo లో చేసిన రికార్డింగ్‌లను మాత్రమే షేర్ చేయగలరు. తర్వాత మీరు ఒక శీర్షికను, ఎవరు చూడవచ్చో ఎంచుకుని, మూడు సమ్మతి ప్రకటనలనూ టిక్ చేస్తారు.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">మొదటి నుండి మళ్లీ ప్రారంభమైంది: అప్‌లోడ్ లింక్ గడువు ముగిసింది.</string>
     <string name="upl_dismiss">సరే</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">అప్‌లోడ్ కొనసాగించండి</string>
     <string name="upl_none">ఈ ఫోన్‌లో రికార్డింగ్‌లు లేవు. సుద్ద బోనులో ఫుల్ స్క్రీన్‌లో ఒకటి రికార్డ్ చేయండి.</string>
     <string name="upl_kept_until">%1$s న యాప్ నుండి తొలగించబడుతుంది</string>
+    <string name="upl_pick_phone">ఈ ఫోన్ నుండి ఒక వీడియోను ఎంచుకోండి</string>
+    <string name="upl_kinds">సుద్ద బోనులో చేసిన రికార్డింగ్‌లు సుద్ద బోను‌గా షేర్ అవుతాయి. మీ ఫోన్‌లోని ఇతర ఏ వీడియో అయినా వీడియోగా షేర్ అవుతుంది. తర్వాత శీర్షికను, ఎవరు చూడవచ్చో ఎంచుకుని, మూడు సమ్మతి ప్రకటనలను టిక్ చేయండి.</string>
+    <string name="cat_chalk_cage">సుద్ద బోను</string>
+    <string name="cat_video">వీడియో</string>
+    <string name="vid_cat_all">అన్నీ</string>
+    <string name="vid_cat_videos">వీడియోలు</string>
+    <string name="vid_empty_cat">ఈ వర్గంలో ఇంకా వీడియోలు లేవు.</string>
+    <string name="up_category">వర్గం: %1$s</string>
+    <string name="upl_too_long">ఈ వీడియో నిడివి %1$s. వీడియోలు గరిష్ఠంగా %2$s వరకు ఉండవచ్చు.</string>
+    <string name="upl_too_large">ఈ వీడియో పరిమాణం %1$s. వీడియోలు గరిష్ఠంగా %2$s వరకు ఉండవచ్చు.</string>
+    <string name="upl_unreadable">ఈ వీడియోను చదవలేకపోయాం. మరొకటి ప్రయత్నించండి.</string>
+    <string name="up_copying">వీడియోను సిద్ధం చేస్తోంది… %1$d%%</string>
+    <string name="up_err_space">ఈ వీడియోను సిద్ధం చేయడానికి ఈ ఫోన్‌లో తగినంత ఖాళీ స్థలం లేదు.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints బటన్‌లు</string>
     <string name="paw_default_name">బటన్ %1$d</string>

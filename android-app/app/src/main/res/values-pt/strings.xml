@@ -622,7 +622,6 @@
     <string name="upl_title">Enviar uma gravação</string>
     <string name="upl_record_new">Gravar uma nova na Jaula de giz</string>
     <string name="upl_on_phone">Gravações neste celular</string>
-    <string name="upl_only_ours">Só gravações feitas no DG Tempo podem ser compartilhadas. Em seguida você escolhe um título e quem pode assistir, e marca as três declarações de consentimento.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Reiniciado do começo: o link de envio tinha expirado.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Continuar enviando</string>
     <string name="upl_none">Nenhuma gravação neste celular. Grave uma na Jaula de giz em tela cheia.</string>
     <string name="upl_kept_until">Apagado do app em %1$s</string>
+    <string name="upl_pick_phone">Escolher um vídeo deste celular</string>
+    <string name="upl_kinds">Gravações feitas na Jaula de giz são compartilhadas como Jaula de giz. Qualquer outro vídeo do seu celular é compartilhado como Vídeo. Depois você escolhe um título e quem pode assistir, e marca as três declarações de consentimento.</string>
+    <string name="cat_chalk_cage">Jaula de giz</string>
+    <string name="cat_video">Vídeo</string>
+    <string name="vid_cat_all">Todos</string>
+    <string name="vid_cat_videos">Vídeos</string>
+    <string name="vid_empty_cat">Ainda não há vídeos nesta categoria.</string>
+    <string name="up_category">Categoria: %1$s</string>
+    <string name="upl_too_long">Este vídeo tem %1$s de duração. Os vídeos podem ter até %2$s.</string>
+    <string name="upl_too_large">Este vídeo tem %1$s. Os vídeos podem ter até %2$s.</string>
+    <string name="upl_unreadable">Não foi possível ler este vídeo. Tente outro.</string>
+    <string name="up_copying">Preparando o vídeo… %1$d%%</string>
+    <string name="up_err_space">Não há espaço livre suficiente neste celular para preparar este vídeo.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Botões PawPrints</string>
     <string name="paw_default_name">Botão %1$d</string>

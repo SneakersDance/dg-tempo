@@ -622,7 +622,6 @@
     <string name="upl_title">Mag-upload ng recording</string>
     <string name="upl_record_new">Mag-record ng bago sa Chalk Cage</string>
     <string name="upl_on_phone">Mga recording sa phone na ito</string>
-    <string name="upl_only_ours">Mga recording na ginawa sa DG Tempo lang ang puwedeng ibahagi. Susunod, pipili ka ng pamagat at kung sino ang puwedeng manood, at iti-tick ang tatlong pahayag ng pahintulot.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Inulit mula sa simula: nag-expire na ang upload link.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Ituloy ang upload</string>
     <string name="upl_none">Walang recording sa phone na ito. Mag-record ng isa sa Chalk Cage nang full screen.</string>
     <string name="upl_kept_until">Buburahin sa app sa %1$s</string>
+    <string name="upl_pick_phone">Pumili ng video mula sa phone na ito</string>
+    <string name="upl_kinds">Ang mga recording na ginawa sa Chalk Cage ay ibinabahagi bilang Chalk Cage. Ang iba pang video mula sa phone mo ay ibinabahagi bilang Video. Susunod, pipili ka ng pamagat at kung sino ang makakapanood, at iti-tick ang tatlong pahayag ng pahintulot.</string>
+    <string name="cat_chalk_cage">Chalk Cage</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Lahat</string>
+    <string name="vid_cat_videos">Mga video</string>
+    <string name="vid_empty_cat">Wala pang video sa kategoryang ito.</string>
+    <string name="up_category">Kategorya: %1$s</string>
+    <string name="upl_too_long">%1$s ang haba ng video na ito. Hanggang %2$s lang ang mga video.</string>
+    <string name="upl_too_large">%1$s ang laki ng video na ito. Hanggang %2$s lang ang mga video.</string>
+    <string name="upl_unreadable">Hindi mabasa ang video na ito. Sumubok ng iba.</string>
+    <string name="up_copying">Inihahanda ang video… %1$d%%</string>
+    <string name="up_err_space">Kulang ang libreng espasyo sa phone na ito para ihanda ang video.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Mga PawPrints button</string>
     <string name="paw_default_name">Button %1$d</string>

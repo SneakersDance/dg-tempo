@@ -622,7 +622,6 @@
     <string name="upl_title">Pakia rekodi</string>
     <string name="upl_record_new">Rekodi mpya kwenye Kizimba cha Chaki</string>
     <string name="upl_on_phone">Rekodi kwenye simu hii</string>
-    <string name="upl_only_ours">Rekodi zilizotengenezwa kwenye DG Tempo pekee ndizo zinazoweza kushirikiwa. Kisha utachagua kichwa na nani anaweza kutazama, na uweke alama kwenye kauli tatu za ridhaa.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Imeanza upya tangu mwanzo: kiungo cha upakiaji kilikuwa kimeisha muda.</string>
     <string name="upl_dismiss">Sawa</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Endelea kupakia</string>
     <string name="upl_none">Hakuna rekodi kwenye simu hii. Rekodi moja kwenye Kizimba cha Chaki kwa skrini nzima.</string>
     <string name="upl_kept_until">Itafutwa kwenye programu tarehe %1$s</string>
+    <string name="upl_pick_phone">Chagua video kutoka kwenye simu hii</string>
+    <string name="upl_kinds">Rekodi zilizofanywa kwenye Kizimba cha Chaki hushirikiwa kama Kizimba cha Chaki. Video nyingine yoyote kutoka kwenye simu yako hushirikiwa kama Video. Kisha chagua kichwa na nani anaweza kutazama, na uweke alama kwenye kauli tatu za ridhaa.</string>
+    <string name="cat_chalk_cage">Kizimba cha Chaki</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Zote</string>
+    <string name="vid_cat_videos">Video</string>
+    <string name="vid_empty_cat">Bado hakuna video katika aina hii.</string>
+    <string name="up_category">Aina: %1$s</string>
+    <string name="upl_too_long">Video hii ina urefu wa %1$s. Video zinaweza kuwa hadi %2$s.</string>
+    <string name="upl_too_large">Video hii ina ukubwa wa %1$s. Video zinaweza kuwa hadi %2$s.</string>
+    <string name="upl_unreadable">Video hii haiwezi kusomwa. Jaribu nyingine.</string>
+    <string name="up_copying">Inaandaa video… %1$d%%</string>
+    <string name="up_err_space">Hakuna nafasi ya kutosha kwenye simu hii kuandaa video hii.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Vitufe vya PawPrints</string>
     <string name="paw_default_name">Kitufe %1$d</string>

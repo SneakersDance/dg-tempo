@@ -622,7 +622,6 @@
     <string name="upl_title">Unggah rekaman</string>
     <string name="upl_record_new">Rekam yang baru di Kotak Kapur</string>
     <string name="upl_on_phone">Rekaman di ponsel ini</string>
-    <string name="upl_only_ours">Hanya rekaman yang dibuat di DG Tempo yang bisa dibagikan. Selanjutnya kamu memilih judul dan siapa yang boleh menonton, lalu mencentang tiga pernyataan persetujuan.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Diulang dari awal: tautan unggahan sudah kedaluwarsa.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Lanjutkan unggahan</string>
     <string name="upl_none">Tidak ada rekaman di ponsel ini. Rekam satu di Kotak Kapur layar penuh.</string>
     <string name="upl_kept_until">Dihapus dari aplikasi pada %1$s</string>
+    <string name="upl_pick_phone">Pilih video dari ponsel ini</string>
+    <string name="upl_kinds">Rekaman yang dibuat di Kotak Kapur dibagikan sebagai Kotak Kapur. Video lain dari ponselmu dibagikan sebagai Video. Selanjutnya pilih judul dan siapa yang boleh menonton, lalu centang tiga pernyataan persetujuan.</string>
+    <string name="cat_chalk_cage">Kotak Kapur</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Semua</string>
+    <string name="vid_cat_videos">Video</string>
+    <string name="vid_empty_cat">Belum ada video di kategori ini.</string>
+    <string name="up_category">Kategori: %1$s</string>
+    <string name="upl_too_long">Durasi video ini %1$s. Video maksimal %2$s.</string>
+    <string name="upl_too_large">Ukuran video ini %1$s. Video maksimal %2$s.</string>
+    <string name="upl_unreadable">Video ini tidak bisa dibaca. Coba yang lain.</string>
+    <string name="up_copying">Menyiapkan video… %1$d%%</string>
+    <string name="up_err_space">Ruang kosong di ponsel ini tidak cukup untuk menyiapkan video ini.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Tombol PawPrints</string>
     <string name="paw_default_name">Tombol %1$d</string>
