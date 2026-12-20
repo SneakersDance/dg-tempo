@@ -422,7 +422,7 @@
     <string name="update_available">新版本 %s 可用，去下载</string>
     <string name="gest_title">跟做手势</string>
     <string name="gest_switch">姿势不对就电击</string>
-    <string name="x_gest">在时间用完前做出显示的姿势。没做到就按设定时长电击；电击期间再没做到会继续加时，最多 60 秒。同时开启跳舞模式时要不停跳舞：没做到的姿势会一直保留，直到被识别。左右做反也算对。会关闭视频跟跳。</string>
+    <string name="x_gest">在时间用完前做出显示的姿势。没做到就按设定时长电击；电击期间再没做到会继续加时，最多 60 秒。同时开启跳舞模式时要不停跳舞：没做到的姿势会一直保留，直到被识别。左右做反也算对。会关闭视频跟跳。某个手势累计电击满一分钟，就会跳过，直到重新启动前不再出现。</string>
     <string name="gest_library">姿势库</string>
     <string name="gest_library_hint">点按选择。长按自己生成的姿势可删除。</string>
     <string name="gest_basic">基础</string>
@@ -443,6 +443,7 @@
     <string name="gest_delete">删除“%s”？</string>
     <string name="gest_warn">下一个姿势也要做到，否则电击加时！</string>
     <string name="gest_dance">继续跳舞，同时做出姿势</string>
+    <string name="gest_skipped">太难，已跳过。下一个：</string>
     <string name="mirror_sound">点按开启声音</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

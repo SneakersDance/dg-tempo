@@ -422,7 +422,7 @@
     <string name="update_available">ਵਰਜਨ %s ਉਪਲਬਧ ਹੈ। ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="gest_title">ਪੋਜ਼ ਦੀ ਨਕਲ ਕਰੋ</string>
     <string name="gest_switch">ਗਲਤ ਪੋਜ਼ \'ਤੇ ਝਟਕਾ</string>
-    <string name="x_gest">ਸਮਾਂ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਦਿਖਾਇਆ ਪੋਜ਼ ਬਣਾਓ। ਖੁੰਝਣ \'ਤੇ ਤੈਅ ਸਮੇਂ ਤੱਕ ਝਟਕੇ ਲੱਗਦੇ ਹਨ; ਉਸ ਦੌਰਾਨ ਹਰ ਨਵੀਂ ਗਲਤੀ ਸਮਾਂ ਵਧਾਉਂਦੀ ਹੈ, ਵੱਧ ਤੋਂ ਵੱਧ 60 ਸਕਿੰਟ। ਡਾਂਸ ਮੋਡ ਵੀ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਨੱਚਦੇ ਰਹੋ: ਖੁੰਝਿਆ ਪੋਜ਼ ਪਛਾਣੇ ਜਾਣ ਤੱਕ ਉਹੀ ਰਹਿੰਦਾ ਹੈ। ਖੱਬਾ ਜਾਂ ਸੱਜਾ, ਦੋਵੇਂ ਚੱਲਦੇ ਹਨ। ਵੀਡੀਓ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="x_gest">ਸਮਾਂ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਦਿਖਾਇਆ ਪੋਜ਼ ਬਣਾਓ। ਖੁੰਝਣ \'ਤੇ ਤੈਅ ਸਮੇਂ ਤੱਕ ਝਟਕੇ ਲੱਗਦੇ ਹਨ; ਉਸ ਦੌਰਾਨ ਹਰ ਨਵੀਂ ਗਲਤੀ ਸਮਾਂ ਵਧਾਉਂਦੀ ਹੈ, ਵੱਧ ਤੋਂ ਵੱਧ 60 ਸਕਿੰਟ। ਡਾਂਸ ਮੋਡ ਵੀ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਨੱਚਦੇ ਰਹੋ: ਖੁੰਝਿਆ ਪੋਜ਼ ਪਛਾਣੇ ਜਾਣ ਤੱਕ ਉਹੀ ਰਹਿੰਦਾ ਹੈ। ਖੱਬਾ ਜਾਂ ਸੱਜਾ, ਦੋਵੇਂ ਚੱਲਦੇ ਹਨ। ਵੀਡੀਓ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ। ਜਿਸ ਇਸ਼ਾਰੇ ਉੱਤੇ ਕੁੱਲ ਇੱਕ ਮਿੰਟ ਸ਼ੌਕ ਲੱਗਾ ਹੋਵੇ, ਉਹ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੱਕ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ।</string>
     <string name="gest_library">ਪੋਜ਼ ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="gest_library_hint">ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ। ਆਪਣਾ ਬਣਾਇਆ ਪੋਜ਼ ਮਿਟਾਉਣ ਲਈ ਦੇਰ ਤੱਕ ਦਬਾਓ।</string>
     <string name="gest_basic">ਸੌਖੇ</string>
@@ -443,6 +443,7 @@
     <string name="gest_delete">“%s” ਮਿਟਾਉਣਾ ਹੈ?</string>
     <string name="gest_warn">ਅਗਲਾ ਪੋਜ਼ ਵੀ ਬਣਾਓ, ਨਹੀਂ ਤਾਂ ਝਟਕਾ ਲੰਮਾ ਹੋਵੇਗਾ!</string>
     <string name="gest_dance">ਨੱਚਦੇ ਰਹੋ ਅਤੇ ਪੋਜ਼ ਬਣਾਓ</string>
+    <string name="gest_skipped">ਬਹੁਤ ਔਖਾ, ਛੱਡ ਦਿੱਤਾ। ਅਗਲਾ:</string>
     <string name="mirror_sound">ਆਵਾਜ਼ ਲਈ ਟੈਪ ਕਰੋ</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

@@ -8,6 +8,8 @@ import java.util.Random;
  * TIMED: do it within the limit or be shocked for the set time, and every further miss during the shock adds to it.
  * UNTIL_RIGHT: get into it within the limit and hold it; off the pose shocks until it is right again.
  * DANCE (dance mode is on too): as TIMED, but a missed gesture stays, with a fresh limit, until it is recognised.
+ * Any rule: a gesture that has shocked the player for SKIP_AFTER_S in all is too hard for them. It is skipped, its shock
+ * ends, and it is not shown again until the game is re-armed.
  */
 final class GestureGame {
     static final int TIMED = 0, UNTIL_RIGHT = 1, DANCE = 2;
@@ -21,11 +23,17 @@ final class GestureGame {
     static final double GRACE_S = 1, GIVE_UP_S = 10;
     /** Missed gestures never add up to more than this. */
     static final double MAX_SHOCK_S = 60;
+    /** Shocked this long in all while one gesture is shown: skip it. */
+    static final double SKIP_AFTER_S = 60;
 
     private final Random rng;
     private Gesture now;
     private double last = -1, limit = 1, rest, rightFor, hiddenFor, offFor, need = RECOGNISE_S;
-    int shown = 0, done = 0, missed = 0;  // since arming
+    /** Seconds the player has been shocked while this gesture was shown. */
+    double zapped = 0;
+    /** Gestures skipped as too hard since arming: not shown again. */
+    private final java.util.Set<String> tooHard = new java.util.HashSet<>();
+    int shown = 0, done = 0, missed = 0, skipped = 0;  // since arming
     double left = 0;                      // seconds left for this gesture
     double shockLeft = 0;                 // seconds of shock still to come
     private int rule = TIMED;
@@ -43,12 +51,15 @@ final class GestureGame {
     /** The player is being shocked for a gesture right now. */
     boolean shocking() { return shockLeft > 0 || offFor >= GRACE_S; }
 
-    void reset() { now = null; shown = done = missed = 0; left = shockLeft = rest = rightFor = offFor = 0; off = Double.NaN; last = -1; right = false; }
+    void reset() { now = null; shown = done = missed = skipped = 0; left = shockLeft = rest = rightFor = offFor = zapped = 0; off = Double.NaN; last = -1; right = false; tooHard.clear(); }
 
     private void next(List<Gesture> picked, double seconds) {
+        List<Gesture> from = new java.util.ArrayList<>();
+        for (Gesture g : picked) if (!tooHard.contains(g.id)) from.add(g);
+        if (from.isEmpty()) { tooHard.clear(); from = picked; }         // every one was too hard: start over with all of them
         Gesture g;
-        do g = picked.get(rng.nextInt(picked.size())); while (picked.size() > 1 && now != null && g.id.equals(now.id));
-        now = g; left = limit = Math.max(1, seconds); rest = rightFor = hiddenFor = offFor = 0; off = Double.NaN; right = false; shown++;
+        do g = from.get(rng.nextInt(from.size())); while (from.size() > 1 && now != null && g.id.equals(now.id));
+        now = g; left = limit = Math.max(1, seconds); rest = rightFor = hiddenFor = offFor = zapped = 0; off = Double.NaN; right = false; shown++;
     }
 
     /**
@@ -68,6 +79,11 @@ final class GestureGame {
         if (rule != this.rule) { this.rule = rule; rightFor = offFor = 0; left = limit = Math.max(left, limitS); }      // switched mid-game: a fresh start
         need = rule == UNTIL_RIGHT ? Math.max(RECOGNISE_S, holdS) : RECOGNISE_S;
         if (!inside) { offFor = 0; right = rest > 0; off = Double.NaN; return; }
+        if (shocking() && (zapped += dt) >= SKIP_AFTER_S) {               // too hard for this player: move on and end its shock
+            tooHard.add(now.id); skipped++; shockLeft = 0;
+            next(picked, limitS);
+            return;
+        }
         shockLeft = Math.max(0, shockLeft - dt);
         if (rest > 0) {
             rest -= dt;

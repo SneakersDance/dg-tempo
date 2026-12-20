@@ -422,7 +422,7 @@
     <string name="update_available">%s sürümü çıktı. İndir</string>
     <string name="gest_title">Hareketleri taklit et</string>
     <string name="gest_switch">Hareket yanlışsa şok</string>
-    <string name="x_gest">Gösterilen hareketi süre dolmadan yap. Yapamazsan ayarlanan süre boyunca şok gelir; bu sırada her yeni kaçırma süreyi en fazla 60 saniyeye kadar uzatır. Dans modu da açıksa dans etmeye devam et: kaçırılan hareket tanınana kadar değişmez. Sol da sağ da geçerlidir. Videoyu kapatır.</string>
+    <string name="x_gest">Gösterilen hareketi süre dolmadan yap. Yapamazsan ayarlanan süre boyunca şok gelir; bu sırada her yeni kaçırma süreyi en fazla 60 saniyeye kadar uzatır. Dans modu da açıksa dans etmeye devam et: kaçırılan hareket tanınana kadar değişmez. Sol da sağ da geçerlidir. Videoyu kapatır. Toplamda bir dakika şok verdiren bir hareket atlanır ve yeniden kurana kadar bir daha gösterilmez.</string>
     <string name="gest_library">Hareket kitaplığı</string>
     <string name="gest_library_hint">Seçmek için dokun. Kendi oluşturduğunu silmek için uzun bas.</string>
     <string name="gest_basic">Temel</string>
@@ -443,6 +443,7 @@
     <string name="gest_delete">“%s” silinsin mi?</string>
     <string name="gest_warn">Sonraki hareketi de yap, yoksa şok uzar!</string>
     <string name="gest_dance">Dans etmeye devam et ve hareketi yap</string>
+    <string name="gest_skipped">Çok zor, atlandı. Sıradaki:</string>
     <string name="mirror_sound">Ses için dokun</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

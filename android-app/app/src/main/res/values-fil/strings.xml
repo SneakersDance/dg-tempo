@@ -422,7 +422,7 @@
     <string name="update_available">May bersyon %s na. I-download</string>
     <string name="gest_title">Gayahin ang mga pose</string>
     <string name="gest_switch">Kuryente kapag mali ang pose</string>
-    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, magpatuloy sa pagsayaw: mananatili ang pumalyang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video.</string>
+    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, magpatuloy sa pagsayaw: mananatili ang pumalyang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video. Ang gesture na nagdulot ng shock nang isang minuto sa kabuuan ay nilalaktawan at hindi na ipapakita hanggang mag-arm ka ulit.</string>
     <string name="gest_library">Koleksyon ng pose</string>
     <string name="gest_library_hint">I-tap para pumili. Pindutin nang matagal ang gawa mo para burahin.</string>
     <string name="gest_basic">Basic</string>
@@ -443,6 +443,7 @@
     <string name="gest_delete">Burahin ang “%s”?</string>
     <string name="gest_warn">Gawin din ang susunod na pose, kung hindi hahaba ang kuryente!</string>
     <string name="gest_dance">Magpatuloy sa pagsayaw at gawin ang pose</string>
+    <string name="gest_skipped">Masyadong mahirap, nilaktawan. Susunod:</string>
     <string name="mirror_sound">I-tap para sa tunog</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

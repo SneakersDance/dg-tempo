@@ -422,7 +422,7 @@
     <string name="update_available">Versão %s disponível. Baixar</string>
     <string name="gest_title">Imitar os gestos</string>
     <string name="gest_switch">Choque se o gesto estiver errado</string>
-    <string name="x_gest">Faça o gesto mostrado antes de o tempo acabar. Se falhar, leva choques pelo tempo definido; cada nova falha durante o choque acrescenta tempo, até 60 segundos. Com o modo dança, continue também dançando: o gesto perdido permanece até ser reconhecido. Vale tanto o lado esquerdo como o direito. Desliga o vídeo.</string>
+    <string name="x_gest">Faça o gesto mostrado antes de o tempo acabar. Se falhar, leva choques pelo tempo definido; cada nova falha durante o choque acrescenta tempo, até 60 segundos. Com o modo dança, continue também dançando: o gesto perdido permanece até ser reconhecido. Vale tanto o lado esquerdo como o direito. Desliga o vídeo. Um gesto que já te deu choques por um minuto no total é pulado e não volta até você armar de novo.</string>
     <string name="gest_library">Biblioteca de gestos</string>
     <string name="gest_library_hint">Toque para escolher. Mantenha pressionado um criado por você para apagar.</string>
     <string name="gest_basic">Básicos</string>
@@ -443,6 +443,7 @@
     <string name="gest_delete">Apagar “%s”?</string>
     <string name="gest_warn">Faça também o próximo gesto, ou o choque vai durar mais!</string>
     <string name="gest_dance">Continue dançando e faça o gesto</string>
+    <string name="gest_skipped">Difícil demais, pulado. Próximo:</string>
     <string name="mirror_sound">Toque para ouvir o som</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">
