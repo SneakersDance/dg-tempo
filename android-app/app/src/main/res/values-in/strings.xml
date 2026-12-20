@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Anda memblokir anggota ini.</string>
     <string name="gr_err_last_media">Tambahkan teks sebelum menghapus foto atau video terakhir, atau hapus postingan.</string>
     <string name="cm_video_upload_failed">Video tidak terunggah. Hapus lalu tambahkan lagi.</string>
+    <string name="se_hint">Cari anggota, grup, postingan, dan listing</string>
+    <string name="se_see_all">Lihat semua</string>
+    <string name="se_min_chars">Ketik minimal 2 karakter untuk mencari.</string>
+    <string name="se_none">Tidak ada hasil untuk “%1$s”.</string>
+    <string name="se_closed">Pencarian belum dibuka.</string>
 </resources>

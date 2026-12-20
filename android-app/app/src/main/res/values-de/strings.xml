@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Du hast dieses Mitglied blockiert.</string>
     <string name="gr_err_last_media">Füge Text hinzu, bevor du das letzte Bild oder Video entfernst, oder lösche den Beitrag.</string>
     <string name="cm_video_upload_failed">Das Video wurde nicht hochgeladen. Entferne es und füge es erneut hinzu.</string>
+    <string name="se_hint">Mitglieder, Gruppen, Beiträge und Angebote suchen</string>
+    <string name="se_see_all">Alle anzeigen</string>
+    <string name="se_min_chars">Gib mindestens 2 Zeichen ein, um zu suchen.</string>
+    <string name="se_none">Nichts gefunden für „%1$s“.</string>
+    <string name="se_closed">Die Suche ist noch nicht freigeschaltet.</string>
 </resources>

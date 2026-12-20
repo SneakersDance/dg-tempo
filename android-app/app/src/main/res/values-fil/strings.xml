@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">Na-block mo ang member na ito.</string>
     <string name="gr_err_last_media">Magdagdag ng text bago alisin ang huling larawan o video, o burahin ang post.</string>
     <string name="cm_video_upload_failed">Hindi na-upload ang video. Alisin ito at idagdag muli.</string>
+    <string name="se_hint">Maghanap ng mga miyembro, grupo, post at listing</string>
+    <string name="se_see_all">Tingnan lahat</string>
+    <string name="se_min_chars">Mag-type ng kahit 2 character para maghanap.</string>
+    <string name="se_none">Walang nahanap para sa “%1$s”.</string>
+    <string name="se_closed">Hindi pa bukas ang paghahanap.</string>
 </resources>

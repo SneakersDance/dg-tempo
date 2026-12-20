@@ -1124,4 +1124,9 @@
     <string name="pr_blocked_note">این عضو را مسدود کرده‌اید.</string>
     <string name="gr_err_last_media">پیش از حذف آخرین عکس یا ویدیو متنی اضافه کنید، یا پست را حذف کنید.</string>
     <string name="cm_video_upload_failed">ویدیو بارگذاری نشد. آن را حذف کنید و دوباره اضافه کنید.</string>
+    <string name="se_hint">جستجوی اعضا، گروه‌ها، پست‌ها و آگهی‌ها</string>
+    <string name="se_see_all">دیدن همه</string>
+    <string name="se_min_chars">برای جستجو دست‌کم ۲ نویسه بنویسید.</string>
+    <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
+    <string name="se_closed">جستجو هنوز باز نشده است.</string>
 </resources>

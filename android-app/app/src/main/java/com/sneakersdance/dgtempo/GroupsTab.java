@@ -91,6 +91,16 @@ final class GroupsTab {
         title.setPadding(ui.dp(8), 0, 0, 0);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
 
+        ImageButton searchBtn = new ImageButton(a);
+        searchBtn.setImageResource(R.drawable.ic_search);
+        searchBtn.setColorFilter(ui.cText);
+        searchBtn.setBackgroundResource(R.drawable.bg_btn_ghost);
+        searchBtn.setContentDescription(a.getString(R.string.gr_search));
+        searchBtn.setOnClickListener(v -> openSearch());
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44));
+        slp.setMarginEnd(ui.dp(4));
+        head.addView(searchBtn, slp);
+
         FrameLayout bell = new FrameLayout(a);
         ImageButton bellBtn = new ImageButton(a);
         bellBtn.setImageResource(messages ? R.drawable.ic_gear : R.drawable.ic_bell);
@@ -262,6 +272,13 @@ final class GroupsTab {
         if (!acct.signedIn()) return;
         if (!stack.isEmpty() && top() instanceof GroupsNotifications) { top().reload(); return; }
         push(new GroupsNotifications(this));
+    }
+
+    /** The header's magnifying glass: Search on top (once). */
+    void openSearch() {
+        if (!acct.signedIn() || stack.isEmpty()) return;
+        if (top() instanceof GroupsSearch) return;
+        push(new GroupsSearch(this));
     }
 
     private void openMessageSettings() {
