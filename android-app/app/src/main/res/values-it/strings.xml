@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Un caricamento non è riuscito. Rimuovilo e riprova.</string>
     <string name="cm_err_expired">Il caricamento ha richiesto troppo tempo. Aggiungi di nuovo il video.</string>
     <string name="cm_err_file">Impossibile leggere questo file.</string>
+    <string name="li_filter_city">Città</string>
+    <string name="li_city_any">Qualsiasi città</string>
+    <string name="li_city_is">Città: %1$s</string>
+    <string name="li_size_any">Qualsiasi taglia</string>
+    <string name="li_hand_any">Qualsiasi consegna</string>
+    <string name="li_filter_apply">Applica</string>
+    <string name="li_filter_clear_hint">Lascia vuoto per mostrare tutto.</string>
+    <string name="pr_unavailable">Questo profilo non è disponibile.</string>
+    <string name="pr_unblock">Sblocca</string>
+    <string name="pr_blocked_note">Hai bloccato questo membro.</string>
+    <string name="gr_err_last_media">Aggiungi del testo prima di rimuovere l’ultima foto o l’ultimo video, oppure elimina il post.</string>
+    <string name="cm_video_upload_failed">Il video non è stato caricato. Rimuovilo e aggiungilo di nuovo.</string>
 </resources>

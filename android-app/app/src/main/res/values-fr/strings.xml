@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Un envoi a échoué. Retire-le et réessaie.</string>
     <string name="cm_err_expired">L’envoi a pris trop de temps. Ajoute à nouveau la vidéo.</string>
     <string name="cm_err_file">Impossible de lire ce fichier.</string>
+    <string name="li_filter_city">Ville</string>
+    <string name="li_city_any">Toutes les villes</string>
+    <string name="li_city_is">Ville : %1$s</string>
+    <string name="li_size_any">Toutes les tailles</string>
+    <string name="li_hand_any">Toute remise</string>
+    <string name="li_filter_apply">Appliquer</string>
+    <string name="li_filter_clear_hint">Laissez vide pour tout afficher.</string>
+    <string name="pr_unavailable">Ce profil n’est pas disponible.</string>
+    <string name="pr_unblock">Débloquer</string>
+    <string name="pr_blocked_note">Vous avez bloqué ce membre.</string>
+    <string name="gr_err_last_media">Ajoutez du texte avant de retirer la dernière photo ou vidéo, ou supprimez la publication.</string>
+    <string name="cm_video_upload_failed">La vidéo n’a pas été envoyée. Retirez-la et ajoutez-la à nouveau.</string>
 </resources>

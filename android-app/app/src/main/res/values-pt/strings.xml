@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Um envio falhou. Remova e tente de novo.</string>
     <string name="cm_err_expired">O envio demorou demais. Adicione o vídeo de novo.</string>
     <string name="cm_err_file">Não foi possível ler esse arquivo.</string>
+    <string name="li_filter_city">Cidade</string>
+    <string name="li_city_any">Qualquer cidade</string>
+    <string name="li_city_is">Cidade: %1$s</string>
+    <string name="li_size_any">Qualquer tamanho</string>
+    <string name="li_hand_any">Qualquer entrega</string>
+    <string name="li_filter_apply">Aplicar</string>
+    <string name="li_filter_clear_hint">Deixe vazio para mostrar tudo.</string>
+    <string name="pr_unavailable">Este perfil não está disponível.</string>
+    <string name="pr_unblock">Desbloquear</string>
+    <string name="pr_blocked_note">Você bloqueou este membro.</string>
+    <string name="gr_err_last_media">Adicione algum texto antes de remover a última foto ou vídeo, ou exclua a publicação.</string>
+    <string name="cm_video_upload_failed">O vídeo não foi enviado. Remova-o e adicione-o de novo.</string>
 </resources>

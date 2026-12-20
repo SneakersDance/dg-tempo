@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">یک بارگذاری ناموفق بود. آن را بردارید و دوباره امتحان کنید.</string>
     <string name="cm_err_expired">بارگذاری بیش از حد طول کشید. ویدیو را دوباره اضافه کنید.</string>
     <string name="cm_err_file">خواندن این فایل ممکن نشد.</string>
+    <string name="li_filter_city">شهر</string>
+    <string name="li_city_any">هر شهری</string>
+    <string name="li_city_is">شهر: %1$s</string>
+    <string name="li_size_any">هر سایزی</string>
+    <string name="li_hand_any">هر روش تحویل</string>
+    <string name="li_filter_apply">اعمال</string>
+    <string name="li_filter_clear_hint">برای نمایش همه، خالی بگذارید.</string>
+    <string name="pr_unavailable">این نمایه در دسترس نیست.</string>
+    <string name="pr_unblock">رفع مسدودی</string>
+    <string name="pr_blocked_note">این عضو را مسدود کرده‌اید.</string>
+    <string name="gr_err_last_media">پیش از حذف آخرین عکس یا ویدیو متنی اضافه کنید، یا پست را حذف کنید.</string>
+    <string name="cm_video_upload_failed">ویدیو بارگذاری نشد. آن را حذف کنید و دوباره اضافه کنید.</string>
 </resources>

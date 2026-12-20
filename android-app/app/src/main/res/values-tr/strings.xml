@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Bir yükleme başarısız oldu. Kaldırıp tekrar dene.</string>
     <string name="cm_err_expired">Yükleme çok uzun sürdü. Videoyu yeniden ekle.</string>
     <string name="cm_err_file">Bu dosya okunamadı.</string>
+    <string name="li_filter_city">Şehir</string>
+    <string name="li_city_any">Tüm şehirler</string>
+    <string name="li_city_is">Şehir: %1$s</string>
+    <string name="li_size_any">Tüm bedenler</string>
+    <string name="li_hand_any">Tüm teslim şekilleri</string>
+    <string name="li_filter_apply">Uygula</string>
+    <string name="li_filter_clear_hint">Hepsini göstermek için boş bırakın.</string>
+    <string name="pr_unavailable">Bu profil kullanılamıyor.</string>
+    <string name="pr_unblock">Engeli kaldır</string>
+    <string name="pr_blocked_note">Bu üyeyi engellediniz.</string>
+    <string name="gr_err_last_media">Son fotoğrafı veya videoyu kaldırmadan önce metin ekleyin ya da gönderiyi silin.</string>
+    <string name="cm_video_upload_failed">Video yüklenmedi. Kaldırıp yeniden ekleyin.</string>
 </resources>

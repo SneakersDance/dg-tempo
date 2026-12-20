@@ -432,12 +432,35 @@ final class GroupsApi {
         boolean removed() { return "removed".equals(status); }
     }
 
-    /** GET /conversations/{id}/messages: oldest first. */
+    /**
+     * GET /conversations/{id}/messages: oldest first. `changed`: older messages deleted, removed or
+     * whose video became ready since the `since` asked for (empty without it); `serverTime` is the
+     * `since` for the next poll (null from an older server).
+     */
     static final class MessagePage {
         final Conversation conversation; final List<Message> items; final boolean hasOlder;
-        MessagePage(Conversation c, List<Message> m, boolean older) { conversation = c; items = m; hasOlder = older; }
+        final List<Message> changed; final String serverTime;
+        MessagePage(Conversation c, List<Message> m, boolean older) { this(c, m, older, new ArrayList<>(), null); }
+        MessagePage(Conversation c, List<Message> m, boolean older, List<Message> ch, String t) {
+            conversation = c; items = m; hasOlder = older; changed = ch; serverTime = t;
+        }
         static MessagePage from(JSONObject o) {
-            return new MessagePage(Conversation.from(o.optJSONObject("conversation")), list(o.optJSONArray("items"), Message::from), o.optBoolean("hasOlder"));
+            return new MessagePage(Conversation.from(o.optJSONObject("conversation")), list(o.optJSONArray("items"), Message::from), o.optBoolean("hasOlder"),
+                    list(o.optJSONArray("changed"), Message::from), str(o, "serverTime"));
+        }
+    }
+
+    /** GET /users/{handle}: the public profile, trust facts, and whether I blocked them. */
+    static final class MemberProfile {
+        Profile profile; String bio, joinedAt;
+        Trust trust;
+        boolean blocked;
+        static MemberProfile from(JSONObject o) {
+            MemberProfile m = new MemberProfile();
+            JSONObject p = o.optJSONObject("profile");
+            m.profile = Profile.from(p); m.bio = str(p, "bio"); m.joinedAt = str(p, "joinedAt");
+            m.trust = Trust.from(o.optJSONObject("trust")); m.blocked = o.optBoolean("blocked");
+            return m;
         }
     }
 
@@ -816,9 +839,17 @@ final class GroupsApi {
     Conversation conversation(String id) throws Account.ApiError { return Conversation.from(get(cv(id))); }
 
     /** Oldest first; `after` for polling, `before` for older ones; marks the conversation read. */
-    MessagePage messages(String id, String after, String before) throws Account.ApiError {
-        return MessagePage.from(get(q(cv(id) + "/messages", "after", after, "before", before)));
+    MessagePage messages(String id, String after, String before) throws Account.ApiError { return messages(id, after, before, null); }
+    /** `since`: the last answer's serverTime, so `changed` lists older messages that changed meanwhile. */
+    MessagePage messages(String id, String after, String before, String since) throws Account.ApiError {
+        return MessagePage.from(get(messagesPath(id, after, before, since)));
     }
+    static String messagesPath(String id, String after, String before, String since) {
+        return q(cv(id) + "/messages", "after", after, "before", before, "since", since);
+    }
+
+    /** A member's profile by handle; NOT_FOUND also when they blocked me. */
+    MemberProfile member(String handle) throws Account.ApiError { return MemberProfile.from(get("/api/v1/users/" + enc(handle))); }
 
     Sent sendMessage(String id, String body, String listingPostId) throws Account.ApiError { return sendMessage(id, body, listingPostId, null); }
     Sent sendMessage(String id, String body, String listingPostId, List<String> mediaIds) throws Account.ApiError {

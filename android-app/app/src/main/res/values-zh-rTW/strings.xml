@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">有一項上傳失敗。請移除後再試一次。</string>
     <string name="cm_err_expired">上傳時間過長。請重新新增影片。</string>
     <string name="cm_err_file">無法讀取這個檔案。</string>
+    <string name="li_filter_city">城市</string>
+    <string name="li_city_any">任何城市</string>
+    <string name="li_city_is">城市：%1$s</string>
+    <string name="li_size_any">任何尺寸</string>
+    <string name="li_hand_any">任何交付方式</string>
+    <string name="li_filter_apply">套用</string>
+    <string name="li_filter_clear_hint">留空即可顯示全部。</string>
+    <string name="pr_unavailable">無法查看此個人檔案。</string>
+    <string name="pr_unblock">解除封鎖</string>
+    <string name="pr_blocked_note">你已封鎖此成員。</string>
+    <string name="gr_err_last_media">請先加入文字再移除最後一張圖片或影片，或刪除這則貼文。</string>
+    <string name="cm_video_upload_failed">影片未上傳成功。請移除後重新加入。</string>
 </resources>

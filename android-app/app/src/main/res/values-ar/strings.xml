@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">فشل أحد عمليات الرفع. أزله وحاول مجددًا.</string>
     <string name="cm_err_expired">استغرق الرفع وقتًا طويلًا. أضف الفيديو مرة أخرى.</string>
     <string name="cm_err_file">تعذّرت قراءة هذا الملف.</string>
+    <string name="li_filter_city">المدينة</string>
+    <string name="li_city_any">أي مدينة</string>
+    <string name="li_city_is">المدينة: %1$s</string>
+    <string name="li_size_any">أي مقاس</string>
+    <string name="li_hand_any">أي طريقة تسليم</string>
+    <string name="li_filter_apply">تطبيق</string>
+    <string name="li_filter_clear_hint">اتركه فارغًا لعرض الكل.</string>
+    <string name="pr_unavailable">هذا الملف الشخصي غير متاح.</string>
+    <string name="pr_unblock">إلغاء الحظر</string>
+    <string name="pr_blocked_note">لقد حظرت هذا العضو.</string>
+    <string name="gr_err_last_media">أضف نصًا قبل إزالة آخر صورة أو فيديو، أو احذف المنشور.</string>
+    <string name="cm_video_upload_failed">لم يُرفع الفيديو. أزله وأضفه مرة أخرى.</string>
 </resources>

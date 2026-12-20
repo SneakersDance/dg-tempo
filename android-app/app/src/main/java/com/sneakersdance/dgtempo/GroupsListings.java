@@ -36,7 +36,7 @@ final class GroupsListings extends GroupsScreen {
         s.pages(into, c -> s.api.listings(slug, f, c), (l, p) -> card(s, l, p, slug == null), null, R.string.li_none);
     }
 
-    /** Type, category, status and country, each a row of chips; `changed` reloads. */
+    /** Type, category, status, handover as rows of chips; country, city and size as buttons; `changed` reloads. */
     static void filters(GroupsScreen s, LinearLayout parent, GroupsApi.ListingFilter f, Runnable changed) {
         GroupsUi ui = s.ui;
         String all = s.a.getString(R.string.gr_filter_all);
@@ -66,6 +66,24 @@ final class GroupsListings extends GroupsScreen {
             ui.pick(s.a.getString(R.string.li_country), names, w -> { f.country = w == 0 ? null : c[0][w - 1]; changed.run(); });
         });
         if (f.country != null) country.setTextColor(ui.cBg);
+        textFilter(s, row, R.string.li_filter_city, R.string.li_city_any, R.string.li_city_is, GroupsApi.CITY_MAX, f.city, v -> { f.city = v; changed.run(); });
+        textFilter(s, row, R.string.li_f_size, R.string.li_size_any, R.string.li_size_is, GroupsApi.SIZE_MAX, f.size, v -> { f.size = v; changed.run(); });
+
+        String[] hands = with(null, GroupsApi.LISTING_HANDOVERS);
+        String[] handNames = new String[hands.length];
+        handNames[0] = s.a.getString(R.string.li_hand_any);
+        for (int i = 1; i < hands.length; i++) handNames[i] = ui.handover(hands[i]);
+        ui.chips(parent, hands, handNames, f.handover, v -> { f.handover = v; changed.run(); });
+    }
+
+    /** A free-text filter (city, size) as a button: "City: any" or "City: Berlin"; empty clears it. */
+    private static void textFilter(GroupsScreen s, LinearLayout row, int title, int any, int is, int max, String value,
+                                   java.util.function.Consumer<String> go) {
+        GroupsUi ui = s.ui;
+        boolean on = value != null && !value.isEmpty();
+        Button b = ui.button(row, on ? ui.s(is, value) : s.a.getString(any), on, v -> ui.ask(s.a.getString(title), s.a.getString(R.string.li_filter_clear_hint),
+                title, false, max, value, R.string.li_filter_apply, null, t -> go.accept(t.isEmpty() ? null : t)));
+        if (on) b.setTextColor(ui.cBg);
     }
 
     private static String[] with(String first, String[] rest) {

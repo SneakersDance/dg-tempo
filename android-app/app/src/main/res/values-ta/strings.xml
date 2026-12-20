@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">ஒரு பதிவேற்றம் தோல்வியடைந்தது. அதை அகற்றி மீண்டும் முயலுங்கள்.</string>
     <string name="cm_err_expired">பதிவேற்றம் அதிக நேரம் எடுத்தது. வீடியோவை மீண்டும் சேருங்கள்.</string>
     <string name="cm_err_file">அந்தக் கோப்பைப் படிக்க முடியவில்லை.</string>
+    <string name="li_filter_city">நகரம்</string>
+    <string name="li_city_any">எந்த நகரமும்</string>
+    <string name="li_city_is">நகரம்: %1$s</string>
+    <string name="li_size_any">எந்த அளவும்</string>
+    <string name="li_hand_any">எந்த ஒப்படைப்பும்</string>
+    <string name="li_filter_apply">பயன்படுத்து</string>
+    <string name="li_filter_clear_hint">அனைத்தையும் காட்ட காலியாக விடவும்.</string>
+    <string name="pr_unavailable">இந்த சுயவிவரம் கிடைக்கவில்லை.</string>
+    <string name="pr_unblock">தடையை நீக்கு</string>
+    <string name="pr_blocked_note">இந்த உறுப்பினரை நீங்கள் தடுத்துள்ளீர்கள்.</string>
+    <string name="gr_err_last_media">கடைசி படம் அல்லது வீடியோவை நீக்கும் முன் சிறிது உரையைச் சேர்க்கவும், அல்லது இடுகையை நீக்கவும்.</string>
+    <string name="cm_video_upload_failed">வீடியோ பதிவேறவில்லை. அதை நீக்கி மீண்டும் சேர்க்கவும்.</string>
 </resources>

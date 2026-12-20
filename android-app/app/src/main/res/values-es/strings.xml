@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Falló una subida. Quítala y vuelve a intentarlo.</string>
     <string name="cm_err_expired">La subida tardó demasiado. Añade el video otra vez.</string>
     <string name="cm_err_file">No se pudo leer ese archivo.</string>
+    <string name="li_filter_city">Ciudad</string>
+    <string name="li_city_any">Cualquier ciudad</string>
+    <string name="li_city_is">Ciudad: %1$s</string>
+    <string name="li_size_any">Cualquier talla</string>
+    <string name="li_hand_any">Cualquier entrega</string>
+    <string name="li_filter_apply">Aplicar</string>
+    <string name="li_filter_clear_hint">Déjalo vacío para ver todo.</string>
+    <string name="pr_unavailable">Este perfil no está disponible.</string>
+    <string name="pr_unblock">Desbloquear</string>
+    <string name="pr_blocked_note">Bloqueaste a este miembro.</string>
+    <string name="gr_err_last_media">Añade algo de texto antes de quitar la última foto o vídeo, o elimina la publicación.</string>
+    <string name="cm_video_upload_failed">El vídeo no se subió. Quítalo y añádelo de nuevo.</string>
 </resources>

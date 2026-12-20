@@ -95,7 +95,7 @@ final class GroupsMedia {
                 over.setText("▶");
                 over.setTextSize(40);
             } else {
-                over.setText(m.failed() ? R.string.cm_video_failed : R.string.cm_processing);
+                over.setText(m.failed() ? R.string.cm_video_failed : uploadFailed(ui, m) ? R.string.cm_video_upload_failed : R.string.cm_processing);
                 over.setTextSize(14);
                 over.setPadding(ui.dp(8), 0, ui.dp(8), 0);
             }
@@ -121,12 +121,16 @@ final class GroupsMedia {
         return f;
     }
 
+    /** A video still "processing" on the server whose upload from this phone failed for good. */
+    static boolean uploadFailed(GroupsUi ui, GroupsApi.Media m) { return m.processing() && UploadService.mediaFailed(ui.a, m.id); }
+
     /** The first picture of a card, with "+N" when there are more. Taps go to the card. */
     static void cardPicture(GroupsUi ui, ViewGroup parent, List<GroupsApi.Media> ms) {
         GroupsApi.Media m = GroupsApi.Media.first(ms);
         if (m == null) {
             if (ms != null && !ms.isEmpty() && ms.get(0).video()) {        // a video without a still yet
-                TextView t = ui.muted(parent, ui.a.getString(ms.get(0).failed() ? R.string.cm_video_failed : R.string.cm_processing));
+                GroupsApi.Media v = ms.get(0);
+                TextView t = ui.muted(parent, ui.a.getString(v.failed() ? R.string.cm_video_failed : uploadFailed(ui, v) ? R.string.cm_video_upload_failed : R.string.cm_processing));
                 t.setPadding(0, ui.dp(4), 0, ui.dp(2));
             }
             return;

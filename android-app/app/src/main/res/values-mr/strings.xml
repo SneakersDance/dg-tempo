@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">एक अपलोड अयशस्वी झाला. तो काढून पुन्हा प्रयत्न करा.</string>
     <string name="cm_err_expired">अपलोडला खूप वेळ लागला. व्हिडिओ पुन्हा जोडा.</string>
     <string name="cm_err_file">ही फाइल वाचता आली नाही.</string>
+    <string name="li_filter_city">शहर</string>
+    <string name="li_city_any">कोणतेही शहर</string>
+    <string name="li_city_is">शहर: %1$s</string>
+    <string name="li_size_any">कोणताही साइज</string>
+    <string name="li_hand_any">कोणतेही हस्तांतरण</string>
+    <string name="li_filter_apply">लागू करा</string>
+    <string name="li_filter_clear_hint">सर्व दाखवण्यासाठी रिकामे ठेवा.</string>
+    <string name="pr_unavailable">ही प्रोफाइल उपलब्ध नाही.</string>
+    <string name="pr_unblock">अनब्लॉक करा</string>
+    <string name="pr_blocked_note">तुम्ही या सदस्याला ब्लॉक केले आहे.</string>
+    <string name="gr_err_last_media">शेवटचा फोटो किंवा व्हिडिओ काढण्यापूर्वी काही मजकूर जोडा, किंवा पोस्ट हटवा.</string>
+    <string name="cm_video_upload_failed">व्हिडिओ अपलोड झाला नाही. तो काढा आणि पुन्हा जोडा.</string>
 </resources>

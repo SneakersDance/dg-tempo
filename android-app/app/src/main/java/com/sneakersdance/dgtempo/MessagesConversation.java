@@ -42,6 +42,8 @@ final class MessagesConversation extends GroupsScreen {
     private TextView note;
     private final Set<String> ids = new HashSet<>();
     private String firstId, lastId;
+    /** The last answer's serverTime: polls send it as `since` to get older messages that changed. */
+    private String since;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private int pollGen = 0, failures = 0;
@@ -87,12 +89,13 @@ final class MessagesConversation extends GroupsScreen {
 
     @Override void load() {
         loaded = false;
-        ids.clear(); firstId = null; lastId = null;
+        ids.clear(); firstId = null; lastId = null; since = null;
         h.removeCallbacksAndMessages(null);
         View sp = spinner(body);
         run(() -> api.messages(id, null, null), page -> {
             body.removeView(sp);
             conv = page.conversation;
+            since = page.serverTime;
             tab.retitle(this);
             head = ui.vertical();
             body.addView(head);
@@ -140,10 +143,12 @@ final class MessagesConversation extends GroupsScreen {
 
     private void poll(int gen) {
         if (gen != pollGen || !alive) return;
-        final String after = lastId;
-        run(() -> api.messages(id, after, null), page -> {
+        final String after = lastId, from = since;
+        run(() -> api.messages(id, after, null, from), page -> {
             if (gen != pollGen) return;
             failures = 0;
+            if (page.serverTime != null) since = page.serverTime;
+            replace(page.changed);
             GroupsApi.Conversation nc = page.conversation;
             boolean changed = nc != null && (!conv.sendState.equals(nc.sendState) || !conv.myStatus.equals(nc.myStatus) || conv.canSend != nc.canSend
                     || conv.canSendMedia != nc.canSendMedia);
@@ -170,6 +175,7 @@ final class MessagesConversation extends GroupsScreen {
         LinearLayout c = ui.card(head);
         TextView who = ui.text(c, ui.who(conv.other), 16, ui.cText);
         who.setTypeface(null, Typeface.BOLD);
+        GroupsMemberProfile.link(this, who, conv.other);
         ui.trust(c, conv.otherTrust);
 
         if (conv.request()) {
@@ -260,6 +266,22 @@ final class MessagesConversation extends GroupsScreen {
             n++;
         }
         return n;
+    }
+
+    /** Older messages that changed (deleted, removed, video ready): redrawn in place, by id. */
+    private void replace(List<GroupsApi.Message> changed) {
+        if (changed == null || changed.isEmpty()) return;
+        for (GroupsApi.Message m : changed) {
+            if (m == null || m.id == null) continue;
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View v = list.getChildAt(i);
+                if (v.getTag() instanceof GroupsApi.Message && m.id.equals(((GroupsApi.Message) v.getTag()).id)) {
+                    v.setTag(m);
+                    fill((LinearLayout) v, m);
+                    break;
+                }
+            }
+        }
     }
 
     private View bubble(GroupsApi.Message m) {

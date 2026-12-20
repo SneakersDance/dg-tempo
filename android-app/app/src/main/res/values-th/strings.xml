@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">การอัปโหลดรายการหนึ่งล้มเหลว นำออกแล้วลองอีกครั้ง</string>
     <string name="cm_err_expired">การอัปโหลดใช้เวลานานเกินไป เพิ่มวิดีโออีกครั้ง</string>
     <string name="cm_err_file">อ่านไฟล์นั้นไม่ได้</string>
+    <string name="li_filter_city">เมือง</string>
+    <string name="li_city_any">ทุกเมือง</string>
+    <string name="li_city_is">เมือง: %1$s</string>
+    <string name="li_size_any">ทุกไซซ์</string>
+    <string name="li_hand_any">ทุกวิธีส่งมอบ</string>
+    <string name="li_filter_apply">ใช้</string>
+    <string name="li_filter_clear_hint">เว้นว่างไว้เพื่อแสดงทั้งหมด</string>
+    <string name="pr_unavailable">โปรไฟล์นี้ไม่พร้อมใช้งาน</string>
+    <string name="pr_unblock">เลิกบล็อก</string>
+    <string name="pr_blocked_note">คุณบล็อกสมาชิกคนนี้แล้ว</string>
+    <string name="gr_err_last_media">เพิ่มข้อความก่อนลบรูปหรือวิดีโอสุดท้าย หรือลบโพสต์</string>
+    <string name="cm_video_upload_failed">วิดีโอไม่ได้อัปโหลด ลบออกแล้วเพิ่มใหม่อีกครั้ง</string>
 </resources>

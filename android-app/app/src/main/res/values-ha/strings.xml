@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Wata ɗorawa ta gaza. Cire ta ka sake gwadawa.</string>
     <string name="cm_err_expired">Ɗorawar ta ɗauki lokaci mai tsawo. Sake ƙara bidiyon.</string>
     <string name="cm_err_file">Ba a iya karanta wannan fayil ɗin ba.</string>
+    <string name="li_filter_city">Birni</string>
+    <string name="li_city_any">Kowane birni</string>
+    <string name="li_city_is">Birni: %1$s</string>
+    <string name="li_size_any">Kowane girma</string>
+    <string name="li_hand_any">Kowace hanyar mikawa</string>
+    <string name="li_filter_apply">Aiwatar</string>
+    <string name="li_filter_clear_hint">Bar shi babu komai don nuna duka.</string>
+    <string name="pr_unavailable">Ba a samun wannan bayanin martaba.</string>
+    <string name="pr_unblock">Cire toshewa</string>
+    <string name="pr_blocked_note">Ka toshe wannan memba.</string>
+    <string name="gr_err_last_media">Ƙara rubutu kafin cire hoto ko bidiyo na ƙarshe, ko share rubutun.</string>
+    <string name="cm_video_upload_failed">Bidiyon bai loda ba. Cire shi ka sake ƙara shi.</string>
 </resources>

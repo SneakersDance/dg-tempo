@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">ایک اپ لوڈ ناکام ہو گیا۔ اسے ہٹا کر دوبارہ کوشش کریں۔</string>
     <string name="cm_err_expired">اپ لوڈ میں بہت دیر لگ گئی۔ ویڈیو دوبارہ شامل کریں۔</string>
     <string name="cm_err_file">یہ فائل پڑھی نہیں جا سکی۔</string>
+    <string name="li_filter_city">شہر</string>
+    <string name="li_city_any">کوئی بھی شہر</string>
+    <string name="li_city_is">شہر: %1$s</string>
+    <string name="li_size_any">کوئی بھی سائز</string>
+    <string name="li_hand_any">کوئی بھی حوالگی</string>
+    <string name="li_filter_apply">لاگو کریں</string>
+    <string name="li_filter_clear_hint">سب دکھانے کے لیے خالی چھوڑ دیں۔</string>
+    <string name="pr_unavailable">یہ پروفائل دستیاب نہیں ہے۔</string>
+    <string name="pr_unblock">ان بلاک کریں</string>
+    <string name="pr_blocked_note">آپ نے اس رکن کو بلاک کیا ہے۔</string>
+    <string name="gr_err_last_media">آخری تصویر یا ویڈیو ہٹانے سے پہلے کچھ متن شامل کریں، یا پوسٹ حذف کریں۔</string>
+    <string name="cm_video_upload_failed">ویڈیو اپ لوڈ نہیں ہوئی۔ اسے ہٹا کر دوبارہ شامل کریں۔</string>
 </resources>

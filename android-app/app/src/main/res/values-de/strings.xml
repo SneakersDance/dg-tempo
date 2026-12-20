@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Ein Upload ist fehlgeschlagen. Entferne ihn und versuch es noch einmal.</string>
     <string name="cm_err_expired">Der Upload hat zu lange gedauert. Füge das Video erneut hinzu.</string>
     <string name="cm_err_file">Diese Datei konnte nicht gelesen werden.</string>
+    <string name="li_filter_city">Stadt</string>
+    <string name="li_city_any">Jede Stadt</string>
+    <string name="li_city_is">Stadt: %1$s</string>
+    <string name="li_size_any">Jede Größe</string>
+    <string name="li_hand_any">Jede Übergabe</string>
+    <string name="li_filter_apply">Anwenden</string>
+    <string name="li_filter_clear_hint">Leer lassen, um alle zu zeigen.</string>
+    <string name="pr_unavailable">Dieses Profil ist nicht verfügbar.</string>
+    <string name="pr_unblock">Blockierung aufheben</string>
+    <string name="pr_blocked_note">Du hast dieses Mitglied blockiert.</string>
+    <string name="gr_err_last_media">Füge Text hinzu, bevor du das letzte Bild oder Video entfernst, oder lösche den Beitrag.</string>
+    <string name="cm_video_upload_failed">Das Video wurde nicht hochgeladen. Entferne es und füge es erneut hinzu.</string>
 </resources>

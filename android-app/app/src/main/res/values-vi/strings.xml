@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Một lượt tải lên thất bại. Hãy gỡ và thử lại.</string>
     <string name="cm_err_expired">Tải lên mất quá lâu. Hãy thêm lại video.</string>
     <string name="cm_err_file">Không đọc được tệp đó.</string>
+    <string name="li_filter_city">Thành phố</string>
+    <string name="li_city_any">Mọi thành phố</string>
+    <string name="li_city_is">Thành phố: %1$s</string>
+    <string name="li_size_any">Mọi cỡ</string>
+    <string name="li_hand_any">Mọi hình thức giao</string>
+    <string name="li_filter_apply">Áp dụng</string>
+    <string name="li_filter_clear_hint">Để trống để hiện tất cả.</string>
+    <string name="pr_unavailable">Hồ sơ này không khả dụng.</string>
+    <string name="pr_unblock">Bỏ chặn</string>
+    <string name="pr_blocked_note">Bạn đã chặn thành viên này.</string>
+    <string name="gr_err_last_media">Hãy thêm chữ trước khi gỡ ảnh hoặc video cuối cùng, hoặc xóa bài viết.</string>
+    <string name="cm_video_upload_failed">Video chưa được tải lên. Hãy gỡ và thêm lại.</string>
 </resources>

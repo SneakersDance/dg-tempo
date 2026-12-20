@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Загрузка не удалась. Уберите её и попробуйте снова.</string>
     <string name="cm_err_expired">Загрузка заняла слишком много времени. Добавьте видео снова.</string>
     <string name="cm_err_file">Не удалось прочитать этот файл.</string>
+    <string name="li_filter_city">Город</string>
+    <string name="li_city_any">Любой город</string>
+    <string name="li_city_is">Город: %1$s</string>
+    <string name="li_size_any">Любой размер</string>
+    <string name="li_hand_any">Любая передача</string>
+    <string name="li_filter_apply">Применить</string>
+    <string name="li_filter_clear_hint">Оставьте пустым, чтобы показать всё.</string>
+    <string name="pr_unavailable">Этот профиль недоступен.</string>
+    <string name="pr_unblock">Разблокировать</string>
+    <string name="pr_blocked_note">Вы заблокировали этого участника.</string>
+    <string name="gr_err_last_media">Добавьте текст, прежде чем удалять последнее фото или видео, или удалите публикацию.</string>
+    <string name="cm_video_upload_failed">Видео не загрузилось. Удалите его и добавьте снова.</string>
 </resources>

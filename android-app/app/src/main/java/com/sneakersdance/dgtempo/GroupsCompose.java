@@ -7,7 +7,8 @@ import java.util.List;
 /**
  * New post in a group, or editing one's own post: text up to 10,000 characters, and on a new post
  * up to 10 pictures or one video (phase 3, when the site has media on). With media the text may be
- * empty. Editing changes the text only; pictures are removed from the post screen.
+ * empty. Editing changes the text only (empty is fine when the post has media); pictures are removed
+ * from the post screen.
  */
 final class GroupsCompose extends GroupsScreen {
     private final GroupsApi.Group g;
@@ -29,9 +30,10 @@ final class GroupsCompose extends GroupsScreen {
         }
         ui.wide(body, editing == null ? R.string.gr_publish : R.string.acct_save, true, v -> {
             String t = text.getText().toString().trim();
-            boolean hasMedia = media != null && !media.isEmpty();
+            // A post with pictures or a video may be edited down to them alone (empty text).
+            boolean hasMedia = (media != null && !media.isEmpty()) || (editing != null && editing.media != null && !editing.media.isEmpty());
             if (t.isEmpty() && !hasMedia) { ui.toast(R.string.gr_err_body); return; }
-            if (hasMedia && media.blocker() != 0) { ui.toast(media.blocker()); return; }
+            if (hasMedia && media != null && media.blocker() != 0) { ui.toast(media.blocker()); return; }
             List<String> ids = media == null ? null : media.mediaIds();
             v.setEnabled(false);
             run(GroupsMediaPicker.retrying(() -> editing == null ? api.newPost(g.slug, t, ids) : api.editPost(editing.id, t)), p -> {

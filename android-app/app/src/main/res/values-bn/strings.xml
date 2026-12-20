@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">একটি আপলোড ব্যর্থ হয়েছে। এটি সরিয়ে আবার চেষ্টা করুন।</string>
     <string name="cm_err_expired">আপলোডে খুব বেশি সময় লেগেছে। ভিডিওটি আবার যোগ করুন।</string>
     <string name="cm_err_file">ফাইলটি পড়া যায়নি।</string>
+    <string name="li_filter_city">শহর</string>
+    <string name="li_city_any">যেকোনো শহর</string>
+    <string name="li_city_is">শহর: %1$s</string>
+    <string name="li_size_any">যেকোনো সাইজ</string>
+    <string name="li_hand_any">যেকোনো হস্তান্তর</string>
+    <string name="li_filter_apply">প্রয়োগ করুন</string>
+    <string name="li_filter_clear_hint">সব দেখাতে খালি রাখুন।</string>
+    <string name="pr_unavailable">এই প্রোফাইলটি উপলব্ধ নয়।</string>
+    <string name="pr_unblock">আনব্লক করুন</string>
+    <string name="pr_blocked_note">আপনি এই সদস্যকে ব্লক করেছেন।</string>
+    <string name="gr_err_last_media">শেষ ছবি বা ভিডিও সরানোর আগে কিছু লেখা যোগ করুন, অথবা পোস্টটি মুছুন।</string>
+    <string name="cm_video_upload_failed">ভিডিওটি আপলোড হয়নি। সরিয়ে আবার যোগ করুন।</string>
 </resources>

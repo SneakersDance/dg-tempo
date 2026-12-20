@@ -98,6 +98,7 @@ final class GroupsPost extends GroupsScreen {
         line.setGravity(Gravity.CENTER_VERTICAL);
         TextView who = ui.text(null, ui.who(p.author) + " · " + ui.ago(p.createdAt) + (p.editedAt != null ? " · " + a.getString(R.string.gr_edited) : ""), 12, ui.cMuted);
         line.addView(who, new LinearLayout.LayoutParams(0, -2, 1));
+        GroupsMemberProfile.link(this, who, p.author);
         if (p.pinned) ui.tag(line, a.getString(R.string.gr_pinned), ui.cAccent);
         c.addView(line);
         if (p.isListing()) {
@@ -107,7 +108,7 @@ final class GroupsPost extends GroupsScreen {
         TextView t = ui.userText(c, p.body, 16);
         t.setPadding(0, ui.dp(6), 0, ui.dp(6));
         if (p.body == null || p.body.isEmpty()) t.setVisibility(View.GONE);
-        GroupsMedia.grid(ui, c, p.media, 0, p.mine && p.visible() ? m -> act(() -> api.removePostMedia(p.id, m.id), null) : null);
+        GroupsMedia.grid(ui, c, p.media, 0, p.mine && p.visible() ? this::removeMedia : null);
         if (!p.visible()) removedNote(c, "post", p.id, p.status, p.removedReason, p.mine);
 
         LinearLayout b = ui.buttons(c);
@@ -154,6 +155,15 @@ final class GroupsPost extends GroupsScreen {
         if (!canPost() && group != null && group.me.active() && group.me.readOnly) ui.muted(body, a.getString(R.string.gr_read_only));
     }
 
+    /** The server keeps the last picture or video of a post without text (INVALID, field "body"). */
+    private void removeMedia(GroupsApi.Media m) {
+        String pid = thread.post.id;
+        run(() -> { api.removePostMedia(pid, m.id); return Boolean.TRUE; }, x -> { tab.markStale(); reload(); },
+                e -> ui.toast(lastMediaRefused(e) ? a.getString(R.string.gr_err_last_media) : ui.error(e)));
+    }
+
+    static boolean lastMediaRefused(Account.ApiError e) { return "INVALID".equals(e.code) && "body".equals(e.detail("field")); }
+
     private String likeLabel(boolean liked, int n) { return ui.s(liked ? R.string.gr_liked_n : R.string.gr_like_n, n); }
 
     /** "Removed by a moderator" / "Taken down after reports", the reason, and Appeal for the author. */
@@ -185,7 +195,7 @@ final class GroupsPost extends GroupsScreen {
             ui.muted(c, a.getString(R.string.gr_comment_deleted));
             return;
         }
-        ui.muted(c, ui.who(cm.author) + " · " + ui.ago(cm.createdAt) + (cm.editedAt != null ? " · " + a.getString(R.string.gr_edited) : ""));
+        GroupsMemberProfile.link(this, ui.muted(c, ui.who(cm.author) + " · " + ui.ago(cm.createdAt) + (cm.editedAt != null ? " · " + a.getString(R.string.gr_edited) : "")), cm.author);
         ui.userText(c, cm.body, 15).setPadding(0, ui.dp(4), 0, ui.dp(2));
         if (cm.removed()) removedNote(c, "comment", cm.id, cm.status, cm.removedReason, cm.mine);
 

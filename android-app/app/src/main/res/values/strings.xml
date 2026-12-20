@@ -1110,4 +1110,16 @@
     <string name="cm_err_failed">An upload failed. Remove it and try again.</string>
     <string name="cm_err_expired">The upload took too long. Add the video again.</string>
     <string name="cm_err_file">Couldn’t read that file.</string>
+    <string name="li_filter_city">City</string>
+    <string name="li_city_any">Any city</string>
+    <string name="li_city_is">City: %1$s</string>
+    <string name="li_size_any">Any size</string>
+    <string name="li_hand_any">Any handover</string>
+    <string name="li_filter_apply">Apply</string>
+    <string name="li_filter_clear_hint">Leave it empty to show all.</string>
+    <string name="pr_unavailable">This profile isn’t available.</string>
+    <string name="pr_unblock">Unblock</string>
+    <string name="pr_blocked_note">You blocked this member.</string>
+    <string name="gr_err_last_media">Add some text before removing the last picture or video, or delete the post.</string>
+    <string name="cm_video_upload_failed">The video didn’t upload. Remove it and add it again.</string>
 </resources>

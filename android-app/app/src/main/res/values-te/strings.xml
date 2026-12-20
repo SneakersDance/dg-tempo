@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">ఒక అప్‌లోడ్ విఫలమైంది. దాన్ని తీసివేసి మళ్లీ ప్రయత్నించండి.</string>
     <string name="cm_err_expired">అప్‌లోడ్‌కు చాలా సమయం పట్టింది. వీడియోను మళ్లీ జోడించండి.</string>
     <string name="cm_err_file">ఆ ఫైల్‌ను చదవలేకపోయాం.</string>
+    <string name="li_filter_city">నగరం</string>
+    <string name="li_city_any">ఏ నగరమైనా</string>
+    <string name="li_city_is">నగరం: %1$s</string>
+    <string name="li_size_any">ఏ సైజైనా</string>
+    <string name="li_hand_any">ఏ అప్పగింతైనా</string>
+    <string name="li_filter_apply">వర్తింపజేయి</string>
+    <string name="li_filter_clear_hint">అన్నీ చూపడానికి ఖాళీగా ఉంచండి.</string>
+    <string name="pr_unavailable">ఈ ప్రొఫైల్ అందుబాటులో లేదు.</string>
+    <string name="pr_unblock">అన్‌బ్లాక్ చేయి</string>
+    <string name="pr_blocked_note">మీరు ఈ సభ్యుడిని బ్లాక్ చేశారు.</string>
+    <string name="gr_err_last_media">చివరి ఫోటో లేదా వీడియోను తీసివేసే ముందు కొంత టెక్స్ట్ జోడించండి, లేదా పోస్ట్‌ను తొలగించండి.</string>
+    <string name="cm_video_upload_failed">వీడియో అప్‌లోడ్ కాలేదు. దాన్ని తీసివేసి మళ్లీ జోడించండి.</string>
 </resources>

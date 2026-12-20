@@ -164,6 +164,23 @@ public final class UploadService extends Service {
         changed();
     }
 
+    /**
+     * Community videos whose upload failed for good (most recent last, up to 50): a post that has one
+     * says so instead of "Processing…" forever. Kept beyond `last`, which only holds one upload.
+     */
+    static boolean mediaFailed(Context c, String mediaId) {
+        if (mediaId == null) return false;
+        if (job(c, mediaId) != null) return false;                       // queued or running again
+        return UploadProgress.failedMedia(prefs(c).getString("failedMedia", "[]")).contains(mediaId);
+    }
+
+    private static void markMediaFailed(Context c, String id) {
+        synchronized (lock) {
+            SharedPreferences p = prefs(c);
+            p.edit().putString("failedMedia", UploadProgress.addFailedMedia(p.getString("failedMedia", "[]"), id, 50)).apply();
+        }
+    }
+
     static void clearLast(Context c) { prefs(c).edit().remove("last").apply(); changed(); }
 
     /** Files that a queued upload still needs (the 7-day clean-up keeps them). */
@@ -330,6 +347,7 @@ public final class UploadService extends Service {
     private void finish(Job j) {
         remove(this, j.id);
         if (j.media()) dropCopy(j);
+        if (j.media() && UploadProgress.FAILED.equals(j.state)) markMediaFailed(this, j.id);
         setLast(this, j);
         getSystemService(NotificationManager.class).notify(NOTE + 1, note(j, false));
     }

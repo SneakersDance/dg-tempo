@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">ਇੱਕ ਅੱਪਲੋਡ ਅਸਫਲ ਰਿਹਾ। ਇਸਨੂੰ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="cm_err_expired">ਅੱਪਲੋਡ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੱਗ ਗਿਆ। ਵੀਡੀਓ ਦੁਬਾਰਾ ਜੋੜੋ।</string>
     <string name="cm_err_file">ਇਹ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+    <string name="li_filter_city">ਸ਼ਹਿਰ</string>
+    <string name="li_city_any">ਕੋਈ ਵੀ ਸ਼ਹਿਰ</string>
+    <string name="li_city_is">ਸ਼ਹਿਰ: %1$s</string>
+    <string name="li_size_any">ਕੋਈ ਵੀ ਸਾਈਜ਼</string>
+    <string name="li_hand_any">ਕੋਈ ਵੀ ਸੌਂਪਣ ਦਾ ਤਰੀਕਾ</string>
+    <string name="li_filter_apply">ਲਾਗੂ ਕਰੋ</string>
+    <string name="li_filter_clear_hint">ਸਭ ਦਿਖਾਉਣ ਲਈ ਖਾਲੀ ਛੱਡੋ।</string>
+    <string name="pr_unavailable">ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="pr_unblock">ਅਨਬਲੌਕ ਕਰੋ</string>
+    <string name="pr_blocked_note">ਤੁਸੀਂ ਇਸ ਮੈਂਬਰ ਨੂੰ ਬਲੌਕ ਕੀਤਾ ਹੈ।</string>
+    <string name="gr_err_last_media">ਆਖਰੀ ਤਸਵੀਰ ਜਾਂ ਵੀਡੀਓ ਹਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਲਿਖਤ ਜੋੜੋ, ਜਾਂ ਪੋਸਟ ਮਿਟਾਓ।</string>
+    <string name="cm_video_upload_failed">ਵੀਡੀਓ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਈ। ਇਸਨੂੰ ਹਟਾ ਕੇ ਦੁਬਾਰਾ ਜੋੜੋ।</string>
 </resources>

@@ -156,6 +156,58 @@ public class MessagesTest {
         assertEquals("c1", s.conversation.id);
     }
 
+    @Test public void changedMessagesSinceServerTime() throws Exception {
+        GroupsApi.MessagePage p = GroupsApi.MessagePage.from(j("{\"conversation\":" + CONVERSATION + ",\"hasOlder\":false,"
+                + "\"items\":[{\"id\":\"m9\",\"mine\":false,\"body\":\"New\",\"status\":\"visible\",\"createdAt\":\"2026-12-21T10:05:00.000Z\"}],"
+                + "\"changed\":[{\"id\":\"m2\",\"mine\":false,\"body\":null,\"status\":\"deleted\",\"createdAt\":\"2026-12-21T10:01:00.000Z\"},"
+                + "{\"id\":\"m3\",\"mine\":true,\"body\":\"\",\"status\":\"visible\",\"createdAt\":\"2026-12-21T10:02:00.000Z\","
+                + "\"media\":[{\"id\":\"v1\",\"kind\":\"video\",\"status\":\"ready\",\"url\":\"https://x/m.m3u8\",\"thumbUrl\":\"https://x/t.jpg\"}]}],"
+                + "\"serverTime\":\"2026-12-21T10:05:01.123Z\"}"));
+        assertEquals(1, p.items.size());
+        assertEquals(2, p.changed.size());
+        assertEquals("m2", p.changed.get(0).id);
+        assertTrue(p.changed.get(0).gone());
+        assertTrue(p.changed.get(1).media.get(0).playable());
+        assertEquals("2026-12-21T10:05:01.123Z", p.serverTime);
+
+        // An older server: no changed, no serverTime.
+        GroupsApi.MessagePage old = GroupsApi.MessagePage.from(j("{\"conversation\":" + CONVERSATION + ",\"items\":[]}"));
+        assertTrue(old.changed.isEmpty());
+        assertNull(old.serverTime);
+
+        assertEquals("/api/v1/conversations/c1/messages?after=m9&since=2026-12-21T10%3A05%3A01.123Z",
+                GroupsApi.messagesPath("c1", "m9", null, "2026-12-21T10:05:01.123Z"));
+        assertEquals("/api/v1/conversations/c1/messages", GroupsApi.messagesPath("c1", null, null, null));
+    }
+
+    @Test public void memberProfile() throws Exception {
+        GroupsApi.MemberProfile m = GroupsApi.MemberProfile.from(j("{\"profile\":{\"id\":\"u2\",\"handle\":\"ann\",\"name\":\"Ann\","
+                + "\"avatarUrl\":null,\"bio\":\"Sneakers\",\"joinedAt\":\"2026-03-01T00:00:00.000Z\"},"
+                + "\"trust\":{\"memberSince\":\"2026-03-01T00:00:00.000Z\",\"handovers\":4,\"groups\":2,\"warning\":false,\"newAccount\":true},"
+                + "\"blocked\":true,\"videos\":{\"items\":[],\"nextCursor\":null}}"));
+        assertEquals("u2", m.profile.id);
+        assertEquals("Ann · @ann", m.profile.label());
+        assertEquals("Sneakers", m.bio);
+        assertEquals(4, m.trust.handovers);
+        assertTrue(m.trust.newAccount);
+        assertTrue(m.blocked);
+        GroupsApi.MemberProfile none = GroupsApi.MemberProfile.from(j("{\"profile\":{\"id\":\"u3\",\"handle\":\"bo\",\"name\":\"Bo\",\"bio\":null}}"));
+        assertFalse(none.blocked);
+        assertNull(none.trust);
+        assertNull(none.bio);
+    }
+
+    @Test public void failedCommunityVideosAreRemembered() {
+        String j = UploadProgress.addFailedMedia(null, "v1", 3);
+        j = UploadProgress.addFailedMedia(j, "v2", 3);
+        j = UploadProgress.addFailedMedia(j, "v1", 3);            // once, moved to the end
+        assertEquals(java.util.Arrays.asList("v2", "v1"), UploadProgress.failedMedia(j));
+        j = UploadProgress.addFailedMedia(j, "v3", 3);
+        j = UploadProgress.addFailedMedia(j, "v4", 3);            // keeps the last 3
+        assertEquals(java.util.Arrays.asList("v1", "v3", "v4"), UploadProgress.failedMedia(j));
+        assertTrue(UploadProgress.failedMedia("not json").isEmpty());
+    }
+
     @Test public void countsPrefsAndBlocks() throws Exception {
         GroupsApi.Counts c = GroupsApi.Counts.from(j("{\"unread\":3,\"requests\":2}"));
         assertEquals(5, c.total());

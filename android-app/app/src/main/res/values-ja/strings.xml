@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">アップロードに失敗しました。削除してもう一度お試しください。</string>
     <string name="cm_err_expired">アップロードに時間がかかりすぎました。動画を追加し直してください。</string>
     <string name="cm_err_file">このファイルを読み込めませんでした。</string>
+    <string name="li_filter_city">市区町村</string>
+    <string name="li_city_any">すべての都市</string>
+    <string name="li_city_is">都市：%1$s</string>
+    <string name="li_size_any">すべてのサイズ</string>
+    <string name="li_hand_any">すべての受け渡し方法</string>
+    <string name="li_filter_apply">適用</string>
+    <string name="li_filter_clear_hint">空欄にするとすべて表示します。</string>
+    <string name="pr_unavailable">このプロフィールは表示できません。</string>
+    <string name="pr_unblock">ブロックを解除</string>
+    <string name="pr_blocked_note">このメンバーをブロックしています。</string>
+    <string name="gr_err_last_media">最後の写真や動画を削除する前にテキストを追加するか、投稿を削除してください。</string>
+    <string name="cm_video_upload_failed">動画をアップロードできませんでした。削除してもう一度追加してください。</string>
 </resources>

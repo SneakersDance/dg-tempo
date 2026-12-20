@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Upakiaji mmoja umeshindikana. Uondoe kisha ujaribu tena.</string>
     <string name="cm_err_expired">Upakiaji ulichukua muda mrefu mno. Ongeza video tena.</string>
     <string name="cm_err_file">Haikuweza kusoma faili hiyo.</string>
+    <string name="li_filter_city">Jiji</string>
+    <string name="li_city_any">Jiji lolote</string>
+    <string name="li_city_is">Jiji: %1$s</string>
+    <string name="li_size_any">Saizi yoyote</string>
+    <string name="li_hand_any">Makabidhiano yoyote</string>
+    <string name="li_filter_apply">Tumia</string>
+    <string name="li_filter_clear_hint">Acha tupu ili kuonyesha yote.</string>
+    <string name="pr_unavailable">Wasifu huu haupatikani.</string>
+    <string name="pr_unblock">Ondoa kizuizi</string>
+    <string name="pr_blocked_note">Umemzuia mwanachama huyu.</string>
+    <string name="gr_err_last_media">Ongeza maandishi kabla ya kuondoa picha au video ya mwisho, au futa chapisho.</string>
+    <string name="cm_video_upload_failed">Video haikupakiwa. Iondoe na uiongeze tena.</string>
 </resources>

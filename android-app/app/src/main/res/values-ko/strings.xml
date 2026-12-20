@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">업로드에 실패했어요. 삭제하고 다시 시도하세요.</string>
     <string name="cm_err_expired">업로드가 너무 오래 걸렸어요. 동영상을 다시 추가하세요.</string>
     <string name="cm_err_file">파일을 읽을 수 없어요.</string>
+    <string name="li_filter_city">도시</string>
+    <string name="li_city_any">모든 도시</string>
+    <string name="li_city_is">도시: %1$s</string>
+    <string name="li_size_any">모든 사이즈</string>
+    <string name="li_hand_any">모든 전달 방식</string>
+    <string name="li_filter_apply">적용</string>
+    <string name="li_filter_clear_hint">비워 두면 모두 표시됩니다.</string>
+    <string name="pr_unavailable">이 프로필을 볼 수 없습니다.</string>
+    <string name="pr_unblock">차단 해제</string>
+    <string name="pr_blocked_note">이 회원을 차단했습니다.</string>
+    <string name="gr_err_last_media">마지막 사진이나 동영상을 삭제하기 전에 텍스트를 추가하거나 게시물을 삭제하세요.</string>
+    <string name="cm_video_upload_failed">동영상이 업로드되지 않았습니다. 삭제하고 다시 추가하세요.</string>
 </resources>

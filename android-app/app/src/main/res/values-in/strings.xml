@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">Sebuah unggahan gagal. Hapus lalu coba lagi.</string>
     <string name="cm_err_expired">Unggahan terlalu lama. Tambahkan videonya lagi.</string>
     <string name="cm_err_file">Tidak bisa membaca file itu.</string>
+    <string name="li_filter_city">Kota</string>
+    <string name="li_city_any">Semua kota</string>
+    <string name="li_city_is">Kota: %1$s</string>
+    <string name="li_size_any">Semua ukuran</string>
+    <string name="li_hand_any">Semua cara serah terima</string>
+    <string name="li_filter_apply">Terapkan</string>
+    <string name="li_filter_clear_hint">Biarkan kosong untuk menampilkan semua.</string>
+    <string name="pr_unavailable">Profil ini tidak tersedia.</string>
+    <string name="pr_unblock">Buka blokir</string>
+    <string name="pr_blocked_note">Anda memblokir anggota ini.</string>
+    <string name="gr_err_last_media">Tambahkan teks sebelum menghapus foto atau video terakhir, atau hapus postingan.</string>
+    <string name="cm_video_upload_failed">Video tidak terunggah. Hapus lalu tambahkan lagi.</string>
 </resources>

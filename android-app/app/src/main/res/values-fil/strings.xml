@@ -1108,4 +1108,16 @@
     <string name="cm_err_failed">May upload na pumalya. Alisin at subukan ulit.</string>
     <string name="cm_err_expired">Masyadong natagalan ang upload. Idagdag ulit ang video.</string>
     <string name="cm_err_file">Hindi mabasa ang file na iyan.</string>
+    <string name="li_filter_city">Lungsod</string>
+    <string name="li_city_any">Kahit anong lungsod</string>
+    <string name="li_city_is">Lungsod: %1$s</string>
+    <string name="li_size_any">Kahit anong sukat</string>
+    <string name="li_hand_any">Kahit anong paraan ng abot</string>
+    <string name="li_filter_apply">Ilapat</string>
+    <string name="li_filter_clear_hint">Iwanang blangko para ipakita lahat.</string>
+    <string name="pr_unavailable">Hindi available ang profile na ito.</string>
+    <string name="pr_unblock">I-unblock</string>
+    <string name="pr_blocked_note">Na-block mo ang member na ito.</string>
+    <string name="gr_err_last_media">Magdagdag ng text bago alisin ang huling larawan o video, o burahin ang post.</string>
+    <string name="cm_video_upload_failed">Hindi na-upload ang video. Alisin ito at idagdag muli.</string>
 </resources>
