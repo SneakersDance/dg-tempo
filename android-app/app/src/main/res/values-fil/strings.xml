@@ -1141,4 +1141,7 @@
     <string name="se_none">Walang nahanap para sa “%1$s”.</string>
     <string name="se_closed">Hindi pa bukas ang paghahanap.</string>
     <string name="gr_saving">Sine-save…</string>
+    <string name="gr_cancel_invite">Kanselahin ang imbitasyon</string>
+    <string name="gr_cancel_invite_q">Bawiin ang imbitasyong ito?</string>
+    <string name="gr_log_cancel_invite">binawi ang isang imbitasyon</string>
 </resources>

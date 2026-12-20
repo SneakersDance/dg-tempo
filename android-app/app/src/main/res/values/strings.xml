@@ -1143,4 +1143,7 @@
     <string name="se_none">Nothing found for “%1$s”.</string>
     <string name="se_closed">Search isn’t open yet.</string>
     <string name="gr_saving">Saving…</string>
+    <string name="gr_cancel_invite">Cancel invite</string>
+    <string name="gr_cancel_invite_q">Take back this invite?</string>
+    <string name="gr_log_cancel_invite">took back an invite</string>
 </resources>

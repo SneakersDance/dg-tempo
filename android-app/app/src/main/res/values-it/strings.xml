@@ -1141,4 +1141,7 @@
     <string name="se_none">Nessun risultato per «%1$s».</string>
     <string name="se_closed">La ricerca non è ancora aperta.</string>
     <string name="gr_saving">Salvataggio…</string>
+    <string name="gr_cancel_invite">Annulla invito</string>
+    <string name="gr_cancel_invite_q">Ritirare questo invito?</string>
+    <string name="gr_log_cancel_invite">ha ritirato un invito</string>
 </resources>

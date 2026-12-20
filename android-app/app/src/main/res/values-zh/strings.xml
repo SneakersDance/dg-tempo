@@ -1141,4 +1141,7 @@
     <string name="se_none">没有找到与“%1$s”相关的结果。</string>
     <string name="se_closed">搜索尚未开放。</string>
     <string name="gr_saving">保存中…</string>
+    <string name="gr_cancel_invite">撤回邀请</string>
+    <string name="gr_cancel_invite_q">确定撤回此邀请？</string>
+    <string name="gr_log_cancel_invite">撤回了一个邀请</string>
 </resources>

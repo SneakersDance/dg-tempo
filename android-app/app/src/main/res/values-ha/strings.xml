@@ -1141,4 +1141,7 @@
     <string name="se_none">Ba a sami komai ba don “%1$s”.</string>
     <string name="se_closed">Ba a buɗe nema ba tukuna.</string>
     <string name="gr_saving">Ana adanawa…</string>
+    <string name="gr_cancel_invite">Soke gayyata</string>
+    <string name="gr_cancel_invite_q">A janye wannan gayyatar?</string>
+    <string name="gr_log_cancel_invite">ya janye gayyata</string>
 </resources>

@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” க்கு எதுவும் கிடைக்கவில்லை.</string>
     <string name="se_closed">தேடல் இன்னும் திறக்கப்படவில்லை.</string>
     <string name="gr_saving">சேமிக்கிறது…</string>
+    <string name="gr_cancel_invite">அழைப்பை ரத்துசெய்</string>
+    <string name="gr_cancel_invite_q">இந்த அழைப்பைத் திரும்பப் பெறவா?</string>
+    <string name="gr_log_cancel_invite">ஒரு அழைப்பைத் திரும்பப் பெற்றார்</string>
 </resources>

@@ -1141,4 +1141,7 @@
     <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="se_closed">Поиск пока не открыт.</string>
     <string name="gr_saving">Сохранение…</string>
+    <string name="gr_cancel_invite">Отменить приглашение</string>
+    <string name="gr_cancel_invite_q">Отозвать это приглашение?</string>
+    <string name="gr_log_cancel_invite">отозвал(а) приглашение</string>
 </resources>

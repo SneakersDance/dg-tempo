@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s” కోసం ఏమీ కనుగొనబడలేదు.</string>
     <string name="se_closed">శోధన ఇంకా తెరవబడలేదు.</string>
     <string name="gr_saving">సేవ్ చేస్తోంది…</string>
+    <string name="gr_cancel_invite">ఆహ్వానాన్ని రద్దు చేయండి</string>
+    <string name="gr_cancel_invite_q">ఈ ఆహ్వానాన్ని వెనక్కి తీసుకోవాలా?</string>
+    <string name="gr_log_cancel_invite">ఒక ఆహ్వానాన్ని వెనక్కి తీసుకున్నారు</string>
 </resources>

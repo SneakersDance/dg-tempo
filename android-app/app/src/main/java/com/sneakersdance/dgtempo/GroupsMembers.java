@@ -79,6 +79,10 @@ final class GroupsMembers extends GroupsScreen {
                 ui.button(b, R.string.gr_approve, true, v -> act(() -> api.memberAction(g.slug, uid, "approve"), null));
                 ui.button(b, R.string.gr_refuse, false, v -> act(() -> api.memberAction(g.slug, uid, "refuse"), null));
                 break;
+            case "invited":
+                ui.button(b, R.string.gr_cancel_invite, false, v -> ui.confirm(a.getString(R.string.gr_cancel_invite_q), R.string.gr_cancel_invite,
+                        () -> act(() -> api.memberAction(g.slug, uid, "cancel_invite"), null)));
+                break;
             case "banned":
                 ui.button(b, R.string.gr_unban, false, v -> act(() -> api.memberAction(g.slug, uid, "unban"), null));
                 break;
@@ -190,6 +194,7 @@ final class GroupsMembers extends GroupsScreen {
             case "approve": return a.getString(R.string.gr_log_approve);
             case "refuse": return a.getString(R.string.gr_log_refuse);
             case "invite": return a.getString(R.string.gr_log_invite);
+            case "cancel_invite": return a.getString(R.string.gr_log_cancel_invite);
             case "remove_member": return a.getString(R.string.gr_log_remove_member);
             case "ban": return a.getString(R.string.gr_log_ban);
             case "unban": return a.getString(R.string.gr_log_unban);

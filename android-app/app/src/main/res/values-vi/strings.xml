@@ -1141,4 +1141,7 @@
     <string name="se_none">Không tìm thấy kết quả cho “%1$s”.</string>
     <string name="se_closed">Tính năng tìm kiếm chưa mở.</string>
     <string name="gr_saving">Đang lưu…</string>
+    <string name="gr_cancel_invite">Hủy lời mời</string>
+    <string name="gr_cancel_invite_q">Rút lại lời mời này?</string>
+    <string name="gr_log_cancel_invite">đã rút lại một lời mời</string>
 </resources>
