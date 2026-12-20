@@ -141,4 +141,48 @@ public class PawPrintsTest {
         assertEquals(ButtonRule.DEFAULT_REST, none[0], 0);
         assertEquals(ButtonRule.DEFAULT_DANCE, none[1], 0);
     }
+
+    // ---- body hits
+
+    private static final java.util.Set<String> ABCD = new java.util.HashSet<>(Arrays.asList("a", "b", "c", "d"));
+
+    @Test public void edgeFiresOnceWhenRisingAboveTheLevel() {
+        HitDetector.Edge e = new HitDetector.Edge();
+        assertFalse(e.step(10, 60));
+        assertTrue(e.step(70, 60));
+        assertFalse(e.step(90, 60));                                     // still above: same spike
+        assertFalse(e.step(20, 60));
+        assertTrue(e.step(60, 60));                                      // the level itself counts
+    }
+
+    @Test public void hitNeedsEnoughButtonsWithin200ms() {
+        HitDetector h = new HitDetector();
+        assertFalse(h.spike("a", 1.00, ABCD, 3));
+        assertFalse(h.spike("b", 1.05, ABCD, 3));
+        assertTrue(h.spike("c", 1.15, ABCD, 3));                          // a, b, c within 0.15 s
+        h = new HitDetector();
+        assertFalse(h.spike("a", 1.00, ABCD, 2));
+        assertFalse(h.spike("b", 1.25, ABCD, 2));                         // 0.25 s apart: two lone spikes
+    }
+
+    @Test public void oneBurstMakesOneHit() {
+        HitDetector h = new HitDetector();
+        assertTrue(h.spike("a", 1.00, ABCD, 1));
+        assertFalse(h.spike("b", 1.05, ABCD, 1));                         // refractory
+        assertFalse(h.spike("a", 1.30, ABCD, 1));
+        assertTrue(h.spike("a", 1.40, ABCD, 1));                          // after 0.35 s: a new hit
+    }
+
+    @Test public void unchosenButtonsAndNoNeedNeverHit() {
+        HitDetector h = new HitDetector();
+        assertFalse(h.spike("x", 1.0, ABCD, 1));
+        assertFalse(h.spike("a", 1.0, ABCD, 0));                          // rule paused: need 0
+    }
+
+    @Test public void theSameButtonTwiceIsOneButton() {
+        HitDetector h = new HitDetector();
+        assertFalse(h.spike("a", 1.00, ABCD, 2));
+        assertFalse(h.spike("a", 1.10, ABCD, 2));
+        assertTrue(h.spike("b", 1.15, ABCD, 2));
+    }
 }

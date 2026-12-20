@@ -667,4 +667,8 @@
     <string name="paw_cal_hardly">%1$s gần như không chuyển động: đã gắn chưa?</string>
     <string name="paw_cal_need">Hãy kết nối một nút trước (bước 1).</string>
     <string name="help_pawprints">Không tìm thấy nút PawPrints? 1) Đóng ứng dụng DG-Lab hoặc tắt Bluetooth trên mọi điện thoại khác từng dùng với nút: mỗi lúc một nút chỉ kết nối với một ứng dụng. 2) Bật nút, rồi nhấn giữ nút cho đến khi đèn ở hai vai nhấp nháy trắng và xanh dương: đó là chế độ ghép đôi. Sau đó chạm QUÉT TÌM THIẾT BỊ. 3) Vẫn không thấy hoặc không kết nối được? Tắt nút rồi bật lại và lặp lại bước 2. Nếu nút từng được ghép đôi, hãy chạm QUÊN trên nút đó ở đây, đồng thời xóa nó trong Cài đặt Android → Bluetooth, rồi quét lại. 4) Nút có tên 47L120100 là phiên bản 1.0: hãy cập nhật firmware của nút trong ứng dụng DG-Lab trước (Cài đặt → Cập nhật firmware phụ kiện). Ứng dụng ghi nhớ từng nút sau lần kết nối đầu tiên và tự kết nối lại.</string>
+    <string name="paw_lost">mất kết nối</string>
+    <string name="paw_use_hit">Cú nhún: cú dậm của cơ thể thay cho điện thoại</string>
+    <string name="x_paw_hit">Trong chế độ nhạc, “Điện thoại đi xuống = phách đầu” dùng các nút thay thế: một cú dậm là khi ít nhất số nút đã chọn vọt lên trên mức đang nhảy của chúng trong vòng 0.2 s. Các nút không phân biệt được lên và xuống, nên mọi cú dậm mạnh đều được tính. Bỏ phiếu và Phát vẫn hoạt động như trước.</string>
+    <string name="dip_by_paws">Cú nhún đến từ các nút PawPrints (cú dậm của cơ thể): xem Cài đặt → Nút chuyển động.</string>
 </resources>

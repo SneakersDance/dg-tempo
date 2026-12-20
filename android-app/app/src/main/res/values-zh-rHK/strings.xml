@@ -667,4 +667,8 @@
     <string name="paw_cal_hardly">%1$s 幾乎冇郁過：戴好未？</string>
     <string name="paw_cal_need">請先連接一個按鈕（第 1 步）。</string>
     <string name="help_pawprints">找不到 PawPrints 按鈕？1) 關閉 DG-Lab 應用程式，或關閉曾經和它一起使用的其他手機的藍牙：一個按鈕同一時間只能連接一個應用程式。2) 開啟按鈕，然後長按按鈕，直至肩部的燈白藍交替閃爍：這就是配對模式。之後按「搜尋裝置」。3) 仲係搵唔到或連接不到？將按鈕關機再開機，重複第 2 步。如果之前配對過，請在這裡按它的「忘記」，並在 Android 設定 → 藍牙中也移除它，然後再搜尋。4) 名為 47L120100 的按鈕是 1.0 版：請先在 DG-Lab 應用程式中更新它的韌體（設定 → 更新配件韌體）。首次連接後，應用程式會記住每個按鈕，並自動重新連接。</string>
+    <string name="paw_lost">已失去連線</string>
+    <string name="paw_use_hit">下沉：用身體衝擊代替手機</string>
+    <string name="x_paw_hit">在音樂模式中，「手機下沉 = 第一拍」改用按鈕：至少有所選數量的按鈕在 0.2 秒內跳過其跳舞水平，便算一次衝擊。按鈕分唔到上落，所以任何急速的衝擊都計。投票同觸發照舊運作。</string>
+    <string name="dip_by_paws">下沉來自 PawPrints 按鈕（身體衝擊）：見 設定 → 動作按鈕。</string>
 </resources>

@@ -669,4 +669,8 @@
     <string name="paw_cal_hardly">%1$s hardly moved: is it attached?</string>
     <string name="paw_cal_need">Connect a button first (step 1).</string>
     <string name="help_pawprints">PawPrints button not found? 1) Close the DG-Lab app or turn off Bluetooth on any other phone it was used with: a button connects to one app at a time. 2) Turn the button on, then press and hold the button until its shoulder lights flash white and blue: that is pairing mode. Then SCAN. 3) Still not found or it won’t connect? Turn the button off and on again and repeat step 2. If it was paired before, tap FORGET on it here and also remove it under Android Settings → Bluetooth, then scan again. 4) A button named 47L120100 is version 1.0: update its firmware in the DG-Lab app (Settings → Update accessory firmware) first. The app remembers each button after its first connection and reconnects it on its own.</string>
+    <string name="paw_lost">lost</string>
+    <string name="paw_use_hit">Dips: body hit instead of the phone</string>
+    <string name="x_paw_hit">In music mode, “Phone going down = downbeat” uses the buttons instead: a hit is at least the chosen number of buttons jumping above their dancing level within 0.2 s. The buttons can’t tell up from down, so any sharp hit counts. Votes and Fire work as before.</string>
+    <string name="dip_by_paws">Dips come from the PawPrints buttons (body hit): see Settings → Movement buttons.</string>
 </resources>
