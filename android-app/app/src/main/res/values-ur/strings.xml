@@ -112,6 +112,8 @@
     <string name="end_later">بعد میں ◀</string>
     <string name="end_short">▶ مختصر تھپکی</string>
     <string name="end_long">لمبا دباؤ ◀</string>
+    <string name="end_shorter">◀ کم وقت</string>
+    <string name="end_longer">زیادہ وقت ▶</string>
     <string name="end_slow">▶ سست موسیقی</string>
     <string name="end_fast">تیز موسیقی ◀</string>
     <string name="end_gentle">▶ ہلکا</string>

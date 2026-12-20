@@ -112,6 +112,8 @@
     <string name="end_later">baadaye zaidi ▶</string>
     <string name="end_short">◀ mguso mfupi</string>
     <string name="end_long">mshiko mrefu ▶</string>
+    <string name="end_shorter">◀ fupi zaidi</string>
+    <string name="end_longer">ndefu zaidi ▶</string>
     <string name="end_slow">◀ muziki wa polepole</string>
     <string name="end_fast">muziki wa kasi ▶</string>
     <string name="end_gentle">◀ kwa upole</string>

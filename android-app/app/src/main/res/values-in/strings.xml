@@ -112,6 +112,8 @@
     <string name="end_later">lebih telat ▶</string>
     <string name="end_short">◀ ketuk singkat</string>
     <string name="end_long">tahan lama ▶</string>
+    <string name="end_shorter">◀ lebih singkat</string>
+    <string name="end_longer">lebih lama ▶</string>
     <string name="end_slow">◀ musik lambat</string>
     <string name="end_fast">musik cepat ▶</string>
     <string name="end_gentle">◀ lembut</string>

@@ -112,6 +112,8 @@
     <string name="end_later">دیرتر ◀</string>
     <string name="end_short">▶ ضربهٔ کوتاه</string>
     <string name="end_long">فشار طولانی ◀</string>
+    <string name="end_shorter">◀ کوتاه‌تر</string>
+    <string name="end_longer">طولانی‌تر ▶</string>
     <string name="end_slow">▶ موسیقی کند</string>
     <string name="end_fast">موسیقی تند ◀</string>
     <string name="end_gentle">▶ ملایم</string>

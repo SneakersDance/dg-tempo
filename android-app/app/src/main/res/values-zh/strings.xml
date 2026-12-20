@@ -112,6 +112,8 @@
     <string name="end_later">延后 ▶</string>
     <string name="end_short">◀ 短促一击</string>
     <string name="end_long">长时间保持 ▶</string>
+    <string name="end_shorter">◀ 更短</string>
+    <string name="end_longer">更长 ▶</string>
     <string name="end_slow">◀ 慢歌</string>
     <string name="end_fast">快歌 ▶</string>
     <string name="end_gentle">◀ 温和</string>

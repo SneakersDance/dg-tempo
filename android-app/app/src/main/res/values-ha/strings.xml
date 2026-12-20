@@ -112,6 +112,8 @@
     <string name="end_later">a makare ▶</string>
     <string name="end_short">◀ gajeriyar taɓawa</string>
     <string name="end_long">dogon riƙo ▶</string>
+    <string name="end_shorter">◀ gajere</string>
+    <string name="end_longer">mai tsawo ▶</string>
     <string name="end_slow">◀ kiɗa a hankali</string>
     <string name="end_fast">kiɗa mai sauri ▶</string>
     <string name="end_gentle">◀ a sassauƙe</string>

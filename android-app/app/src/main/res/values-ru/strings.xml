@@ -112,6 +112,8 @@
     <string name="end_later">позже ▶</string>
     <string name="end_short">◀ короткий удар</string>
     <string name="end_long">долгое удержание ▶</string>
+    <string name="end_shorter">◀ короче</string>
+    <string name="end_longer">дольше ▶</string>
     <string name="end_slow">◀ медленная музыка</string>
     <string name="end_fast">быстрая музыка ▶</string>
     <string name="end_gentle">◀ слабо</string>

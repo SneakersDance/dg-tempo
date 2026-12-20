@@ -112,6 +112,8 @@
     <string name="end_later">遅く ▶</string>
     <string name="end_short">◀ 短い一撃</string>
     <string name="end_long">長く保持 ▶</string>
+    <string name="end_shorter">◀ 短く</string>
+    <string name="end_longer">長く ▶</string>
     <string name="end_slow">◀ 遅い曲</string>
     <string name="end_fast">速い曲 ▶</string>
     <string name="end_gentle">◀ 穏やか</string>

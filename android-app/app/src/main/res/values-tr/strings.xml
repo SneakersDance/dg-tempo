@@ -112,6 +112,8 @@
     <string name="end_later">daha geç ▶</string>
     <string name="end_short">◀ kısa dokunuş</string>
     <string name="end_long">uzun tutuş ▶</string>
+    <string name="end_shorter">◀ daha kısa</string>
+    <string name="end_longer">daha uzun ▶</string>
     <string name="end_slow">◀ yavaş müzik</string>
     <string name="end_fast">hızlı müzik ▶</string>
     <string name="end_gentle">◀ hafif</string>

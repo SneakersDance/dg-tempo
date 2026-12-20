@@ -112,6 +112,8 @@
     <string name="end_later">नंतर ▶</string>
     <string name="end_short">◀ छोटी टिचकी</string>
     <string name="end_long">लांब पकड ▶</string>
+    <string name="end_shorter">◀ कमी वेळ</string>
+    <string name="end_longer">जास्त वेळ ▶</string>
     <string name="end_slow">◀ संथ म्युझिक</string>
     <string name="end_fast">वेगवान म्युझिक ▶</string>
     <string name="end_gentle">◀ सौम्य</string>

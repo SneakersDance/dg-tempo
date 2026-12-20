@@ -112,6 +112,8 @@
     <string name="end_later">ਬਾਅਦ ਵਿੱਚ ▶</string>
     <string name="end_short">◀ ਛੋਟੀ ਥਾਪ</string>
     <string name="end_long">ਲੰਮੀ ਪਕੜ ▶</string>
+    <string name="end_shorter">◀ ਘੱਟ ਸਮਾਂ</string>
+    <string name="end_longer">ਵੱਧ ਸਮਾਂ ▶</string>
     <string name="end_slow">◀ ਹੌਲੀ ਮਿਊਜ਼ਿਕ</string>
     <string name="end_fast">ਤੇਜ਼ ਮਿਊਜ਼ਿਕ ▶</string>
     <string name="end_gentle">◀ ਨਰਮ</string>

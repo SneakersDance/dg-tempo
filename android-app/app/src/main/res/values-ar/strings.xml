@@ -112,6 +112,8 @@
     <string name="end_later">أكثر تأخرًا ◀</string>
     <string name="end_short">▶ نقرة قصيرة</string>
     <string name="end_long">ضغطة طويلة ◀</string>
+    <string name="end_shorter">◀ أقصر</string>
+    <string name="end_longer">أطول ▶</string>
     <string name="end_slow">▶ موسيقى بطيئة</string>
     <string name="end_fast">موسيقى سريعة ◀</string>
     <string name="end_gentle">▶ لطيف</string>

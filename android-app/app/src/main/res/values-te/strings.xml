@@ -112,6 +112,8 @@
     <string name="end_later">ఆలస్యంగా ▶</string>
     <string name="end_short">◀ చిన్న తట్టు</string>
     <string name="end_long">ఎక్కువసేపు ▶</string>
+    <string name="end_shorter">◀ తక్కువ సమయం</string>
+    <string name="end_longer">ఎక్కువ సమయం ▶</string>
     <string name="end_slow">◀ నెమ్మది సంగీతం</string>
     <string name="end_fast">వేగమైన సంగీతం ▶</string>
     <string name="end_gentle">◀ సున్నితం</string>

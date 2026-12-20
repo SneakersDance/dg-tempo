@@ -112,6 +112,8 @@
     <string name="end_later">später ▶</string>
     <string name="end_short">◀ kurzer Tipp</string>
     <string name="end_long">langes Halten ▶</string>
+    <string name="end_shorter">◀ kürzer</string>
+    <string name="end_longer">länger ▶</string>
     <string name="end_slow">◀ langsame Musik</string>
     <string name="end_fast">schnelle Musik ▶</string>
     <string name="end_gentle">◀ sanft</string>

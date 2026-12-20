@@ -112,6 +112,8 @@
     <string name="end_later">después ▶</string>
     <string name="end_short">◀ toque corto</string>
     <string name="end_long">pulso largo ▶</string>
+    <string name="end_shorter">◀ más corto</string>
+    <string name="end_longer">más largo ▶</string>
     <string name="end_slow">◀ música lenta</string>
     <string name="end_fast">música rápida ▶</string>
     <string name="end_gentle">◀ suave</string>

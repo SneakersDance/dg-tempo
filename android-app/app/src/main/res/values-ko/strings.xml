@@ -112,6 +112,8 @@
     <string name="end_later">더 늦게 ▶</string>
     <string name="end_short">◀ 짧게 톡</string>
     <string name="end_long">길게 유지 ▶</string>
+    <string name="end_shorter">◀ 짧게</string>
+    <string name="end_longer">길게 ▶</string>
     <string name="end_slow">◀ 느린 음악</string>
     <string name="end_fast">빠른 음악 ▶</string>
     <string name="end_gentle">◀ 약하게</string>

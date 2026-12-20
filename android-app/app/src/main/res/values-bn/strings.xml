@@ -112,6 +112,8 @@
     <string name="end_later">পরে ▶</string>
     <string name="end_short">◀ ছোট টোকা</string>
     <string name="end_long">লম্বা চাপ ▶</string>
+    <string name="end_shorter">◀ কম সময়</string>
+    <string name="end_longer">বেশি সময় ▶</string>
     <string name="end_slow">◀ ধীর মিউজিক</string>
     <string name="end_fast">দ্রুত মিউজিক ▶</string>
     <string name="end_gentle">◀ কোমল</string>

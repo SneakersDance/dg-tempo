@@ -112,6 +112,8 @@
     <string name="end_later">plus tard ▶</string>
     <string name="end_short">◀ tape brève</string>
     <string name="end_long">longue tenue ▶</string>
+    <string name="end_shorter">◀ plus court</string>
+    <string name="end_longer">plus long ▶</string>
     <string name="end_slow">◀ musique lente</string>
     <string name="end_fast">musique rapide ▶</string>
     <string name="end_gentle">◀ doux</string>

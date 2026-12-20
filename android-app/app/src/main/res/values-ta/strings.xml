@@ -112,6 +112,8 @@
     <string name="end_later">தாமதமாக ▶</string>
     <string name="end_short">◀ சிறு தட்டல்</string>
     <string name="end_long">நீண்ட பிடி ▶</string>
+    <string name="end_shorter">◀ குறைவான நேரம்</string>
+    <string name="end_longer">அதிக நேரம் ▶</string>
     <string name="end_slow">◀ மெதுவான இசை</string>
     <string name="end_fast">வேகமான இசை ▶</string>
     <string name="end_gentle">◀ இதமாக</string>

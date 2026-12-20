@@ -112,6 +112,8 @@
     <string name="end_later">muộn hơn ▶</string>
     <string name="end_short">◀ chạm ngắn</string>
     <string name="end_long">giữ lâu ▶</string>
+    <string name="end_shorter">◀ ngắn hơn</string>
+    <string name="end_longer">dài hơn ▶</string>
     <string name="end_slow">◀ nhạc chậm</string>
     <string name="end_fast">nhạc nhanh ▶</string>
     <string name="end_gentle">◀ nhẹ nhàng</string>

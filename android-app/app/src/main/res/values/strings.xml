@@ -112,6 +112,8 @@
     <string name="end_later">later ▶</string>
     <string name="end_short">◀ short tap</string>
     <string name="end_long">long hold ▶</string>
+    <string name="end_shorter">◀ shorter</string>
+    <string name="end_longer">longer ▶</string>
     <string name="end_slow">◀ slow music</string>
     <string name="end_fast">fast music ▶</string>
     <string name="end_gentle">◀ gentle</string>

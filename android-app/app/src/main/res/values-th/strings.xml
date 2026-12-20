@@ -112,6 +112,8 @@
     <string name="end_later">มาช้าลง ▶</string>
     <string name="end_short">◀ แตะสั้นๆ</string>
     <string name="end_long">ค้างยาว ▶</string>
+    <string name="end_shorter">◀ สั้นลง</string>
+    <string name="end_longer">นานขึ้น ▶</string>
     <string name="end_slow">◀ เพลงช้า</string>
     <string name="end_fast">เพลงเร็ว ▶</string>
     <string name="end_gentle">◀ นุ่มนวล</string>

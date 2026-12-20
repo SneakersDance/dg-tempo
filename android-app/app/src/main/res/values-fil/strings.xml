@@ -112,6 +112,8 @@
     <string name="end_later">mas huli ▶</string>
     <string name="end_short">◀ maikling tapik</string>
     <string name="end_long">matagal na diin ▶</string>
+    <string name="end_shorter">◀ mas maikli</string>
+    <string name="end_longer">mas matagal ▶</string>
     <string name="end_slow">◀ mabagal na musika</string>
     <string name="end_fast">mabilis na musika ▶</string>
     <string name="end_gentle">◀ banayad</string>

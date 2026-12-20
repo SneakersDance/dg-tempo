@@ -112,6 +112,8 @@
     <string name="end_later">बाद में ▶</string>
     <string name="end_short">◀ छोटी थाप</string>
     <string name="end_long">लंबी पकड़ ▶</string>
+    <string name="end_shorter">◀ कम समय</string>
+    <string name="end_longer">ज़्यादा समय ▶</string>
     <string name="end_slow">◀ धीमा म्यूज़िक</string>
     <string name="end_fast">तेज़ म्यूज़िक ▶</string>
     <string name="end_gentle">◀ कोमल</string>
