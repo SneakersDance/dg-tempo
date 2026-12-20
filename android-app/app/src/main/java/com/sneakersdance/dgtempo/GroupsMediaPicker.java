@@ -86,6 +86,8 @@ final class GroupsMediaPicker implements UploadService.Listener {
     private final boolean cover;
     /** Messages: the server says I already ticked the statements in this conversation. */
     boolean conversationConsented;
+    /** Messages: the server's id for that consent (ticked on any device). */
+    String conversationConsentId;
     private String consentId;
     final List<Item> items = new ArrayList<>();
     private LinearLayout root, strip;
@@ -361,7 +363,9 @@ final class GroupsMediaPicker implements UploadService.Listener {
      * they were ticked (otherwise, e.g. ticked on the website, they are shown again).
      */
     private void withConsent(Runnable go) {
-        if (consentId == null && "message".equals(context) && conversationConsented) consentId = prefs().getString("conv:" + conversationId, null);
+        if (consentId == null && "message".equals(context) && conversationConsented) {
+            consentId = conversationConsentId != null ? conversationConsentId : prefs().getString("conv:" + conversationId, null);
+        }
         if (consentId != null) { go.run(); return; }
         s.run(() -> s.api.consentText(context, "adults"), text -> askConsent(text, go));
     }

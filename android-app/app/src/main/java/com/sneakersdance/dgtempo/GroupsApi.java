@@ -391,6 +391,8 @@ final class GroupsApi {
         boolean canSend, lastMine, hasLast;
         /** Pictures and video can be sent (accepted conversation); mediaConsent: I already ticked the statements here. */
         boolean canSendMedia, mediaConsent;
+        /** The id of my consent in this conversation (given on any device), for uploads. */
+        String mediaConsentId;
         ListingRef listing;
         int unread;
         static Conversation from(JSONObject o) {
@@ -406,6 +408,7 @@ final class GroupsApi {
             }
             c.unread = o.optInt("unread"); c.lastMessageAt = str(o, "lastMessageAt");
             c.canSendMedia = o.optBoolean("canSendMedia"); c.mediaConsent = o.optBoolean("mediaConsent");
+            c.mediaConsentId = str(o, "mediaConsentId");
             return c;
         }
         /** Not yet accepted by me: Accept, Delete, Block and report. */

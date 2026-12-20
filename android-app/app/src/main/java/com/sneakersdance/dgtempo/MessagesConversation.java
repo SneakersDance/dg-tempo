@@ -335,7 +335,10 @@ final class MessagesConversation extends GroupsScreen {
         input.setHint(conv.canSend ? R.string.msg_hint : R.string.msg_hint_off);
         boolean mediaOk = GroupsTab.mediaOn && conv.canSend && conv.canSendMedia;
         attach.setVisibility(mediaOk ? View.VISIBLE : View.GONE);
-        if (media != null) media.conversationConsented = conv.mediaConsent || media.conversationConsented;
+        if (media != null) {
+            media.conversationConsented = conv.mediaConsent || media.conversationConsented;
+            if (conv.mediaConsentId != null) media.conversationConsentId = conv.mediaConsentId;
+        }
         if (!mediaOk) mediaBox.setVisibility(View.GONE);
     }
 
@@ -344,6 +347,7 @@ final class MessagesConversation extends GroupsScreen {
         if (media == null) {
             media = new GroupsMediaPicker(this, "message", null, id, ui.who(conv.other));
             media.conversationConsented = conv.mediaConsent;
+            media.conversationConsentId = conv.mediaConsentId;
             mediaBox.addView(media.view());
         }
         mediaBox.setVisibility(mediaBox.getVisibility() == View.VISIBLE && media.isEmpty() ? View.GONE : View.VISIBLE);
