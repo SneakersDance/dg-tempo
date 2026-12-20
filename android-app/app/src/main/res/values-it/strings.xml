@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Sì: lo stato e la mini finestra mostrano il limite casuale attuale accanto al tempo trascorso, ad es. ⏳ 12/23s, così chi salta può regolarsi. No: si vede solo il tempo trascorso e il limite resta il segreto di chi controlla.</string>
     <string name="cage_full">FOTOCAMERA A SCHERMO INTERO</string>
     <string name="cage_exit_full">ESCI DA SCHERMO INTERO</string>
-    <string name="cage_tap_hint">Tocca lo schermo per i comandi · trascina per ridisegnare il riquadro quando è sbloccato</string>
+    <string name="cage_tap_hint">Trascina per ridisegnare il riquadro quando è sbloccato</string>
     <string name="btn_arm_short">ATTIVA</string>
     <string name="ov_dancing">STAI BALLANDO</string>
     <string name="ov_keep_dancing">⚠ CONTINUA A BALLARE  %1$.0f/%2$.0fs</string>

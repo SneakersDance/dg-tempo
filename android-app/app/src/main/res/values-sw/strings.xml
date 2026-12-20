@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Ikiwashwa: sehemu ya hali na kidirisha kidogo huonyesha kikomo cha kubahatisha cha sasa kando ya muda uliopita, k.m. ⏳ 12/23s, ili anayeruka aweze kucheza kwa kukilenga. Ikizimwa: muda uliopita pekee huonyeshwa na kikomo hubaki siri ya anayedhibiti.</string>
     <string name="cage_full">KAMERA YA SKRINI NZIMA</string>
     <string name="cage_exit_full">ONDOKA SKRINI NZIMA</string>
-    <string name="cage_tap_hint">Gusa skrini upate vidhibiti · buruta kuchora boksi upya likiwa halijafungwa</string>
+    <string name="cage_tap_hint">Buruta kuchora boksi upya likiwa halijafungwa</string>
     <string name="btn_arm_short">WASHA</string>
     <string name="ov_dancing">ANACHEZA</string>
     <string name="ov_keep_dancing">⚠ ENDELEA KUCHEZA  %1$.0f/%2$.0fs</string>

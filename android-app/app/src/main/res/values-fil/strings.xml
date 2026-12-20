@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">On: ipinapakita ng status at ng mini window ang kasalukuyang random na limit katabi ng lumipas na oras, hal. ⏳ 12/23s, para maiayon dito ng tumatalon ang laro niya. Off: ang lumipas na oras lang ang ipinapakita at nananatiling lihim ng controller ang limit.</string>
     <string name="cage_full">FULL SCREEN NA CAMERA</string>
     <string name="cage_exit_full">UMALIS SA FULL SCREEN</string>
-    <string name="cage_tap_hint">I-tap ang screen para sa mga kontrol · i-drag para iguhit ulit ang kahon habang hindi naka-lock</string>
+    <string name="cage_tap_hint">I-drag para iguhit ulit ang kahon habang hindi naka-lock</string>
     <string name="btn_arm_short">I-ARM</string>
     <string name="ov_dancing">SUMASAYAW</string>
     <string name="ov_keep_dancing">⚠ SAYAW PA  %1$.0f/%2$.0fs</string>

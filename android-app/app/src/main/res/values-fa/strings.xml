@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">روشن: خط وضعیت و پنجرهٔ کوچک، سقف تصادفی فعلی را کنار زمان سپری‌شده نشان می‌دهند، مثلاً ⏳ 12/23s، تا کسی که می‌پرد بر اساس آن بازی کند. خاموش: فقط زمان سپری‌شده نشان داده می‌شود و سقف راز کنترل‌کننده می‌ماند.</string>
     <string name="cage_full">دوربین تمام‌صفحه</string>
     <string name="cage_exit_full">خروج از تمام‌صفحه</string>
-    <string name="cage_tap_hint">برای دیدن دکمه‌ها روی صفحه بزنید · تا وقتی کادر قفل نیست، برای کشیدن دوبارهٔ آن بکشید</string>
+    <string name="cage_tap_hint">تا وقتی کادر قفل نیست، برای کشیدن دوبارهٔ آن بکشید</string>
     <string name="btn_arm_short">فعال‌سازی</string>
     <string name="ov_dancing">در حال رقص</string>
     <string name="ov_keep_dancing">⚠ به رقص ادامه دهید  %1$.0f/%2$.0f ثانیه</string>

@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">चालू: स्टेटस आणि मिनी विंडोमध्ये गेलेल्या वेळेसोबत सध्याची रँडम मर्यादा दिसते, उदा. ⏳ 12/23s, म्हणजे उड्या मारणाऱ्या व्यक्तीला त्यानुसार खेळता येतं. बंद: फक्त गेलेला वेळ दिसतो आणि मर्यादा नियंत्रण करणाऱ्या व्यक्तीचं गुपित राहते.</string>
     <string name="cage_full">फुल स्क्रीन कॅमेरा</string>
     <string name="cage_exit_full">फुल स्क्रीनमधून बाहेर</string>
-    <string name="cage_tap_hint">कंट्रोलसाठी स्क्रीनवर टॅप करा · अनलॉक असताना बॉक्स पुन्हा काढण्यासाठी ओढा</string>
+    <string name="cage_tap_hint">अनलॉक असताना बॉक्स पुन्हा काढण्यासाठी ओढा</string>
     <string name="btn_arm_short">चालू करा</string>
     <string name="ov_dancing">नाच सुरू</string>
     <string name="ov_keep_dancing">⚠ नाचत राहा  %1$.0f/%2$.0fs</string>

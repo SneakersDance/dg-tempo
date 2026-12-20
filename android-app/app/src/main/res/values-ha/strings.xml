@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">A kunne: layin matsayi da ƙaramar taga suna nuna iyakar ba-zata ta yanzu kusa da lokacin da ya wuce, misali ⏳ 12/23s, don mai tsalle ya yi wasa daidai da ita. A kashe: ana nuna lokacin da ya wuce kawai, iyakar kuma ta kasance sirrin mai sarrafawa.</string>
     <string name="cage_full">KYAMARA A CIKAKKEN ALLO</string>
     <string name="cage_exit_full">FITA CIKAKKEN ALLO</string>
-    <string name="cage_tap_hint">Taɓa allo don ganin maɓallai · ja don sake zana akwatin idan ba a kulle yake ba</string>
+    <string name="cage_tap_hint">Ja don sake zana akwatin idan ba a kulle yake ba</string>
     <string name="btn_arm_short">KUNNA</string>
     <string name="ov_dancing">ANA RAWA</string>
     <string name="ov_keep_dancing">⚠ CI GABA DA RAWA  %1$.0f/%2$.0fs</string>

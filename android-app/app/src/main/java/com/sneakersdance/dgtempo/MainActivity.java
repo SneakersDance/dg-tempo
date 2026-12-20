@@ -652,16 +652,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     // ---- full-screen camera view ----------------------------------------------------------------------
 
     private final android.os.Handler fullBarTimer = new android.os.Handler(android.os.Looper.getMainLooper());
-    private final Runnable hideFullBar = () -> findViewById(R.id.fullBar).setVisibility(View.GONE);
 
-    /** Show the full-screen control bar for a few seconds (tap the screen to bring it back). */
+    /** The full-screen control bar (arm, lock box, pause, rec, exit) always stays on screen; a tap only clears the hint. */
     private void showFullBar() {
         if (!inFullCage) return;
-        View bar = findViewById(R.id.fullBar);
-        bar.setVisibility(bar.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+        findViewById(R.id.fullBar).setVisibility(View.VISIBLE);
         findViewById(R.id.fullTapHint).setVisibility(View.GONE);
-        fullBarTimer.removeCallbacks(hideFullBar);
-        if (bar.getVisibility() == View.VISIBLE) fullBarTimer.postDelayed(hideFullBar, 5000);
     }
 
     private void moveVideoTo(android.widget.FrameLayout box) {
@@ -829,7 +825,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc == null || svc.cage == null || inFullCage) return;
         inFullCage = true;
         if (hasVideo()) { cageVideoBox.setVisibility(View.GONE); fullVideoBox.setVisibility(View.VISIBLE); moveVideoTo(fullVideoBox); fullVideoShown = false; fullVideoBox.post(this::applyFullVideo); }
-        findViewById(R.id.fullBar).setVisibility(View.GONE);
+        findViewById(R.id.fullBar).setVisibility(View.VISIBLE);
         View hint = findViewById(R.id.fullTapHint);
         hint.setVisibility(View.VISIBLE);
         fullBarTimer.postDelayed(() -> hint.setVisibility(View.GONE), 4000);

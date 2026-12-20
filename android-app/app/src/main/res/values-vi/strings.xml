@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Bật: dòng trạng thái và cửa sổ nhỏ hiển thị giới hạn ngẫu nhiên hiện tại cạnh thời gian đã trôi qua, ví dụ ⏳ 12/23s, để người nhảy canh theo đó. Tắt: chỉ hiện thời gian đã trôi qua và giới hạn vẫn là bí mật của người điều khiển.</string>
     <string name="cage_full">CAMERA TOÀN MÀN HÌNH</string>
     <string name="cage_exit_full">THOÁT TOÀN MÀN HÌNH</string>
-    <string name="cage_tap_hint">Chạm màn hình để hiện nút điều khiển · kéo để vẽ lại khung khi chưa khóa</string>
+    <string name="cage_tap_hint">Kéo để vẽ lại khung khi chưa khóa</string>
     <string name="btn_arm_short">KÍCH HOẠT</string>
     <string name="ov_dancing">ĐANG NHẢY</string>
     <string name="ov_keep_dancing">⚠ NHẢY TIẾP ĐI  %1$.0f/%2$.0fs</string>

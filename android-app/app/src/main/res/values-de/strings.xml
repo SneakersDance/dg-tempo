@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">An: Der Status und das Minifenster zeigen das aktuelle Zufallslimit neben der verstrichenen Zeit, z. B. ⏳ 12/23s, damit die springende Person darauf hinspielen kann. Aus: Nur die verstrichene Zeit wird angezeigt und das Limit bleibt das Geheimnis der Person, die die Kontrolle hat.</string>
     <string name="cage_full">KAMERA IM VOLLBILD</string>
     <string name="cage_exit_full">VOLLBILD BEENDEN</string>
-    <string name="cage_tap_hint">Für die Bedienung auf den Bildschirm tippen · ziehen, um das Feld neu zu zeichnen, solange es entsperrt ist</string>
+    <string name="cage_tap_hint">Ziehen, um das Feld neu zu zeichnen, solange es entsperrt ist</string>
     <string name="btn_arm_short">SCHARFSCHALTEN</string>
     <string name="ov_dancing">TANZT</string>
     <string name="ov_keep_dancing">⚠ WEITERTANZEN  %1$.0f/%2$.0fs</string>
