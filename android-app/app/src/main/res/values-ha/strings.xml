@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Shafin ya cire</string>
     <string name="msg_empty">Babu saƙonni tukuna.</string>
     <string name="msg_older">Saƙonnin baya</string>
-    <string name="msg_not_encrypted">Ba a ɓoye saƙonni daga ƙarshe zuwa ƙarshe ba. Masu gudanar da shafin za su iya karanta su don kiyaye tsaron shafin.</string>
     <string name="msg_long_press">Danna saƙo ka riƙe don kai rahotonsa, ko don share naka cikin awanni 24.</string>
     <string name="msg_request_from">%1$s yana son aika maka saƙo.</string>
     <string name="msg_delete_request_q">Ka share wannan buƙata? Ba za a faɗa musu ba.</string>

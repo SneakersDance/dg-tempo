@@ -1027,7 +1027,6 @@
     <string name="msg_removed">已被網站移除</string>
     <string name="msg_empty">還沒有訊息。</string>
     <string name="msg_older">較早的訊息</string>
-    <string name="msg_not_encrypted">私訊並未採用端對端加密。為保障網站安全，網站管理員可以閱讀私訊。</string>
     <string name="msg_long_press">長按訊息即可舉報，或在 24 小時內刪除自己的訊息。</string>
     <string name="msg_request_from">%1$s 想向你傳送私訊。</string>
     <string name="msg_delete_request_q">要刪除這個請求嗎？對方不會收到通知。</string>

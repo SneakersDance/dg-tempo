@@ -1029,7 +1029,6 @@
     <string name="msg_removed">Removed by the site</string>
     <string name="msg_empty">No messages yet.</string>
     <string name="msg_older">Earlier messages</string>
-    <string name="msg_not_encrypted">Messages are not end-to-end encrypted. Site admins can read them to keep the site safe.</string>
     <string name="msg_long_press">Long-press a message to report it, or to delete your own within 24 hours.</string>
     <string name="msg_request_from">%1$s wants to message you.</string>
     <string name="msg_delete_request_q">Delete this request? They won’t be told.</string>

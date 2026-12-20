@@ -1027,7 +1027,6 @@
     <string name="msg_removed">సైట్ తొలగించింది</string>
     <string name="msg_empty">ఇంకా మెసేజ్‌లు లేవు.</string>
     <string name="msg_older">పాత మెసేజ్‌లు</string>
-    <string name="msg_not_encrypted">మెసేజ్‌లు ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడవు. సైట్‌ను సురక్షితంగా ఉంచడానికి సైట్ అడ్మిన్‌లు వాటిని చదవగలరు.</string>
     <string name="msg_long_press">మెసేజ్‌ను రిపోర్ట్ చేయడానికి, లేదా మీ సొంత మెసేజ్‌ను 24 గంటలలోపు తొలగించడానికి, దాన్ని నొక్కి పట్టుకోండి.</string>
     <string name="msg_request_from">%1$s మీకు మెసేజ్ చేయాలనుకుంటున్నారు.</string>
     <string name="msg_delete_request_q">ఈ అభ్యర్థనను తొలగించాలా? వారికి తెలియజేయబడదు.</string>

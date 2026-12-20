@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Removida pelo site</string>
     <string name="msg_empty">Nenhuma mensagem ainda.</string>
     <string name="msg_older">Mensagens anteriores</string>
-    <string name="msg_not_encrypted">As mensagens não têm criptografia de ponta a ponta. Os administradores do site podem lê-las para manter o site seguro.</string>
     <string name="msg_long_press">Toque e segure uma mensagem para denunciá-la, ou para excluir uma sua em até 24 horas.</string>
     <string name="msg_request_from">%1$s quer mandar mensagem para você.</string>
     <string name="msg_delete_request_q">Excluir este pedido? A pessoa não será avisada.</string>

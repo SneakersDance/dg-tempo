@@ -1027,7 +1027,6 @@
     <string name="msg_removed">தளத்தால் அகற்றப்பட்டது</string>
     <string name="msg_empty">இன்னும் செய்திகள் இல்லை.</string>
     <string name="msg_older">முந்தைய செய்திகள்</string>
-    <string name="msg_not_encrypted">செய்திகள் எண்ட்-டு-எண்ட் மறையாக்கம் செய்யப்படவில்லை. தளத்தைப் பாதுகாப்பாக வைத்திருக்க தள நிர்வாகிகள் அவற்றைப் படிக்கலாம்.</string>
     <string name="msg_long_press">ஒரு செய்தியைப் புகாரளிக்க, அல்லது உங்கள் செய்தியை 24 மணி நேரத்திற்குள் நீக்க, அதை நீண்ட நேரம் அழுத்துங்கள்.</string>
     <string name="msg_request_from">%1$s உங்களுக்குச் செய்தி அனுப்ப விரும்புகிறார்.</string>
     <string name="msg_delete_request_q">இந்தக் கோரிக்கையை நீக்கவா? அவருக்குத் தெரிவிக்கப்படாது.</string>

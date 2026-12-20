@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Удалено сайтом</string>
     <string name="msg_empty">Сообщений пока нет.</string>
     <string name="msg_older">Более ранние сообщения</string>
-    <string name="msg_not_encrypted">Сообщения не защищены сквозным шифрованием. Администраторы сайта могут читать их, чтобы обеспечивать безопасность сайта.</string>
     <string name="msg_long_press">Нажмите и удерживайте сообщение, чтобы пожаловаться на него или удалить своё в течение 24 часов.</string>
     <string name="msg_request_from">%1$s хочет вам написать.</string>
     <string name="msg_delete_request_q">Удалить этот запрос? Отправитель об этом не узнает.</string>
