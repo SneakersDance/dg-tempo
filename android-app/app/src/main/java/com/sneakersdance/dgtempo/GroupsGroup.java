@@ -20,6 +20,9 @@ final class GroupsGroup extends GroupsScreen {
     private final String slug;
     private String name;
     GroupsApi.Group g;
+    /** The Listings sub-tab instead of the feed. */
+    private boolean listings = false;
+    private final GroupsApi.ListingFilter filter = new GroupsApi.ListingFilter();
 
     GroupsGroup(GroupsTab t, String slug, String name) { super(t); this.slug = slug; this.name = name; }
 
@@ -61,7 +64,10 @@ final class GroupsGroup extends GroupsScreen {
         } else if (me.canAsk) {
             ui.button(b, R.string.gr_ask, true, v -> askToJoin());
         }
-        if (me.active() && me.canPost) ui.button(b, R.string.gr_new_post, true, v -> open(new GroupsCompose(tab, g, null)));
+        if (me.active() && me.canPost) {
+            if (listings) ui.button(b, R.string.li_new, true, v -> open(new GroupsListingForm(tab, g, null)));
+            else ui.button(b, R.string.gr_new_post, true, v -> open(new GroupsCompose(tab, g, null)));
+        }
         if (me.active() || me.siteAdmin())
             ui.button(b, me.canModerate ? R.string.gr_members_mod : R.string.gr_members, false, v -> open(new GroupsMembers(tab, g)));
         if (me.canEdit || me.canOwn) ui.button(b, R.string.gr_settings, false, v -> open(new GroupsSettings(tab, g)));
@@ -86,7 +92,29 @@ final class GroupsGroup extends GroupsScreen {
             empty(body, R.string.gr_members_only);
             return;
         }
+        LinearLayout seg = new LinearLayout(a);
+        seg.setPadding(0, 0, 0, ui.dp(6));
+        int[] names = {R.string.gr_posts, R.string.li_listings};
+        android.widget.Button[] sb = new android.widget.Button[2];
+        for (int i = 0; i < 2; i++) {
+            android.widget.Button x = new android.widget.Button(a, null, 0, R.style.BtnGhost);
+            x.setText(names[i]); x.setAllCaps(false);
+            final boolean l = i == 1;
+            x.setOnClickListener(v -> { if (listings != l) { listings = l; reload(); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(42), 1);
+            if (i > 0) lp.setMarginStart(ui.dp(6));
+            seg.addView(x, lp);
+            sb[i] = x;
+        }
+        ui.choose(sb, listings ? 1 : 0);
+        body.addView(seg);
         LinearLayout feed = ui.vertical();
+        if (listings) {
+            GroupsListings.filters(this, body, filter, this::reload);
+            body.addView(feed);
+            GroupsListings.list(this, feed, slug, filter);
+            return;
+        }
         body.addView(feed);
         pages(feed, c -> api.posts(slug, c), (l, p) -> postCard(this, l, p, false), first -> {
             if (!first.pinned.isEmpty()) ui.section(feed, a.getString(R.string.gr_pinned));
@@ -124,6 +152,7 @@ final class GroupsGroup extends GroupsScreen {
 
     /** A post in a feed: group (on Home), author, time, the start of the text, likes and comments. */
     static void postCard(GroupsScreen s, LinearLayout list, GroupsApi.Post p, boolean showGroup) {
+        if (p.isListing()) { GroupsListings.card(s, list, p, showGroup); return; }
         GroupsUi ui = s.ui;
         LinearLayout c = ui.tapCard(list, v -> s.open(new GroupsPost(s.tab, p.id)));
         LinearLayout line = new LinearLayout(s.a);

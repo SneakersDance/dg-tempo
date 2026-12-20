@@ -80,7 +80,11 @@ final class GroupsPost extends GroupsScreen {
         }, e -> { composer.setVisibility(View.GONE); failed(body, e); });
     }
 
-    private boolean canPost() { return group != null && group.me.canPost && thread.post.visible(); }
+    /** Done and withdrawn listings stay readable but take no comments (listings.md). */
+    private boolean canPost() {
+        GroupsApi.Post p = thread.post;
+        return group != null && group.me.canPost && p.visible() && !(p.isListing() && p.listing.closed());
+    }
     private boolean siteAdmin() { return group != null && group.me.siteAdmin(); }
 
     private void render() {
@@ -96,8 +100,13 @@ final class GroupsPost extends GroupsScreen {
         line.addView(who, new LinearLayout.LayoutParams(0, -2, 1));
         if (p.pinned) ui.tag(line, a.getString(R.string.gr_pinned), ui.cAccent);
         c.addView(line);
+        if (p.isListing()) {
+            ui.trust(c, p.authorTrust);
+            GroupsListings.detail(this, c, p, this::reload);
+        }
         TextView t = ui.userText(c, p.body, 16);
         t.setPadding(0, ui.dp(6), 0, ui.dp(6));
+        if (p.body == null || p.body.isEmpty()) t.setVisibility(View.GONE);
         if (!p.visible()) removedNote(c, "post", p.id, p.status, p.removedReason, p.mine);
 
         LinearLayout b = ui.buttons(c);
@@ -114,7 +123,9 @@ final class GroupsPost extends GroupsScreen {
                 like.setEnabled(true);
             }, e -> { like.setEnabled(true); ui.toast(ui.error(e)); });
         });
-        if (p.canEdit) ui.button(b, R.string.gr_edit, false, v -> open(new GroupsCompose(tab, group, p)));
+        if (p.isListing()) GroupsListings.authorControls(this, b, p, this::reload);
+        if (p.canEdit && !(p.isListing() && p.listing.done()))
+            ui.button(b, R.string.gr_edit, false, v -> open(p.isListing() ? new GroupsListingForm(tab, group, p) : new GroupsCompose(tab, group, p)));
         if (p.mine) ui.button(b, R.string.gr_delete, false, v -> ui.confirm(a.getString(R.string.gr_delete_post_q), R.string.gr_delete,
                 () -> act(() -> api.deletePost(p.id), tab::pop)));
         if (!p.mine && p.visible()) ui.button(b, R.string.gr_report, false, v -> GroupsReport.show(this, "post", p.id));
@@ -126,6 +137,8 @@ final class GroupsPost extends GroupsScreen {
                 ui.button(b, R.string.gr_restore, false, v -> act(() -> api.restorePost(p.id), null));
             }
         }
+
+        if (p.isListing()) GroupsListings.messageButton(this, c, p);
 
         int n = 0;
         for (GroupsApi.Comment cm : thread.comments) n += cm.size();

@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Groups phase 1 over /api/v1 (docs/groups/app.md in the website repo): the calls, and the DTOs
- * parsed from their JSON. The parsers use org.json only (no android.*), so they are unit-tested on
+ * Groups (phase 1), listings and messages (phase 2) over /api/v1 (docs/groups/app.md in the website
+ * repo): the calls, and the DTOs parsed from their JSON. The parsers use org.json only (no android.*), so they are unit-tested on
  * the JVM. Every call blocks: run it off the main thread.
  */
 final class GroupsApi {
@@ -104,6 +104,10 @@ final class GroupsApi {
         Profile author;
         boolean pinned, liked, mine, canEdit, canModerate, appealed;
         int comments, likes;
+        /** Only for kind "listing". */
+        Listing listing;
+        /** The author's trust facts (listings.md); sent with listings, may be null. */
+        Trust authorTrust;
         static Post from(JSONObject o) {
             Post p = new Post();
             p.id = str(o, "id");
@@ -116,9 +120,226 @@ final class GroupsApi {
             p.comments = o.optInt("comments"); p.likes = o.optInt("likes"); p.liked = o.optBoolean("liked");
             p.mine = o.optBoolean("mine"); p.canEdit = o.optBoolean("canEdit"); p.canModerate = o.optBoolean("canModerate");
             p.appealed = o.optBoolean("appealed");
+            p.listing = Listing.from(o.optJSONObject("listing"));
+            p.authorTrust = Trust.from(o.optJSONObject("authorTrust"));
             return p;
         }
         boolean visible() { return "visible".equals(status); }
+        boolean isListing() { return listing != null; }
+    }
+
+    /** Trust facts, no ratings (listings.md, "Trust facts"). */
+    static final class Trust {
+        String memberSince;
+        int handovers, groups;
+        boolean warning, newAccount;
+        static Trust from(JSONObject o) {
+            if (o == null) return null;
+            Trust t = new Trust();
+            t.memberSince = str(o, "memberSince"); t.handovers = o.optInt("handovers"); t.groups = o.optInt("groups");
+            t.warning = o.optBoolean("warning"); t.newAccount = o.optBoolean("newAccount");
+            return t;
+        }
+    }
+
+    static final String[] LISTING_TYPES = {"giveaway", "trade", "swap", "wanted"};
+    static final String[] LISTING_CATEGORIES = {"sneakers", "clothing", "toys", "other"};
+    static final String[] LISTING_CONDITIONS = {"new", "like_new", "worn", "well_worn"};
+    static final String[] LISTING_HANDOVERS = {"shipping", "meetup", "either"};
+    static final String[] LISTING_STATUSES = {"open", "reserved", "done", "withdrawn"};
+    static final int TITLE_MAX = 100, SIZE_MAX = 30, CITY_MAX = 80, LOOKING_FOR_MAX = 300, LISTING_BODY_MAX = 10000, MESSAGE_MAX = 4000;
+
+    /** The listing fields of a post (website src/lib/groups/listings.ts, ListingDto). */
+    static final class Listing {
+        String type, category, title, size, condition, country, city, handover, lookingFor, status, statusChangedAt;
+        /** Who it went to (done) or is reserved for; shown to the author, that member and moderators. */
+        Profile other;
+        boolean otherConfirmed, otherDeclined, awaitingMyConfirmation;
+        static Listing from(JSONObject o) {
+            if (o == null) return null;
+            Listing l = new Listing();
+            l.type = o.optString("type", "giveaway"); l.category = o.optString("category", "other"); l.title = o.optString("title", "");
+            l.size = str(o, "size"); l.condition = str(o, "condition"); l.country = str(o, "country"); l.city = str(o, "city");
+            l.handover = o.optString("handover", "either"); l.lookingFor = str(o, "lookingFor");
+            l.status = o.optString("status", "open"); l.statusChangedAt = str(o, "statusChangedAt");
+            l.other = Profile.from(o.optJSONObject("other"));
+            l.otherConfirmed = o.optBoolean("otherConfirmed"); l.otherDeclined = o.optBoolean("otherDeclined");
+            l.awaitingMyConfirmation = o.optBoolean("awaitingMyConfirmation");
+            return l;
+        }
+        boolean open() { return "open".equals(status); }
+        boolean reserved() { return "reserved".equals(status); }
+        boolean done() { return "done".equals(status); }
+        boolean withdrawn() { return "withdrawn".equals(status); }
+        /** Done or withdrawn: readable, greyed out, no comments. */
+        boolean closed() { return done() || withdrawn(); }
+
+        /** The author's possible moves (website statusChangeAllowed): open↔reserved, →withdrawn, withdrawn→open, →done. */
+        boolean canReserve() { return open(); }
+        boolean canReopen() { return reserved() || withdrawn(); }
+        boolean canWithdraw() { return open() || reserved(); }
+        boolean canMarkDone() { return open() || reserved(); }
+    }
+
+    /** What a new or edited listing sends (POST /groups/{slug}/posts, PATCH /posts/{id}/listing). */
+    static final class ListingInput {
+        String type, category, title, size, condition, country, city, handover, lookingFor, body;
+
+        static boolean tradeLike(String type) { return "trade".equals(type) || "swap".equals(type); }
+
+        /** The first field the server would refuse (same names as its INVALID detail), or null. */
+        String problem() {
+            if (!in(LISTING_TYPES, type)) return "type";
+            if (!in(LISTING_CATEGORIES, category)) return "category";
+            if (title == null || title.trim().isEmpty() || title.trim().length() > TITLE_MAX) return "title";
+            if (size != null && size.trim().length() > SIZE_MAX) return "size";
+            if (condition != null && !condition.isEmpty() && !in(LISTING_CONDITIONS, condition)) return "condition";
+            if (country != null && !country.isEmpty() && !country.matches("[A-Z]{2}")) return "country";
+            if (city != null && city.trim().length() > CITY_MAX) return "city";
+            if (!in(LISTING_HANDOVERS, handover)) return "handover";
+            if (lookingFor != null && lookingFor.trim().length() > LOOKING_FOR_MAX) return "lookingFor";
+            if (body != null && body.trim().length() > LISTING_BODY_MAX) return "body";
+            return null;
+        }
+
+        private static Object opt(String s) { return s == null || s.trim().isEmpty() ? JSONObject.NULL : s.trim(); }
+
+        /** The listing object; looking for only on trade and swap, empty optional fields as null. */
+        JSONObject listingJson() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("type", type); o.put("category", category); o.put("title", title == null ? "" : title.trim());
+                o.put("size", opt(size)); o.put("condition", opt(condition)); o.put("country", opt(country));
+                o.put("city", opt(city)); o.put("handover", handover);
+                o.put("lookingFor", tradeLike(type) ? opt(lookingFor) : JSONObject.NULL);
+            } catch (JSONException ignored) {}
+            return o;
+        }
+
+        /** New listing: {kind: "listing", body, listing: {…}}. */
+        JSONObject createJson() {
+            JSONObject o = new JSONObject();
+            try { o.put("kind", "listing"); o.put("body", body == null ? "" : body.trim()); o.put("listing", listingJson()); } catch (JSONException ignored) {}
+            return o;
+        }
+
+        /** Editing: the fields and the body in one object. */
+        JSONObject patchJson() {
+            JSONObject o = listingJson();
+            try { o.put("body", body == null ? "" : body.trim()); } catch (JSONException ignored) {}
+            return o;
+        }
+    }
+
+    static boolean in(String[] all, String v) {
+        if (v == null) return false;
+        for (String s : all) if (s.equals(v)) return true;
+        return false;
+    }
+
+    /** Listing filters (listings.md, "Filters"); null means any. Status: null = open (the server's default), "any" = all. */
+    static final class ListingFilter {
+        String type, category, country, city, handover, status, size;
+        String[] query() {
+            return new String[]{"type", type, "category", category, "country", country, "city", city,
+                    "handover", handover, "status", status, "size", size};
+        }
+    }
+
+    /** A listing attached to a conversation or message ("About: …"). */
+    static final class ListingRef {
+        String postId, title, status, type, groupSlug, groupName;
+        static ListingRef from(JSONObject o) {
+            if (o == null) return null;
+            ListingRef r = new ListingRef();
+            r.postId = str(o, "postId"); r.title = o.optString("title", ""); r.status = o.optString("status", "open"); r.type = o.optString("type", "");
+            JSONObject g = o.optJSONObject("group");
+            if (g != null) { r.groupSlug = str(g, "slug"); r.groupName = g.optString("name", ""); }
+            return r;
+        }
+    }
+
+    /** One conversation (website src/lib/messages/conversations.ts, ConversationDto). */
+    static final class Conversation {
+        String id, myStatus, sendState, lastBody, lastStatus, lastAt, lastMessageAt;
+        Profile other;
+        Trust otherTrust;
+        boolean canSend, lastMine, hasLast;
+        ListingRef listing;
+        int unread;
+        static Conversation from(JSONObject o) {
+            if (o == null) return null;
+            Conversation c = new Conversation();
+            c.id = str(o, "id"); c.other = Profile.from(o.optJSONObject("other")); c.otherTrust = Trust.from(o.optJSONObject("otherTrust"));
+            c.myStatus = o.optString("myStatus", "accepted"); c.canSend = o.optBoolean("canSend"); c.sendState = o.optString("sendState", "send");
+            c.listing = ListingRef.from(o.optJSONObject("listing"));
+            JSONObject l = o.optJSONObject("lastMessage");
+            if (l != null) {
+                c.hasLast = true; c.lastBody = str(l, "body"); c.lastMine = l.optBoolean("mine");
+                c.lastStatus = l.optString("status", "visible"); c.lastAt = str(l, "createdAt");
+            }
+            c.unread = o.optInt("unread"); c.lastMessageAt = str(o, "lastMessageAt");
+            return c;
+        }
+        /** Not yet accepted by me: Accept, Delete, Block and report. */
+        boolean request() { return "request".equals(myStatus); }
+    }
+
+    static final class Message {
+        String id, body, status, createdAt;
+        boolean mine, canDelete;
+        ListingRef listing;
+        static Message from(JSONObject o) {
+            Message m = new Message();
+            m.id = str(o, "id"); m.mine = o.optBoolean("mine"); m.body = str(o, "body"); m.status = o.optString("status", "visible");
+            m.listing = ListingRef.from(o.optJSONObject("listing")); m.canDelete = o.optBoolean("canDelete"); m.createdAt = str(o, "createdAt");
+            return m;
+        }
+        /** Deleted by its sender or removed by the site: only a placeholder is shown. */
+        boolean gone() { return body == null; }
+        boolean removed() { return "removed".equals(status); }
+    }
+
+    /** GET /conversations/{id}/messages: oldest first. */
+    static final class MessagePage {
+        final Conversation conversation; final List<Message> items; final boolean hasOlder;
+        MessagePage(Conversation c, List<Message> m, boolean older) { conversation = c; items = m; hasOlder = older; }
+        static MessagePage from(JSONObject o) {
+            return new MessagePage(Conversation.from(o.optJSONObject("conversation")), list(o.optJSONArray("items"), Message::from), o.optBoolean("hasOlder"));
+        }
+    }
+
+    /** The answer to sending: the conversation as it is now, and the new message. */
+    static final class Sent {
+        final Conversation conversation; final Message message;
+        Sent(Conversation c, Message m) { conversation = c; message = m; }
+        static Sent from(JSONObject o) {
+            JSONObject m = o.optJSONObject("message");
+            return new Sent(Conversation.from(o.optJSONObject("conversation")), m == null ? null : Message.from(m));
+        }
+    }
+
+    /** The Messages badge: unread messages plus open requests. */
+    static final class Counts {
+        final int unread, requests;
+        Counts(int u, int r) { unread = u; requests = r; }
+        static Counts from(JSONObject o) { return new Counts(Math.max(0, o.optInt("unread")), Math.max(0, o.optInt("requests"))); }
+        int total() { return unread + requests; }
+    }
+
+    static final class Block {
+        Profile profile; String blockedAt;
+        static Block from(JSONObject o) { Block b = new Block(); b.profile = Profile.from(o.optJSONObject("profile")); b.blockedAt = str(o, "blockedAt"); return b; }
+    }
+
+    /** Who may send me message requests; requestsOff when the site switched my own requests off. */
+    static final class MessagePrefs {
+        String requestsFrom; boolean requestsOff;
+        static MessagePrefs from(JSONObject o) {
+            MessagePrefs p = new MessagePrefs();
+            p.requestsFrom = o.optString("requestsFrom", "anyone"); p.requestsOff = o.optBoolean("requestsOff");
+            return p;
+        }
     }
 
     static final class Comment {
@@ -161,7 +382,7 @@ final class GroupsApi {
     }
 
     static final class Notification {
-        String id, kind, groupSlug, groupName, postId, commentId, detail, createdAt;
+        String id, kind, groupSlug, groupName, postId, commentId, conversationId, detail, createdAt;
         Profile actor;
         boolean read;
         static Notification from(JSONObject o) {
@@ -169,7 +390,7 @@ final class GroupsApi {
             n.id = str(o, "id"); n.kind = o.optString("kind", ""); n.actor = Profile.from(o.optJSONObject("actor"));
             JSONObject g = o.optJSONObject("group");
             if (g != null) { n.groupSlug = str(g, "slug"); n.groupName = g.optString("name", ""); }
-            n.postId = str(o, "postId"); n.commentId = str(o, "commentId"); n.detail = str(o, "detail");
+            n.postId = str(o, "postId"); n.commentId = str(o, "commentId"); n.conversationId = str(o, "conversationId"); n.detail = str(o, "detail");
             n.read = o.optBoolean("read"); n.createdAt = str(o, "createdAt");
             return n;
         }
@@ -389,4 +610,85 @@ final class GroupsApi {
     }
     int unreadCount() throws Account.ApiError { return get("/api/v1/notifications/count").optInt("unread"); }
     void markAllRead() throws Account.ApiError { send("POST", "/api/v1/notifications/read", null); }
+
+    // ---------------------------------------------------------------- listings
+
+    /** A group's listings (slug), or listings across every group I can read (slug null). */
+    Page<Post> listings(String slug, ListingFilter f, String cursor) throws Account.ApiError {
+        String[] fq = f == null ? new String[0] : f.query();
+        String[] kv;
+        String path;
+        if (slug != null) {
+            path = g(slug) + "/posts";
+            kv = new String[fq.length + 4];
+            kv[0] = "kind"; kv[1] = "listing";
+            System.arraycopy(fq, 0, kv, 2, fq.length);
+        } else {
+            path = "/api/v1/listings";
+            kv = new String[fq.length + 2];
+            System.arraycopy(fq, 0, kv, 0, fq.length);
+        }
+        kv[kv.length - 2] = "cursor"; kv[kv.length - 1] = cursor;
+        return Page.from(get(q(path, kv)), Post::from);
+    }
+
+    Post newListing(String slug, ListingInput in) throws Account.ApiError { return Post.from(send("POST", g(slug) + "/posts", in.createJson())); }
+    Post editListing(String id, ListingInput in) throws Account.ApiError { return Post.from(send("PATCH", p(id) + "/listing", in.patchJson())); }
+
+    /** status: open, reserved, withdrawn or done (done needs otherUserId; reserved may name one). */
+    Post setListingStatus(String id, String status, String otherUserId) throws Account.ApiError {
+        return Post.from(send("PATCH", p(id) + "/listing", obj("status", status, "otherUserId", otherUserId)));
+    }
+
+    /** People I messaged about this listing: the "Mark done" picker. */
+    List<Profile> listingContacts(String id) throws Account.ApiError { return list(get(p(id) + "/listing/contacts").optJSONArray("items"), Profile::from); }
+
+    /** The other member: "Yes, we did this handover" or "No". */
+    Post confirmHandover(String id, boolean yes) throws Account.ApiError { return Post.from(send("POST", p(id) + "/listing/confirm", obj("yes", yes))); }
+
+    // ---------------------------------------------------------------- messages
+
+    private static String cv(String id) { return "/api/v1/conversations/" + enc(id); }
+
+    /** box: inbox or requests. */
+    Page<Conversation> conversations(String box, String cursor) throws Account.ApiError {
+        return Page.from(get(q("/api/v1/conversations", "box", box, "cursor", cursor)), Conversation::from);
+    }
+
+    /** Starts a conversation with a member (by handle or id), or adds to the one we already have. */
+    Sent startConversation(String handle, String userId, String listingPostId, String body) throws Account.ApiError {
+        return Sent.from(send("POST", "/api/v1/conversations", obj("handle", handle, "userId", userId, "listingPostId", listingPostId, "body", body)));
+    }
+
+    Conversation conversation(String id) throws Account.ApiError { return Conversation.from(get(cv(id))); }
+
+    /** Oldest first; `after` for polling, `before` for older ones; marks the conversation read. */
+    MessagePage messages(String id, String after, String before) throws Account.ApiError {
+        return MessagePage.from(get(q(cv(id) + "/messages", "after", after, "before", before)));
+    }
+
+    Sent sendMessage(String id, String body, String listingPostId) throws Account.ApiError {
+        return Sent.from(send("POST", cv(id) + "/messages", obj("body", body, "listingPostId", listingPostId)));
+    }
+
+    Conversation acceptConversation(String id) throws Account.ApiError { return Conversation.from(send("POST", cv(id) + "/accept", null)); }
+    void declineConversation(String id) throws Account.ApiError { send("POST", cv(id) + "/decline", null); }
+    void leaveConversation(String id) throws Account.ApiError { send("POST", cv(id) + "/leave", null); }
+
+    void deleteMessage(String id) throws Account.ApiError { send("DELETE", "/api/v1/messages/" + enc(id), null); }
+    void reportMessage(String id, String reason, String note) throws Account.ApiError {
+        send("POST", "/api/v1/messages/" + enc(id) + "/report", obj("reason", reason, "note", note));
+    }
+
+    Counts messageCounts() throws Account.ApiError { return Counts.from(get("/api/v1/messages/count")); }
+
+    List<Block> blocks() throws Account.ApiError { return list(get("/api/v1/blocks").optJSONArray("items"), Block::from); }
+    void block(String userId, String handle) throws Account.ApiError { send("POST", "/api/v1/blocks", obj("userId", userId, "handle", handle)); }
+    void unblock(String userId) throws Account.ApiError { send("DELETE", "/api/v1/blocks/" + enc(userId), null); }
+
+    MessagePrefs messagePrefs() throws Account.ApiError { return MessagePrefs.from(get("/api/v1/me/message-prefs")); }
+    /** anyone or groups. */
+    MessagePrefs setMessagePrefs(String requestsFrom) throws Account.ApiError {
+        return MessagePrefs.from(send("PUT", "/api/v1/me/message-prefs", obj("requestsFrom", requestsFrom)));
+    }
 }

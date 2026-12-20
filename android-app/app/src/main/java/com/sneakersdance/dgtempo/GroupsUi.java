@@ -287,6 +287,141 @@ final class GroupsUi {
         }
     }
 
+    // ---------------------------------------------------------------- listings and trust
+
+    String listingType(String t) {
+        switch (t == null ? "" : t) {
+            case "giveaway": return a.getString(R.string.li_type_giveaway);
+            case "trade": return a.getString(R.string.li_type_trade);
+            case "swap": return a.getString(R.string.li_type_swap);
+            default: return a.getString(R.string.li_type_wanted);
+        }
+    }
+
+    String category(String c) {
+        switch (c == null ? "" : c) {
+            case "sneakers": return a.getString(R.string.li_cat_sneakers);
+            case "clothing": return a.getString(R.string.li_cat_clothing);
+            case "toys": return a.getString(R.string.li_cat_toys);
+            default: return a.getString(R.string.li_cat_other);
+        }
+    }
+
+    String condition(String c) {
+        switch (c == null ? "" : c) {
+            case "new": return a.getString(R.string.li_cond_new);
+            case "like_new": return a.getString(R.string.li_cond_like_new);
+            case "worn": return a.getString(R.string.li_cond_worn);
+            default: return a.getString(R.string.li_cond_well_worn);
+        }
+    }
+
+    String handover(String h) {
+        switch (h == null ? "" : h) {
+            case "shipping": return a.getString(R.string.li_hand_shipping);
+            case "meetup": return a.getString(R.string.li_hand_meetup);
+            default: return a.getString(R.string.li_hand_either);
+        }
+    }
+
+    String listingStatus(String st) {
+        switch (st == null ? "" : st) {
+            case "reserved": return a.getString(R.string.li_status_reserved);
+            case "done": return a.getString(R.string.li_status_done);
+            case "withdrawn": return a.getString(R.string.li_status_withdrawn);
+            case "any": return a.getString(R.string.li_status_any);
+            default: return a.getString(R.string.li_status_open);
+        }
+    }
+
+    int statusColor(String st) { return "open".equals(st) ? cAccent : "reserved".equals(st) ? cText : cMuted; }
+
+    /** A country's name in the player's language, from its ISO code. */
+    String country(String code) {
+        if (code == null || code.isEmpty()) return "";
+        String n = new java.util.Locale("", code).getDisplayCountry(a.getResources().getConfiguration().getLocales().get(0));
+        return n == null || n.isEmpty() ? code : n;
+    }
+
+    /** All ISO countries, sorted by their name in the player's language: {codes, names}. */
+    String[][] countries() {
+        String[] codes = java.util.Locale.getISOCountries();
+        java.util.List<String[]> l = new java.util.ArrayList<>();
+        for (String c : codes) l.add(new String[]{c, country(c)});
+        java.text.Collator col = java.text.Collator.getInstance(a.getResources().getConfiguration().getLocales().get(0));
+        l.sort((x, y) -> col.compare(x[1], y[1]));
+        String[][] out = new String[2][l.size()];
+        for (int i = 0; i < l.size(); i++) { out[0][i] = l.get(i)[0]; out[1][i] = l.get(i)[1]; }
+        return out;
+    }
+
+    String location(GroupsApi.Listing l) {
+        String c = country(l.country), city = l.city == null ? "" : l.city;
+        if (city.isEmpty()) return c;
+        return c.isEmpty() ? city : city + ", " + c;
+    }
+
+    /** "Member since March 2026 · Handovers: 2 · Groups: 3" (no ratings). */
+    String trustLine(GroupsApi.Trust t) {
+        if (t == null) return "";
+        long at = WatchActivity.parseTime(t.memberSince);
+        String since = at <= 0 ? "" : android.text.format.DateUtils.formatDateTime(a, at,
+                android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY | android.text.format.DateUtils.FORMAT_SHOW_YEAR);
+        return s(R.string.li_trust, since, t.handovers, t.groups);
+    }
+
+    /** The trust facts and, when they apply, the warning and new-account badges. */
+    void trust(ViewGroup parent, GroupsApi.Trust t) {
+        if (t == null) return;
+        TextView line = muted(parent, trustLine(t));
+        line.setTextSize(12);
+        if (t.newAccount || t.warning) {
+            LinearLayout tags = new LinearLayout(a);
+            tags.setGravity(Gravity.CENTER_VERTICAL);
+            tags.setPadding(0, dp(3), 0, dp(2));
+            if (t.newAccount) ((LinearLayout.LayoutParams) tag(tags, a.getString(R.string.li_new_account), cAccent).getLayoutParams()).setMarginStart(0);
+            if (t.warning) {
+                TextView w = tag(tags, a.getString(R.string.li_warning_tag), cDanger);
+                if (!t.newAccount) ((LinearLayout.LayoutParams) w.getLayoutParams()).setMarginStart(0);
+            }
+            parent.addView(tags);
+            if (t.warning) text(parent, a.getString(R.string.li_warning), 12, cDanger);
+        }
+    }
+
+    /** "Never send money or ID documents…", shown above every "Message" button. */
+    TextView scamWarning(ViewGroup parent) {
+        TextView t = text(parent, a.getString(R.string.li_scam_warning), 13, cText);
+        t.setPadding(dp(10), dp(8), dp(10), dp(8));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(dp(8)); bg.setStroke(dp(1), cDanger);
+        t.setBackground(bg);
+        ((LinearLayout.LayoutParams) t.getLayoutParams()).topMargin = dp(8);
+        return t;
+    }
+
+    /**
+     * A row of choices that scrolls sideways, the chosen one filled; `go` gets the value. values[i]
+     * null means "any".
+     */
+    void chips(ViewGroup parent, String[] values, String[] labels, String chosen, Consumer<String> go) {
+        LinearLayout row = buttons(parent);
+        Button[] seg = new Button[values.length];
+        int on = 0;
+        for (int i = 0; i < values.length; i++) {
+            final String v = values[i];
+            seg[i] = button(row, labels[i], false, x -> go.accept(v));
+            if (android.text.TextUtils.equals(v, chosen)) on = i;
+        }
+        choose(seg, on);
+    }
+
+    /** "Name · @handle" pickers for the Mark done dialog and the like. */
+    void pick(CharSequence title, String[] labels, java.util.function.IntConsumer go) {
+        new AlertDialog.Builder(a).setTitle(title).setItems(labels, (d, w) -> go.accept(w))
+                .setNegativeButton(R.string.up_cancel, null).show();
+    }
+
     // ---------------------------------------------------------------- errors
 
     /** The server's error code in the player's language (src/lib/tempo/errors.ts). */
@@ -303,6 +438,11 @@ final class GroupsUi {
             case "APPEAL_USED": return a.getString(R.string.gr_err_appeal_used);
             case "CONFLICT": return a.getString(R.string.gr_err_conflict);
             case "LIMIT": return limit(e.detail("limit"));
+            case "MESSAGES_CLOSED": return a.getString(R.string.msg_err_closed);
+            case "BLOCKED": return a.getString(R.string.msg_err_blocked);
+            case "REQUEST_PENDING": return a.getString(R.string.msg_err_pending);
+            case "REQUEST_DECLINED": return a.getString(R.string.msg_err_declined);
+            case "REQUESTS_OFF": return a.getString(R.string.msg_err_requests_off);
             case "INVALID":
                 if (field == null) return a.getString(R.string.acct_err_invalid);
                 switch (field) {
@@ -313,6 +453,14 @@ final class GroupsUi {
                     case "reason": return a.getString(R.string.gr_err_reason);
                     case "note": return a.getString(R.string.gr_report_note_needed);
                     case "goodFaith": return a.getString(R.string.gr_report_copyright_needed);
+                    case "type": case "category": case "condition": case "handover": case "status": return a.getString(R.string.li_err_choice);
+                    case "title": return a.getString(R.string.li_err_title);
+                    case "size": return a.getString(R.string.li_err_size);
+                    case "country": return a.getString(R.string.li_err_country);
+                    case "city": return a.getString(R.string.li_err_city);
+                    case "lookingFor": return a.getString(R.string.li_err_looking_for);
+                    case "otherUserId": return a.getString(R.string.li_err_other);
+                    case "listingPostId": return a.getString(R.string.gr_err_not_found);
                     default: return a.getString(R.string.acct_err_invalid);
                 }
             default: return AccountActivity.errorText(a, e);
@@ -329,6 +477,8 @@ final class GroupsUi {
             case "invites_per_day": return a.getString(R.string.gr_err_limit_invites);
             case "ask_again": return a.getString(R.string.gr_err_limit_ask_again);
             case "pinned": return a.getString(R.string.gr_err_limit_pinned);
+            case "messages_per_day": return a.getString(R.string.msg_err_limit_messages);
+            case "conversations_per_day": return a.getString(R.string.msg_err_limit_conversations);
             default: return a.getString(R.string.gr_err_limit);
         }
     }

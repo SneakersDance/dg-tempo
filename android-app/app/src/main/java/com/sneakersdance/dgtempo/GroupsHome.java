@@ -14,7 +14,8 @@ import java.util.List;
 
 /**
  * Groups home: My groups (invitations first, with Accept / Decline; unread counts; pending requests),
- * Browse (search, open / invite-only, paging), Home (posts across my groups), and New group.
+ * Browse (search, open / invite-only, paging), Home (posts across my groups), New group, and All
+ * listings (listings across every group I can read).
  */
 final class GroupsHome extends GroupsScreen {
     private static final int MINE = 0, BROWSE = 1, FEED = 2;
@@ -52,7 +53,20 @@ final class GroupsHome extends GroupsScreen {
     // ---------------------------------------------------------------- My groups
 
     private void mine(LinearLayout list) {
-        ui.wide(list, R.string.gr_new_group, true, v -> open(new GroupsCreate(tab)));
+        LinearLayout top = new LinearLayout(a);
+        android.widget.Button ng = new android.widget.Button(a, null, 0, R.style.BtnAccent);
+        ng.setText(R.string.gr_new_group); ng.setAllCaps(false);
+        ng.setOnClickListener(v -> open(new GroupsCreate(tab)));
+        top.addView(ng, new LinearLayout.LayoutParams(0, ui.dp(46), 1));
+        android.widget.Button al = new android.widget.Button(a, null, 0, R.style.BtnGhost);
+        al.setText(R.string.li_all); al.setAllCaps(false);
+        al.setOnClickListener(v -> open(new GroupsListings(tab)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(46), 1);
+        lp.setMarginStart(ui.dp(8));
+        top.addView(al, lp);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-1, -2);
+        tlp.topMargin = ui.dp(8);
+        list.addView(top, tlp);
         View sp = spinner(list);
         run(api::mine, groups -> {
             list.removeView(sp);
