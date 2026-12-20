@@ -564,7 +564,7 @@
     <string name="up_started">Uploading in the background. You can keep using the app.</string>
     <string name="up_err_closed">Sharing is not open yet.</string>
     <string name="up_err_blocked">Uploading is blocked on this account.</string>
-    <string name="up_err_limit">Upload limit reached (10 minutes, 1 GB, 10 a day, 100 videos).</string>
+    <string name="up_err_limit">Upload limit reached (30 minutes, 1 GB, 10 a day, 100 videos).</string>
     <string name="up_err_consent">Tick all three statements.</string>
     <!-- app navigation, Videos, Me, upload progress (docs/dg-tempo/app-navigation.md) -->
     <string name="rec_opt_wifi">Upload on Wi-Fi only</string>
@@ -1143,4 +1143,7 @@
     <string name="se_none">Nothing found for “%1$s”.</string>
     <string name="se_closed">Search isn’t open yet.</string>
     <string name="gr_saving">Saving…</string>
+    <string name="gr_cancel_invite">Cancel invite</string>
+    <string name="gr_cancel_invite_q">Take back this invite?</string>
+    <string name="gr_log_cancel_invite">took back an invite</string>
 </resources>

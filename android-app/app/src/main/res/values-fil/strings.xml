@@ -562,7 +562,7 @@
     <string name="up_started">Nag-a-upload sa background. Puwede mong ituloy ang paggamit ng app.</string>
     <string name="up_err_closed">Hindi pa bukas ang pagbabahagi.</string>
     <string name="up_err_blocked">Naka-block ang pag-upload sa account na ito.</string>
-    <string name="up_err_limit">Naabot na ang limit sa pag-upload (10 minuto, 1 GB, 10 bawat araw, 100 video).</string>
+    <string name="up_err_limit">Naabot na ang limit sa pag-upload (30 minuto, 1 GB, 10 bawat araw, 100 video).</string>
     <string name="up_err_consent">Lagyan ng tsek ang tatlong pahayag.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Mag-upload sa Wi-Fi lang</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">Walang nahanap para sa “%1$s”.</string>
     <string name="se_closed">Hindi pa bukas ang paghahanap.</string>
     <string name="gr_saving">Sine-save…</string>
+    <string name="gr_cancel_invite">Kanselahin ang imbitasyon</string>
+    <string name="gr_cancel_invite_q">Bawiin ang imbitasyong ito?</string>
+    <string name="gr_log_cancel_invite">binawi ang isang imbitasyon</string>
 </resources>

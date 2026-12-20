@@ -562,7 +562,7 @@
     <string name="up_started">Ana ɗorawa a bayan fage. Za ka iya ci gaba da amfani da manhajar.</string>
     <string name="up_err_closed">Ba a buɗe rabawa ba tukuna.</string>
     <string name="up_err_blocked">An toshe ɗorawa a wannan asusun.</string>
-    <string name="up_err_limit">An kai iyakar ɗorawa (minti 10, 1 GB, 10 a rana, bidiyo 100).</string>
+    <string name="up_err_limit">An kai iyakar ɗorawa (minti 30, 1 GB, 10 a rana, bidiyo 100).</string>
     <string name="up_err_consent">Yi alama a dukkan bayanai ukun.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Ɗora ta Wi-Fi kaɗai</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">Ba a sami komai ba don “%1$s”.</string>
     <string name="se_closed">Ba a buɗe nema ba tukuna.</string>
     <string name="gr_saving">Ana adanawa…</string>
+    <string name="gr_cancel_invite">Soke gayyata</string>
+    <string name="gr_cancel_invite_q">A janye wannan gayyatar?</string>
+    <string name="gr_log_cancel_invite">ya janye gayyata</string>
 </resources>

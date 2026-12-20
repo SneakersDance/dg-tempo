@@ -562,7 +562,7 @@
     <string name="up_started">กำลังอัปโหลดอยู่เบื้องหลัง คุณใช้แอปต่อได้</string>
     <string name="up_err_closed">ยังไม่เปิดให้แชร์</string>
     <string name="up_err_blocked">บัญชีนี้ถูกระงับการอัปโหลด</string>
-    <string name="up_err_limit">ถึงขีดจำกัดการอัปโหลดแล้ว (10 นาที, 1 GB, วันละ 10 คลิป, รวม 100 วิดีโอ)</string>
+    <string name="up_err_limit">ถึงขีดจำกัดการอัปโหลดแล้ว (30 นาที, 1 GB, วันละ 10 คลิป, รวม 100 วิดีโอ)</string>
     <string name="up_err_consent">ติ๊กข้อความทั้งสามข้อ</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">อัปโหลดผ่าน Wi-Fi เท่านั้น</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
     <string name="se_closed">การค้นหายังไม่เปิดให้ใช้</string>
     <string name="gr_saving">กำลังบันทึก…</string>
+    <string name="gr_cancel_invite">ยกเลิกคำเชิญ</string>
+    <string name="gr_cancel_invite_q">ถอนคำเชิญนี้ใช่ไหม</string>
+    <string name="gr_log_cancel_invite">ถอนคำเชิญ</string>
 </resources>

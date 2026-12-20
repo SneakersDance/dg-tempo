@@ -562,7 +562,7 @@
     <string name="up_started">ব্যাকগ্রাউন্ডে আপলোড হচ্ছে। আপনি অ্যাপ ব্যবহার করে যেতে পারেন।</string>
     <string name="up_err_closed">শেয়ারিং এখনও চালু হয়নি।</string>
     <string name="up_err_blocked">এই অ্যাকাউন্টে আপলোড বন্ধ করা আছে।</string>
-    <string name="up_err_limit">আপলোডের সীমা পূর্ণ হয়েছে (10 মিনিট, 1 GB, দিনে 10টি, মোট 100টি ভিডিও)।</string>
+    <string name="up_err_limit">আপলোডের সীমা পূর্ণ হয়েছে (30 মিনিট, 1 GB, দিনে 10টি, মোট 100টি ভিডিও)।</string>
     <string name="up_err_consent">তিনটি বিবৃতিতেই টিক দিন।</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">শুধু Wi-Fi-তে আপলোড করুন</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">“%1$s”-এর জন্য কিছু পাওয়া যায়নি।</string>
     <string name="se_closed">সার্চ এখনও চালু হয়নি।</string>
     <string name="gr_saving">সংরক্ষণ করা হচ্ছে…</string>
+    <string name="gr_cancel_invite">আমন্ত্রণ বাতিল করুন</string>
+    <string name="gr_cancel_invite_q">এই আমন্ত্রণ ফিরিয়ে নেবেন?</string>
+    <string name="gr_log_cancel_invite">একটি আমন্ত্রণ ফিরিয়ে নিয়েছেন</string>
 </resources>

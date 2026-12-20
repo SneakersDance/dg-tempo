@@ -562,7 +562,7 @@
     <string name="up_started">بارگذاری در پس‌زمینه انجام می‌شود. می‌توانید به استفاده از برنامه ادامه دهید.</string>
     <string name="up_err_closed">اشتراک‌گذاری هنوز باز نشده است.</string>
     <string name="up_err_blocked">بارگذاری برای این حساب مسدود است.</string>
-    <string name="up_err_limit">به سقف بارگذاری رسیدید (۱۰ دقیقه، 1 GB، ۱۰ ویدیو در روز، ۱۰۰ ویدیو).</string>
+    <string name="up_err_limit">به سقف بارگذاری رسیدید (۳۰ دقیقه، 1 GB، ۱۰ ویدیو در روز، ۱۰۰ ویدیو).</string>
     <string name="up_err_consent">هر سه اظهار را علامت بزنید.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">بارگذاری فقط با Wi-Fi</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
     <string name="se_closed">جستجو هنوز باز نشده است.</string>
     <string name="gr_saving">در حال ذخیره…</string>
+    <string name="gr_cancel_invite">لغو دعوت</string>
+    <string name="gr_cancel_invite_q">این دعوت پس گرفته شود؟</string>
+    <string name="gr_log_cancel_invite">یک دعوت را پس گرفت</string>
 </resources>

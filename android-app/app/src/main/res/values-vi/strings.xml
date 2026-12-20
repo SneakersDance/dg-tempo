@@ -562,7 +562,7 @@
     <string name="up_started">Đang tải lên trong nền. Bạn có thể tiếp tục dùng ứng dụng.</string>
     <string name="up_err_closed">Tính năng chia sẻ chưa mở.</string>
     <string name="up_err_blocked">Tài khoản này đã bị chặn tải lên.</string>
-    <string name="up_err_limit">Đã đạt giới hạn tải lên (10 phút, 1 GB, 10 video mỗi ngày, 100 video).</string>
+    <string name="up_err_limit">Đã đạt giới hạn tải lên (30 phút, 1 GB, 10 video mỗi ngày, 100 video).</string>
     <string name="up_err_consent">Hãy đánh dấu cả ba cam kết.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Chỉ tải lên qua Wi-Fi</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">Không tìm thấy kết quả cho “%1$s”.</string>
     <string name="se_closed">Tính năng tìm kiếm chưa mở.</string>
     <string name="gr_saving">Đang lưu…</string>
+    <string name="gr_cancel_invite">Hủy lời mời</string>
+    <string name="gr_cancel_invite_q">Rút lại lời mời này?</string>
+    <string name="gr_log_cancel_invite">đã rút lại một lời mời</string>
 </resources>

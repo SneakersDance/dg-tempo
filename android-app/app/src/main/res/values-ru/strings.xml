@@ -562,7 +562,7 @@
     <string name="up_started">Загрузка идёт в фоне. Можно продолжать пользоваться приложением.</string>
     <string name="up_err_closed">Публикация пока не открыта.</string>
     <string name="up_err_blocked">Загрузка для этого аккаунта заблокирована.</string>
-    <string name="up_err_limit">Достигнут лимит загрузки (10 минут, 1 GB, 10 в день, 100 видео).</string>
+    <string name="up_err_limit">Достигнут лимит загрузки (30 минут, 1 GB, 10 в день, 100 видео).</string>
     <string name="up_err_consent">Отметьте все три заявления.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Загружать только по Wi-Fi</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="se_closed">Поиск пока не открыт.</string>
     <string name="gr_saving">Сохранение…</string>
+    <string name="gr_cancel_invite">Отменить приглашение</string>
+    <string name="gr_cancel_invite_q">Отозвать это приглашение?</string>
+    <string name="gr_log_cancel_invite">отозвал(а) приглашение</string>
 </resources>

@@ -562,7 +562,7 @@
     <string name="up_started">Enviando em segundo plano. Você pode continuar usando o app.</string>
     <string name="up_err_closed">O compartilhamento ainda não está aberto.</string>
     <string name="up_err_blocked">O envio está bloqueado nesta conta.</string>
-    <string name="up_err_limit">Limite de envio atingido (10 minutos, 1 GB, 10 por dia, 100 vídeos).</string>
+    <string name="up_err_limit">Limite de envio atingido (30 minutos, 1 GB, 10 por dia, 100 vídeos).</string>
     <string name="up_err_consent">Marque as três declarações.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Enviar só no Wi-Fi</string>
@@ -1141,4 +1141,7 @@
     <string name="se_none">Nada encontrado para “%1$s”.</string>
     <string name="se_closed">A pesquisa ainda não está aberta.</string>
     <string name="gr_saving">Salvando…</string>
+    <string name="gr_cancel_invite">Cancelar convite</string>
+    <string name="gr_cancel_invite_q">Retirar este convite?</string>
+    <string name="gr_log_cancel_invite">retirou um convite</string>
 </resources>
