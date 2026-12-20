@@ -21,7 +21,8 @@ import java.util.List;
  * The Groups tab (docs/groups/app.md, phase 1): a header with the notification bell, and a stack of
  * screens below it (home, a group, a post, members, settings, notifications). The tab only exists
  * when /api/v1/me says `features.groups` (MainActivity). The bell's count is polled every 30 s while
- * the tab is on screen and the app in the foreground; never in the background, no push.
+ * the tab is on screen and the app in the foreground, never in the background; pushes (PushService)
+ * cover the rest.
  *
  * The same class is the Messages tab (phase 2, `messages` true): the header's button opens the
  * message settings instead of the bell, the stack starts at the conversation lists, and the bottom
@@ -30,6 +31,8 @@ import java.util.List;
 final class GroupsTab {
     /** Whether the site has messages switched on (MainActivity sets it from /api/v1/me): shows "Message" on listings. */
     static boolean messagesOn = false;
+    /** Whether the site has community pictures and video switched on (`features.media`): shows the media pickers. */
+    static boolean mediaOn = false;
 
     final boolean messages;
     final Activity a;
@@ -248,7 +251,14 @@ final class GroupsTab {
     /** The screen's title changed (e.g. the group loaded). */
     void retitle(GroupsScreen s) { if (!stack.isEmpty() && top() == s) title.setText(s.title()); }
 
-    private void openNotifications() {
+    /** A tapped push: this screen on top of the tab's first one (MainActivity has shown the tab). */
+    void openFromPush(GroupsScreen s) {
+        if (!acct.signedIn() || stack.isEmpty()) return;
+        popAll();
+        push(s);
+    }
+
+    void openNotifications() {
         if (!acct.signedIn()) return;
         if (!stack.isEmpty() && top() instanceof GroupsNotifications) { top().reload(); return; }
         push(new GroupsNotifications(this));

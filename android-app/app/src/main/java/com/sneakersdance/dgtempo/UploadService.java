@@ -45,10 +45,15 @@ import java.util.concurrent.CopyOnWriteArraySet;
  * from the last byte Cloudflare confirmed; an expired address is replaced by a fresh one from the
  * server and the upload starts again from 0. Progress is published to listeners (Upload screen,
  * My videos) and to the notification, as a percentage.
+ *
+ * The same queue sends community videos (docs/groups/app.md, "Uploading media from the app"): a job
+ * with target "media" belongs to a group post or message, not to the share section. Its address
+ * can't be renewed, and cancelling it has no share-section row to delete.
  */
 public final class UploadService extends Service {
     static final String CHANNEL = "dgtempo_upload", PREFS = "upload";
     static final String ACTION_CANCEL = "com.sneakersdance.dgtempo.UPLOAD_CANCEL";
+    static final String TARGET_SHARE = "share", TARGET_MEDIA = "media";
     private static final int NOTE = 7301, CHUNK = 5 * 1024 * 1024;    // a multiple of 256 KiB, as Cloudflare asks
     private static final int SLICE = 64 * 1024;                         // progress moves while a chunk is sent
 
@@ -57,15 +62,18 @@ public final class UploadService extends Service {
     /** One queued or running upload, as saved in preferences. */
     static final class Job {
         String id, url, file, title, state = UploadProgress.QUEUED, error;
+        /** "share" (a shared recording, id = video id) or "media" (a community video, id = media id). */
+        String target = TARGET_SHARE;
         long size, confirmed, sent;            // sent = confirmed + bytes of the chunk now in flight
         boolean restarted;
 
         int percent() { return UploadProgress.percent(sent, size); }
+        boolean media() { return TARGET_MEDIA.equals(target); }
 
         JSONObject json() throws JSONException {
             return new JSONObject().put("id", id).put("url", url).put("file", file).put("title", title)
                     .put("state", state).put("error", error == null ? JSONObject.NULL : error)
-                    .put("size", size).put("confirmed", confirmed).put("restarted", restarted);
+                    .put("size", size).put("confirmed", confirmed).put("restarted", restarted).put("target", target);
         }
 
         static Job of(JSONObject o) {
@@ -74,6 +82,7 @@ public final class UploadService extends Service {
             j.state = o.optString("state", UploadProgress.QUEUED); j.error = o.isNull("error") ? null : o.optString("error", null);
             j.size = o.optLong("size"); j.confirmed = o.optLong("confirmed"); j.sent = j.confirmed;
             j.restarted = o.optBoolean("restarted");
+            j.target = o.optString("target", TARGET_SHARE);
             return j;
         }
     }
@@ -155,6 +164,23 @@ public final class UploadService extends Service {
         changed();
     }
 
+    /**
+     * Community videos whose upload failed for good (most recent last, up to 50): a post that has one
+     * says so instead of "Processing…" forever. Kept beyond `last`, which only holds one upload.
+     */
+    static boolean mediaFailed(Context c, String mediaId) {
+        if (mediaId == null) return false;
+        if (job(c, mediaId) != null) return false;                       // queued or running again
+        return UploadProgress.failedMedia(prefs(c).getString("failedMedia", "[]")).contains(mediaId);
+    }
+
+    private static void markMediaFailed(Context c, String id) {
+        synchronized (lock) {
+            SharedPreferences p = prefs(c);
+            p.edit().putString("failedMedia", UploadProgress.addFailedMedia(p.getString("failedMedia", "[]"), id, 50)).apply();
+        }
+    }
+
     static void clearLast(Context c) { prefs(c).edit().remove("last").apply(); changed(); }
 
     /** Files that a queued upload still needs (the 7-day clean-up keeps them). */
@@ -167,14 +193,23 @@ public final class UploadService extends Service {
     // ---------------------------------------------------------------- commands
 
     /** Queues one upload and starts the service. */
-    static void start(Context c, String videoId, String uploadUrl, File file, String title) {
+    static void start(Context c, String videoId, String uploadUrl, File file, String title) { start(c, videoId, uploadUrl, file, title, TARGET_SHARE); }
+
+    /** target: TARGET_SHARE or TARGET_MEDIA (a community video; id is then its media id). */
+    static void start(Context c, String id, String uploadUrl, File file, String title, String target) {
         Job j = new Job();
-        j.id = videoId; j.url = uploadUrl; j.file = file.getAbsolutePath(); j.title = title; j.size = file.length();
+        j.id = id; j.url = uploadUrl; j.file = file.getAbsolutePath(); j.title = title; j.size = file.length(); j.target = target;
         synchronized (lock) { List<Job> js = jobs(c); js.add(j); save(c, js); }
         resume(c);
     }
 
     static boolean pending(Context c) { return !jobs(c).isEmpty(); }
+
+    /** The queued or running job with this id, or null (finished, failed or cancelled). */
+    static Job job(Context c, String id) {
+        for (Job j : jobs(c)) if (j.id.equals(id)) return j;
+        return null;
+    }
 
     /** Starts (or wakes) the service when something is queued. */
     static void resume(Context c) {
@@ -191,8 +226,11 @@ public final class UploadService extends Service {
         cancelled.add(id);
         Context app = c.getApplicationContext();
         boolean running = active && !jobs(c).isEmpty() && jobs(c).get(0).id.equals(id);
-        if (!running) { remove(app, id); cancelled.remove(id); }
-        new Thread(() -> { try { new Account(app).deleteVideo(id); } catch (Account.ApiError ignored) {} }, "upload-cancel").start();
+        Job j = job(c, id);
+        boolean media = j != null && j.media();
+        if (!running) { remove(app, id); cancelled.remove(id); if (media) dropCopy(j); }
+        // A community video that is never attached is purged by the server after 24 hours.
+        if (!media) new Thread(() -> { try { new Account(app).deleteVideo(id); } catch (Account.ApiError ignored) {} }, "upload-cancel").start();
         nudge(c);
     }
 
@@ -260,7 +298,7 @@ public final class UploadService extends Service {
                 if (!f.exists()) {
                     j.state = UploadProgress.FAILED; j.error = Lang.str(this, R.string.up_err_file);
                     finish(j);
-                    try { new Account(this).deleteVideo(j.id); } catch (Account.ApiError ignored) {}
+                    if (!j.media()) try { new Account(this).deleteVideo(j.id); } catch (Account.ApiError ignored) {}
                     continue;
                 }
                 if (j.size <= 0) j.size = f.length();
@@ -268,13 +306,19 @@ public final class UploadService extends Service {
                 j.state = UploadProgress.UPLOADING; update(this, j); show(j, true);
                 send(j, f);
                 j.state = UploadProgress.PROCESSING; j.sent = j.confirmed = j.size;
-                try { new Account(this).refresh(j.id); } catch (Account.ApiError ignored) {}    // the webhook does it too
+                if (!j.media()) try { new Account(this).refresh(j.id); } catch (Account.ApiError ignored) {}    // the webhook does it too
                 finish(j);
                 backoff = 2000; rejects = 0;
             } catch (Cancelled c) {
                 rejects = 0;
                 remove(this, j.id);
+                if (j.media()) dropCopy(j);
             } catch (Expired e) {
+                if (j.media()) {                     // no renewal for community videos: pick it again
+                    j.state = UploadProgress.FAILED; j.error = Lang.str(this, R.string.cm_err_expired);
+                    finish(j);
+                    continue;
+                }
                 try {
                     JSONObject r = new Account(this).renewUploadUrl(j.id, j.size, new File(j.file).getName());
                     j.url = r.getString("uploadUrl"); j.confirmed = 0; j.sent = 0; j.restarted = true;
@@ -302,8 +346,17 @@ public final class UploadService extends Service {
     /** Removes the job, remembers how it ended and leaves a notification that can be swiped away. */
     private void finish(Job j) {
         remove(this, j.id);
+        if (j.media()) dropCopy(j);
+        if (j.media() && UploadProgress.FAILED.equals(j.state)) markMediaFailed(this, j.id);
         setLast(this, j);
         getSystemService(NotificationManager.class).notify(NOTE + 1, note(j, false));
+    }
+
+    /** Community videos are copied into files/community for the upload; the copy goes once it is done. */
+    private static void dropCopy(Job j) {
+        File f = new File(j.file);
+        File dir = f.getParentFile();
+        if (dir != null && "community".equals(dir.getName())) f.delete();
     }
 
     private void sleep(long ms) {

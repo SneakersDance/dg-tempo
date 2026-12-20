@@ -15,6 +15,7 @@ final class MessagesSettings extends GroupsScreen {
     @Override CharSequence title() { return a.getString(R.string.msg_settings); }
 
     @Override void load() {
+        Push.addSwitch(ui, body);
         LinearLayout prefs = ui.vertical();
         body.addView(prefs);
         View sp = spinner(prefs);

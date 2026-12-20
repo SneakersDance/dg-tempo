@@ -30,4 +30,23 @@ final class UploadProgress {
             default: return c.getString(R.string.up_st_queued);
         }
     }
+
+    /** The saved list of community video media ids whose upload failed for good (a JSON array). */
+    static java.util.List<String> failedMedia(String json) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(json == null ? "[]" : json);
+            for (int i = 0; i < a.length(); i++) out.add(a.getString(i));
+        } catch (org.json.JSONException ignored) {}
+        return out;
+    }
+
+    /** `json` with `id` added at the end (once), keeping the last `max`. */
+    static String addFailedMedia(String json, String id, int max) {
+        java.util.List<String> l = failedMedia(json);
+        l.remove(id);
+        l.add(id);
+        while (l.size() > max) l.remove(0);
+        return new org.json.JSONArray(l).toString();
+    }
 }

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Groups (phase 1), listings and messages (phase 2) over /api/v1 (docs/groups/app.md in the website
+ * Groups (phase 1), listings and messages (phase 2) and their pictures and video (phase 3) over /api/v1 (docs/groups/app.md in the website
  * repo): the calls, and the DTOs parsed from their JSON. The parsers use org.json only (no android.*), so they are unit-tested on
  * the JVM. Every call blocks: run it off the main thread.
  */
@@ -72,6 +72,8 @@ final class GroupsApi {
 
     static final class Group {
         String id, slug, name, description, rules, rulesUpdatedAt, type, status, createdAt;
+        /** Signed address of the cover picture (short-lived), or null. */
+        String coverUrl;
         int members, unread = -1;      // unread: only in "My groups", -1 elsewhere
         Profile owner;
         /** Null from an older server without the field; then the app asks the members list. */
@@ -83,6 +85,7 @@ final class GroupsApi {
             Group g = new Group();
             g.id = str(o, "id"); g.slug = str(o, "slug"); g.name = o.optString("name", "");
             g.description = o.optString("description", ""); g.rules = str(o, "rules"); g.rulesUpdatedAt = str(o, "rulesUpdatedAt");
+            g.coverUrl = str(o, "coverUrl");
             g.type = o.optString("type", "open"); g.status = o.optString("status", "active"); g.createdAt = str(o, "createdAt");
             g.members = o.optInt("members"); g.unread = o.has("unread") && !o.isNull("unread") ? o.optInt("unread") : -1;
             g.owner = Profile.from(o.optJSONObject("owner"));
@@ -108,6 +111,8 @@ final class GroupsApi {
         Listing listing;
         /** The author's trust facts (listings.md); sent with listings, may be null. */
         Trust authorTrust;
+        /** Pictures (up to 10) or one video, in order; empty when none. */
+        List<Media> media = new ArrayList<>();
         static Post from(JSONObject o) {
             Post p = new Post();
             p.id = str(o, "id");
@@ -122,10 +127,129 @@ final class GroupsApi {
             p.appealed = o.optBoolean("appealed");
             p.listing = Listing.from(o.optJSONObject("listing"));
             p.authorTrust = Trust.from(o.optJSONObject("authorTrust"));
+            p.media = list(o.optJSONArray("media"), Media::from);
             return p;
         }
         boolean visible() { return "visible".equals(status); }
         boolean isListing() { return listing != null; }
+        /** The first picture (or the video's still), for cards. */
+        Media firstPicture() { return Media.first(media); }
+    }
+
+    /** One picture or video of a post, message or cover (website src/lib/groups/media.ts, MediaDto). */
+    static final class Media {
+        String id, kind, status, thumbUrl, url;
+        int width, height;
+        double durationSec;
+        static Media from(JSONObject o) {
+            Media m = new Media();
+            m.id = str(o, "id"); m.kind = o.optString("kind", "image"); m.status = o.optString("status", "ready");
+            m.width = o.optInt("width"); m.height = o.optInt("height"); m.durationSec = o.optDouble("durationSec", 0);
+            if (Double.isNaN(m.durationSec)) m.durationSec = 0;
+            m.thumbUrl = str(o, "thumbUrl"); m.url = str(o, "url");
+            return m;
+        }
+        boolean video() { return "video".equals(kind); }
+        /** A video plays once Stream has it ready (url is then the HLS manifest). */
+        boolean playable() { return video() && "ready".equals(status) && url != null; }
+        boolean failed() { return "error".equals(status); }
+        /** Video still uploading or processing: "Processing…" in its place. */
+        boolean processing() { return video() && !playable() && !failed(); }
+        /** Signed addresses change on every answer; this stays the same for one picture and size. */
+        String key(String variant) { return id + ":" + variant; }
+
+        static Media first(List<Media> ms) {
+            if (ms == null) return null;
+            for (Media m : ms) if (!m.video() && m.thumbUrl != null) return m;
+            for (Media m : ms) if (m.thumbUrl != null) return m;
+            return null;
+        }
+    }
+
+    static final int MAX_IMAGES = 10, MAX_VIDEOS = 1;
+    static final long VIDEO_MAX_BYTES = 1024L * 1024 * 1024;
+    static final int VIDEO_MAX_SEC = 10 * 60;
+
+    /**
+     * The website's attachProblem count rule (src/lib/groups/media-rules.ts): up to 10 pictures or 1
+     * video, not both. Returns its problem name, or null when the mix is fine.
+     */
+    static String mediaProblem(int images, int videos) {
+        if (videos > 0 && images > 0) return "mixed";
+        if (videos > MAX_VIDEOS) return "too_many_videos";
+        if (images > MAX_IMAGES) return "too_many_images";
+        return null;
+    }
+
+    /** How many more pictures fit next to what is attached (0 once there is a video). */
+    static int picturesLeft(int images, int videos) { return videos > 0 ? 0 : Math.max(0, MAX_IMAGES - images); }
+
+    /** Whether a video can still be added (nothing attached yet). */
+    static boolean videoFits(int images, int videos) { return images == 0 && videos == 0; }
+
+    /** "size", "duration" or null: the video limits (10 minutes, 1 GB), like recordings. */
+    static String videoTooBig(long bytes, double seconds) {
+        if (bytes <= 0 || bytes > VIDEO_MAX_BYTES) return "size";
+        if (!(seconds > 0) || seconds > VIDEO_MAX_SEC) return "duration";
+        return null;
+    }
+
+    /** Width and height scaled to fit `max` on the long side (never enlarged, at least 1 px). */
+    static int[] scaledSize(int w, int h, int max) {
+        if (w <= 0 || h <= 0) return new int[]{Math.max(1, w), Math.max(1, h)};
+        if (Math.max(w, h) <= max) return new int[]{w, h};
+        double k = (double) max / Math.max(w, h);
+        return new int[]{Math.max(1, (int) Math.round(w * k)), Math.max(1, (int) Math.round(h * k))};
+    }
+
+    /** GET /community/consent: the binding statements, in English, for one place and people choice. */
+    static final class ConsentText {
+        String version, context;
+        final List<String[]> statements = new ArrayList<>();     // {id, text}
+        final List<String[]> peopleChoices = new ArrayList<>();  // {id, text}
+        static ConsentText from(JSONObject o) {
+            ConsentText c = new ConsentText();
+            c.version = str(o, "version"); c.context = o.optString("context", "post");
+            JSONArray st = o.optJSONArray("statements");
+            if (st != null) for (int i = 0; i < st.length(); i++) {
+                JSONObject s = st.optJSONObject(i);
+                if (s != null) c.statements.add(new String[]{s.optString("id"), s.optString("text")});
+            }
+            JSONArray pc = o.optJSONArray("peopleChoices");
+            if (pc != null) for (int i = 0; i < pc.length(); i++) {
+                JSONObject s = pc.optJSONObject(i);
+                if (s != null) c.peopleChoices.add(new String[]{s.optString("id"), s.optString("text")});
+            }
+            return c;
+        }
+        /** The statement with this id ("ownership", "distribution", "people"), or "". */
+        String text(String id) { for (String[] s : statements) if (s[0].equals(id)) return s[1]; return ""; }
+        String peopleText(String id) { for (String[] s : peopleChoices) if (s[0].equals(id)) return s[1]; return ""; }
+    }
+
+    /** POST /community/consent: the id uploads refer to. */
+    static final class Consent {
+        String consentId, version;
+        final List<String> statements = new ArrayList<>();
+        static Consent from(JSONObject o) {
+            Consent c = new Consent();
+            c.consentId = str(o, "consentId"); c.version = str(o, "version");
+            JSONArray st = o.optJSONArray("statements");
+            if (st != null) for (int i = 0; i < st.length(); i++) { JSONObject s = st.optJSONObject(i); if (s != null) c.statements.add(s.optString("text")); }
+            return c;
+        }
+        /** The body: every statement ticked, the people choice, and the conversation for messages. */
+        static JSONObject body(String version, String context, String people, String conversationId) {
+            return obj("version", version, "context", context, "ownership", true, "distribution", true, "people", people,
+                    "conversationId", conversationId);
+        }
+    }
+
+    /** POST /media/image-upload | video-upload: {mediaId, uploadUrl}. */
+    static final class Upload {
+        final String mediaId, uploadUrl;
+        Upload(String m, String u) { mediaId = m; uploadUrl = u; }
+        static Upload from(JSONObject o) { return new Upload(str(o, "mediaId"), str(o, "uploadUrl")); }
     }
 
     /** Trust facts, no ratings (listings.md, "Trust facts"). */
@@ -265,6 +389,10 @@ final class GroupsApi {
         Profile other;
         Trust otherTrust;
         boolean canSend, lastMine, hasLast;
+        /** Pictures and video can be sent (accepted conversation); mediaConsent: I already ticked the statements here. */
+        boolean canSendMedia, mediaConsent;
+        /** The id of my consent in this conversation (given on any device), for uploads. */
+        String mediaConsentId;
         ListingRef listing;
         int unread;
         static Conversation from(JSONObject o) {
@@ -279,6 +407,8 @@ final class GroupsApi {
                 c.lastStatus = l.optString("status", "visible"); c.lastAt = str(l, "createdAt");
             }
             c.unread = o.optInt("unread"); c.lastMessageAt = str(o, "lastMessageAt");
+            c.canSendMedia = o.optBoolean("canSendMedia"); c.mediaConsent = o.optBoolean("mediaConsent");
+            c.mediaConsentId = str(o, "mediaConsentId");
             return c;
         }
         /** Not yet accepted by me: Accept, Delete, Block and report. */
@@ -289,10 +419,12 @@ final class GroupsApi {
         String id, body, status, createdAt;
         boolean mine, canDelete;
         ListingRef listing;
+        List<Media> media = new ArrayList<>();
         static Message from(JSONObject o) {
             Message m = new Message();
             m.id = str(o, "id"); m.mine = o.optBoolean("mine"); m.body = str(o, "body"); m.status = o.optString("status", "visible");
             m.listing = ListingRef.from(o.optJSONObject("listing")); m.canDelete = o.optBoolean("canDelete"); m.createdAt = str(o, "createdAt");
+            m.media = list(o.optJSONArray("media"), Media::from);
             return m;
         }
         /** Deleted by its sender or removed by the site: only a placeholder is shown. */
@@ -300,12 +432,35 @@ final class GroupsApi {
         boolean removed() { return "removed".equals(status); }
     }
 
-    /** GET /conversations/{id}/messages: oldest first. */
+    /**
+     * GET /conversations/{id}/messages: oldest first. `changed`: older messages deleted, removed or
+     * whose video became ready since the `since` asked for (empty without it); `serverTime` is the
+     * `since` for the next poll (null from an older server).
+     */
     static final class MessagePage {
         final Conversation conversation; final List<Message> items; final boolean hasOlder;
-        MessagePage(Conversation c, List<Message> m, boolean older) { conversation = c; items = m; hasOlder = older; }
+        final List<Message> changed; final String serverTime;
+        MessagePage(Conversation c, List<Message> m, boolean older) { this(c, m, older, new ArrayList<>(), null); }
+        MessagePage(Conversation c, List<Message> m, boolean older, List<Message> ch, String t) {
+            conversation = c; items = m; hasOlder = older; changed = ch; serverTime = t;
+        }
         static MessagePage from(JSONObject o) {
-            return new MessagePage(Conversation.from(o.optJSONObject("conversation")), list(o.optJSONArray("items"), Message::from), o.optBoolean("hasOlder"));
+            return new MessagePage(Conversation.from(o.optJSONObject("conversation")), list(o.optJSONArray("items"), Message::from), o.optBoolean("hasOlder"),
+                    list(o.optJSONArray("changed"), Message::from), str(o, "serverTime"));
+        }
+    }
+
+    /** GET /users/{handle}: the public profile, trust facts, and whether I blocked them. */
+    static final class MemberProfile {
+        Profile profile; String bio, joinedAt;
+        Trust trust;
+        boolean blocked;
+        static MemberProfile from(JSONObject o) {
+            MemberProfile m = new MemberProfile();
+            JSONObject p = o.optJSONObject("profile");
+            m.profile = Profile.from(p); m.bio = str(p, "bio"); m.joinedAt = str(p, "joinedAt");
+            m.trust = Trust.from(o.optJSONObject("trust")); m.blocked = o.optBoolean("blocked");
+            return m;
         }
     }
 
@@ -521,6 +676,13 @@ final class GroupsApi {
 
     void delete(String slug) throws Account.ApiError { send("DELETE", g(slug), null); }
 
+    /** The owner sets the cover picture (an uploaded image's media id) or removes it (null). */
+    Group setCover(String slug, String mediaId) throws Account.ApiError {
+        JSONObject b = new JSONObject();
+        try { b.put("coverMediaId", mediaId == null ? JSONObject.NULL : mediaId); } catch (JSONException ignored) {}
+        return Group.from(send("PATCH", g(slug), b));
+    }
+
     /** Open group: join. Invite-only: ask, with an optional note. */
     Group join(String slug, boolean acceptRules, String note) throws Account.ApiError {
         return Group.from(send("POST", g(slug) + "/join", obj("acceptRules", acceptRules, "note", note)));
@@ -551,7 +713,18 @@ final class GroupsApi {
     Group acceptOwnership(String slug) throws Account.ApiError { return Group.from(send("POST", g(slug) + "/transfer/accept", null)); }
 
     Page<Post> posts(String slug, String cursor) throws Account.ApiError { return Page.from(get(q(g(slug) + "/posts", "cursor", cursor)), Post::from); }
-    Post newPost(String slug, String body) throws Account.ApiError { return Post.from(send("POST", g(slug) + "/posts", obj("body", body))); }
+    Post newPost(String slug, String body) throws Account.ApiError { return newPost(slug, body, null); }
+    /** A post with pictures or a video (ordered media ids); the text may be empty then. */
+    Post newPost(String slug, String body, List<String> mediaIds) throws Account.ApiError {
+        return Post.from(send("POST", g(slug) + "/posts", withMedia(obj("body", body), mediaIds)));
+    }
+
+    /** Adds `mediaIds` when there are any. */
+    static JSONObject withMedia(JSONObject o, List<String> mediaIds) {
+        if (mediaIds == null || mediaIds.isEmpty()) return o;
+        try { o.put("mediaIds", new JSONArray(mediaIds)); } catch (JSONException ignored) {}
+        return o;
+    }
 
     private static String p(String id) { return "/api/v1/posts/" + enc(id); }
     private static String c(String id) { return "/api/v1/comments/" + enc(id); }
@@ -632,7 +805,10 @@ final class GroupsApi {
         return Page.from(get(q(path, kv)), Post::from);
     }
 
-    Post newListing(String slug, ListingInput in) throws Account.ApiError { return Post.from(send("POST", g(slug) + "/posts", in.createJson())); }
+    Post newListing(String slug, ListingInput in) throws Account.ApiError { return newListing(slug, in, null); }
+    Post newListing(String slug, ListingInput in, List<String> mediaIds) throws Account.ApiError {
+        return Post.from(send("POST", g(slug) + "/posts", withMedia(in.createJson(), mediaIds)));
+    }
     Post editListing(String id, ListingInput in) throws Account.ApiError { return Post.from(send("PATCH", p(id) + "/listing", in.patchJson())); }
 
     /** status: open, reserved, withdrawn or done (done needs otherUserId; reserved may name one). */
@@ -663,12 +839,21 @@ final class GroupsApi {
     Conversation conversation(String id) throws Account.ApiError { return Conversation.from(get(cv(id))); }
 
     /** Oldest first; `after` for polling, `before` for older ones; marks the conversation read. */
-    MessagePage messages(String id, String after, String before) throws Account.ApiError {
-        return MessagePage.from(get(q(cv(id) + "/messages", "after", after, "before", before)));
+    MessagePage messages(String id, String after, String before) throws Account.ApiError { return messages(id, after, before, null); }
+    /** `since`: the last answer's serverTime, so `changed` lists older messages that changed meanwhile. */
+    MessagePage messages(String id, String after, String before, String since) throws Account.ApiError {
+        return MessagePage.from(get(messagesPath(id, after, before, since)));
+    }
+    static String messagesPath(String id, String after, String before, String since) {
+        return q(cv(id) + "/messages", "after", after, "before", before, "since", since);
     }
 
-    Sent sendMessage(String id, String body, String listingPostId) throws Account.ApiError {
-        return Sent.from(send("POST", cv(id) + "/messages", obj("body", body, "listingPostId", listingPostId)));
+    /** A member's profile by handle; NOT_FOUND also when they blocked me. */
+    MemberProfile member(String handle) throws Account.ApiError { return MemberProfile.from(get("/api/v1/users/" + enc(handle))); }
+
+    Sent sendMessage(String id, String body, String listingPostId) throws Account.ApiError { return sendMessage(id, body, listingPostId, null); }
+    Sent sendMessage(String id, String body, String listingPostId, List<String> mediaIds) throws Account.ApiError {
+        return Sent.from(send("POST", cv(id) + "/messages", withMedia(obj("body", body, "listingPostId", listingPostId), mediaIds)));
     }
 
     Conversation acceptConversation(String id) throws Account.ApiError { return Conversation.from(send("POST", cv(id) + "/accept", null)); }
@@ -690,5 +875,66 @@ final class GroupsApi {
     /** anyone or groups. */
     MessagePrefs setMessagePrefs(String requestsFrom) throws Account.ApiError {
         return MessagePrefs.from(send("PUT", "/api/v1/me/message-prefs", obj("requestsFrom", requestsFrom)));
+    }
+
+    // ---------------------------------------------------------------- media (phase 3)
+
+    /** context: post, message or cover; people: adults or none. */
+    ConsentText consentText(String context, String people) throws Account.ApiError {
+        return ConsentText.from(get(q("/api/v1/community/consent", "context", context, "people", people)));
+    }
+
+    /** Ticks the statements: once per post or cover, once per conversation (conversationId for messages). */
+    Consent giveConsent(String version, String context, String people, String conversationId) throws Account.ApiError {
+        return Consent.from(send("POST", "/api/v1/community/consent", Consent.body(version, context, people, conversationId)));
+    }
+
+    Upload imageUpload(String consentId) throws Account.ApiError {
+        return Upload.from(send("POST", "/api/v1/media/image-upload", obj("consentId", consentId)));
+    }
+
+    Upload videoUpload(String consentId, long sizeBytes, double durationSec, String fileName) throws Account.ApiError {
+        return Upload.from(send("POST", "/api/v1/media/video-upload",
+                obj("consentId", consentId, "sizeBytes", sizeBytes, "durationSec", durationSec, "fileName", fileName)));
+    }
+
+    /** The author removes one picture or the video from their own post. */
+    void removePostMedia(String postId, String mediaId) throws Account.ApiError { send("DELETE", p(postId) + "/media/" + enc(mediaId), null); }
+
+    interface Progress { void at(long sent, long total); }
+
+    /**
+     * Sends a picture to its one-time Cloudflare Images address as multipart field "file" (no
+     * authorisation header: the address is the permission).
+     */
+    static void postImage(String uploadUrl, byte[] jpeg, Progress progress) throws Account.ApiError {
+        String boundary = "dgtempo" + Long.toHexString(System.nanoTime());
+        byte[] head = ("--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"picture.jpg\"\r\n"
+                + "Content-Type: image/jpeg\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] tail = ("\r\n--" + boundary + "--\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        long total = head.length + (long) jpeg.length + tail.length;
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(uploadUrl).openConnection();
+            c.setRequestMethod("POST");
+            c.setConnectTimeout(15000); c.setReadTimeout(60000);
+            c.setDoOutput(true);
+            c.setRequestProperty("User-Agent", "DGTempo");
+            c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+            c.setFixedLengthStreamingMode(total);
+            try (java.io.OutputStream o = c.getOutputStream()) {
+                o.write(head);
+                for (int at = 0; at < jpeg.length; at += 32 * 1024) {
+                    int n = Math.min(32 * 1024, jpeg.length - at);
+                    o.write(jpeg, at, n);
+                    if (progress != null) progress.at(head.length + at + n, total);
+                }
+                o.write(tail);
+            }
+            int st = c.getResponseCode();
+            if (st >= 400) throw new Account.ApiError(st, "UPSTREAM", "image upload " + st);
+        } catch (java.io.IOException e) {
+            throw new Account.ApiError(0, "NETWORK", e.getMessage());
+        } finally { if (c != null) c.disconnect(); }
     }
 }

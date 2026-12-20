@@ -222,6 +222,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             showPage(P_SETTINGS);
         });
         setupTabs(savedInstanceState == null);
+        Push.register(this);                    // signed in: this phone's push token to the site (nothing in a build without Firebase)
         findViewById(R.id.btnRecOptions).setOnClickListener(v -> recorder.options(null));
         cleanRecordings();
         findViewById(R.id.btnFullLock).setOnClickListener(v -> { btnCageLock.performClick(); showFullBar(); });
@@ -541,6 +542,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
+        if (code == Push.REQ_PERMISSION) return;        // push notifications: nothing to start
         if (code == REQ_CAMERA) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCage();
             else note("camera permission denied: Chalk Cage needs the camera");
@@ -594,12 +596,36 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 }).start())
                 .setNegativeButton(R.string.up_cancel, null).show());
         handleOpenCage(getIntent());
+        if (fresh) handlePush(getIntent());       // not again after a rotation, which keeps the launching intent
     }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
         handleOpenCage(intent);
+        handlePush(intent);
+    }
+
+    /** A tapped push (PushService): its conversation, its post, or else the notifications list. */
+    private void handlePush(Intent i) {
+        if (i == null || i.getStringExtra(PushText.X_PUSH) == null) return;
+        String conv = i.getStringExtra(PushText.X_CONVERSATION), post = i.getStringExtra(PushText.X_POST);
+        i.removeExtra(PushText.X_PUSH); i.removeExtra(PushText.X_CONVERSATION); i.removeExtra(PushText.X_POST);
+        switch (PushText.route(conv, post)) {
+            case CONVERSATION:
+                showSection(T_MESSAGES);
+                if (tab == T_MESSAGES) { messagesTab.openFromPush(new MessagesConversation(messagesTab, conv)); return; }
+                showSection(T_GROUPS);            // Messages switched off on this phone: the bell's way in
+                if (tab == T_GROUPS) groupsTab.openFromPush(new MessagesConversation(groupsTab, conv));
+                return;
+            case POST:
+                showSection(T_GROUPS);
+                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsPost(groupsTab, post));
+                return;
+            default:
+                showSection(T_GROUPS);
+                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
+        }
     }
 
     /** Upload screen → "Record a new one": Session, step 2, Chalk Cage. */
@@ -636,6 +662,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (t == T_VIDEOS && videosTab != null) videosTab.onShow();
         if (t == T_GROUPS && groupsTab != null) groupsTab.onShow();
         if (t == T_MESSAGES && messagesTab != null) messagesTab.onShow();
+        if (t == T_GROUPS || t == T_MESSAGES) Push.askPermissionOnce(this);
         if (t == T_ME) { refreshMe(); checkUpdate(); }
         showPreview();
         updateArmedBar();
@@ -663,7 +690,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false); featuresAt = 0; return; }
+        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; return; }
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
@@ -679,7 +706,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     ((TextView) findViewById(R.id.meName)).setText(name);
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");
-                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"));
+                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
                 });
             } catch (Account.ApiError e) {
                 runOnUiThread(() -> { if (!new Account(this).signedIn()) refreshMe(); });
@@ -692,8 +719,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
      * `features.messages` (app-navigation.md). The last answer is kept so the tabs don't blink at
      * start; every /me fetch updates it.
      */
-    private void setCommunityTabs(boolean groups, boolean messages) {
-        getSharedPreferences("account", MODE_PRIVATE).edit().putBoolean("features_groups", groups).putBoolean("features_messages", messages).apply();
+    private void setCommunityTabs(boolean groups, boolean messages, boolean media) {
+        getSharedPreferences("account", MODE_PRIVATE).edit().putBoolean("features_groups", groups).putBoolean("features_messages", messages)
+                .putBoolean("features_media", media).apply();
         featuresAt = System.currentTimeMillis();
         applyCommunityTabs();
     }
@@ -704,6 +732,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean messages = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_messages", false);
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
+        GroupsTab.mediaOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_media", false);
         boolean resumed = getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED);
         if (messagesTab != null) {
             if (messages && resumed) messagesTab.startBadge();
@@ -728,7 +757,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         new Thread(() -> {
             try {
                 org.json.JSONObject f = acct.me().optJSONObject("features");
-                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages")); });
+                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media")); });
             } catch (Account.ApiError e) {
                 featuresAt = 0;
                 runOnUiThread(() -> { if (!isDestroyed()) applyCommunityTabs(); });

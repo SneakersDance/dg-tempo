@@ -26,6 +26,8 @@ import java.util.Set;
  * a composer that explains itself when sending isn't possible. Requests get Accept / Delete / Block
  * and report. Long-press one's own message to delete it (within 24 h) or someone else's to report it.
  * New messages are polled (MessagePoll): every 4 s on screen, 15 s in the background, then never.
+ * In an accepted conversation (canSendMedia) the "+" adds pictures or a video (phase 3); the
+ * statements are ticked once per conversation.
  */
 final class MessagesConversation extends GroupsScreen {
     private final String id;
@@ -34,14 +36,22 @@ final class MessagesConversation extends GroupsScreen {
     private ScrollView scroll;
     private EditText input;
     private Button send;
+    private android.widget.ImageButton attach;
+    private LinearLayout mediaBox;
+    private GroupsMediaPicker media;
     private TextView note;
     private final Set<String> ids = new HashSet<>();
     private String firstId, lastId;
+    /** The last answer's serverTime: polls send it as `since` to get older messages that changed. */
+    private String since;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private int pollGen = 0, failures = 0;
     private boolean foreground = false, loaded = false;
     private long backgroundSince = SystemClock.elapsedRealtime();
+
+    /** The conversation on screen right now (app in the foreground), or null: PushService skips its pushes. */
+    static volatile String openId;
 
     MessagesConversation(GroupsTab t, String conversationId) { super(t); id = conversationId; }
 
@@ -56,8 +66,19 @@ final class MessagesConversation extends GroupsScreen {
         composer.setPadding(ui.dp(10), ui.dp(6), ui.dp(10), ui.dp(8));
         note = ui.text(composer, "", 12, ui.cMuted);
         note.setVisibility(View.GONE);
+        mediaBox = ui.vertical();
+        mediaBox.setVisibility(View.GONE);
+        composer.addView(mediaBox);
         LinearLayout line = new LinearLayout(a);
         line.setGravity(Gravity.CENTER_VERTICAL);
+        attach = new android.widget.ImageButton(a);
+        attach.setImageResource(R.drawable.ic_plus);
+        attach.setColorFilter(ui.cText);
+        attach.setBackgroundResource(android.R.drawable.list_selector_background);
+        attach.setContentDescription(a.getString(R.string.cm_attach));
+        attach.setOnClickListener(v -> toggleMedia());
+        attach.setVisibility(View.GONE);
+        line.addView(attach, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         input = ui.field(null, R.string.msg_hint, true, GroupsApi.MESSAGE_MAX, null);
         input.setMinLines(1); input.setMaxLines(5);
         line.addView(input, new LinearLayout.LayoutParams(0, -2, 1));
@@ -71,12 +92,13 @@ final class MessagesConversation extends GroupsScreen {
 
     @Override void load() {
         loaded = false;
-        ids.clear(); firstId = null; lastId = null;
+        ids.clear(); firstId = null; lastId = null; since = null;
         h.removeCallbacksAndMessages(null);
         View sp = spinner(body);
         run(() -> api.messages(id, null, null), page -> {
             body.removeView(sp);
             conv = page.conversation;
+            since = page.serverTime;
             tab.retitle(this);
             head = ui.vertical();
             body.addView(head);
@@ -100,19 +122,21 @@ final class MessagesConversation extends GroupsScreen {
     // ---------------------------------------------------------------- polling
 
     @Override void onForeground() {
+        openId = id;
         if (foreground) return;
         foreground = true;
         if (loaded) { pollGen++; h.removeCallbacksAndMessages(null); poll(pollGen); }
     }
 
     @Override void onBackground() {
+        if (id.equals(openId)) openId = null;
         if (!foreground) return;
         foreground = false;
         backgroundSince = SystemClock.elapsedRealtime();
         if (loaded) schedule();
     }
 
-    @Override void onClosed() { pollGen++; h.removeCallbacksAndMessages(null); }
+    @Override void onClosed() { if (id.equals(openId)) openId = null; pollGen++; h.removeCallbacksAndMessages(null); if (media != null) media.release(); }
 
     private void schedule() {
         h.removeCallbacksAndMessages(null);
@@ -124,12 +148,15 @@ final class MessagesConversation extends GroupsScreen {
 
     private void poll(int gen) {
         if (gen != pollGen || !alive) return;
-        final String after = lastId;
-        run(() -> api.messages(id, after, null), page -> {
+        final String after = lastId, from = since;
+        run(() -> api.messages(id, after, null, from), page -> {
             if (gen != pollGen) return;
             failures = 0;
+            if (page.serverTime != null) since = page.serverTime;
+            replace(page.changed);
             GroupsApi.Conversation nc = page.conversation;
-            boolean changed = nc != null && (!conv.sendState.equals(nc.sendState) || !conv.myStatus.equals(nc.myStatus) || conv.canSend != nc.canSend);
+            boolean changed = nc != null && (!conv.sendState.equals(nc.sendState) || !conv.myStatus.equals(nc.myStatus) || conv.canSend != nc.canSend
+                    || conv.canSendMedia != nc.canSendMedia);
             if (nc != null) conv = nc;
             if (changed) { renderHead(); composerState(); }
             boolean atEnd = nearEnd();
@@ -153,6 +180,7 @@ final class MessagesConversation extends GroupsScreen {
         LinearLayout c = ui.card(head);
         TextView who = ui.text(c, ui.who(conv.other), 16, ui.cText);
         who.setTypeface(null, Typeface.BOLD);
+        GroupsMemberProfile.link(this, who, conv.other);
         ui.trust(c, conv.otherTrust);
 
         if (conv.request()) {
@@ -245,6 +273,22 @@ final class MessagesConversation extends GroupsScreen {
         return n;
     }
 
+    /** Older messages that changed (deleted, removed, video ready): redrawn in place, by id. */
+    private void replace(List<GroupsApi.Message> changed) {
+        if (changed == null || changed.isEmpty()) return;
+        for (GroupsApi.Message m : changed) {
+            if (m == null || m.id == null) continue;
+            for (int i = 0; i < list.getChildCount(); i++) {
+                View v = list.getChildAt(i);
+                if (v.getTag() instanceof GroupsApi.Message && m.id.equals(((GroupsApi.Message) v.getTag()).id)) {
+                    v.setTag(m);
+                    fill((LinearLayout) v, m);
+                    break;
+                }
+            }
+        }
+    }
+
     private View bubble(GroupsApi.Message m) {
         LinearLayout row = ui.vertical();
         row.setTag(m);
@@ -271,7 +315,8 @@ final class MessagesConversation extends GroupsScreen {
             TextView t = ui.text(b, a.getString(m.removed() ? R.string.msg_removed : R.string.msg_deleted), 14, ui.cMuted);
             t.setTypeface(null, Typeface.ITALIC);
         } else {
-            ui.userText(b, m.body, 15);
+            if (!m.body.isEmpty()) ui.userText(b, m.body, 15);
+            GroupsMedia.grid(ui, b, m.media, a.getResources().getDisplayMetrics().widthPixels * 3 / 5, null);
         }
         TextView when = ui.text(b, ui.ago(m.createdAt), 11, ui.cDim);
         when.setGravity(m.mine ? Gravity.END : Gravity.START);
@@ -315,15 +360,37 @@ final class MessagesConversation extends GroupsScreen {
         input.setEnabled(conv.canSend);
         send.setEnabled(conv.canSend);
         input.setHint(conv.canSend ? R.string.msg_hint : R.string.msg_hint_off);
+        boolean mediaOk = GroupsTab.mediaOn && conv.canSend && conv.canSendMedia;
+        attach.setVisibility(mediaOk ? View.VISIBLE : View.GONE);
+        if (media != null) {
+            media.conversationConsented = conv.mediaConsent || media.conversationConsented;
+            if (conv.mediaConsentId != null) media.conversationConsentId = conv.mediaConsentId;
+        }
+        if (!mediaOk) mediaBox.setVisibility(View.GONE);
+    }
+
+    /** Shows or hides the pictures and video strip above the text field. */
+    private void toggleMedia() {
+        if (media == null) {
+            media = new GroupsMediaPicker(this, "message", null, id, ui.who(conv.other));
+            media.conversationConsented = conv.mediaConsent;
+            media.conversationConsentId = conv.mediaConsentId;
+            mediaBox.addView(media.view());
+        }
+        mediaBox.setVisibility(mediaBox.getVisibility() == View.VISIBLE && media.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void send() {
         String t = input.getText().toString().trim();
-        if (t.isEmpty()) return;
+        boolean hasMedia = media != null && !media.isEmpty();
+        if (t.isEmpty() && !hasMedia) return;
         if (t.length() > GroupsApi.MESSAGE_MAX) { ui.toast(R.string.msg_err_body); return; }
+        if (hasMedia && media.blocker() != 0) { ui.toast(media.blocker()); return; }
+        java.util.List<String> ids = hasMedia ? media.mediaIds() : null;
         send.setEnabled(false);
-        run(() -> api.sendMessage(id, t, null), sent -> {
+        run(GroupsMediaPicker.retrying(() -> api.sendMessage(id, t, null, ids)), sent -> {
             input.setText("");
+            if (hasMedia) { media.sent(); mediaBox.setVisibility(View.GONE); }
             String before = conv.sendState + conv.myStatus;
             if (sent.conversation != null) conv = sent.conversation;
             if (!before.equals(conv.sendState + conv.myStatus)) renderHead();

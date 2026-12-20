@@ -92,7 +92,14 @@ final class GroupsHome extends GroupsScreen {
 
     /** A group in a list: name, type and size, unread count; opens the group. */
     void groupRow(LinearLayout list, GroupsApi.Group g) {
-        LinearLayout c = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+        LinearLayout card = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+        LinearLayout c = card;
+        if (g.coverUrl != null) {              // the cover as a small square to the left of the name
+            card.setOrientation(LinearLayout.HORIZONTAL);
+            c = ui.vertical();
+            card.addView(c, new LinearLayout.LayoutParams(0, -2, 1));
+            GroupsMedia.cover(ui, card, g, true);
+        }
         LinearLayout line = new LinearLayout(a);
         line.setGravity(Gravity.CENTER_VERTICAL);
         TextView name = ui.text(null, g.name, 16, ui.cText);

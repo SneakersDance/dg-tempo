@@ -63,6 +63,7 @@ final class GroupsMembers extends GroupsScreen {
         TextView n = ui.text(null, ui.who(m.user), 15, ui.cText);
         n.setSingleLine(true); n.setEllipsize(TextUtils.TruncateAt.END);
         line.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+        GroupsMemberProfile.link(this, n, m.user);
         if (!"member".equals(m.role) && "active".equals(m.status)) ui.tag(line, ui.roleLabel(m.role), ui.cAccent);
         c.addView(line);
         String when = "active".equals(m.status) && m.joinedAt != null ? ui.s(R.string.gr_joined_on, ui.date(m.joinedAt)) : ui.ago(m.createdAt).toString();

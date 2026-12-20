@@ -1,0 +1,121 @@
+package com.sneakersdance.dgtempo;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Turns one push (FCM data message from sneakersdance.com, src/lib/push.ts) into what the phone
+ * shows: title, text, channel, tag, and where a tap leads. Pure Java, no Android, so it is unit
+ * tested (PushTest). Pushes are data-only and never carry message text; a message push shows only
+ * who wrote.
+ *
+ * Data: `type` "notification" (kind, notificationId, actorHandle, actorName, groupSlug, groupName,
+ * postId, commentId, conversationId; any may be absent) or "message" (conversationId, messageId,
+ * actorHandle, actorName).
+ */
+final class PushText {
+    static final String CH_MESSAGES = "push_messages", CH_GROUPS = "push_groups";
+
+    /** Intent extras for MainActivity (a tapped push). */
+    static final String X_PUSH = "push", X_CONVERSATION = "pushConversation", X_POST = "pushPost";
+
+    /** Where a tapped push leads. */
+    enum Route { CONVERSATION, POST, NOTIFICATIONS }
+
+    /** The app's strings: Context.getString in the app, the English strings.xml in tests. */
+    interface Strings { String get(int res); }
+
+    final String title, text, channel, tag;
+    final String conversationId, postId;
+
+    private PushText(String title, String text, String channel, String tag, String conversationId, String postId) {
+        this.title = title; this.text = text; this.channel = channel; this.tag = tag;
+        this.conversationId = conversationId; this.postId = postId;
+    }
+
+    /** What a tap opens: a conversation, else a post, else the notifications list. */
+    Route route() { return route(conversationId, postId); }
+
+    static Route route(String conversationId, String postId) {
+        if (!empty(conversationId)) return Route.CONVERSATION;
+        if (!empty(postId)) return Route.POST;
+        return Route.NOTIFICATIONS;
+    }
+
+    /** The extras MainActivity reads (PushService copies them into the tap's Intent). */
+    Map<String, String> extras() {
+        Map<String, String> m = new HashMap<>();
+        m.put(X_PUSH, "1");
+        if (!empty(conversationId)) m.put(X_CONVERSATION, conversationId);
+        if (!empty(postId)) m.put(X_POST, postId);
+        return m;
+    }
+
+    /** A unique PendingIntent request code per tag, so two pushes don't share one tap's extras. */
+    int requestCode() { return tag.hashCode(); }
+
+    /** Null when the push is not one we know (an older app meeting a newer site): show nothing. */
+    static PushText from(Map<String, String> d, Strings s) {
+        if (d == null) return null;
+        String type = d.get("type");
+        String conv = blankToNull(d.get("conversationId")), post = blankToNull(d.get("postId"));
+        String who = who(d, s);
+        if ("message".equals(type)) {
+            if (conv == null) return null;
+            // never the message itself: the site does not send it, and we would not show it if it did
+            return new PushText(fmt(s, R.string.push_msg_title, who), s.get(R.string.push_msg_text), CH_MESSAGES, "c:" + conv, conv, null);
+        }
+        if (!"notification".equals(type)) return null;
+        String kind = d.get("kind") == null ? "" : d.get("kind");
+        String grpName = blankToNull(d.get("groupName"));
+        String grp = grpName != null ? grpName : s.get(R.string.gr_a_group);
+        String text = notificationText(kind, who, grp, s);
+        boolean message = "message_request".equals(kind);
+        String title = message ? s.get(R.string.tab_messages) : grpName != null ? grpName : s.get(R.string.tab_groups);
+        String tag = conv != null ? "c:" + conv : post != null ? "p:" + post
+                : "n:" + (blankToNull(d.get("notificationId")) != null ? d.get("notificationId") : kind + ":" + grp);
+        return new PushText(title, text, message ? CH_MESSAGES : CH_GROUPS, tag, conv, post);
+    }
+
+    /** The same sentences as the bell's list (GroupsNotifications). */
+    static String notificationText(String kind, String who, String grp, Strings s) {
+        switch (kind) {
+            case "join_approved": return fmt(s, R.string.gr_n_join_approved, grp);
+            case "join_refused": return fmt(s, R.string.gr_n_join_refused, grp);
+            case "invited": return fmt(s, R.string.gr_n_invited, who, grp);
+            case "join_requested": return fmt(s, R.string.gr_n_join_requested, who, grp);
+            case "comment": return fmt(s, R.string.gr_n_comment, who, grp);
+            case "reply": return fmt(s, R.string.gr_n_reply, who, grp);
+            case "post_removed": return fmt(s, R.string.gr_n_post_removed, grp);
+            case "comment_removed": return fmt(s, R.string.gr_n_comment_removed, grp);
+            case "post_taken_down": return fmt(s, R.string.gr_n_post_taken_down, grp);
+            case "comment_taken_down": return fmt(s, R.string.gr_n_comment_taken_down, grp);
+            case "made_moderator": return fmt(s, R.string.gr_n_made_moderator, who, grp);
+            case "ownership_offered": return fmt(s, R.string.gr_n_ownership_offered, who, grp);
+            case "ownership_accepted": return fmt(s, R.string.gr_n_ownership_accepted, who, grp);
+            case "group_hidden": return fmt(s, R.string.gr_n_group_hidden, grp);
+            case "listing_confirm": return fmt(s, R.string.li_n_confirm, who, grp);
+            case "listing_confirmed": return fmt(s, R.string.li_n_confirmed, who, grp);
+            case "listing_declined": return fmt(s, R.string.li_n_declined, who, grp);
+            case "listing_withdrawn": return fmt(s, R.string.li_n_withdrawn, grp);
+            case "message_request": return fmt(s, R.string.msg_n_request, who);
+            default: return fmt(s, R.string.gr_n_other, grp);
+        }
+    }
+
+    /** Like GroupsApi.Profile.label(): "Name · @handle", the name or @handle alone, else "Someone". */
+    static String who(Map<String, String> d, Strings s) {
+        String name = blankToNull(d.get("actorName")), handle = blankToNull(d.get("actorHandle"));
+        if (name != null && handle != null) return name + " · @" + handle;
+        if (name != null) return name;
+        if (handle != null) return "@" + handle;
+        return s.get(R.string.gr_someone);
+    }
+
+    private static String fmt(Strings s, int res, Object... args) { return String.format(Locale.ROOT, s.get(res), args); }
+
+    private static boolean empty(String x) { return x == null || x.trim().isEmpty(); }
+
+    private static String blankToNull(String x) { return empty(x) ? null : x; }
+}

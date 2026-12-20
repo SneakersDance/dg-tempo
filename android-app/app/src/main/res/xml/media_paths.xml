@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pictures taken with the camera for a group post or message (GroupsMediaPicker) -->
+<paths>
+    <cache-path name="camera" path="camera/" />
+</paths>
