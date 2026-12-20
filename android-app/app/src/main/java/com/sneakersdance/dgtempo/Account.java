@@ -184,4 +184,32 @@ final class Account {
     JSONObject startUpload(JSONObject body) throws ApiError { return call("POST", "/api/v1/tempo/uploads", body).json; }
 
     void refresh(String videoId) throws ApiError { call("POST", "/api/v1/tempo/videos/" + videoId + "/refresh", new JSONObject()); }
+
+    /** A fresh upload address for an unfinished upload whose address expired: {id, uploadUrl}. */
+    JSONObject renewUploadUrl(String videoId, long sizeBytes, String fileName) throws ApiError {
+        try {
+            return call("POST", "/api/v1/tempo/videos/" + videoId + "/upload-url",
+                    new JSONObject().put("sizeBytes", sizeBytes).put("fileName", fileName)).json;
+        } catch (JSONException e) { throw new ApiError(0, "INVALID", e.getMessage()); }
+    }
+
+    void deleteVideo(String videoId) throws ApiError { call("DELETE", "/api/v1/tempo/videos/" + videoId, null); }
+
+    /** One page of a list: "feed", "saved" or "mine". {items, nextCursor, …}. */
+    JSONObject videos(String list, String cursor) throws ApiError {
+        String q = cursor == null ? "" : "?cursor=" + android.net.Uri.encode(cursor);
+        return call("GET", "/api/v1/tempo/" + list + q, null).json;
+    }
+
+    JSONObject video(String id) throws ApiError { return call("GET", "/api/v1/tempo/videos/" + id, null).json; }
+
+    /** Short-lived signed HLS address. */
+    String playback(String id) throws ApiError {
+        return call("POST", "/api/v1/tempo/videos/" + id + "/playback", new JSONObject()).json.optString("hls", null);
+    }
+
+    void setSaved(String id, boolean saved) throws ApiError { call(saved ? "PUT" : "DELETE", "/api/v1/tempo/videos/" + id + "/save", saved ? new JSONObject() : null); }
+
+    /** {unlocked, granted:[{title, slug, at}], pending:[…]}. */
+    JSONObject unlocks() throws ApiError { return call("GET", "/api/v1/tempo/unlocks", null).json; }
 }

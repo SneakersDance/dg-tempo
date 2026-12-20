@@ -48,6 +48,9 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:fitsSystemWindows="true" android:focusableInTouchMode="true">
 
+<!-- SESSION tab: the device / beat / game screens (docs/dg-tempo/app-navigation.md) -->
+<LinearLayout android:id="@+id/sessionRoot" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+
     <!-- always visible: tempo, state, one chip per connected box -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"
@@ -61,6 +64,8 @@
                 app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:text="@string/btn_mute"/>
             <Button android:id="@+id/btnPip" style="@style/BtnGhost" android:layout_width="76dp" android:layout_height="48dp" android:maxLines="2" android:breakStrategy="simple"
                 app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="6dp" android:text="@string/btn_pip_now"/>
+            <ImageButton android:id="@+id/btnGear" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="6dp"
+                android:background="@drawable/bg_btn_ghost" android:src="@drawable/ic_gear" android:tint="@color/text" android:contentDescription="@string/nav_settings"/>
         </LinearLayout>
         <TextView android:id="@+id/tvState" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2"
             android:textSize="13sp" android:textColor="@color/muted" android:text="…"/>
@@ -68,6 +73,33 @@
             android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="6dp"
             android:max="100" android:progress="0" android:progressTint="@color/accent" android:progressBackgroundTint="@color/track"/>
         <LinearLayout android:id="@+id/llChips" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+
+    <!-- the three steps of a session -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/panel" android:paddingStart="14dp" android:paddingEnd="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/navConnect" android:layout_width="0dp" android:layout_weight="1" android:layout_height="54dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navConnectNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="1"/>
+            <TextView android:id="@+id/navConnectText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_connect"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSource" android:layout_width="0dp" android:layout_weight="1" android:layout_height="54dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navSourceNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="2"/>
+            <TextView android:id="@+id/navSourceText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_source"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navControl" android:layout_width="0dp" android:layout_weight="1" android:layout_height="54dp" android:orientation="vertical"
+            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+            <TextView android:id="@+id/navControlNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
+                android:importantForAccessibility="no" android:text="3"/>
+            <TextView android:id="@+id/navControlText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_control"/>
+        </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
@@ -184,11 +216,8 @@
             <!-- GENERAL SETTINGS -->
             <LinearLayout android:id="@+id/pageSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <TextView style="@style/PageTitle" android:text="@string/nav_settings"/>
-                <Spinner android:id="@+id/spLanguage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"/>
                 <LinearLayout style="@style/Card">
-                    <TextView style="@style/SectionTitle" android:text="@string/acct_card_title"/>
-                    <TextView style="@style/Hint" android:id="@+id/tvAccount" android:text="@string/acct_card_hint"/>
-                    <Button android:id="@+id/btnAccount" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="@string/acct_title"/>
+                    <TextView style="@style/SectionTitle" android:text="@string/sec_recording"/>
                     <Button android:id="@+id/btnRecOptions" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="@string/rec_opt_title"/>
                 </LinearLayout>
                 <LinearLayout style="@style/Card">
@@ -206,12 +235,6 @@
                     <Button android:id="@+id/btnReset" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/danger" android:text="@string/btn_reset"/>
                     <Button android:id="@+id/btnQuit" style="@style/BtnGhost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/btn_quit"/>
                 </LinearLayout>
-                <TextView android:id="@+id/tvVersion" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center" android:paddingTop="4dp" android:paddingBottom="4dp"
-                    android:textSize="11sp" android:textColor="@color/muted" android:fontFamily="monospace"/>
-                <TextView android:id="@+id/tvUpToDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
-                    android:gravity="center" android:paddingBottom="16dp" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/update_none"/>
-                <Button android:id="@+id/btnUpdate" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="16dp" android:visibility="gone"/>
             </LinearLayout>
 
             <!-- HOW IT WORKS -->
@@ -241,40 +264,39 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- always visible: start / stop everything, and the steps -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/panel" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp">
+    <!-- start / stop everything -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/panel" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp" android:paddingBottom="8dp">
         <Button android:id="@+id/btnArm" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="56dp" android:maxLines="2" android:breakStrategy="simple"
             app:autoSizeTextType="uniform" app:autoSizeMinTextSize="10sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/btn_arm"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
-        <LinearLayout android:id="@+id/navConnect" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
-            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
-            <TextView android:id="@+id/navConnectNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
-                android:importantForAccessibility="no" android:text="1"/>
-            <TextView android:id="@+id/navConnectText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_connect"/>
-        </LinearLayout>
-        <LinearLayout android:id="@+id/navSource" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
-            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
-            <TextView android:id="@+id/navSourceNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
-                android:importantForAccessibility="no" android:text="2"/>
-            <TextView android:id="@+id/navSourceText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_source"/>
-        </LinearLayout>
-        <LinearLayout android:id="@+id/navControl" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
-            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
-            <TextView android:id="@+id/navControlNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
-                android:importantForAccessibility="no" android:text="3"/>
-            <TextView android:id="@+id/navControlText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_control"/>
-        </LinearLayout>
-        <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_weight="1" android:layout_height="58dp" android:orientation="vertical"
-            android:gravity="center" android:background="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
-            <TextView android:id="@+id/navSettingsNum" android:layout_width="26dp" android:layout_height="26dp" android:gravity="center" android:textSize="13sp" android:textStyle="bold"
-                android:importantForAccessibility="no" android:text="⚙"/>
-            <TextView android:id="@+id/navSettingsText" android:layout_width="match_parent" android:layout_height="18dp" android:gravity="center" android:maxLines="1"
-                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="8sp" app:autoSizeMaxTextSize="12sp" app:autoSizeStepGranularity="1sp" android:layout_marginTop="3dp" android:text="@string/nav_settings"/>
-        </LinearLayout>
-        </LinearLayout>
     </LinearLayout>
+</LinearLayout>
+
+<!-- VIDEOS / GROUPS / MESSAGES / ME: one at a time; a STOP bar on top while armed -->
+<LinearLayout android:id="@+id/otherRoot" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
+    <LinearLayout android:id="@+id/armedBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:background="@drawable/bg_armed_bar" android:paddingStart="14dp" android:paddingEnd="10dp"
+        android:paddingTop="6dp" android:paddingBottom="6dp" android:visibility="gone" android:accessibilityLiveRegion="polite">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/armedTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layoutDirection="ltr" android:textDirection="ltr"
+                android:fontFamily="monospace" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/danger"/>
+            <TextView android:id="@+id/armedWhat" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+                android:textSize="12sp" android:textColor="@color/text"/>
+        </LinearLayout>
+        <Button android:id="@+id/armedOpen" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:minWidth="64dp" android:text="@string/arm_bar_open"/>
+        <Button android:id="@+id/armedStop" android:layout_width="wrap_content" android:layout_height="44dp" android:minWidth="76dp" android:layout_marginStart="6dp"
+            android:background="@drawable/bg_btn_danger" android:textColor="@color/bg" android:textStyle="bold" android:text="@string/btn_stop"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/pageVideos" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <include layout="@layout/tab_me" android:id="@+id/pageMe" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
+</LinearLayout>
+
+<!-- the app's sections: Session, Videos, Groups, Messages, Me -->
+<LinearLayout android:id="@+id/tabBar" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:baselineAligned="false" android:background="@color/panel">
+    <LinearLayout android:id="@+id/tabSession" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_session"/><TextView style="@style/TabText" android:text="@string/tab_session"/></LinearLayout>
+    <LinearLayout android:id="@+id/tabVideos" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_videos"/><TextView style="@style/TabText" android:text="@string/tab_videos"/></LinearLayout>
+    <LinearLayout android:id="@+id/tabGroups" style="@style/TabItem" android:visibility="gone"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_groups"/><TextView style="@style/TabText" android:text="@string/tab_groups"/></LinearLayout>
+    <LinearLayout android:id="@+id/tabMessages" style="@style/TabItem" android:visibility="gone"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_messages"/><TextView style="@style/TabText" android:text="@string/tab_messages"/></LinearLayout>
+    <LinearLayout android:id="@+id/tabMe" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_me"/><TextView style="@style/TabText" android:text="@string/tab_me"/></LinearLayout>
+</LinearLayout>
 </LinearLayout>
 </FrameLayout>

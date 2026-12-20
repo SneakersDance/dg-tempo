@@ -73,13 +73,16 @@ final class RecordController {
     /** What goes into the video; asked before the first recording, and on a long press. */
     void options(Runnable then) {
         SharedPreferences p = prefs(a);
-        String[] items = { a.getString(R.string.rec_opt_overlay), a.getString(R.string.rec_opt_watermark), a.getString(R.string.rec_opt_mic) };
-        boolean[] on = { p.getBoolean("overlay", true), p.getBoolean("mark", true), p.getBoolean("mic", false) };
+        String[] items = { a.getString(R.string.rec_opt_overlay), a.getString(R.string.rec_opt_watermark), a.getString(R.string.rec_opt_mic),
+                a.getString(R.string.rec_opt_wifi) };
+        boolean[] on = { p.getBoolean("overlay", true), p.getBoolean("mark", true), p.getBoolean("mic", false), p.getBoolean("wifiOnly", false) };
         new AlertDialog.Builder(a)
                 .setTitle(R.string.rec_opt_title)
                 .setMultiChoiceItems(items, on, (d, i, v) -> on[i] = v)
                 .setPositiveButton(then != null ? R.string.rec_start : R.string.acct_save, (d, w) -> {
-                    p.edit().putBoolean("overlay", on[0]).putBoolean("mark", on[1]).putBoolean("mic", on[2]).putBoolean("asked", true).apply();
+                    p.edit().putBoolean("overlay", on[0]).putBoolean("mark", on[1]).putBoolean("mic", on[2]).putBoolean("wifiOnly", on[3])
+                            .putBoolean("asked", true).apply();
+                    UploadService.nudge(a);                  // a waiting upload re-checks the network rule
                     if (then != null) then.run();
                 })
                 .setNegativeButton(R.string.up_cancel, null)
