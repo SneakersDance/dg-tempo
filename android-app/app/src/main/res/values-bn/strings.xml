@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">চালু: স্ট্যাটাস ও মিনি উইন্ডোতে পার হওয়া সময়ের পাশে এখনকার র‍্যান্ডম সীমা দেখা যায়, যেমন ⏳ 12/23s, যাতে যিনি লাফাচ্ছেন তিনি সেই হিসাবে খেলতে পারেন। বন্ধ: শুধু পার হওয়া সময় দেখা যায় আর সীমাটি নিয়ন্ত্রকের গোপন কথা থাকে।</string>
     <string name="cage_full">ফুল স্ক্রিন ক্যামেরা</string>
     <string name="cage_exit_full">ফুল স্ক্রিন ছাড়ুন</string>
-    <string name="cage_tap_hint">কন্ট্রোলের জন্য স্ক্রিনে ট্যাপ করুন · আনলক থাকলে বক্স নতুন করে আঁকতে টানুন</string>
+    <string name="cage_tap_hint">আনলক থাকলে বক্স নতুন করে আঁকতে টানুন</string>
     <string name="btn_arm_short">চালু করুন</string>
     <string name="ov_dancing">নাচ চলছে</string>
     <string name="ov_keep_dancing">⚠ নাচতে থাকুন  %1$.0f/%2$.0fs</string>

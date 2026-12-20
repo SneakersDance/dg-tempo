@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Sim: o status e a minijanela mostram o limite aleatório atual ao lado do tempo decorrido, p. ex. ⏳ 12/23s, para que quem pula possa jogar com ele. Não: só o tempo decorrido é mostrado e o limite continua sendo segredo de quem controla.</string>
     <string name="cage_full">CÂMERA EM TELA CHEIA</string>
     <string name="cage_exit_full">SAIR DA TELA CHEIA</string>
-    <string name="cage_tap_hint">Toque na tela para ver os controles · arraste para redesenhar o quadro enquanto destravado</string>
+    <string name="cage_tap_hint">Arraste para redesenhar o quadro enquanto destravado</string>
     <string name="btn_arm_short">ATIVAR</string>
     <string name="ov_dancing">DANÇANDO</string>
     <string name="ov_keep_dancing">⚠ CONTINUE DANÇANDO  %1$.0f/%2$.0fs</string>

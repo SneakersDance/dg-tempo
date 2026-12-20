@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Açık: durum satırı ve mini pencere, geçen sürenin yanında o anki rastgele sınırı gösterir, örneğin ⏳ 12/23s; böylece zıplayan buna göre oynayabilir. Kapalı: yalnızca geçen süre gösterilir ve sınır, kontrolü elinde tutan kişinin sırrı olarak kalır.</string>
     <string name="cage_full">TAM EKRAN KAMERA</string>
     <string name="cage_exit_full">TAM EKRANDAN ÇIK</string>
-    <string name="cage_tap_hint">Kontroller için ekrana dokun · kilit açıkken kutuyu yeniden çizmek için sürükle</string>
+    <string name="cage_tap_hint">Kilit açıkken kutuyu yeniden çizmek için sürükle</string>
     <string name="btn_arm_short">ETKİNLEŞTİR</string>
     <string name="ov_dancing">DANS EDİYOR</string>
     <string name="ov_keep_dancing">⚠ DANSA DEVAM  %1$.0f/%2$.0fsn</string>

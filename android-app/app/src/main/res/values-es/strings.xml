@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Sí: el estado y la miniventana muestran el límite aleatorio actual junto al tiempo transcurrido, p. ej. ⏳ 12/23s, para que quien salta pueda jugar con él. No: solo se muestra el tiempo transcurrido y el límite sigue siendo el secreto de quien controla.</string>
     <string name="cage_full">CÁMARA A PANTALLA COMPLETA</string>
     <string name="cage_exit_full">SALIR DE PANTALLA COMPLETA</string>
-    <string name="cage_tap_hint">Toca la pantalla para ver los controles · arrastra para redibujar el recuadro si no está fijado</string>
+    <string name="cage_tap_hint">Arrastra para redibujar el recuadro si no está fijado</string>
     <string name="btn_arm_short">ACTIVAR</string>
     <string name="ov_dancing">BAILANDO</string>
     <string name="ov_keep_dancing">⚠ SIGUE BAILANDO  %1$.0f/%2$.0fs</string>

@@ -254,7 +254,7 @@
     <string name="x_move_delay_show">Nyala: status dan jendela mini menampilkan batas acak saat ini di samping waktu yang sudah berjalan, misalnya ⏳ 12/23s, jadi pelompat bisa menyesuaikan permainannya. Mati: hanya waktu yang sudah berjalan yang ditampilkan dan batasnya tetap menjadi rahasia pengendali.</string>
     <string name="cage_full">KAMERA LAYAR PENUH</string>
     <string name="cage_exit_full">KELUAR LAYAR PENUH</string>
-    <string name="cage_tap_hint">Ketuk layar untuk kontrol · seret untuk menggambar ulang kotak selama tidak terkunci</string>
+    <string name="cage_tap_hint">Seret untuk menggambar ulang kotak selama tidak terkunci</string>
     <string name="btn_arm_short">AKTIFKAN</string>
     <string name="ov_dancing">MENARI</string>
     <string name="ov_keep_dancing">⚠ TERUS MENARI  %1$.0f/%2$.0fs</string>
