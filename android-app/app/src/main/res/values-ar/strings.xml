@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">اكتب حرفين على الأقل للبحث.</string>
     <string name="se_none">لم يتم العثور على شيء لـ «%1$s».</string>
     <string name="se_closed">البحث غير متاح بعد.</string>
+    <string name="gr_saving">جارٍ الحفظ…</string>
 </resources>

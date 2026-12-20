@@ -1130,4 +1130,5 @@
     <string name="se_min_chars">Type at least 2 characters to search.</string>
     <string name="se_none">Nothing found for “%1$s”.</string>
     <string name="se_closed">Search isn’t open yet.</string>
+    <string name="gr_saving">Saving…</string>
 </resources>

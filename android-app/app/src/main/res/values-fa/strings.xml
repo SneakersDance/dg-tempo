@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">برای جستجو دست‌کم ۲ نویسه بنویسید.</string>
     <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
     <string name="se_closed">جستجو هنوز باز نشده است.</string>
+    <string name="gr_saving">در حال ذخیره…</string>
 </resources>

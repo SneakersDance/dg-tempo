@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">ਖੋਜਣ ਲਈ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ ਲਿਖੋ।</string>
     <string name="se_none">“%1$s” ਲਈ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</string>
     <string name="se_closed">ਖੋਜ ਅਜੇ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="gr_saving">ਸੇਵ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
 </resources>

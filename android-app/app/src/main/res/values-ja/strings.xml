@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">2文字以上入力して検索してください。</string>
     <string name="se_none">「%1$s」に一致するものはありません。</string>
     <string name="se_closed">検索はまだ利用できません。</string>
+    <string name="gr_saving">保存中…</string>
 </resources>

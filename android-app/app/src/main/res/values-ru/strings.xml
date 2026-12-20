@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Введите хотя бы 2 символа для поиска.</string>
     <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="se_closed">Поиск пока не открыт.</string>
+    <string name="gr_saving">Сохранение…</string>
 </resources>

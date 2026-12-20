@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Mag-type ng kahit 2 character para maghanap.</string>
     <string name="se_none">Walang nahanap para sa “%1$s”.</string>
     <string name="se_closed">Hindi pa bukas ang paghahanap.</string>
+    <string name="gr_saving">Sine-save…</string>
 </resources>

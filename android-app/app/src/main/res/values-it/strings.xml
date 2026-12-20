@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Scrivi almeno 2 caratteri per cercare.</string>
     <string name="se_none">Nessun risultato per «%1$s».</string>
     <string name="se_closed">La ricerca non è ancora aperta.</string>
+    <string name="gr_saving">Salvataggio…</string>
 </resources>

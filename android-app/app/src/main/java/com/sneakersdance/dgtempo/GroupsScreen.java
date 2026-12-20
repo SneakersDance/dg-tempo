@@ -88,6 +88,41 @@ abstract class GroupsScreen {
         }, "groups").start();
     }
 
+    /**
+     * A form's Save / Publish: the button says "Saving…" while the work runs, and the answer is never
+     * dropped. If the member went back before it came, the screens below reload and a toast says
+     * whether it worked (a reload or a closed screen used to swallow it: no transition, no message).
+     */
+    <T> void submit(android.widget.Button b, Work<T> w, Consumer<T> ok, Consumer<Account.ApiError> fail) {
+        final CharSequence label = b.getText();
+        b.setEnabled(false);
+        b.setText(R.string.gr_saving);
+        new Thread(() -> {
+            T r = null; Account.ApiError err = null; boolean broke = false;
+            try { r = w.run(); }
+            catch (Account.ApiError e) { err = e; }
+            catch (Throwable t) { android.util.Log.w("Groups", "submit failed", t); broke = true; }
+            final T res = r; final Account.ApiError e = err; final boolean bad = broke;
+            a.runOnUiThread(() -> {
+                if (a.isDestroyed()) return;
+                if (!alive) {                                   // went back meanwhile: still tell them
+                    if (e == null && !bad) { tab.markAllStale(); ui.toast(R.string.acct_saved); }
+                    else ui.toast(bad ? a.getString(R.string.acct_err_generic) : ui.error(e));
+                    return;
+                }
+                b.setText(label);
+                b.setEnabled(true);
+                if (bad) { ui.toast(R.string.acct_err_generic); return; }
+                if (e != null) {
+                    if ("UNAUTHORIZED".equals(e.code) || "GROUPS_CLOSED".equals(e.code)) tab.closed(e);
+                    fail.accept(e);
+                    return;
+                }
+                ok.accept(res);
+            });
+        }, "groups-submit").start();
+    }
+
     /** An action that changes something, then reloads this screen. */
     void act(Runnable0 w, Runnable after) {
         run(() -> { w.run(); return Boolean.TRUE; }, x -> { tab.markStale(); if (after != null) after.run(); else reload(); });

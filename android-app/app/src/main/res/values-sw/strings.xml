@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Andika angalau herufi 2 ili kutafuta.</string>
     <string name="se_none">Hakuna kilichopatikana kwa “%1$s”.</string>
     <string name="se_closed">Utafutaji bado haujafunguliwa.</string>
+    <string name="gr_saving">Inahifadhi…</string>
 </resources>

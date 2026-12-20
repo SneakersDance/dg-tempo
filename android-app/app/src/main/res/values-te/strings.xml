@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">వెతకడానికి కనీసం 2 అక్షరాలు టైప్ చేయండి.</string>
     <string name="se_none">“%1$s” కోసం ఏమీ కనుగొనబడలేదు.</string>
     <string name="se_closed">శోధన ఇంకా తెరవబడలేదు.</string>
+    <string name="gr_saving">సేవ్ చేస్తోంది…</string>
 </resources>

@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">請至少輸入 2 個字元進行搜尋。</string>
     <string name="se_none">找不到與「%1$s」相關的結果。</string>
     <string name="se_closed">搜尋尚未開放。</string>
+    <string name="gr_saving">儲存中…</string>
 </resources>

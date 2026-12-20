@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">खोजने के लिए कम से कम 2 अक्षर लिखें।</string>
     <string name="se_none">“%1$s” के लिए कुछ नहीं मिला।</string>
     <string name="se_closed">खोज अभी शुरू नहीं हुई है।</string>
+    <string name="gr_saving">सहेजा जा रहा है…</string>
 </resources>

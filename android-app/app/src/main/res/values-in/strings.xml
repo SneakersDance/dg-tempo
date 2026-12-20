@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Ketik minimal 2 karakter untuk mencari.</string>
     <string name="se_none">Tidak ada hasil untuk “%1$s”.</string>
     <string name="se_closed">Pencarian belum dibuka.</string>
+    <string name="gr_saving">Menyimpan…</string>
 </resources>

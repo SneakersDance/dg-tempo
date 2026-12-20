@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">Aramak için en az 2 karakter yazın.</string>
     <string name="se_none">“%1$s” için sonuç bulunamadı.</string>
     <string name="se_closed">Arama henüz açılmadı.</string>
+    <string name="gr_saving">Kaydediliyor…</string>
 </resources>

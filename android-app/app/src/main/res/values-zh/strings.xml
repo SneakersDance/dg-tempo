@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">请至少输入 2 个字符进行搜索。</string>
     <string name="se_none">没有找到与“%1$s”相关的结果。</string>
     <string name="se_closed">搜索尚未开放。</string>
+    <string name="gr_saving">保存中…</string>
 </resources>

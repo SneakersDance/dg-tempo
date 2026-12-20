@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">தேட குறைந்தது 2 எழுத்துகளை உள்ளிடுங்கள்.</string>
     <string name="se_none">“%1$s” க்கு எதுவும் கிடைக்கவில்லை.</string>
     <string name="se_closed">தேடல் இன்னும் திறக்கப்படவில்லை.</string>
+    <string name="gr_saving">சேமிக்கிறது…</string>
 </resources>

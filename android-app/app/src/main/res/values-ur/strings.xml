@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">تلاش کے لیے کم از کم 2 حروف لکھیں۔</string>
     <string name="se_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
     <string name="se_closed">تلاش ابھی کھلی نہیں ہے۔</string>
+    <string name="gr_saving">محفوظ ہو رہا ہے…</string>
 </resources>

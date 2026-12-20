@@ -1128,4 +1128,5 @@
     <string name="se_min_chars">พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา</string>
     <string name="se_none">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
     <string name="se_closed">การค้นหายังไม่เปิดให้ใช้</string>
+    <string name="gr_saving">กำลังบันทึก…</string>
 </resources>
