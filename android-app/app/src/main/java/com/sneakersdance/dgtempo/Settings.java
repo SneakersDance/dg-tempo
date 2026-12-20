@@ -71,6 +71,7 @@ public final class Settings {
     public boolean pawCage = false;         // Chalk Cage dance mode: buttons instead of the camera's movement check
     public boolean pawMove = false;         // keep-moving game: buttons instead of the phone
     public boolean pawGyro = false;         // gyro mode: movement from the buttons (tilt still from the phone)
+    public boolean pawHit = false;          // music mode dips: a "body hit" on the buttons instead of the phone going down
 
     /** Buttons that have connected at least once, by number. */
     public List<PawCfg> knownPaws() {
@@ -259,7 +260,7 @@ public final class Settings {
         }
         for (String addr : p.getString("pawChosen", "").split(",")) if (!addr.isEmpty()) s.pawChosen.add(addr);
         s.pawNeed = p.getInt("pawNeed", 0); s.pawSensPct = p.getInt("pawSensPct", 30);
-        s.pawCage = p.getBoolean("pawCage", false); s.pawMove = p.getBoolean("pawMove", false); s.pawGyro = p.getBoolean("pawGyro", false);
+        s.pawCage = p.getBoolean("pawCage", false); s.pawMove = p.getBoolean("pawMove", false); s.pawGyro = p.getBoolean("pawGyro", false); s.pawHit = p.getBoolean("pawHit", false);
         s.mode = p.getInt("mode", 0);
         s.tiltDeadDeg = p.getInt("tiltDeadDeg", s.tiltDeadDeg); s.tiltMaxDeg = p.getInt("tiltMaxDeg", s.tiltMaxDeg);
         s.moveFullX10 = p.getInt("moveFullX10", s.moveFullX10); s.gyroFullX10 = p.getInt("gyroFullX10", s.gyroFullX10);
@@ -355,7 +356,7 @@ public final class Settings {
         synchronized (pawChosen) { for (String a : pawChosen) if (!a.startsWith("sim-")) chosen.append(chosen.length() == 0 ? "" : ",").append(a); }
         e.putString("paws", pl.toString()).putString("pawChosen", chosen.toString())
                 .putInt("pawNeed", pawNeed).putInt("pawSensPct", pawSensPct)
-                .putBoolean("pawCage", pawCage).putBoolean("pawMove", pawMove).putBoolean("pawGyro", pawGyro);
+                .putBoolean("pawCage", pawCage).putBoolean("pawMove", pawMove).putBoolean("pawGyro", pawGyro).putBoolean("pawHit", pawHit);
         e
                 .putInt("mode", mode).putInt("tiltDeadDeg", tiltDeadDeg).putInt("tiltMaxDeg", tiltMaxDeg)
                 .putInt("moveFullX10", moveFullX10).putInt("gyroFullX10", gyroFullX10)

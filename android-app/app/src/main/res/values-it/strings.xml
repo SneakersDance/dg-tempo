@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">%1$s si è mosso appena: è fissato bene?</string>
     <string name="paw_cal_need">Prima collega un pulsante (passo 1).</string>
     <string name="help_pawprints">Il pulsante PawPrints non si trova? 1) Chiudi l’app DG-Lab o spegni il Bluetooth su qualsiasi altro telefono con cui è stato usato: un pulsante si collega a una sola app alla volta. 2) Accendi il pulsante, poi tienilo premuto finché le luci sulle spalle lampeggiano in bianco e blu: è la modalità di abbinamento. Poi CERCA DISPOSITIVI. 3) Ancora non si trova o non si collega? Spegni e riaccendi il pulsante e ripeti il passo 2. Se era già stato abbinato, tocca DIMENTICA su di esso qui e rimuovilo anche in Impostazioni di Android → Bluetooth, poi cerca di nuovo. 4) Un pulsante chiamato 47L120100 è la versione 1.0: prima aggiorna il suo firmware nell’app DG-Lab (Impostazioni → Aggiorna firmware accessorio). L’app ricorda ogni pulsante dopo il primo collegamento e lo ricollega da sola.</string>
+    <string name="paw_lost">perso</string>
+    <string name="paw_use_hit">Discese: colpo del corpo invece del telefono</string>
+    <string name="x_paw_hit">In modalità musica, «Telefono che scende = battere» usa invece i pulsanti: un colpo è quando almeno il numero scelto di pulsanti salta sopra il proprio livello mentre balla entro 0,2 s. I pulsanti non distinguono l’alto dal basso, quindi conta qualsiasi colpo secco. Voto e Scatto funzionano come prima.</string>
+    <string name="dip_by_paws">Le discese arrivano dai pulsanti PawPrints (colpo del corpo): vedi Opzioni → Pulsanti di movimento.</string>
+    <string name="paw_open_settings">Usa i pulsanti… (Opzioni)</string>
 </resources>

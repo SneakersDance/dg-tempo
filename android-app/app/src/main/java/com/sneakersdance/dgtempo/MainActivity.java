@@ -1251,7 +1251,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             ov.showMotion = cam && s.cageLocked && (s.cageDance || !s.cageGest);
             ov.gesture = gest; ov.gestName = gest == null ? "" : svc.gestureName(this, gest);
             ov.gestLeft = svc.gestures.left; ov.gestShare = svc.gestures.share(); ov.gestDone = svc.gestures.recognised(); ov.gestShock = svc.gestures.shocking(); ov.gestRight = svc.gestures.right; ov.gestMatch = PoseMatch.matchPct(svc.gestures.off);
-            ov.motion = svc.cageMotion; ov.motionMin = s.cageDanceMovePct / 100.0;
+            if (s.pawCage && s.cageDance) {                       // the buttons judge the dance: their amount on the meter, a chip each
+                ButtonRule.Result pr = svc.pawRule;
+                ov.motion = pr.paused ? 0 : pr.amount; ov.motionMin = s.pawSensPct / 100.0; ov.motionFull = 1.0;
+                ov.chips = svc.pawChips(this);
+                ov.chipsTop = ov == fullOverlay && fullTL.getHeight() > 0 ? fullTL.getBottom() + 10 : 62;
+            } else {
+                ov.motion = svc.cageMotion; ov.motionMin = s.cageDanceMovePct / 100.0; ov.motionFull = 0.6;
+                ov.chips = null;
+            }
             ov.danceMode = s.cageDance; ov.danceShock = o.danceShock; ov.stillS = o.stillS; ov.graceS = s.cageDanceGraceS;
             ov.invalidate();
         }
@@ -1268,7 +1276,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     lv.length() == 0 ? "--" : lv,
                     Lang.str(this, R.string.hud_shock, caps.length() == 0 ? "--" : caps.toString(), s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
                     Lang.str(this, R.string.hud_vib, getString(vib[Math.max(0, Math.min(3, s.cageVib))])),
-                    s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.cageDanceMovePct, s.cageDanceGraceS) : ""));
+                    s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.pawCage ? s.pawSensPct : s.cageDanceMovePct, s.cageDanceGraceS) + (s.pawCage ? " 🐾" : "") : ""));
             String timers = o.state == CageLogic.SHOCK ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft)
                     : o.state == CageLogic.WARNING ? String.format(java.util.Locale.ROOT, "⚠ %.0f s", o.warnLeft)
                     : s.cageFollow && o.offS > 0.3 ? String.format(java.util.Locale.ROOT, "🎯 %.0f / %d s", o.offS, s.cageFollowGraceS)
@@ -1310,7 +1318,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         llAudio.addView(tvDip);
         hint(llAudio, R.string.x_dip);
         llAudio.addView(spDip);
-        if (s.dipMode != 0)
+        if (s.dipMode != 0 && s.pawHit) hint(llAudio, R.string.dip_by_paws);
+        if (s.dipMode != 0 && !s.pawHit)
             addSeek(llAudio, R.string.dip_thr, 0, R.string.end_still, R.string.end_vigorous, 3, 60, s.dipThrX10, v -> String.format(java.util.Locale.ROOT, "%.1f m/s²", v / 10.0), v -> { s.dipThrX10 = v; changed(); });
         Button rot = ghostButton(R.string.btn_rotate);
         rot.setOnClickListener(v -> { svc.tracker.rotateDownbeat(); svc.log("downbeat -> beat " + (svc.tracker.downbeatPhase() + 1)); });
@@ -1872,7 +1881,25 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         for (PawCfg c : known) pawRow(c, svc.paws.get(c.addr), null);
         for (PawDevice d : pending) pawRow(d.paw, d, null);
         for (BeatService.Found f : found) if (!svc.paws.containsKey(f.device.getAddress())) pawRow(null, null, f);
+        if (!known.isEmpty()) {                                          // the switches live in Settings; make them findable from here
+            Button go = ghostButton(R.string.paw_open_settings);
+            go.setOnClickListener(v -> { settingsFrom = page; showPage(P_SETTINGS); scrollToPaws(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+            lp.topMargin = dp(8);
+            llDevices.addView(go, lp);
+        }
         return true;
+    }
+
+    /** After opening Settings: bring the Movement buttons card into view. */
+    private void scrollToPaws() {
+        android.widget.ScrollView sv = findViewById(R.id.scroll);
+        View card = (View) llPaws.getParent();
+        sv.postDelayed(() -> {
+            int y = 0;
+            for (View v = card; v != null && v != sv; v = (View) v.getParent()) y += v.getTop();
+            sv.smoothScrollTo(0, Math.max(0, y - dp(8)));
+        }, 120);
     }
 
     private void pawRow(PawCfg c, PawDevice d, BeatService.Found f) {
@@ -2078,6 +2105,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSwitch(llPaws, R.string.paw_use_cage, R.string.x_paw_cage, s.pawCage, v -> { s.pawCage = v; changed(); });
         addSwitch(llPaws, R.string.paw_use_move, R.string.x_paw_move, s.pawMove, v -> { s.pawMove = v; changed(); });
         addSwitch(llPaws, R.string.paw_use_gyro, R.string.x_paw_gyro, s.pawGyro, v -> { s.pawGyro = v; changed(); });
+        addSwitch(llPaws, R.string.paw_use_hit, R.string.x_paw_hit, s.pawHit, v -> { s.pawHit = v; changed(); buildControls(); });
     }
 
     /** About 15 s, guided by voice: stand still (5 s, rest levels), then dance (8 s, dance levels), per connected button. */
@@ -2615,7 +2643,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 + lines
                 + (svc.timerNote.isEmpty() ? "" : "   ⏱ " + svc.timerNote)
                 + (svc.delayNote.isEmpty() ? "" : "   " + svc.delayNote)
-                + (svc.settings.dipMode != 0 && svc.motionSensors != null && svc.motionSensors.running
+                + (svc.settings.dipMode != 0 && svc.settings.pawHit ? String.format(java.util.Locale.ROOT, "   ⇣ 🐾 %d", svc.pawHits)
+                    : svc.settings.dipMode != 0 && svc.motionSensors != null && svc.motionSensors.running
                     ? String.format(java.util.Locale.ROOT, "   ⇣ %d (%.1f)", svc.motionSensors.dips, svc.motionSensors.vert) : "")
                 + (svc.motionRunning ? String.format(java.util.Locale.ROOT, "\n▦ motion %.1f (floor %.1f)  onsets %d  downbeat votes %d", svc.motion.level, svc.motion.floorLevel, svc.motion.onsets, tr.evidenceHits) : ""));
         // locked: orange number. Still deciding: grey "~" number with how periodic the beats are. Nothing: dash.

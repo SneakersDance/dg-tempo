@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">%1$s kilisogea kidogo sana: kimefungwa?</string>
     <string name="paw_cal_need">Unganisha kitufe kwanza (hatua ya 1).</string>
     <string name="help_pawprints">Kitufe cha PawPrints hakipatikani? 1) Funga programu ya DG-Lab au zima Bluetooth kwenye simu nyingine yoyote kilichotumiwa nayo: kitufe huunganishwa na programu moja tu kwa wakati mmoja. 2) Washa kitufe, kisha bonyeza na ushikilie kitufe hadi taa za mabegani mwake ziwake na kuzima kwa rangi nyeupe na buluu: hiyo ndiyo hali ya kuoanisha. Kisha TAFUTA VIFAA. 3) Bado hakipatikani au hakiunganishwi? Zima kitufe na ukiwashe tena, kisha rudia hatua ya 2. Ikiwa kiliwahi kuoanishwa, gusa SAHAU juu yake hapa na ukiondoe pia katika Mipangilio ya Android → Bluetooth, kisha tafuta tena. 4) Kitufe chenye jina 47L120100 ni toleo 1.0: kwanza sasisha programu dhibiti yake katika programu ya DG-Lab (Mipangilio → Sasisha programu dhibiti ya kifaa cha ziada). Programu hukumbuka kila kitufe baada ya muunganisho wa kwanza na hukiunganisha tena yenyewe.</string>
+    <string name="paw_lost">kimepotea</string>
+    <string name="paw_use_hit">Mishuko: pigo la mwili badala ya simu</string>
+    <string name="x_paw_hit">Katika hali ya muziki, “Simu kushuka = mdundo wa kwanza” hutumia vitufe badala yake: pigo ni pale angalau idadi iliyochaguliwa ya vitufe inaporuka juu ya kiwango chake cha kucheza ndani ya sekunde 0.2. Vitufe haviwezi kutofautisha juu na chini, kwa hiyo pigo lolote kali huhesabiwa. Kura na Fyatua hufanya kazi kama awali.</string>
+    <string name="dip_by_paws">Mishuko hutoka kwa vitufe vya PawPrints (pigo la mwili): tazama Mipangilio → Vitufe vya mwendo.</string>
+    <string name="paw_open_settings">Tumia vitufe… (Mipangilio)</string>
 </resources>

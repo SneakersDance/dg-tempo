@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">%1$s hampir tidak bergerak: sudah terpasang?</string>
     <string name="paw_cal_need">Hubungkan tombol dulu (langkah 1).</string>
     <string name="help_pawprints">Tombol PawPrints tidak ditemukan? 1) Tutup aplikasi DG-Lab atau matikan Bluetooth di ponsel lain yang pernah dipakai dengannya: satu tombol hanya terhubung ke satu aplikasi dalam satu waktu. 2) Nyalakan tombol, lalu tekan dan tahan tombol sampai lampu di bahunya berkedip putih dan biru: itulah mode penyandingan. Lalu ketuk PINDAI PERANGKAT. 3) Masih tidak ditemukan atau tidak mau terhubung? Matikan dan nyalakan lagi tombol, lalu ulangi langkah 2. Jika sebelumnya pernah disandingkan, ketuk LUPAKAN pada tombol itu di sini dan hapus juga di Setelan Android → Bluetooth, lalu pindai lagi. 4) Tombol bernama 47L120100 adalah versi 1.0: perbarui dulu firmware-nya di aplikasi DG-Lab (Setelan → Perbarui firmware aksesori). Aplikasi mengingat setiap tombol setelah koneksi pertama dan menghubungkannya lagi dengan sendirinya.</string>
+    <string name="paw_lost">hilang</string>
+    <string name="paw_use_hit">Merendah: hentakan tubuh, bukan ponsel</string>
+    <string name="x_paw_hit">Di mode musik, “Ponsel bergerak turun = ketukan pertama” memakai tombol sebagai gantinya: hentakan terjadi saat minimal jumlah tombol yang dipilih melonjak di atas level menarinya dalam 0.2 s. Tombol tidak bisa membedakan atas dan bawah, jadi setiap hentakan tajam dihitung. Suara dan Tembak bekerja seperti sebelumnya.</string>
+    <string name="dip_by_paws">Gerakan merendah berasal dari tombol PawPrints (hentakan tubuh): lihat Setelan → Tombol gerakan.</string>
+    <string name="paw_open_settings">Gunakan tombol… (Setelan)</string>
 </resources>

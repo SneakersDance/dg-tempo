@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">%1$s neredeyse hiç hareket etmedi: takılı mı?</string>
     <string name="paw_cal_need">Önce bir düğme bağla (1. adım).</string>
     <string name="help_pawprints">PawPrints düğmesi bulunamıyor mu? 1) DG-Lab uygulamasını kapat ya da düğmenin kullanıldığı diğer telefonlarda Bluetooth’u kapat: bir düğme aynı anda yalnızca bir uygulamaya bağlanır. 2) Düğmeyi aç, sonra omuz ışıkları beyaz ve mavi yanıp sönene kadar düğmeye basılı tut: bu eşleştirme modudur. Sonra CİHAZ ARA. 3) Hâlâ bulunamıyor ya da bağlanmıyor mu? Düğmeyi kapatıp yeniden aç ve 2. adımı tekrarla. Daha önce eşleştirildiyse burada üzerindeki UNUT’a dokun, Android Ayarlar → Bluetooth bölümünden de kaldır, sonra yeniden ara. 4) 47L120100 adlı bir düğme 1.0 sürümüdür: önce DG-Lab uygulamasında yazılımını güncelle (Ayarlar → Aksesuar yazılımını güncelle). Uygulama her düğmeyi ilk bağlantıdan sonra hatırlar ve kendiliğinden yeniden bağlar.</string>
+    <string name="paw_lost">kayıp</string>
+    <string name="paw_use_hit">Alçalma: telefon yerine vücut darbesi</string>
+    <string name="x_paw_hit">Müzik modunda “Telefonun alçalması = ölçünün ilk vuruşu” bunun yerine düğmeleri kullanır: darbe, en az seçilen sayıda düğmenin 0,2 saniye içinde dans seviyesinin üstüne sıçramasıdır. Düğmeler yukarıyı aşağıdan ayıramaz, bu yüzden her sert darbe sayılır. Oylama ve Ateşleme eskisi gibi çalışır.</string>
+    <string name="dip_by_paws">Alçalmalar PawPrints düğmelerinden gelir (vücut darbesi): Ayarlar → Hareket düğmeleri bölümüne bakın.</string>
+    <string name="paw_open_settings">Düğmeleri kullan… (Ayarlar)</string>
 </resources>

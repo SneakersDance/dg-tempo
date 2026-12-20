@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">Halos hindi gumalaw ang %1$s: nakakabit ba ito?</string>
     <string name="paw_cal_need">Magkonekta muna ng button (Hakbang 1).</string>
     <string name="help_pawprints">Hindi makita ang PawPrints button? 1) Isara ang DG-Lab app o i-off ang Bluetooth sa anumang ibang phone na pinaggamitan nito: isang app lang ang makakakonekta sa button sa isang pagkakataon. 2) I-on ang button, saka pindutin nang matagal ang button hanggang kumislap nang puti at asul ang mga ilaw sa balikat nito: iyon ang pairing mode. Saka I-SCAN ANG MGA DEVICE. 3) Hindi pa rin makita o ayaw kumonekta? I-off at i-on ulit ang button at ulitin ang hakbang 2. Kung na-pair na ito dati, i-tap ang KALIMUTAN dito sa button na iyon at alisin din ito sa Android Settings → Bluetooth, saka mag-scan ulit. 4) Ang button na may pangalang 47L120100 ay version 1.0: i-update muna ang firmware nito sa DG-Lab app (Settings → Update accessory firmware). Tinatandaan ng app ang bawat button pagkatapos ng unang koneksyon at kusa itong kumokonekta ulit.</string>
+    <string name="paw_lost">nawala</string>
+    <string name="paw_use_hit">Pagbaba: tama ng katawan sa halip na phone</string>
+    <string name="x_paw_hit">Sa music mode, ang “Pagbaba ng phone = downbeat” ay gagamit ng mga button sa halip: ang tama ay kapag kahit ang piniling bilang ng mga button ay tumalon nang lampas sa level nila kapag sumasayaw sa loob ng 0.2 s. Hindi alam ng mga button ang taas sa baba, kaya bilang ang anumang matalas na tama. Gumagana pa rin ang Boto at Tira gaya ng dati.</string>
+    <string name="dip_by_paws">Galing ang pagbaba sa mga PawPrints button (tama ng katawan): tingnan ang Settings → Mga button ng galaw.</string>
+    <string name="paw_open_settings">Gamitin ang mga button… (Settings)</string>
 </resources>

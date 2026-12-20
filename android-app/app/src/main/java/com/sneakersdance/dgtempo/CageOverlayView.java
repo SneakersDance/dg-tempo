@@ -22,6 +22,10 @@ public final class CageOverlayView extends View {
     public boolean detected = false, inside = true;
     public double shockLeft = 0;
     public double motion = 0, motionMin = 0.15;           // camera-measured movement and the "dancing" threshold
+    public double motionFull = 0.6;                       // movement that fills the meter (camera: 60% silhouette change; buttons: 1)
+    /** PawPrints buttons judging the dance, one chip each (moving / still / lost); null or empty = none. */
+    public java.util.List<BeatService.PawChip> chips;
+    public float chipsTop = 62;                           // full screen: below the corner status text
     public boolean showMotion = false;
     public boolean danceMode = false, danceShock = false;  // dance rule on / currently shocking for stillness
     public double stillS = 0, graceS = 3;
@@ -125,6 +129,31 @@ public final class CageOverlayView extends View {
         while (size > 10f && p.measureText(text) > maxWidth) { size -= 2f; p.setTextSize(size); }
     }
 
+    /** One chip per button under the status line: its colour, name and a mark (▲ moving, ■ still, ✕ lost). Wraps to more rows. */
+    private void drawChips(Canvas c, int w, int h) {
+        java.util.List<BeatService.PawChip> l = chips;
+        if (l == null || l.isEmpty() || !locked) return;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        float ch = Math.max(30f, Math.min(48f, h * 0.035f)), gap = 8f, x = 20, y = chipsTop, maxX = w * 0.64f;
+        float ts = ch * 0.55f;
+        p.setTextSize(ts);
+        p.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        for (BeatService.PawChip k : l) {
+            String mark = k.state == BeatService.PawChip.MOVING ? "▲" : k.state == BeatService.PawChip.STILL ? "■" : "✕";
+            String name = k.name.length() > 14 ? k.name.substring(0, 13) + "…" : k.name;
+            float tw = p.measureText(name + " " + mark), cw = ch * 0.9f + tw + 16;
+            if (x + cw > maxX && x > 20) { x = 20; y += ch + gap; }
+            int bg = k.state == BeatService.PawChip.MOVING ? 0xCC1B5E20 : k.state == BeatService.PawChip.STILL ? 0xCC7A4F00 : 0xCC3A0A12;
+            p.setColor(bg);
+            c.drawRoundRect(x, y, x + cw, y + ch, ch / 2, ch / 2, p);
+            p.setColor(k.color);
+            c.drawCircle(x + ch / 2, y + ch / 2, ch * 0.22f, p);
+            p.setColor(k.state == BeatService.PawChip.MOVING ? 0xFF4DFF88 : k.state == BeatService.PawChip.STILL ? 0xFFFFE082 : 0xFFFF8A9A);
+            c.drawText(name + " " + mark, x + ch * 0.9f, y + ch / 2 + ts * 0.36f, p);
+            x += cw + gap;
+        }
+    }
+
     @Override
     protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight();
@@ -188,10 +217,10 @@ public final class CageOverlayView extends View {
             pb.setColor(0xAA000000); c.drawRoundRect(bx - 8, by - 8, bx + bw + 8, by + bh + 36, 10, 10, pb);
             pb.setColor(0xFF1C2231); c.drawRoundRect(bx, by, bx + bw, by + bh, 9, 9, pb);
             pb.setColor(moving ? 0xFF4DFF88 : 0xFFFFB300);
-            float lv = (float) Math.min(1, motion / 0.6);                       // 60% silhouette change = full bar
+            float lv = (float) Math.min(1, motion / motionFull);
             c.drawRoundRect(bx, by, bx + bw * Math.max(0.03f, lv), by + bh, 9, 9, pb);
             pb.setColor(0xFFFFFFFF);
-            float tx = bx + bw * (float) Math.min(1, motionMin / 0.6);
+            float tx = bx + bw * (float) Math.min(1, motionMin / motionFull);
             c.drawRect(tx - 2, by - 4, tx + 2, by + bh + 4, pb);
             pText.setTextSize(26f);
             pText.setColor(moving ? 0xFF4DFF88 : 0xFFFFB300);
@@ -200,6 +229,7 @@ public final class CageOverlayView extends View {
             c.drawText(badge, bx, by + bh + 26, pText);
             pText.setTextSize(34f); pText.setColor(0xFFFFFFFF);
         }
+        drawChips(c, w, h);
         if (gesture != null) {
             // top right: the figure, its name, and the time left; lower down when the dance meter and banner need the top
             float z = Math.min(w * 0.40f, h * 0.36f), x = w - z - 14, y = showMotion ? h * 0.30f : 14;

@@ -667,4 +667,9 @@
     <string name="paw_cal_hardly">%1$s 几乎没动：戴好了吗？</string>
     <string name="paw_cal_need">请先连接一个按钮（第 1 步）。</string>
     <string name="help_pawprints">找不到 PawPrints 按钮？1) 关闭 DG-Lab App，或关闭曾与它一起使用的其他手机的蓝牙：一个按钮同一时间只能连接一个 App。2) 打开按钮电源，然后长按按钮，直到肩部的灯白蓝交替闪烁：这就是配对模式。然后点击“搜索设备”。3) 还是找不到或连不上？把按钮关机再开机，重复第 2 步。如果它以前配对过，请在这里点击它的“忘记”，并在安卓设置 → 蓝牙中也删除它，然后重新搜索。4) 名为 47L120100 的按钮是 1.0 版：请先在 DG-Lab App 中更新它的固件（设置 → 更新配件固件）。首次连接后，应用会记住每个按钮，并自动重新连接。</string>
+    <string name="paw_lost">已丢失</string>
+    <string name="paw_use_hit">下沉：用身体冲击代替手机</string>
+    <string name="x_paw_hit">在音乐模式中，“手机下沉 = 强拍”改用按钮：至少达到所选数量的按钮在 0.2 秒内跃过其跳舞水平，即算一次冲击。按钮分不清上下，所以任何急促的冲击都算。投票和触发照旧工作。</string>
+    <string name="dip_by_paws">下沉来自 PawPrints 按钮（身体冲击）：见 设置 → 运动按钮。</string>
+    <string name="paw_open_settings">使用按钮…(设置)</string>
 </resources>
