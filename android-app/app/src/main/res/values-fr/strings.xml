@@ -422,7 +422,7 @@
     <string name="update_available">Version %s disponible. Télécharger</string>
     <string name="gest_title">Imiter les gestes</string>
     <string name="gest_switch">Choc si le geste est faux</string>
-    <string name="x_gest">Faites le geste affiché avant la fin du temps. Sinon, vous recevez des chocs pendant la durée réglée ; chaque nouvel échec pendant ce temps la prolonge, jusqu\'à 60 secondes. Avec le mode danse, continuez aussi à danser : un geste manqué reste affiché jusqu\'à ce qu\'il soit reconnu. Gauche ou droite, les deux comptent. Désactive la vidéo.</string>
+    <string name="x_gest">Faites le geste affiché avant la fin du temps. Sinon, vous recevez des chocs pendant la durée réglée ; chaque nouvel échec pendant ce temps la prolonge, jusqu\'à 60 secondes. Avec le mode danse, continuez aussi à danser : un geste manqué reste affiché jusqu\'à ce qu\'il soit reconnu. Gauche ou droite, les deux comptent. Désactive la vidéo. Un geste qui vous a valu des chocs pendant la durée de saut au total est passé jusqu’au prochain armement.</string>
     <string name="gest_library">Bibliothèque de gestes</string>
     <string name="gest_library_hint">Touchez pour choisir. Appui long sur un geste créé par vous pour le supprimer.</string>
     <string name="gest_basic">Simples</string>
@@ -443,6 +443,9 @@
     <string name="gest_delete">Supprimer « %s » ?</string>
     <string name="gest_warn">Faites aussi le geste suivant, sinon le choc durera plus longtemps !</string>
     <string name="gest_dance">Continuez à danser et faites le geste</string>
+    <string name="gest_skipped">Trop difficile, passé. Suivant :</string>
+    <string name="gest_skip">Passer un geste après autant de chocs</string>
+    <string name="x_gest_skip">Quand un geste a valu au joueur des chocs pendant cette durée au total, il est passé : son choc s’arrête, le geste suivant arrive, et il ne revient plus avant le prochain armement. Le temps hors du cadre ne compte pas.</string>
     <string name="mirror_sound">Toucher pour le son</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

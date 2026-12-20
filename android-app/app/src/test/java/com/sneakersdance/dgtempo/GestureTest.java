@@ -88,9 +88,9 @@ public class GestureTest {
         assertEquals(1, g.missed); assertEquals(5, g.shockLeft, .4); assertTrue(g.shocking());
         run(g, 8.3, 11.4, true, ONE, standing(), true);                // still not done: the shock grows
         assertEquals(2, g.missed); assertEquals(7, g.shockLeft, .6);
-        run(g, 11.4, 400, true, ONE, standing(), true);
+        run(g, 11.4, 65, true, ONE, standing(), true);                 // until a minute of shocks makes it skip (see below)
         assertEquals("the same gesture stays", 1, g.shown);
-        assertTrue("" + g.shockLeft, g.shockLeft <= GestureGame.MAX_SHOCK_S && g.shockLeft > 50);
+        assertTrue("" + g.shockLeft, g.shockLeft <= GestureGame.MAX_SHOCK_S && g.shockLeft > 35);
         g = game();
         run(g, 0, 7, true, ONE, standing(), true);
         run(g, 7, 7.5, true, ONE, feat(ONE.get(0)), true);              // done in time: no shock
@@ -177,4 +177,65 @@ public class GestureTest {
         assertTrue("feet out of sight: not judged", Double.isNaN(kneel.off(Gesture.features(lm, 1f))));
     }
 
+
+    // ---- a gesture that is too hard is skipped after a minute of shocks --------------------------
+
+    private static final List<Gesture> TWO = Arrays.asList(get("t_pose"), get("one_up"));
+
+    @Test public void dancingAGestureThatCannotBeMatchedIsSkippedAfterAMinuteOfShocks() {
+        GestureGame g = game();
+        float[] wrong = standing();
+        run(g, 0, 1, true, TWO, wrong, true);
+        String hard = g.now().id;
+        int shown = g.shown;
+        run(g, 1, 8.5, true, TWO, wrong, true);                            // 5 s first limit + 3 s: shocks start
+        assertTrue(g.shocking());
+        assertEquals(hard, g.now().id);                                   // dancing: the missed one stays
+        double at = 8.5;
+        while (g.skipped == 0 && at < 120) { run(g, at, at + 0.1, true, TWO, wrong, true); at += 0.1; }
+        assertEquals(1, g.skipped);
+        assertTrue("skipped after " + at, at > 8 + GestureGame.SKIP_AFTER_S - 2 && at < 8 + GestureGame.SKIP_AFTER_S + 2);
+        assertNotEquals(hard, g.now().id);
+        assertEquals(shown + 1, g.shown);
+        assertFalse("its shock ends with it", g.shocking());
+        assertEquals(0, g.zapped, 1e-9);
+        // and it is not shown again until re-armed
+        for (int k = 0; k < 30; k++) { run(g, at, at + 2, true, TWO, feat(g.now()), true); at += 2; assertNotEquals(hard, g.now().id); }
+        g.step(at, false, true, TWO, null, 30, 3, 2, 5, 3, GestureGame.DANCE);
+        assertEquals(0, g.skipped);
+    }
+
+    @Test public void theSkipTimeIsTheirs() {
+        GestureGame g = game();
+        g.skipAfterS = 20;
+        float[] wrong = standing();
+        double at = 0;
+        while (g.skipped == 0 && at < 120) { run(g, at, at + 0.1, true, ONE, wrong, true); at += 0.1; }
+        assertEquals("shocks start at ~8 s, skip 20 s later: " + at, 28, at, 1);
+    }
+
+    @Test public void shocksWhileOutOfTheBoxOrBeforeTheMinuteDoNotSkip() {
+        GestureGame g = game();
+        float[] wrong = standing();
+        run(g, 0, 8, true, ONE, wrong, true);
+        run(g, 8, 40, true, ONE, wrong, true);
+        run(g, 40, 200, false, ONE, wrong, true);                         // out of the box: the cage rule's business, clocks stand still
+        assertEquals(0, g.skipped);
+        run(g, 200, 240, true, ONE, wrong, true);
+        assertEquals(1, g.skipped);
+        assertEquals("only one to choose from: it comes back", "t_pose", g.now().id);
+    }
+
+    @Test public void untilRightAlsoSkipsAGestureThatFlickersButIsNeverHeld() {
+        GestureGame g = game();
+        float[] wrong = standing(), ok = feat(get("t_pose"));
+        double t = 0;
+        // 9 s off (shocked, under the 10 s give-up), then a moment right, over and over: never given up on, but shocked throughout
+        while (g.skipped == 0 && t < 200) {
+            for (int i = 0; i < 90; i++, t += 0.1) g.step(t, true, true, ONE, wrong, 30, 3, 2, 5, 10, GestureGame.UNTIL_RIGHT);
+            g.step(t, true, true, ONE, ok, 30, 3, 2, 5, 10, GestureGame.UNTIL_RIGHT); t += 0.1;
+        }
+        assertEquals(1, g.skipped);
+        assertTrue("t " + t, t < 100);
+    }
 }

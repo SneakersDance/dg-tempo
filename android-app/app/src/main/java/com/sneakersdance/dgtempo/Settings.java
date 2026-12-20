@@ -168,7 +168,7 @@ public final class Settings {
     public int cageDanceGraceS = 3, cageDanceMovePct = 15;
     public boolean cageGest = false;                        // follow-the-gestures (instead of follow-the-video)
     public String gestPicked = GestureLib.defaults(), gestMine = "";   // chosen ids; gestures made on this phone
-    public int gestLimitS = 3, gestPauseS = 2, gestShockS = 5, gestHoldS = 3, gestRule = GestureGame.TIMED, gestDeg = (int) GestureLib.SAME;
+    public int gestLimitS = 3, gestPauseS = 2, gestShockS = 5, gestHoldS = 3, gestRule = GestureGame.TIMED, gestSkipS = GestureGame.SKIP_AFTER_S, gestDeg = (int) GestureLib.SAME;
     public int tiltRel(String kind) { return estim(kind) ? coyoteTiltRel : vibTiltRel; }
     public int moveRel(String kind) { return estim(kind) ? coyoteMoveRel : vibMoveRel; }
 
@@ -288,7 +288,8 @@ public final class Settings {
         s.cageVideoUri = p.getString("cageVideoUri", ""); s.cageVideoLocal = p.getString("cageVideoLocal", ""); s.cageFollowDeg = p.getInt("cageFollowDeg", 35); s.cageFollowGraceS = p.getInt("cageFollowGraceS", 2);
         s.cageGest = p.getBoolean("cageGest", false); s.gestPicked = p.getString("gestPicked", s.gestPicked); s.gestMine = p.getString("gestMine", "");
         s.gestLimitS = p.getInt("gestLimitS", s.gestLimitS); s.gestPauseS = p.getInt("gestPauseS", s.gestPauseS); s.gestShockS = p.getInt("gestShockS", s.gestShockS);
-        s.gestHoldS = p.getInt("gestHoldS", s.gestHoldS); s.gestRule = p.getInt("gestRule", s.gestRule); s.gestDeg = p.getInt("gestDeg", s.gestDeg);
+        s.gestHoldS = p.getInt("gestHoldS", s.gestHoldS); s.gestRule = p.getInt("gestRule", s.gestRule);
+        s.gestSkipS = Math.max(GestureGame.SKIP_MIN_S, Math.min(GestureGame.SKIP_MAX_S, p.getInt("gestSkipS", s.gestSkipS))); s.gestDeg = p.getInt("gestDeg", s.gestDeg);
         s.cageVideoW = p.getFloat("cageVideoW", 0.45f); s.cageVideoX = p.getFloat("cageVideoX", 0.53f); s.cageVideoY = p.getFloat("cageVideoY", 0.08f);
 
         s.bpmLo = p.getFloat("bpmLo", (float) s.bpmLo);
@@ -371,7 +372,7 @@ public final class Settings {
                 .putInt("cageShockMode", cageShockMode).putInt("cageVib", cageVib).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
                 .putBoolean("cageDance", cageDance).putInt("cageDanceGraceS", cageDanceGraceS).putInt("cageDanceMovePct", cageDanceMovePct)
                 .putBoolean("cageGest", cageGest).putString("gestPicked", gestPicked).putString("gestMine", gestMine)
-                .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestDeg", gestDeg)
+                .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestSkipS", gestSkipS).putInt("gestDeg", gestDeg)
                 .putBoolean("cageFollow", cageFollow).putBoolean("cageFollowMirror", cageFollowMirror).putString("cageVideoUri", cageVideoUri).putString("cageVideoLocal", cageVideoLocal).putInt("cageFollowDeg", cageFollowDeg).putInt("cageFollowGraceS", cageFollowGraceS).putFloat("cageVideoW", cageVideoW).putFloat("cageVideoX", cageVideoX).putFloat("cageVideoY", cageVideoY)
                 .putFloat("bpmLo", (float) bpmLo).putFloat("bpmHi", (float) bpmHi)
                 .putInt("latencyMs", latencyMs).putBoolean("everyBeat", everyBeat)

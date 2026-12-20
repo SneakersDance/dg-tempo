@@ -422,7 +422,7 @@
     <string name="update_available">Đã có phiên bản %s. Tải xuống</string>
     <string name="gest_title">Làm theo tư thế</string>
     <string name="gest_switch">Giật điện khi sai tư thế</string>
-    <string name="x_gest">Làm tư thế đang hiện trước khi hết giờ. Nếu không, bạn bị giật trong thời gian đã đặt; mỗi lần trượt thêm trong lúc đó sẽ cộng giờ, tối đa 60 giây. Khi bật cả chế độ nhảy, hãy tiếp tục nhảy: tư thế bị trượt sẽ giữ nguyên cho đến khi được nhận ra. Bên trái hay phải đều được. Tắt video.</string>
+    <string name="x_gest">Làm tư thế đang hiện trước khi hết giờ. Nếu không, bạn bị giật trong thời gian đã đặt; mỗi lần trượt thêm trong lúc đó sẽ cộng giờ, tối đa 60 giây. Khi bật cả chế độ nhảy, hãy tiếp tục nhảy: tư thế bị trượt sẽ giữ nguyên cho đến khi được nhận ra. Bên trái hay phải đều được. Tắt video. Tư thế đã khiến bạn bị giật tổng cộng bằng thời gian bỏ qua sẽ bị bỏ qua cho đến khi bạn bật lại.</string>
     <string name="gest_library">Thư viện tư thế</string>
     <string name="gest_library_hint">Chạm để chọn. Nhấn giữ tư thế bạn tự tạo để xóa.</string>
     <string name="gest_basic">Cơ bản</string>
@@ -443,6 +443,9 @@
     <string name="gest_delete">Xóa “%s”?</string>
     <string name="gest_warn">Làm cả tư thế tiếp theo, nếu không sẽ bị giật lâu hơn!</string>
     <string name="gest_dance">Tiếp tục nhảy và làm tư thế</string>
+    <string name="gest_skipped">Quá khó, bỏ qua. Tiếp theo:</string>
+    <string name="gest_skip">Bỏ qua tư thế sau chừng này giật</string>
+    <string name="x_gest_skip">Khi một tư thế đã khiến người chơi bị giật tổng cộng chừng này thời gian, nó sẽ bị bỏ qua: cú giật dừng, tư thế tiếp theo xuất hiện, và nó không hiện lại cho đến khi bạn bật lại. Thời gian ở ngoài khung không được tính.</string>
     <string name="mirror_sound">Chạm để bật tiếng</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

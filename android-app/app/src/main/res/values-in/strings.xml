@@ -422,7 +422,7 @@
     <string name="update_available">Versi %s tersedia. Unduh</string>
     <string name="gest_title">Tirukan pose</string>
     <string name="gest_switch">Setrum jika pose salah</string>
-    <string name="x_gest">Lakukan pose yang ditampilkan sebelum waktu habis. Jika gagal, kamu disetrum selama waktu yang diatur; setiap kegagalan lagi saat disetrum menambah waktu, hingga 60 detik. Dengan mode dansa, teruslah berdansa juga: pose yang gagal tetap ditampilkan sampai dikenali. Sisi kiri atau kanan sama-sama dihitung. Mematikan video.</string>
+    <string name="x_gest">Lakukan pose yang ditampilkan sebelum waktu habis. Jika gagal, kamu disetrum selama waktu yang diatur; setiap kegagalan lagi saat disetrum menambah waktu, hingga 60 detik. Dengan mode dansa, teruslah berdansa juga: pose yang gagal tetap ditampilkan sampai dikenali. Sisi kiri atau kanan sama-sama dihitung. Mematikan video. Pose yang sudah membuat Anda tersetrum selama waktu lewati secara total akan dilewati sampai Anda mengaktifkan ulang.</string>
     <string name="gest_library">Pustaka pose</string>
     <string name="gest_library_hint">Ketuk untuk memilih. Tekan lama pose buatanmu untuk menghapusnya.</string>
     <string name="gest_basic">Dasar</string>
@@ -443,6 +443,9 @@
     <string name="gest_delete">Hapus “%s”?</string>
     <string name="gest_warn">Lakukan juga pose berikutnya, atau setrum makin lama!</string>
     <string name="gest_dance">Terus berdansa dan lakukan pose</string>
+    <string name="gest_skipped">Terlalu sulit, dilewati. Berikutnya:</string>
+    <string name="gest_skip">Lewati pose setelah setrum selama ini</string>
+    <string name="x_gest_skip">Jika satu pose sudah membuat pemain tersetrum selama ini secara total, pose itu dilewati: setrumnya berhenti, pose berikutnya muncul, dan pose itu tidak ditampilkan lagi sampai Anda mengaktifkan ulang. Waktu di luar kotak tidak dihitung.</string>
     <string name="mirror_sound">Ketuk untuk suara</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">
