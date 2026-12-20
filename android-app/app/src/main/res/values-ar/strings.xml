@@ -1027,7 +1027,6 @@
     <string name="msg_removed">أزالها الموقع</string>
     <string name="msg_empty">لا توجد رسائل بعد.</string>
     <string name="msg_older">رسائل سابقة</string>
-    <string name="msg_not_encrypted">الرسائل غير مشفّرة تشفيرًا تامًا بين الطرفين. يمكن لمسؤولي الموقع قراءتها للحفاظ على أمان الموقع.</string>
     <string name="msg_long_press">اضغط مطولًا على رسالة للإبلاغ عنها، أو لحذف رسائلك خلال 24 ساعة.</string>
     <string name="msg_request_from">يريد %1$s مراسلتك.</string>
     <string name="msg_delete_request_q">حذف هذا الطلب؟ لن يتم إخباره.</string>

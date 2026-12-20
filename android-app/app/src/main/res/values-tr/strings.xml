@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Site tarafından kaldırıldı</string>
     <string name="msg_empty">Henüz mesaj yok.</string>
     <string name="msg_older">Önceki mesajlar</string>
-    <string name="msg_not_encrypted">Mesajlar uçtan uca şifrelenmez. Site yöneticileri, siteyi güvende tutmak için mesajları okuyabilir.</string>
     <string name="msg_long_press">Bir mesajı bildirmek ya da kendi mesajını 24 saat içinde silmek için mesaja uzun bas.</string>
     <string name="msg_request_from">%1$s sana mesaj göndermek istiyor.</string>
     <string name="msg_delete_request_q">Bu istek silinsin mi? Karşı tarafa bildirilmez.</string>

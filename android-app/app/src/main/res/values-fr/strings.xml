@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Retiré par le site</string>
     <string name="msg_empty">Pas encore de messages.</string>
     <string name="msg_older">Messages précédents</string>
-    <string name="msg_not_encrypted">Les messages ne sont pas chiffrés de bout en bout. Les administrateurs du site peuvent les lire pour assurer la sécurité du site.</string>
     <string name="msg_long_press">Appuie longuement sur un message pour le signaler, ou pour supprimer l’un des tiens dans les 24 heures.</string>
     <string name="msg_request_from">%1$s veut t’écrire.</string>
     <string name="msg_delete_request_q">Supprimer cette demande ? La personne n’en sera pas informée.</string>

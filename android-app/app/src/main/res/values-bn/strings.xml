@@ -1027,7 +1027,6 @@
     <string name="msg_removed">সাইট সরিয়ে দিয়েছে</string>
     <string name="msg_empty">এখনও কোনো মেসেজ নেই।</string>
     <string name="msg_older">আগের মেসেজ</string>
-    <string name="msg_not_encrypted">মেসেজগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড নয়। সাইট নিরাপদ রাখতে সাইট অ্যাডমিনরা এগুলো পড়তে পারেন।</string>
     <string name="msg_long_press">কোনো মেসেজ রিপোর্ট করতে, বা 24 ঘণ্টার মধ্যে নিজের মেসেজ মুছতে, সেটি চেপে ধরে রাখুন।</string>
     <string name="msg_request_from">%1$s আপনাকে মেসেজ করতে চান।</string>
     <string name="msg_delete_request_q">এই অনুরোধ মুছবেন? তাঁদের জানানো হবে না।</string>

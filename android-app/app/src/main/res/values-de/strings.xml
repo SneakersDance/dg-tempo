@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Von der Website entfernt</string>
     <string name="msg_empty">Noch keine Nachrichten.</string>
     <string name="msg_older">Frühere Nachrichten</string>
-    <string name="msg_not_encrypted">Nachrichten sind nicht Ende-zu-Ende-verschlüsselt. Website-Admins können sie lesen, um die Website sicher zu halten.</string>
     <string name="msg_long_press">Halte eine Nachricht gedrückt, um sie zu melden oder deine eigene innerhalb von 24 Stunden zu löschen.</string>
     <string name="msg_request_from">%1$s möchte dir schreiben.</string>
     <string name="msg_delete_request_q">Diese Anfrage löschen? Die Person erfährt es nicht.</string>

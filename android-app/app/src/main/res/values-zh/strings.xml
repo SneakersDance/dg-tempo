@@ -1027,7 +1027,6 @@
     <string name="msg_removed">已被网站删除</string>
     <string name="msg_empty">还没有消息。</string>
     <string name="msg_older">更早的消息</string>
-    <string name="msg_not_encrypted">私信未采用端到端加密。为保障网站安全，网站管理员可以查看私信内容。</string>
     <string name="msg_long_press">长按消息可举报，或在 24 小时内删除自己的消息。</string>
     <string name="msg_request_from">%1$s 想给你发私信。</string>
     <string name="msg_delete_request_q">要删除此请求吗？对方不会收到通知。</string>

@@ -1027,7 +1027,6 @@
     <string name="msg_removed">Đã bị trang gỡ</string>
     <string name="msg_empty">Chưa có tin nhắn nào.</string>
     <string name="msg_older">Tin nhắn trước đó</string>
-    <string name="msg_not_encrypted">Tin nhắn không được mã hóa đầu cuối. Quản trị viên trang có thể đọc tin nhắn để giữ an toàn cho trang.</string>
     <string name="msg_long_press">Nhấn giữ một tin nhắn để báo cáo, hoặc để xóa tin nhắn của bạn trong vòng 24 giờ.</string>
     <string name="msg_request_from">%1$s muốn nhắn tin cho bạn.</string>
     <string name="msg_delete_request_q">Xóa yêu cầu này? Người đó sẽ không được thông báo.</string>
