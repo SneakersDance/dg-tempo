@@ -6,3 +6,5 @@ android-app/local.properties
 .github/scripts/node_modules/
 .github/scripts/package-lock.json
 keys/
+# Firebase app config: CI writes it from the GOOGLE_SERVICES_JSON_B64 secret
+android-app/app/google-services.json
