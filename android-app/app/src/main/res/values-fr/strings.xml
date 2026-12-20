@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Descentes : impact du corps au lieu du téléphone</string>
     <string name="x_paw_hit">En mode musique, « Téléphone qui descend = premier temps » utilise les boutons à la place : un impact, c’est au moins le nombre choisi de boutons qui sautent au-dessus de leur niveau en danse en 0,2 s. Les boutons ne distinguent pas le haut du bas, donc tout impact brusque compte. Le vote et le déclenchement fonctionnent comme avant.</string>
     <string name="dip_by_paws">Les descentes viennent des boutons PawPrints (impact du corps) : voir Réglages → Boutons de mouvement.</string>
+    <string name="paw_open_settings">Utiliser les boutons… (Réglages)</string>
 </resources>

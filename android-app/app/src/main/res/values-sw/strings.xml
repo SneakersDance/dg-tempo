@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Mishuko: pigo la mwili badala ya simu</string>
     <string name="x_paw_hit">Katika hali ya muziki, “Simu kushuka = mdundo wa kwanza” hutumia vitufe badala yake: pigo ni pale angalau idadi iliyochaguliwa ya vitufe inaporuka juu ya kiwango chake cha kucheza ndani ya sekunde 0.2. Vitufe haviwezi kutofautisha juu na chini, kwa hiyo pigo lolote kali huhesabiwa. Kura na Fyatua hufanya kazi kama awali.</string>
     <string name="dip_by_paws">Mishuko hutoka kwa vitufe vya PawPrints (pigo la mwili): tazama Mipangilio → Vitufe vya mwendo.</string>
+    <string name="paw_open_settings">Tumia vitufe… (Mipangilio)</string>
 </resources>

@@ -671,4 +671,5 @@
     <string name="paw_use_hit">下沉：用身体冲击代替手机</string>
     <string name="x_paw_hit">在音乐模式中，“手机下沉 = 强拍”改用按钮：至少达到所选数量的按钮在 0.2 秒内跃过其跳舞水平，即算一次冲击。按钮分不清上下，所以任何急促的冲击都算。投票和触发照旧工作。</string>
     <string name="dip_by_paws">下沉来自 PawPrints 按钮（身体冲击）：见 设置 → 运动按钮。</string>
+    <string name="paw_open_settings">使用按钮…(设置)</string>
 </resources>

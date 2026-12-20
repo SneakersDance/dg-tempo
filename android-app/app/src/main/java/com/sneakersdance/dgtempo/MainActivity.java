@@ -1881,7 +1881,25 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         for (PawCfg c : known) pawRow(c, svc.paws.get(c.addr), null);
         for (PawDevice d : pending) pawRow(d.paw, d, null);
         for (BeatService.Found f : found) if (!svc.paws.containsKey(f.device.getAddress())) pawRow(null, null, f);
+        if (!known.isEmpty()) {                                          // the switches live in Settings; make them findable from here
+            Button go = ghostButton(R.string.paw_open_settings);
+            go.setOnClickListener(v -> { settingsFrom = page; showPage(P_SETTINGS); scrollToPaws(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+            lp.topMargin = dp(8);
+            llDevices.addView(go, lp);
+        }
         return true;
+    }
+
+    /** After opening Settings: bring the Movement buttons card into view. */
+    private void scrollToPaws() {
+        android.widget.ScrollView sv = findViewById(R.id.scroll);
+        View card = (View) llPaws.getParent();
+        sv.postDelayed(() -> {
+            int y = 0;
+            for (View v = card; v != null && v != sv; v = (View) v.getParent()) y += v.getTop();
+            sv.smoothScrollTo(0, Math.max(0, y - dp(8)));
+        }, 120);
     }
 
     private void pawRow(PawCfg c, PawDevice d, BeatService.Found f) {

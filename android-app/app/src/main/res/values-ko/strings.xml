@@ -671,4 +671,5 @@
     <string name="paw_use_hit">다운: 휴대폰 대신 몸의 충격</string>
     <string name="x_paw_hit">음악 모드에서 “휴대폰이 내려감 = 첫 박”이 대신 버튼을 사용합니다: 선택한 개수 이상의 버튼이 0.2초 안에 춤출 때 수준보다 높이 튀어 오르면 충격으로 봅니다. 버튼은 위아래를 구분하지 못하므로 날카로운 충격은 모두 인정됩니다. 투표와 작동은 이전과 같습니다.</string>
     <string name="dip_by_paws">다운은 PawPrints 버튼(몸의 충격)에서 옵니다: 설정 → 움직임 버튼을 보세요.</string>
+    <string name="paw_open_settings">버튼 사용… (설정)</string>
 </resources>

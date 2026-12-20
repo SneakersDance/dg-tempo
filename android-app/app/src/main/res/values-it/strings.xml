@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Discese: colpo del corpo invece del telefono</string>
     <string name="x_paw_hit">In modalità musica, «Telefono che scende = battere» usa invece i pulsanti: un colpo è quando almeno il numero scelto di pulsanti salta sopra il proprio livello mentre balla entro 0,2 s. I pulsanti non distinguono l’alto dal basso, quindi conta qualsiasi colpo secco. Voto e Scatto funzionano come prima.</string>
     <string name="dip_by_paws">Le discese arrivano dai pulsanti PawPrints (colpo del corpo): vedi Opzioni → Pulsanti di movimento.</string>
+    <string name="paw_open_settings">Usa i pulsanti… (Opzioni)</string>
 </resources>

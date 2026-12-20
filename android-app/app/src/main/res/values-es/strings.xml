@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Bajadas: golpe del cuerpo en vez del teléfono</string>
     <string name="x_paw_hit">En el modo música, “El teléfono baja = primer tiempo” usa los botones en su lugar: un golpe es cuando al menos el número elegido de botones salta por encima de su nivel bailando en 0.2 s. Los botones no distinguen arriba de abajo, así que cuenta cualquier golpe brusco. Votar y Disparar funcionan como antes.</string>
     <string name="dip_by_paws">Las bajadas vienen de los botones PawPrints (golpe del cuerpo): ver Ajustes → Botones de movimiento.</string>
+    <string name="paw_open_settings">Usar los botones… (Ajustes)</string>
 </resources>

@@ -671,4 +671,5 @@
     <string name="paw_use_hit">沈み：スマホの代わりに体の衝撃</string>
     <string name="x_paw_hit">音楽モードでは「スマホが下がる＝強拍」の代わりにボタンを使います：選んだ数以上のボタンが 0.2 秒以内に踊っている時のレベルを超えて跳ね上がると衝撃とみなします。ボタンは上下を区別できないため、鋭い衝撃ならどれでも数えます。投票と発火はこれまでどおり動作します。</string>
     <string name="dip_by_paws">沈みは PawPrints ボタン（体の衝撃）から取得します：設定 → 動き検出ボタンを参照。</string>
+    <string name="paw_open_settings">ボタンを使う…(設定)</string>
 </resources>

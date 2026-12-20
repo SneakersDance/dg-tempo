@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Sauka: bugun jiki maimakon waya</string>
     <string name="x_paw_hit">A yanayin kiɗa, “Saukar waya ƙasa = bugun farko” yana amfani da maɓallan maimakon haka: bugu shi ne aƙalla adadin maɓallan da aka zaɓa su yi tsalle sama da matakinsu na rawa cikin daƙiƙa 0.2. Maɓallan ba sa bambance sama da ƙasa, don haka duk wani kakkausan bugu yana ƙirguwa. Zaɓe da Harbi suna aiki kamar da.</string>
     <string name="dip_by_paws">Sauka tana fitowa daga maɓallan PawPrints (bugun jiki): duba Saituna → Maɓallan motsi.</string>
+    <string name="paw_open_settings">Yi amfani da maɓallan… (Saituna)</string>
 </resources>

@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Cú nhún: cú dậm của cơ thể thay cho điện thoại</string>
     <string name="x_paw_hit">Trong chế độ nhạc, “Điện thoại đi xuống = phách đầu” dùng các nút thay thế: một cú dậm là khi ít nhất số nút đã chọn vọt lên trên mức đang nhảy của chúng trong vòng 0.2 s. Các nút không phân biệt được lên và xuống, nên mọi cú dậm mạnh đều được tính. Bỏ phiếu và Phát vẫn hoạt động như trước.</string>
     <string name="dip_by_paws">Cú nhún đến từ các nút PawPrints (cú dậm của cơ thể): xem Cài đặt → Nút chuyển động.</string>
+    <string name="paw_open_settings">Dùng các nút… (Cài đặt)</string>
 </resources>

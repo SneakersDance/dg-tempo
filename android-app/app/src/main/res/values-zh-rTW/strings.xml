@@ -671,4 +671,5 @@
     <string name="paw_use_hit">下沉：用身體衝擊代替手機</string>
     <string name="x_paw_hit">在音樂模式中，「手機下沉 = 第一拍」改用按鈕：至少有所選數量的按鈕在 0.2 秒內跳過其跳舞水準，就算一次衝擊。按鈕分不出上下，所以任何急促的衝擊都算。投票和觸發照常運作。</string>
     <string name="dip_by_paws">下沉來自 PawPrints 按鈕（身體衝擊）：見 設定 → 動作按鈕。</string>
+    <string name="paw_open_settings">使用按鈕…(設定)</string>
 </resources>

@@ -672,5 +672,6 @@
     <string name="paw_lost">lost</string>
     <string name="paw_use_hit">Dips: body hit instead of the phone</string>
     <string name="x_paw_hit">In music mode, “Phone going down = downbeat” uses the buttons instead: a hit is at least the chosen number of buttons jumping above their dancing level within 0.2 s. The buttons can’t tell up from down, so any sharp hit counts. Votes and Fire work as before.</string>
+    <string name="paw_open_settings">Use the buttons… (Settings)</string>
     <string name="dip_by_paws">Dips come from the PawPrints buttons (body hit): see Settings → Movement buttons.</string>
 </resources>

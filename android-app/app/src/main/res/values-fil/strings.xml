@@ -671,4 +671,5 @@
     <string name="paw_use_hit">Pagbaba: tama ng katawan sa halip na phone</string>
     <string name="x_paw_hit">Sa music mode, ang “Pagbaba ng phone = downbeat” ay gagamit ng mga button sa halip: ang tama ay kapag kahit ang piniling bilang ng mga button ay tumalon nang lampas sa level nila kapag sumasayaw sa loob ng 0.2 s. Hindi alam ng mga button ang taas sa baba, kaya bilang ang anumang matalas na tama. Gumagana pa rin ang Boto at Tira gaya ng dati.</string>
     <string name="dip_by_paws">Galing ang pagbaba sa mga PawPrints button (tama ng katawan): tingnan ang Settings → Mga button ng galaw.</string>
+    <string name="paw_open_settings">Gamitin ang mga button… (Settings)</string>
 </resources>
