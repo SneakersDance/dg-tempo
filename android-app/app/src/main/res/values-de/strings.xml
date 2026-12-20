@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Blockierung von %1$s aufheben? Die Person kann dir dann wieder schreiben.</string>
     <string name="msg_tab_n">Nachrichten, %1$d neu</string>
     <string name="msg_n_request">%1$s hat dir eine Nachrichtenanfrage gesendet.</string>
+    <string name="push_switch">Push-Benachrichtigungen</string>
+    <string name="push_switch_help">Auf diesem Handy bei neuen Nachrichten und Aktivität in Gruppen benachrichtigt werden, auch wenn die App geschlossen ist.</string>
+    <string name="push_msg_title">Neue Nachricht von %1$s</string>
+    <string name="push_msg_text">Öffne DG Tempo, um sie zu lesen.</string>
     <string name="msg_err_closed">Nachrichten sind noch nicht freigeschaltet.</string>
     <string name="msg_err_blocked">Du kannst diesem Mitglied nicht schreiben.</string>
     <string name="msg_err_pending">Warte, bis die Person deine Anfrage annimmt.</string>

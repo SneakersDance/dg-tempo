@@ -155,17 +155,32 @@ final class Account {
         if (r.authToken == null) throw new ApiError(r.status, "NO_TOKEN", "");
         store(r.authToken);
         call("POST", "/api/v1/me/accept-terms", new JSONObject());     // the sign-up form had the 18+ and Terms boxes ticked
+        Push.register(ctx);
     }
 
     void signIn(String email, String password) throws ApiError, JSONException {
         Reply r = call("POST", "/api/auth/sign-in/email", new JSONObject().put("email", email).put("password", password));
         if (r.authToken == null) throw new ApiError(r.status, "NO_TOKEN", "");
         store(r.authToken);
+        Push.register(ctx);
     }
 
+    /** Blocking (call off the main thread). This phone stops getting pushes first, while the session still works. */
     void signOut() {
+        Push.unregister(ctx, this);
         try { call("POST", "/api/auth/sign-out", new JSONObject()); } catch (ApiError ignored) {}
         store(null);
+    }
+
+    /** This phone's FCM token for the signed-in member (Push). */
+    void registerPushDevice(String token) throws ApiError {
+        try { call("POST", "/api/v1/push/devices", new JSONObject().put("token", token)); }
+        catch (JSONException e) { throw new ApiError(0, "INVALID", e.getMessage()); }
+    }
+
+    void unregisterPushDevice(String token) throws ApiError {
+        try { call("DELETE", "/api/v1/push/devices", new JSONObject().put("token", token)); }
+        catch (JSONException e) { throw new ApiError(0, "INVALID", e.getMessage()); }
     }
 
     JSONObject me() throws ApiError { return call("GET", "/api/v1/me", null).json; }

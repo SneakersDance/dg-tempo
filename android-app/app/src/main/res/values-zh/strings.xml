@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">要解除屏蔽 %1$s 吗？对方将可以再次给你发私信。</string>
     <string name="msg_tab_n">私信，%1$d 条新消息</string>
     <string name="msg_n_request">%1$s 向你发送了私信请求。</string>
+    <string name="push_switch">推送通知</string>
+    <string name="push_switch_help">即使应用已关闭，也会在这部手机上收到新消息和群组动态的通知。</string>
+    <string name="push_msg_title">来自 %1$s 的新消息</string>
+    <string name="push_msg_text">打开 DG Tempo 查看。</string>
     <string name="msg_err_closed">私信功能尚未开放。</string>
     <string name="msg_err_blocked">你无法给该成员发私信。</string>
     <string name="msg_err_pending">请等待对方接受你的请求。</string>

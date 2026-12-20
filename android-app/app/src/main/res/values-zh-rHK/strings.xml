@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">要解除封鎖 %1$s 嗎？對方可以再次向你傳送私訊。</string>
     <string name="msg_tab_n">私訊，%1$d 則新訊息</string>
     <string name="msg_n_request">%1$s 向你傳送了私訊請求。</string>
+    <string name="push_switch">推送通知</string>
+    <string name="push_switch_help">即使應用程式已關閉，亦會在這部手機上收到新訊息及群組動態的通知。</string>
+    <string name="push_msg_title">來自 %1$s 的新訊息</string>
+    <string name="push_msg_text">開啟 DG Tempo 查看。</string>
     <string name="msg_err_closed">私訊功能尚未開放。</string>
     <string name="msg_err_blocked">你無法向這位成員傳送私訊。</string>
     <string name="msg_err_pending">請等待對方接受你的請求。</string>

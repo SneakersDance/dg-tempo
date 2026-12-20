@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">I-unblock si %1$s? Puwede ka na niyang i-message ulit.</string>
     <string name="msg_tab_n">Mga mensahe, %1$d bago</string>
     <string name="msg_n_request">Pinadalhan ka ni %1$s ng message request.</string>
+    <string name="push_switch">Mga push notification</string>
+    <string name="push_switch_help">Makatanggap ng abiso sa teleponong ito para sa mga bagong mensahe at aktibidad sa grupo, kahit nakasara ang app.</string>
+    <string name="push_msg_title">Bagong mensahe mula kay %1$s</string>
+    <string name="push_msg_text">Buksan ang DG Tempo para basahin.</string>
     <string name="msg_err_closed">Hindi pa bukas ang mga mensahe.</string>
     <string name="msg_err_blocked">Hindi mo puwedeng i-message ang miyembrong ito.</string>
     <string name="msg_err_pending">Hintaying tanggapin nila ang request mo.</string>

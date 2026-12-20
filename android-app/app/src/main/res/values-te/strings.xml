@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">%1$s ను అన్‌బ్లాక్ చేయాలా? వారు మళ్లీ మీకు మెసేజ్ చేయగలరు.</string>
     <string name="msg_tab_n">మెసేజ్‌లు, %1$d కొత్తవి</string>
     <string name="msg_n_request">%1$s మీకు మెసేజ్ అభ్యర్థన పంపారు.</string>
+    <string name="push_switch">పుష్ నోటిఫికేషన్‌లు</string>
+    <string name="push_switch_help">యాప్ మూసి ఉన్నా కొత్త సందేశాలు, గ్రూప్ కార్యకలాపాల గురించి ఈ ఫోన్‌లో నోటిఫికేషన్ పొందండి.</string>
+    <string name="push_msg_title">%1$s నుండి కొత్త సందేశం</string>
+    <string name="push_msg_text">చదవడానికి DG Tempo తెరవండి.</string>
     <string name="msg_err_closed">మెసేజ్‌లు ఇంకా అందుబాటులోకి రాలేదు.</string>
     <string name="msg_err_blocked">మీరు ఈ సభ్యులకు మెసేజ్ చేయలేరు.</string>
     <string name="msg_err_pending">వారు మీ అభ్యర్థనను అంగీకరించే వరకు వేచి ఉండండి.</string>

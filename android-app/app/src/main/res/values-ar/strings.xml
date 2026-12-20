@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">إلغاء حظر %1$s؟ سيتمكن من مراسلتك مجددًا.</string>
     <string name="msg_tab_n">الرسائل، %1$d جديدة</string>
     <string name="msg_n_request">أرسل لك %1$s طلب مراسلة.</string>
+    <string name="push_switch">الإشعارات الفورية</string>
+    <string name="push_switch_help">تلقَّ إشعارًا على هذا الهاتف عند وصول رسائل جديدة أو نشاط في المجموعات، حتى عندما يكون التطبيق مغلقًا.</string>
+    <string name="push_msg_title">رسالة جديدة من %1$s</string>
+    <string name="push_msg_text">افتح DG Tempo لقراءتها.</string>
     <string name="msg_err_closed">الرسائل غير متاحة بعد.</string>
     <string name="msg_err_blocked">لا يمكنك مراسلة هذا العضو.</string>
     <string name="msg_err_pending">انتظر حتى يقبل طلبك.</string>

@@ -14,7 +14,10 @@ final class GroupsNotifications extends GroupsScreen {
     @Override CharSequence title() { return a.getString(R.string.gr_notifications); }
 
     @Override void load() {
-        pages(body, api::notifications, this::row, first -> {
+        Push.addSwitch(ui, body);           // push on / off for this phone (a build without Firebase: nothing)
+        LinearLayout list = ui.vertical();
+        body.addView(list);
+        pages(list, api::notifications, this::row, first -> {
             boolean anyUnread = false;
             for (GroupsApi.Notification n : first.items) anyUnread |= !n.read;
             if (anyUnread) run(() -> { api.markAllRead(); return Boolean.TRUE; }, x -> tab.setUnread(0), e -> {});

@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">เลิกบล็อก %1$s ไหม อีกฝ่ายจะส่งข้อความถึงคุณได้อีกครั้ง</string>
     <string name="msg_tab_n">ข้อความ ใหม่ %1$d รายการ</string>
     <string name="msg_n_request">%1$s ส่งคำขอส่งข้อความถึงคุณ</string>
+    <string name="push_switch">การแจ้งเตือนแบบพุช</string>
+    <string name="push_switch_help">รับการแจ้งเตือนบนโทรศัพท์เครื่องนี้เมื่อมีข้อความใหม่และความเคลื่อนไหวในกลุ่ม แม้ปิดแอปอยู่</string>
+    <string name="push_msg_title">ข้อความใหม่จาก %1$s</string>
+    <string name="push_msg_text">เปิด DG Tempo เพื่ออ่าน</string>
     <string name="msg_err_closed">ยังไม่เปิดให้ส่งข้อความ</string>
     <string name="msg_err_blocked">คุณส่งข้อความถึงสมาชิกรายนี้ไม่ได้</string>
     <string name="msg_err_pending">รอจนกว่าอีกฝ่ายจะยอมรับคำขอของคุณ</string>

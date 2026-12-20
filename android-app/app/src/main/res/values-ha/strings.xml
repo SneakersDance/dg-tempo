@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Ka cire toshewar %1$s? Za su iya sake aika maka saƙo.</string>
     <string name="msg_tab_n">Saƙonni, sababbi %1$d</string>
     <string name="msg_n_request">%1$s ya aika maka buƙatar saƙo.</string>
+    <string name="push_switch">Sanarwar turawa</string>
+    <string name="push_switch_help">Samu sanarwa a wannan wayar don sababbin saƙonni da ayyukan ƙungiya, ko da manhajar a rufe take.</string>
+    <string name="push_msg_title">Sabon saƙo daga %1$s</string>
+    <string name="push_msg_text">Buɗe DG Tempo don karanta shi.</string>
     <string name="msg_err_closed">Saƙonni ba su buɗe ba tukuna.</string>
     <string name="msg_err_blocked">Ba za ka iya aika wa wannan memba saƙo ba.</string>
     <string name="msg_err_pending">Jira har sai sun karɓi buƙatarka.</string>

@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Sbloccare %1$s? Potrà scriverti di nuovo.</string>
     <string name="msg_tab_n">Messaggi, %1$d nuovi</string>
     <string name="msg_n_request">%1$s ti ha inviato una richiesta di messaggio.</string>
+    <string name="push_switch">Notifiche push</string>
+    <string name="push_switch_help">Ricevi una notifica su questo telefono per i nuovi messaggi e le attività dei gruppi, anche con l\'app chiusa.</string>
+    <string name="push_msg_title">Nuovo messaggio da %1$s</string>
+    <string name="push_msg_text">Apri DG Tempo per leggerlo.</string>
     <string name="msg_err_closed">I messaggi non sono ancora attivi.</string>
     <string name="msg_err_blocked">Non puoi scrivere a questo membro.</string>
     <string name="msg_err_pending">Aspetta che accetti la tua richiesta.</string>

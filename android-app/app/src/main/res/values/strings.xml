@@ -1061,6 +1061,10 @@
     <string name="msg_unblock_q">Unblock %1$s? They can message you again.</string>
     <string name="msg_tab_n">Messages, %1$d new</string>
     <string name="msg_n_request">%1$s sent you a message request.</string>
+    <string name="push_switch">Push notifications</string>
+    <string name="push_switch_help">Get a notification on this phone for new messages and group activity, even when the app is closed.</string>
+    <string name="push_msg_title">New message from %1$s</string>
+    <string name="push_msg_text">Open DG Tempo to read it.</string>
     <string name="msg_err_closed">Messages are not open yet.</string>
     <string name="msg_err_blocked">You can’t message this member.</string>
     <string name="msg_err_pending">Wait until they accept your request.</string>

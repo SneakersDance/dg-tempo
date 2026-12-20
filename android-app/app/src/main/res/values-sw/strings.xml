@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Umwondolee %1$s kizuizi? Ataweza kukutumia ujumbe tena.</string>
     <string name="msg_tab_n">Jumbe, %1$d mpya</string>
     <string name="msg_n_request">%1$s amekutumia ombi la ujumbe.</string>
+    <string name="push_switch">Arifa za papo hapo</string>
+    <string name="push_switch_help">Pata arifa kwenye simu hii kwa ujumbe mpya na shughuli za vikundi, hata programu ikiwa imefungwa.</string>
+    <string name="push_msg_title">Ujumbe mpya kutoka kwa %1$s</string>
+    <string name="push_msg_text">Fungua DG Tempo ili kuusoma.</string>
     <string name="msg_err_closed">Jumbe bado hazijafunguliwa.</string>
     <string name="msg_err_blocked">Huwezi kumtumia ujumbe mwanachama huyu.</string>
     <string name="msg_err_pending">Subiri hadi akubali ombi lako.</string>

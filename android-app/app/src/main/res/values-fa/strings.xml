@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">مسدودی %1$s رفع شود؟ دوباره می‌تواند به شما پیام دهد.</string>
     <string name="msg_tab_n">پیام‌ها، %1$d پیام جدید</string>
     <string name="msg_n_request">%1$s برایتان درخواست پیام فرستاد.</string>
+    <string name="push_switch">اعلان‌های فوری</string>
+    <string name="push_switch_help">حتی وقتی برنامه بسته است، برای پیام‌های تازه و فعالیت گروه‌ها روی این گوشی اعلان بگیرید.</string>
+    <string name="push_msg_title">پیام تازه از %1$s</string>
+    <string name="push_msg_text">برای خواندن، DG Tempo را باز کنید.</string>
     <string name="msg_err_closed">پیام‌ها هنوز فعال نشده‌اند.</string>
     <string name="msg_err_blocked">نمی‌توانید به این عضو پیام دهید.</string>
     <string name="msg_err_pending">صبر کنید تا درخواست شما را بپذیرد.</string>

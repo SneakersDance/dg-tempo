@@ -1,3 +1,5 @@
 plugins {
     id 'com.android.application' version '8.13.0' apply false
+    // push notifications: reads app/google-services.json (applied in app/build.gradle only when that file exists)
+    id 'com.google.gms.google-services' version '4.6.0' apply false
 }

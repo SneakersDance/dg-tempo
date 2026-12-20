@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">%1$s için engel kaldırılsın mı? Sana yeniden mesaj gönderebilir.</string>
     <string name="msg_tab_n">Mesajlar, %1$d yeni</string>
     <string name="msg_n_request">%1$s sana bir mesaj isteği gönderdi.</string>
+    <string name="push_switch">Anlık bildirimler</string>
+    <string name="push_switch_help">Uygulama kapalıyken bile yeni mesajlar ve grup etkinlikleri için bu telefonda bildirim alın.</string>
+    <string name="push_msg_title">%1$s kişisinden yeni mesaj</string>
+    <string name="push_msg_text">Okumak için DG Tempo\'yu açın.</string>
     <string name="msg_err_closed">Mesajlar henüz açık değil.</string>
     <string name="msg_err_blocked">Bu üyeye mesaj gönderemezsin.</string>
     <string name="msg_err_pending">Karşı taraf isteğini kabul edene kadar bekle.</string>

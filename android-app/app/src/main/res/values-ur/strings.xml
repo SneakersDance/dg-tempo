@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">%1$s کو ان بلاک کریں؟ وہ آپ کو دوبارہ پیغام بھیج سکیں گے۔</string>
     <string name="msg_tab_n">پیغامات، %1$d نئے</string>
     <string name="msg_n_request">%1$s نے آپ کو پیغام کی درخواست بھیجی۔</string>
+    <string name="push_switch">پش اطلاعات</string>
+    <string name="push_switch_help">ایپ بند ہونے پر بھی نئے پیغامات اور گروپ سرگرمی کی اطلاع اس فون پر پائیں۔</string>
+    <string name="push_msg_title">%1$s کی طرف سے نیا پیغام</string>
+    <string name="push_msg_text">پڑھنے کے لیے DG Tempo کھولیں۔</string>
     <string name="msg_err_closed">پیغامات ابھی کھلے نہیں ہیں۔</string>
     <string name="msg_err_blocked">آپ اس رکن کو پیغام نہیں بھیج سکتے۔</string>
     <string name="msg_err_pending">انتظار کریں جب تک وہ آپ کی درخواست قبول نہ کریں۔</string>

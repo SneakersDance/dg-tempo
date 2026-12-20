@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">%1$s-কে আনব্লক করবেন? তাঁরা আবার আপনাকে মেসেজ করতে পারবেন।</string>
     <string name="msg_tab_n">মেসেজ, %1$dটি নতুন</string>
     <string name="msg_n_request">%1$s আপনাকে একটি মেসেজ অনুরোধ পাঠিয়েছেন।</string>
+    <string name="push_switch">পুশ বিজ্ঞপ্তি</string>
+    <string name="push_switch_help">অ্যাপ বন্ধ থাকলেও নতুন বার্তা ও গ্রুপের কার্যকলাপের বিজ্ঞপ্তি এই ফোনে পান।</string>
+    <string name="push_msg_title">%1$s-এর কাছ থেকে নতুন বার্তা</string>
+    <string name="push_msg_text">পড়তে DG Tempo খুলুন।</string>
     <string name="msg_err_closed">মেসেজ এখনও চালু হয়নি।</string>
     <string name="msg_err_blocked">আপনি এই সদস্যকে মেসেজ করতে পারবেন না।</string>
     <string name="msg_err_pending">তাঁরা আপনার অনুরোধ গ্রহণ না করা পর্যন্ত অপেক্ষা করুন।</string>

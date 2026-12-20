@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">%1$s ஐத் தடைநீக்கவா? அவர் மீண்டும் உங்களுக்குச் செய்தி அனுப்பலாம்.</string>
     <string name="msg_tab_n">செய்திகள், %1$d புதியவை</string>
     <string name="msg_n_request">%1$s உங்களுக்குச் செய்திக் கோரிக்கை அனுப்பியுள்ளார்.</string>
+    <string name="push_switch">புஷ் அறிவிப்புகள்</string>
+    <string name="push_switch_help">ஆப் மூடியிருந்தாலும் புதிய செய்திகள், குழு செயல்பாடுகள் பற்றி இந்த ஃபோனில் அறிவிப்பு பெறுங்கள்.</string>
+    <string name="push_msg_title">%1$s இடமிருந்து புதிய செய்தி</string>
+    <string name="push_msg_text">படிக்க DG Tempo-வைத் திறக்கவும்.</string>
     <string name="msg_err_closed">செய்திகள் இன்னும் திறக்கப்படவில்லை.</string>
     <string name="msg_err_blocked">இந்த உறுப்பினருக்கு நீங்கள் செய்தி அனுப்ப முடியாது.</string>
     <string name="msg_err_pending">அவர் உங்கள் கோரிக்கையை ஏற்கும் வரை காத்திருங்கள்.</string>

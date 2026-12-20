@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Buka blokir %1$s? Mereka bisa mengirimimu pesan lagi.</string>
     <string name="msg_tab_n">Pesan, %1$d baru</string>
     <string name="msg_n_request">%1$s mengirimimu permintaan pesan.</string>
+    <string name="push_switch">Notifikasi push</string>
+    <string name="push_switch_help">Dapatkan notifikasi di ponsel ini untuk pesan baru dan aktivitas grup, bahkan saat aplikasi ditutup.</string>
+    <string name="push_msg_title">Pesan baru dari %1$s</string>
+    <string name="push_msg_text">Buka DG Tempo untuk membacanya.</string>
     <string name="msg_err_closed">Fitur pesan belum dibuka.</string>
     <string name="msg_err_blocked">Kamu tidak bisa mengirim pesan ke anggota ini.</string>
     <string name="msg_err_pending">Tunggu sampai mereka menerima permintaanmu.</string>

@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Разблокировать %1$s? Этот участник снова сможет вам писать.</string>
     <string name="msg_tab_n">Сообщения, новых: %1$d</string>
     <string name="msg_n_request">%1$s отправил(а) вам запрос на переписку.</string>
+    <string name="push_switch">Push-уведомления</string>
+    <string name="push_switch_help">Получать уведомления о новых сообщениях и событиях в группах на этот телефон, даже когда приложение закрыто.</string>
+    <string name="push_msg_title">Новое сообщение от %1$s</string>
+    <string name="push_msg_text">Откройте DG Tempo, чтобы прочитать.</string>
     <string name="msg_err_closed">Сообщения пока недоступны.</string>
     <string name="msg_err_blocked">Вы не можете написать этому участнику.</string>
     <string name="msg_err_pending">Подождите, пока ваш запрос примут.</string>

@@ -50,6 +50,9 @@ final class MessagesConversation extends GroupsScreen {
     private boolean foreground = false, loaded = false;
     private long backgroundSince = SystemClock.elapsedRealtime();
 
+    /** The conversation on screen right now (app in the foreground), or null: PushService skips its pushes. */
+    static volatile String openId;
+
     MessagesConversation(GroupsTab t, String conversationId) { super(t); id = conversationId; }
 
     @Override CharSequence title() { return conv == null ? a.getString(R.string.msg_conversation) : ui.who(conv.other); }
@@ -119,19 +122,21 @@ final class MessagesConversation extends GroupsScreen {
     // ---------------------------------------------------------------- polling
 
     @Override void onForeground() {
+        openId = id;
         if (foreground) return;
         foreground = true;
         if (loaded) { pollGen++; h.removeCallbacksAndMessages(null); poll(pollGen); }
     }
 
     @Override void onBackground() {
+        if (id.equals(openId)) openId = null;
         if (!foreground) return;
         foreground = false;
         backgroundSince = SystemClock.elapsedRealtime();
         if (loaded) schedule();
     }
 
-    @Override void onClosed() { pollGen++; h.removeCallbacksAndMessages(null); if (media != null) media.release(); }
+    @Override void onClosed() { if (id.equals(openId)) openId = null; pollGen++; h.removeCallbacksAndMessages(null); if (media != null) media.release(); }
 
     private void schedule() {
         h.removeCallbacksAndMessages(null);

@@ -8,6 +8,7 @@ name: Android release
 # GitHub environment "prod" must provide:
 #   secrets: BLOB_READ_WRITE_TOKEN, APK_PUBLISH_SECRET,
 #            ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   optional: GOOGLE_SERVICES_JSON_B64 (base64 of app/google-services.json: push notifications; skipped when unset)
 #   vars:    SITE_URL (e.g. https://sneakersdance.com)   [optional; defaults below]
 
 on:
@@ -83,6 +84,24 @@ jobs:
           echo "keystore ok: alias $KS_ALIAS"
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
           echo "signed=keystore secret" >> "$GITHUB_OUTPUT"
+
+      # Push notifications: the Firebase project's app config (gitignored). Without the secret the APK
+      # still builds, with push simply off.
+      - name: Restore google-services.json
+        env:
+          GS_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          if [ -z "$GS_B64" ]; then
+            echo "GOOGLE_SERVICES_JSON_B64 not set - building without push notifications"
+            exit 0
+          fi
+          if ! printf '%s' "$GS_B64" | sed 's/^GOOGLE_SERVICES_JSON_B64=//' | tr -d '[:space:]' | base64 -d > android-app/app/google-services.json 2>/dev/null \
+             || ! jq -e '.project_info and .client' android-app/app/google-services.json >/dev/null 2>&1; then
+            rm -f android-app/app/google-services.json
+            echo "::error::GOOGLE_SERVICES_JSON_B64 is not base64 of a google-services.json (base64 -i google-services.json | tr -d '\\n')"
+            exit 1
+          fi
+          echo "google-services.json ok"
 
       - name: Unit tests + build release APK
         working-directory: android-app

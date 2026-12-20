@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">ਕੀ %1$s ਨੂੰ ਅਨਬਲੌਕ ਕਰਨਾ ਹੈ? ਉਹ ਤੁਹਾਨੂੰ ਦੁਬਾਰਾ ਮੈਸੇਜ ਕਰ ਸਕਣਗੇ।</string>
     <string name="msg_tab_n">ਮੈਸੇਜ, %1$d ਨਵੇਂ</string>
     <string name="msg_n_request">%1$s ਨੇ ਤੁਹਾਨੂੰ ਮੈਸੇਜ ਬੇਨਤੀ ਭੇਜੀ ਹੈ।</string>
+    <string name="push_switch">ਪੁਸ਼ ਸੂਚਨਾਵਾਂ</string>
+    <string name="push_switch_help">ਐਪ ਬੰਦ ਹੋਣ ’ਤੇ ਵੀ ਨਵੇਂ ਸੁਨੇਹਿਆਂ ਅਤੇ ਗਰੁੱਪ ਗਤੀਵਿਧੀ ਦੀ ਸੂਚਨਾ ਇਸ ਫ਼ੋਨ ’ਤੇ ਪਾਓ।</string>
+    <string name="push_msg_title">%1$s ਵੱਲੋਂ ਨਵਾਂ ਸੁਨੇਹਾ</string>
+    <string name="push_msg_text">ਪੜ੍ਹਨ ਲਈ DG Tempo ਖੋਲ੍ਹੋ।</string>
     <string name="msg_err_closed">ਮੈਸੇਜ ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਏ।</string>
     <string name="msg_err_blocked">ਤੁਸੀਂ ਇਸ ਮੈਂਬਰ ਨੂੰ ਮੈਸੇਜ ਨਹੀਂ ਕਰ ਸਕਦੇ।</string>
     <string name="msg_err_pending">ਉਨ੍ਹਾਂ ਵੱਲੋਂ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰਨ ਤੱਕ ਉਡੀਕ ਕਰੋ।</string>

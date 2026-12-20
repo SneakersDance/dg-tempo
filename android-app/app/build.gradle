@@ -2,6 +2,15 @@ plugins {
     id 'com.android.application'
 }
 
+// Push notifications (Firebase Cloud Messaging) need the Firebase project's app/google-services.json:
+// gitignored, written by CI from the GOOGLE_SERVICES_JSON_B64 secret, copied in by hand locally. Without
+// it the app still builds and runs, push is simply off (Push.available() is false).
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.lifecycle('app/google-services.json not found: building without push notifications')
+}
+
 android {
     namespace 'com.sneakersdance.dgtempo'
     compileSdk 35
@@ -61,6 +70,8 @@ dependencies {
     implementation 'com.google.mlkit:segmentation-selfie:16.0.0-beta6'
     implementation 'com.google.mlkit:pose-detection:18.0.0-beta5'      // follow-the-video: on-device body pose
     implementation 'com.google.zxing:core:3.5.3'      // QR code for the second screen's address
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')   // push notifications (PushService)
+    implementation 'com.google.firebase:firebase-messaging'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'      // real org.json for the Groups DTO tests (android.jar only has stubs)
 }

@@ -1059,6 +1059,10 @@
     <string name="msg_unblock_q">Débloquer %1$s ? Cette personne pourra de nouveau t’écrire.</string>
     <string name="msg_tab_n">Messages, %1$d nouveaux</string>
     <string name="msg_n_request">%1$s t’a envoyé une demande de message.</string>
+    <string name="push_switch">Notifications push</string>
+    <string name="push_switch_help">Recevez une notification sur ce téléphone pour les nouveaux messages et l\'activité des groupes, même quand l\'appli est fermée.</string>
+    <string name="push_msg_title">Nouveau message de %1$s</string>
+    <string name="push_msg_text">Ouvrez DG Tempo pour le lire.</string>
     <string name="msg_err_closed">Les messages ne sont pas encore ouverts.</string>
     <string name="msg_err_blocked">Tu ne peux pas écrire à ce membre.</string>
     <string name="msg_err_pending">Attends que la personne accepte ta demande.</string>
