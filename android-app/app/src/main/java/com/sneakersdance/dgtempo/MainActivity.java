@@ -18,6 +18,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.AdapterView;
@@ -55,9 +57,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     // ---- pages: the three steps, general settings, and two reading pages opened from there
     private static final int P_CONNECT = 0, P_SOURCE = 1, P_CONTROL = 2, P_SETTINGS = 3, P_HOW = 4, P_LOG = 5;
     private static final int[] PAGES = {R.id.pageConnect, R.id.pageSource, R.id.pageControl, R.id.pageSettings, R.id.pageHow, R.id.pageLog};
-    private static final int[] NAV = {R.id.navConnect, R.id.navSource, R.id.navControl, R.id.navSettings};
-    private static final int[] NAV_NUM = {R.id.navConnectNum, R.id.navSourceNum, R.id.navControlNum, R.id.navSettingsNum};
-    private static final int[] NAV_TEXT = {R.id.navConnectText, R.id.navSourceText, R.id.navControlText, R.id.navSettingsText};
+    private static final int[] NAV = {R.id.navConnect, R.id.navSource, R.id.navControl};
+    private static final int[] NAV_NUM = {R.id.navConnectNum, R.id.navSourceNum, R.id.navControlNum};
+    private static final int[] NAV_TEXT = {R.id.navConnectText, R.id.navSourceText, R.id.navControlText};
+    // the app's sections, in the bottom bar (docs/dg-tempo/app-navigation.md)
+    static final String EXTRA_OPEN_CAGE = "openCage";
+    private static final int T_SESSION = 0, T_VIDEOS = 1, T_GROUPS = 2, T_MESSAGES = 3, T_ME = 4;
+    private static final int[] TABS = {R.id.tabSession, R.id.tabVideos, R.id.tabGroups, R.id.tabMessages, R.id.tabMe};
+    private static int tab = T_SESSION, settingsFrom = 0;
+    private VideosTab videosTab;
     // static: survive a rotation or a language change, which recreate the activity
     private static int page = P_CONNECT, cameFrom = P_SETTINGS;
     private static String selKind = "coyote";
@@ -200,7 +208,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.btnFullExit).setOnClickListener(v -> exitFullCage());
         recorder = new RecordController(this, fullCage, fullOverlay, new TextView[]{fullTL, fullBL, fullBR},
                 findViewById(R.id.btnFullRec), findViewById(R.id.fullRec), () -> svc == null ? null : svc.cage);
-        findViewById(R.id.btnAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.btnGear).setOnClickListener(v -> {
+            if (page == P_SETTINGS) { showPage(settingsFrom); return; }
+            if (page < P_SETTINGS) settingsFrom = page;
+            showPage(P_SETTINGS);
+        });
+        setupTabs(savedInstanceState == null);
         findViewById(R.id.btnRecOptions).setOnClickListener(v -> recorder.options(null));
         cleanRecordings();
         findViewById(R.id.btnFullLock).setOnClickListener(v -> { btnCageLock.performClick(); showFullBar(); });
@@ -210,7 +223,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (inFullCage) exitFullCage();
+                else if (tab != T_SESSION) showSection(T_SESSION);
                 else if (page >= P_HOW) showPage(cameFrom);
+                else if (page == P_SETTINGS) showPage(settingsFrom);
                 else if (page != P_CONNECT) showPage(P_CONNECT);
                 else { setEnabled(false); getOnBackPressedDispatcher().onBackPressed(); setEnabled(true); }
             }
@@ -356,8 +371,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     @Override
     protected void onResume() {
-        offerPendingUpload();
+        UploadService.resume(this);              // an upload that stopped (app closed, phone restarted) carries on by itself
         super.onResume();
+        showSection(tab);
         refreshPipParams();
         reportSelfWindow();
         reofferPhoneAudio();
@@ -537,6 +553,143 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         super.onDestroy();
     }
 
+    // ---- the app's sections: Session, Videos, Groups, Messages, Me ------------------------------------
+
+    private void setupTabs(boolean fresh) {
+        if (fresh) tab = T_SESSION;
+        videosTab = new VideosTab(this, findViewById(R.id.pageVideos));
+        for (int i = 0; i < TABS.length; i++) { final int t = i; findViewById(TABS[i]).setOnClickListener(v -> showSection(t)); }
+        findViewById(R.id.armedStop).setOnClickListener(v -> { if (svc != null && svc.armed) svc.toggleArm(); });
+        findViewById(R.id.armedOpen).setOnClickListener(v -> showSection(T_SESSION));
+        findViewById(R.id.btnMeLogin).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.btnMeEdit).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.meAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
+        findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
+        findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());
+        findViewById(R.id.meLogout).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setMessage(R.string.me_logout_q)
+                .setPositiveButton(R.string.me_logout, (d, w) -> new Thread(() -> {
+                    new Account(this).signOut();
+                    runOnUiThread(this::refreshMe);
+                }).start())
+                .setNegativeButton(R.string.up_cancel, null).show());
+        handleOpenCage(getIntent());
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleOpenCage(intent);
+    }
+
+    /** Upload screen → "Record a new one": Session, step 2, Chalk Cage. */
+    private void handleOpenCage(Intent i) {
+        if (i == null || !i.getBooleanExtra(EXTRA_OPEN_CAGE, false)) return;
+        i.removeExtra(EXTRA_OPEN_CAGE);
+        showSection(T_SESSION);
+        showPage(P_SOURCE);
+        findViewById(R.id.tabCage).performClick();
+    }
+
+    private void showSection(int t) {
+        if (findViewById(TABS[t]).getVisibility() != View.VISIBLE) t = T_SESSION;   // a section the site has not switched on
+        if (tab == T_VIDEOS && t != T_VIDEOS && videosTab != null) videosTab.onHide();
+        tab = t;
+        boolean session = t == T_SESSION;
+        findViewById(R.id.sessionRoot).setVisibility(session ? View.VISIBLE : View.GONE);
+        findViewById(R.id.otherRoot).setVisibility(session ? View.GONE : View.VISIBLE);
+        findViewById(R.id.pageVideos).setVisibility(t == T_VIDEOS ? View.VISIBLE : View.GONE);
+        findViewById(R.id.pageMe).setVisibility(t == T_ME ? View.VISIBLE : View.GONE);
+        for (int i = 0; i < TABS.length; i++) {
+            ViewGroup item = findViewById(TABS[i]);
+            boolean on = i == t;
+            item.setSelected(on);
+            ((ImageView) item.getChildAt(0)).setColorFilter(on ? C_ACCENT : C_MUTED);
+            TextView label = (TextView) item.getChildAt(1);
+            label.setTextColor(on ? C_ACCENT : C_MUTED);
+            label.setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        }
+        if (t == T_VIDEOS && videosTab != null) videosTab.onShow();
+        if (t == T_ME) { refreshMe(); checkUpdate(); }
+        showPreview();
+        updateArmedBar();
+    }
+
+    private final android.os.Handler armedTick = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable armedTicker = this::updateArmedBar;
+
+    /** On every section but Session, while armed: a red bar with the time, the mode, Open and STOP. */
+    private void updateArmedBar() {
+        View bar = findViewById(R.id.armedBar);
+        armedTick.removeCallbacks(armedTicker);
+        boolean show = svc != null && svc.armed && tab != T_SESSION;
+        bar.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (!show) return;
+        long s = Math.max(0, Math.round(java.lang.System.nanoTime() / 1e9 - svc.armedSince()));
+        ((TextView) findViewById(R.id.armedTime)).setText(getString(R.string.arm_bar_time, android.text.format.DateUtils.formatElapsedTime(s)));
+        ((TextView) findViewById(R.id.armedWhat)).setText(tvState.getText());
+        armedTick.postDelayed(armedTicker, 1000);
+    }
+
+    /** Me: who is signed in; the Groups and Messages tabs appear once the site has them switched on. */
+    private void refreshMe() {
+        Account acct = new Account(this);
+        boolean in = acct.signedIn();
+        findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
+        findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
+        if (!in) { setCommunityTabs(false, false); return; }
+        new Thread(() -> {
+            try {
+                org.json.JSONObject me = acct.me();
+                runOnUiThread(() -> {
+                    if (isDestroyed()) return;
+                    org.json.JSONObject u = me.optJSONObject("user"), p = me.optJSONObject("profile");
+                    String name = p != null ? p.optString("name") : u != null ? u.optString("name") : "";
+                    String handle = p == null || p.isNull("handle") ? null : p.optString("handle");
+                    long since = WatchActivity.parseTime(p != null ? p.optString("joinedAt") : "");
+                    String sub = (handle != null ? "@" + handle : getString(R.string.me_no_handle))
+                            + (since > 0 ? " · " + Lang.str(this, R.string.me_since,
+                                android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "");
+                    ((TextView) findViewById(R.id.meName)).setText(name);
+                    ((TextView) findViewById(R.id.meHandle)).setText(sub);
+                    org.json.JSONObject f = me.optJSONObject("features");
+                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"));
+                });
+            } catch (Account.ApiError e) {
+                runOnUiThread(() -> { if (!new Account(this).signedIn()) refreshMe(); });
+            }
+        }, "me").start();
+    }
+
+    private void setCommunityTabs(boolean groups, boolean messages) {
+        findViewById(R.id.tabGroups).setVisibility(groups ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
+    }
+
+    /** Me → Unlocked by sharing: paid videos earned by sharing; each opens on the website. */
+    private void showUnlocks() {
+        Account acct = new Account(this);
+        new Thread(() -> {
+            try {
+                org.json.JSONObject r = acct.unlocks();
+                org.json.JSONArray g = r.optJSONArray("granted");
+                int n = g == null ? 0 : g.length();
+                String[] titles = new String[n], slugs = new String[n];
+                for (int i = 0; i < n; i++) { titles[i] = g.optJSONObject(i).optString("title"); slugs[i] = g.optJSONObject(i).optString("slug"); }
+                runOnUiThread(() -> {
+                    androidx.appcompat.app.AlertDialog.Builder b = new androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.me_unlocks);
+                    if (n == 0) b.setMessage(R.string.me_unlocks_none);
+                    else b.setItems(titles, (d, w) -> WatchActivity.openSite(this, "/watch/" + slugs[w]));
+                    b.setPositiveButton(android.R.string.ok, null).show();
+                });
+            } catch (Account.ApiError e) {
+                String msg = AccountActivity.errorText(this, e);
+                runOnUiThread(() -> note(msg));
+            }
+        }, "unlocks").start();
+    }
+
     // ---- pages --------------------------------------------------------------------------------------
 
     private void showPage(int p) {
@@ -552,14 +705,15 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             findViewById(NAV[i]).setSelected(on);
             TextView num = findViewById(NAV_NUM[i]), text = findViewById(NAV_TEXT[i]);
             num.setSelected(on);
-            num.setTextColor(i == P_SETTINGS ? (on ? C_ACCENT : C_MUTED) : on ? C_BG : C_TEXT);
-            if (i == P_SETTINGS) num.setTextSize(20);
+            num.setTextColor(on ? C_BG : C_TEXT);
             text.setTextColor(on ? C_ACCENT : C_MUTED);
         }
         pageNow = p;
         showPreview();
         if (p == P_LOG) showLog();
-        if (p == P_SETTINGS) checkUpdate();
+        ImageButton gear = findViewById(R.id.btnGear);
+        gear.setSelected(p == P_SETTINGS);
+        gear.setColorFilter(p == P_SETTINGS ? C_ACCENT : C_TEXT);
         android.widget.ScrollView sv = findViewById(R.id.scroll);
         if (moved) sv.post(() -> { if (page == P_LOG) sv.fullScroll(View.FOCUS_DOWN); else sv.scrollTo(0, 0); });
     }
@@ -802,24 +956,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void cleanRecordings() {
         java.io.File[] fs = new java.io.File(getFilesDir(), "recordings").listFiles();
         if (fs == null) return;
-        String keep = getSharedPreferences(UploadService.PREFS, MODE_PRIVATE).getString("file", "");
+        java.util.Set<String> keep = UploadService.filesInUse(this);
         for (java.io.File f : fs)
-            if (!f.getAbsolutePath().equals(keep) && f.lastModified() < System.currentTimeMillis() - 7 * 86_400_000L) f.delete();
+            if (!keep.contains(f.getAbsolutePath()) && f.lastModified() < System.currentTimeMillis() - 7 * 86_400_000L) f.delete();
     }
 
-    /** An upload that stopped (no network, app closed): offer to carry on. */
-    private void offerPendingUpload() {
-        String title = UploadService.pendingTitle(this);
-        if (title == null || pendingAsked || UploadService.active) return;
-        pendingAsked = true;
-        new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle(R.string.up_title)
-                .setMessage(getString(R.string.up_resume, title))
-                .setPositiveButton(R.string.up_resume_yes, (d, w) -> UploadService.resume(this))
-                .setNegativeButton(R.string.up_discard, (d, w) -> UploadService.discard(this))
-                .show();
-    }
-    private boolean pendingAsked = false;
 
     private void enterFullCage() {
         if (svc == null || svc.cage == null || inFullCage) return;
@@ -2221,6 +2362,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         btnArm.setBackgroundResource(svc.armed ? R.drawable.bg_btn_danger : R.drawable.bg_btn_go);
         if (inFullCage) refreshFullArm();
         btnArm.setTextColor(C_BG);
+        updateArmedBar();
         btnMute.setText(svc.muted ? R.string.btn_unmute : R.string.btn_mute);
         btnMute.setTextColor(svc.muted ? C_DANGER : C_TEXT);
         highlightSource(btnPhoneAudio, "phone".equals(svc.audioSource));

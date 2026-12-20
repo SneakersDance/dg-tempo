@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ME tab: you (profile, your videos, account) and this app (language, version). Device and game settings are behind the gear on Session. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+        <TextView style="@style/PageTitle" android:text="@string/tab_me"/>
+
+        <LinearLayout android:id="@+id/meSignedOut" style="@style/Card" android:visibility="gone">
+            <TextView style="@style/Body" android:text="@string/me_signed_out"/>
+            <Button android:id="@+id/btnMeLogin" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:text="@string/me_login"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/meSignedIn" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/meName" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text"/>
+                    <TextView android:id="@+id/meHandle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/muted"/>
+                </LinearLayout>
+                <Button android:id="@+id/btnMeEdit" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/me_edit"/>
+            </LinearLayout>
+            <LinearLayout style="@style/Card" android:paddingTop="2dp" android:paddingBottom="2dp">
+                <TextView android:id="@+id/meMine" style="@style/Row" android:text="@string/me_my_videos"/>
+                <TextView android:id="@+id/meSaved" style="@style/Row" android:text="@string/me_saved"/>
+                <TextView android:id="@+id/meUnlocks" style="@style/Row" android:text="@string/me_unlocks"/>
+            </LinearLayout>
+            <LinearLayout style="@style/Card" android:paddingTop="2dp" android:paddingBottom="2dp">
+                <TextView android:id="@+id/meAccount" style="@style/Row" android:text="@string/me_account"/>
+                <TextView android:id="@+id/meLogout" style="@style/Row" android:text="@string/me_logout"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/SectionTitle" android:layout_marginTop="4dp" android:text="@string/me_this_app"/>
+        <LinearLayout style="@style/Card">
+            <Spinner android:id="@+id/spLanguage" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tvVersion" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:paddingTop="10dp" android:paddingBottom="4dp"
+                android:textSize="11sp" android:textColor="@color/muted" android:fontFamily="monospace"/>
+            <TextView android:id="@+id/tvUpToDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"
+                android:gravity="center" android:paddingBottom="4dp" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/update_none"/>
+            <Button android:id="@+id/btnUpdate" style="@style/BtnAccent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:visibility="gone"/>
+        </LinearLayout>
+        <TextView style="@style/Hint" android:text="@string/me_settings_hint"/>
+    </LinearLayout>
+</ScrollView>

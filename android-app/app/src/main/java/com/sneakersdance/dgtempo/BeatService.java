@@ -695,6 +695,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     private double nextTick = 0;
     private int tickCount = 0;
     private volatile double armedAt = 0;               // anchor for continuous-mode waveforms
+    /** When the session was armed, on the System.nanoTime() clock in seconds (the STOP bar shows the time since). */
+    public double armedSince() { return armedAt; }
     private volatile double lastCoyoteFire = 0;        // last frame in which the Coyote actually output something
     private volatile double coyoteForceUntil = 0;      // forced burst train: end time
     private volatile double coyoteForceFrom = 0;       // forced burst train: start time
