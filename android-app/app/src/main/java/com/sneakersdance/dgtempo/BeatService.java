@@ -199,6 +199,12 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     private volatile String spoken = ""; private volatile int spokenN = 0;     // latest announcement, for the second screen to repeat
 
+    /** Spoken prompt from the screen (button calibration): beep, then the words if the phone has a voice for them. */
+    public void announce(String text) {
+        try { if (tone != null) tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 200); } catch (Exception ignored) {}
+        main.postDelayed(() -> speak(text), SAY_AFTER_BEEP_MS);
+    }
+
     /** Says something there is no clip for; silent when the phone has no voice for the language. */
     private void speak(String text) {
         spoken = text; spokenN++;
@@ -376,7 +382,14 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         cameraTick();
         double e = settings.cageGest ? gestureTick(now, camOk) : liveFollowError(now);
         followErr = settings.cageGest ? e : Double.isNaN(e) ? Double.NaN : Double.isNaN(followErr) ? e : followErr + (e - followErr) * 0.35;   // ~0.3 s smoothing
-        CageLogic.Out o = cageLogic.step(now, cageConfig(), live() && camOk, camOk ? cageArea : 0, cageOutsideShare, cageMotion, followErr);
+        CageLogic.Config cc = cageConfig();
+        double motion = cageMotion;
+        if (settings.pawCage && settings.cageDance) {
+            ButtonRule.Result r = pawRule;
+            cc.danceMoveMin = settings.pawSensPct / 100.0;
+            motion = r.paused ? 1.0 : r.amount;                    // no live button: never a dance shock
+        }
+        CageLogic.Out o = cageLogic.step(now, cc, live() && camOk, camOk ? cageArea : 0, cageOutsideShare, motion, followErr);
         cageOut = o;
         if (o.announce != null) {
             log("cage: " + o.announce);
@@ -492,6 +505,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (m == null || !m.running) { tiltF = moveF = 0; driveNow[0] = driveNow[1] = 0; return; }
         tiltF = MotionMap.tiltFactor(m.tiltDeg, settings.tiltDeadDeg, settings.tiltMaxDeg);
         moveF = MotionMap.moveFactor(m.accel, settings.moveFullX10 / 10.0, m.gyro, settings.gyroFullX10 / 10.0);
+        if (settings.pawGyro) { ButtonRule.Result r = pawRule; moveF = r.paused ? 0 : r.amount; }     // no live button: no movement drive
         String[] kinds = {"coyote", "opossum"};
         for (int i = 0; i < 2; i++) {
             double d = MotionMap.drive(tiltF, settings.tiltRel(kinds[i]), moveF, settings.moveRel(kinds[i]));
@@ -566,7 +580,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** Is the Coyote currently held off by movement? (music mode only) */
     /** Live readout for the music-tab Coyote section: sensors, movement vs threshold, hold clock. */
     public String moveDelayReadout(Context ui) {
-        boolean run = motionSensors != null && motionSensors.running;
+        boolean run = settings.pawMove || motionSensors != null && motionSensors.running;
         if (!settings.moveDelayOn) return "";
         if (!run) return Lang.str(ui, R.string.md_sensors_off);
         double limitShown = settings.moveDelayRandom && !settings.moveDelayShowLimit ? -1 : Math.max(1, delayLimit);
@@ -585,12 +599,19 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     private void moveDelayTick(double now) {
-        if (gyroMode() || !settings.moveDelayOn || motionSensors == null || !motionSensors.running) { holdS = 0; delayNote = ""; return; }
+        boolean btn = settings.pawMove;
+        if (gyroMode() || !settings.moveDelayOn || !btn && (motionSensors == null || !motionSensors.running)) { holdS = 0; delayNote = ""; return; }
         double dt = lastDelayTick == 0 ? 0 : Math.min(0.5, now - lastDelayTick);
         lastDelayTick = now;
-        double mf = MotionMap.moveFactor(motionSensors.accel, settings.moveFullX10 / 10.0, motionSensors.gyro, settings.gyroFullX10 / 10.0);
+        ButtonRule.Result br = pawRule;
+        if (btn && br.paused && armed && musicOn) {             // no live button: hold everything as it is (no shock, no clock)
+            if (lastMoveAt > 0) lastMoveAt = now;
+            delayNote = "⏸ buttons lost";
+            return;
+        }
+        double mf = btn ? br.amount : MotionMap.moveFactor(motionSensors.accel, settings.moveFullX10 / 10.0, motionSensors.gyro, settings.gyroFullX10 / 10.0);
         moveF = mf;
-        boolean moving = mf >= settings.moveDelayNeedPct / 100.0;
+        boolean moving = btn ? br.moving : mf >= settings.moveDelayNeedPct / 100.0;
         if (moving) lastMoveAt = now;
         if (!musicOn) {                                   // music mode rule: no music -> nothing, not even this game
             if (now < maxShockUntil) { maxShockUntil = 0; log("movement delay: music stopped -> MAX shock cut"); }
@@ -640,6 +661,58 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public volatile Map<String, BleDevice> devices = java.util.Collections.emptyMap();
     /** Label of the last box that could not be connected, for the hint on the Connect page ("" = none). */
     public volatile String connectFailed = "";
+
+    /** PawPrints buttons by address. Kept apart from `devices`: a button never outputs, arms or stops anything. */
+    public volatile Map<String, PawDevice> paws = java.util.Collections.emptyMap();
+
+    private synchronized void setPaw(String addr, PawDevice d) {
+        Map<String, PawDevice> m = new LinkedHashMap<>(paws);
+        if (d == null) m.remove(addr); else m.put(addr, d);
+        paws = m;
+    }
+
+    /** The button rule as of the last tick (docs/dg-tempo/pawprints.md). */
+    public volatile ButtonRule.Result pawRule = new ButtonRule.Result();
+    private String pawLostLogged = "";
+    private double pawAlarmAt = 0;
+
+    /** Is a feature of the current mode sensing movement with the buttons? */
+    public boolean pawsInUse() {
+        if (gyroMode()) return settings.pawGyro;
+        if (cageMode()) return settings.pawCage && settings.cageDance;
+        return settings.pawMove && settings.moveDelayOn;
+    }
+
+    private ButtonRule.Result judgeButtons(double now) {
+        java.util.List<ButtonRule.Input> in = new java.util.ArrayList<>();
+        java.util.List<String> chosen;
+        synchronized (settings.pawChosen) { chosen = new java.util.ArrayList<>(settings.pawChosen); }
+        for (String addr : chosen) {
+            PawCfg c = settings.findPaw(addr);
+            if (c == null) continue;
+            PawDevice d = paws.get(addr);
+            in.add(new ButtonRule.Input(addr, d != null && d.connected, d == null ? -1 : d.meter.lastAt, d == null ? 0 : d.score()));
+        }
+        ButtonRule.Result r = ButtonRule.judge(in, settings.pawNeed, settings.pawSensPct / 100.0, now);
+        pawRule = r;
+        if (pawsInUse()) {
+            StringBuilder lost = new StringBuilder();
+            for (String a : r.lost) { PawCfg c = settings.findPaw(a); lost.append(lost.length() == 0 ? "" : ", ").append(c == null ? a : c.title(this)); }
+            String key = lost + "|" + r.live;
+            if (!key.equals(pawLostLogged)) {
+                pawLostLogged = key;
+                if (r.chosen == 0) log("buttons: none chosen - movement is not judged");
+                else if (r.paused) log("buttons: " + lost + " lost - nothing to judge, the game holds (no shock)");
+                else if (lost.length() > 0) log("buttons: " + lost + " lost - judging " + r.live);
+                else log("buttons: all " + r.live + " live");
+            }
+            if (r.paused && armed && now - pawAlarmAt >= 2) {          // alarm until a button is back
+                pawAlarmAt = now;
+                try { if (tone != null) tone.startTone(android.media.ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 300); } catch (Exception ignored) {}
+            }
+        } else pawLostLogged = "";
+        return r;
+    }
 
     private synchronized void setDevice(String addr, BleDevice d) {
         Map<String, BleDevice> m = new LinkedHashMap<>(devices);
@@ -976,6 +1049,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         armed = false;
         setMirror(false);
         for (BleDevice d : devices.values()) d.disconnect();
+        for (PawDevice d : paws.values()) d.disconnect();
         stopScan();
         if (sched != null) { sched.shutdownNow(); sched = null; }
         if (motionSensors != null) motionSensors.stop();
@@ -1535,6 +1609,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
             if (armed && audioRunning && !gyroMode() && !cageMode() && now - detector.lastAudio > 2.0) stopOutput("no audio for 2 s");
             soundGateTick(now);
+            judgeButtons(now);
             if (gyroMode()) motionTick(); else if (cageMode()) cageTick(now); else moveDelayTick(now);
             if (tracker.checkTimeout(now)) { wasLocked = false; log("UNLOCKED: beats stopped"); }
             else if (tickCount % 10 == 0) noteTransitions();
@@ -1811,6 +1886,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         stopOutput("settings reset");                       // before the dials change under a running box
         Settings fresh = settings.reset(this);
         for (BleDevice d : devices.values()) d.useSettings(fresh, fresh.device(d.kind, d.address(), d.name));
+        for (PawDevice d : paws.values()) d.useSettings(fresh, d.cfg);
         settings = fresh;
         applySensitivity();
         if (wasGyro != gyroMode()) setMode(settings.mode);
@@ -1940,6 +2016,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     public void connect(String address, boolean auto) {
         Found f = found.get(address);
+        if (f != null && "pawprints-old".equals(f.kind)) { log("PawPrints V1.0 (" + address + "): update its firmware in the DG-LAB app first"); return; }
+        if (f != null && "pawprints".equals(f.kind) || f == null && settings.findPaw(address) != null) { connectPaw(address, f, auto); return; }
         DeviceCfg c = settings.find(address);
         if (f == null && c == null) return;
         BluetoothDevice dev = f != null ? f.device : adapterDevice(address);
@@ -1953,6 +2031,42 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         BleDevice d = box(c, dev, name);
         setDevice(address, d);
         main.postDelayed(() -> { if (devices.get(address) == d) d.connect(this, settings, auto); }, 300);
+        postDevices();
+    }
+
+    private void connectPaw(String address, Found f, boolean auto) {
+        BluetoothDevice dev = f != null ? f.device : adapterDevice(address);
+        if (dev == null) return;
+        stopScan();
+        PawDevice old = paws.get(address);
+        if (old != null) old.disconnect();
+        PawCfg c = settings.paw(address);
+        PawDevice d = new PawDevice(c, dev, this);
+        d.name = f != null ? f.name : PawProtocol.NAME;
+        setPaw(address, d);
+        long others = paws.values().stream().filter(x -> x.connected || x == d).count();
+        if (others > 4 && !auto) log("buttons: " + others + " - some phones can't hold this many Bluetooth connections (with the Coyote too)");
+        main.postDelayed(() -> { if (paws.get(address) == d) d.connect(this, settings, auto); }, 300);
+        postDevices();
+    }
+
+    /** Flash a button's lights. */
+    public void findPaw(String address) { PawDevice d = paws.get(address); if (d != null && d.connected) d.find(); }
+
+    /** Forget a button: its name, colour and calibration. */
+    public void forgetPaw(PawCfg c) {
+        PawDevice d = paws.get(c.addr);
+        if (d != null) { d.disconnect(); setPaw(c.addr, null); }
+        settings.dropPaw(c.addr);
+        settings.drop(this, c.addr);                               // removes the stored paw_<addr>_ keys
+        log(c.title(this) + ": forgotten");
+        postDevices();
+    }
+
+    public void savePaw(PawCfg c) {
+        settings.save(this);
+        PawDevice d = paws.get(c.addr);
+        if (d != null) d.applyColor();
         postDevices();
     }
 
@@ -1973,8 +2087,16 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             setDevice(addr, d);
             d.connect(this, settings);
         }
+        String pa = PawCfg.simAddr();
+        if (!on) { disconnect(pa); return; }
+        if (!paws.containsKey(pa)) {
+            PawCfg c = settings.paw(pa);
+            PawDevice d = new PawDevice(c, null, this);
+            setPaw(pa, d);
+            d.connect(this, settings);
+        }
     }
-    public boolean simulating() { return devices.values().stream().anyMatch(BleDevice::sim); }
+    public boolean simulating() { return devices.values().stream().anyMatch(BleDevice::sim) || paws.values().stream().anyMatch(BleDevice::sim); }
 
     private BluetoothDevice adapterDevice(String address) {
         try { return getSystemService(BluetoothManager.class).getAdapter().getRemoteDevice(address); }
@@ -1990,6 +2112,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (ad == null || !ad.isEnabled()) return;
         for (DeviceCfg c : settings.known())
             if (autoConnect && !devices.containsKey(c.addr)) connect(c.addr, true);
+        for (PawCfg c : settings.knownPaws())
+            if (autoConnect && !c.sim() && !paws.containsKey(c.addr)) connectPaw(c.addr, null, true);
         postDevices();
     }
 
@@ -2024,6 +2148,17 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     };
 
     public void disconnect(String address) {
+        PawDevice p = paws.get(address);
+        if (p != null) {
+            boolean up = p.connected;
+            p.disconnect();
+            if (!up && paws.get(address) == p) {
+                setPaw(address, null);
+                if (!p.paw.known) settings.dropPaw(address);
+                postDevices();
+            }
+            return;
+        }
         BleDevice d = devices.get(address);
         if (d == null) return;
         boolean up = d.connected;
@@ -2038,8 +2173,28 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     @Override public void onLog(String msg) { log(msg); }
     @Override public void onInfo(BleDevice d) { postDevices(); }
 
+    private void pawConnected(PawDevice d) {
+        if (!d.paw.known) {
+            d.paw.known = true;
+            settings.pawChosen.add(d.paw.addr);                     // a new button counts until it is unticked
+            settings.save(this);
+        }
+        log(">> " + d.paw.title(this) + " (button) ready" + (d.paw.calibrated() ? "" : " - calibrate the buttons in Settings"));
+        postDevices();
+    }
+
+    private void pawDisconnected(PawDevice d) {
+        d.wasUp = false;
+        if (paws.get(d.address()) == d && !d.waiting) {
+            setPaw(d.address(), null);
+            if (!d.paw.known || d.sim()) settings.dropPaw(d.address());
+        }
+        postDevices();                                          // a lost button never stops the session: the rule judges the rest
+    }
+
     @Override
     public void onConnected(BleDevice d) {
+        if (d instanceof PawDevice) { pawConnected((PawDevice) d); return; }
         armed = false;
         connectFailed = "";
         if (!d.cfg.known) { d.cfg.known = true; settings.save(this); }
@@ -2048,10 +2203,14 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         main.post(this::updateNotification);
     }
 
-    @Override public void onConnectFailed(BleDevice d) { connectFailed = d.label; postDevices(); }
+    @Override public void onConnectFailed(BleDevice d) {
+        if (d instanceof PawDevice) { log(((PawDevice) d).paw.title(this) + ": could not connect - hold its button until the lights flash white and blue, then CONNECT"); postDevices(); return; }
+        connectFailed = d.label; postDevices();
+    }
 
     @Override
     public void onDisconnected(BleDevice d) {
+        if (d instanceof PawDevice) { pawDisconnected((PawDevice) d); return; }
         boolean was = d.wasUp;
         d.wasUp = false;
         if (devices.get(d.address()) == d && !d.waiting) {

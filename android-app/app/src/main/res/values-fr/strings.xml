@@ -627,4 +627,44 @@
     <string name="upl_keep">Continuer l’envoi</string>
     <string name="upl_none">Aucun enregistrement sur ce téléphone. Enregistres-en un dans la Cage de craie en plein écran.</string>
     <string name="upl_kept_until">Supprimé de l’appli le %1$s</string>
+    <!-- PawPrints buttons -->
+    <string name="paw_section">Boutons PawPrints</string>
+    <string name="paw_default_name">Bouton %1$d</string>
+    <string name="paw_sim_name">Bouton SIM</string>
+    <string name="paw_found">Bouton PawPrints</string>
+    <string name="paw_old">PawPrints V1.0 : mets d’abord à jour son firmware dans l’app DG-Lab (Paramètres → Mettre à jour le firmware de l’accessoire), puis relance la recherche.</string>
+    <string name="paw_uncal">non calibré</string>
+    <string name="paw_find">Trouver</string>
+    <string name="paw_edit">Nom</string>
+    <string name="paw_edit_title">Nom et couleur du bouton</string>
+    <string name="paw_name_hint">ex. poignet gauche</string>
+    <string name="paw_sim_slider">Mouvement simulé</string>
+    <string name="sec_paws">Boutons de mouvement</string>
+    <string name="paw_card_hint">Portés sur le corps, les boutons PawPrints indiquent à l’app si le joueur danse vraiment. Connecte-les à l’étape 1, calibre-les, puis choisis où ils remplacent le téléphone ou la caméra.</string>
+    <string name="paw_none">Aucun bouton pour l’instant. Connecte des boutons PawPrints à l’étape 1 (Connexion).</string>
+    <string name="paw_chosen">Boutons pris en compte</string>
+    <string name="paw_need">Au moins ce nombre doit bouger</string>
+    <string name="paw_need_all">tous</string>
+    <string name="paw_sens">Sensibilité</string>
+    <string name="x_paw_sens">De combien un bouton doit bouger, de son niveau au repos (0 %) à son niveau en danse (100 %), pour compter comme en mouvement. Plus bas = plus facile.</string>
+    <string name="paw_live">En direct : %1$d sur %2$d · on juge les %3$d plus forts · %4$d%% · %5$s</string>
+    <string name="paw_moving">bouge</string>
+    <string name="paw_still">immobile</string>
+    <string name="paw_none_chosen">Aucun bouton choisi : le mouvement n’est pas jugé.</string>
+    <string name="paw_paused">Aucun bouton choisi n’est connecté : le jeu est en pause, pas de décharge.</string>
+    <string name="paw_calibrate">Calibrer (15 s)</string>
+    <string name="paw_use">Utiliser les boutons pour</string>
+    <string name="paw_use_cage">Mode danse de la Cage de craie</string>
+    <string name="x_paw_cage">Les boutons remplacent la détection de mouvement de la caméra : le joueur doit en faire bouger assez. La caméra vérifie toujours qu’il reste dans le cadre.</string>
+    <string name="paw_use_move">Jeu « Continue de bouger » (musique)</string>
+    <string name="x_paw_move">Les boutons remplacent les capteurs de mouvement du téléphone : le Coyote est retenu tant qu’assez de boutons bougent.</string>
+    <string name="paw_use_gyro">Mouvement en mode gyro</string>
+    <string name="x_paw_gyro">Le mouvement vient des boutons au lieu du téléphone. L’inclinaison vient toujours du téléphone. Les limites d’intensité ne changent pas.</string>
+    <string name="paw_cal_title">Calibrage des boutons</string>
+    <string name="paw_cal_still">Ne bouge plus</string>
+    <string name="paw_cal_dance">Danse !</string>
+    <string name="paw_cal_done">Calibré.</string>
+    <string name="paw_cal_hardly">%1$s a à peine bougé : est-il bien attaché ?</string>
+    <string name="paw_cal_need">Connecte d’abord un bouton (étape 1).</string>
+    <string name="help_pawprints">Bouton PawPrints introuvable ? 1) Ferme l’app DG-Lab ou désactive le Bluetooth de tout autre téléphone avec lequel il a été utilisé : un bouton ne se connecte qu’à une app à la fois. 2) Allume le bouton, puis maintiens-le appuyé jusqu’à ce que les voyants de ses épaules clignotent en blanc et bleu : c’est le mode d’appairage. Puis RECHERCHER DES APPAREILS. 3) Toujours introuvable ou il ne se connecte pas ? Éteins et rallume le bouton, puis refais l’étape 2. S’il a déjà été appairé, touche OUBLIER sur ce bouton ici et supprime-le aussi dans Paramètres Android → Bluetooth, puis relance la recherche. 4) Un bouton nommé 47L120100 est en version 1.0 : mets d’abord à jour son firmware dans l’app DG-Lab (Paramètres → Mettre à jour le firmware de l’accessoire). L’app retient chaque bouton après sa première connexion et le reconnecte toute seule.</string>
 </resources>

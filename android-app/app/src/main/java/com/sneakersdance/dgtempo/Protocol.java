@@ -21,6 +21,8 @@ public final class Protocol {
     /** "coyote", "opossum", "yokonex" or null from an advertised name. */
     public static String deviceKind(String name) {
         if (name == null) return null;
+        if (PawProtocol.isName(name)) return "pawprints";
+        if (PawProtocol.isOldName(name)) return "pawprints-old";
         if (name.startsWith(COYOTE_NAME.substring(0, 6))) return "coyote";
         if (name.startsWith(OPOSSUM_NAME.substring(0, 6))) return "opossum";
         if (YokonexProtocol.isName(name)) return "yokonex";

@@ -17,6 +17,9 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.Toast;
+import android.widget.EditText;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -53,7 +56,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private Button btnArm, btnMute, btnPhoneAudio, btnMic;
     private static final int C_TEXT = 0xFFE8EEF8, C_MUTED = 0xFF8B97AB, C_DIM = 0xFF5A6577, C_ACCENT = 0xFF00E5FF,
             C_COYOTE = 0xFFFF3D7F, C_OPOSSUM = 0xFF00E5FF, C_YOKONEX = 0xFFB388FF, C_GO = 0xFF4DFF88, C_DANGER = 0xFFFF3B5C, C_BG = 0xFF0A0C12;
-    private LinearLayout llDevices, llChips, llTiming, llApp, llAudio, llMotion, llPicker, llControl;
+    private LinearLayout llDevices, llChips, llTiming, llApp, llAudio, llMotion, llPicker, llControl, llPaws;
     // ---- pages: the three steps, general settings, and two reading pages opened from there
     private static final int P_CONNECT = 0, P_SOURCE = 1, P_CONTROL = 2, P_SETTINGS = 3, P_HOW = 4, P_LOG = 5;
     private static final int[] PAGES = {R.id.pageConnect, R.id.pageSource, R.id.pageControl, R.id.pageSettings, R.id.pageHow, R.id.pageLog};
@@ -157,6 +160,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         pageCage = findViewById(R.id.pageCage);
         tabCage = findViewById(R.id.tabCage);
         llCage = findViewById(R.id.llCage);
+        llPaws = findViewById(R.id.llPaws);
         tvCageStatus = findViewById(R.id.tvCageStatus);
         cagePreview = findViewById(R.id.cagePreview);
         cagePreview.setScaleType(androidx.camera.view.PreviewView.ScaleType.FIT_CENTER);
@@ -1283,6 +1287,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         showTab(s.mode);
         buildMotionControls(s);
         buildCageControls(s);
+        buildPawControls();
         // source: music
         addSwitch(llAudio, R.string.mic_fallback, R.string.x_mic_fallback, s.micFallback, v -> { s.micFallback = v; changed(); });
         addSwitch(llAudio, R.string.motion_switch, R.string.x_motion, s.screenMotion, v -> { svc.setScreenMotion(v); buildControls(); });
@@ -1849,6 +1854,292 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 R.string.end_short, R.string.end_long, vib || yk ? 100 : 25, 3000, c.burstMs, v -> v + " ms", v -> { c.burstMs = v; changed(); });
     }
 
+
+    // ---- PawPrints buttons (docs/dg-tempo/pawprints.md) -------------------------------------------
+
+    /** The button section of the device list. Returns whether it shows anything. */
+    private boolean pawRows() {
+        List<PawCfg> known = svc.settings.knownPaws();
+        List<BeatService.Found> found = new ArrayList<>();
+        for (BeatService.Found f : svc.found.values())
+            if (f.kind.startsWith("pawprints") && (svc.settings.findPaw(f.device.getAddress()) == null || !svc.settings.findPaw(f.device.getAddress()).known)) found.add(f);
+        java.util.Set<String> shown = new java.util.HashSet<>();
+        for (PawCfg c : known) shown.add(c.addr);
+        List<PawDevice> pending = new ArrayList<>();                     // connecting to one the scan found, not known yet
+        for (PawDevice d : svc.paws.values()) if (!shown.contains(d.address())) pending.add(d);
+        if (known.isEmpty() && found.isEmpty() && pending.isEmpty()) return false;
+        subTitle(llDevices, R.string.paw_section);
+        for (PawCfg c : known) pawRow(c, svc.paws.get(c.addr), null);
+        for (PawDevice d : pending) pawRow(d.paw, d, null);
+        for (BeatService.Found f : found) if (!svc.paws.containsKey(f.device.getAddress())) pawRow(null, null, f);
+        return true;
+    }
+
+    private void pawRow(PawCfg c, PawDevice d, BeatService.Found f) {
+        boolean up = d != null && d.connected;
+        String addr = c != null ? c.addr : f.device.getAddress();
+        String id = addr.startsWith("sim-") ? "" : " · …" + addr.substring(Math.max(0, addr.length() - 5));
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundResource(R.drawable.bg_card);
+        box.setPadding(dp(12), dp(10), dp(12), dp(10));
+        TextView tv = new TextView(this);
+        tv.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        tv.setText(c != null ? "● " + c.title(this) : getString(R.string.paw_found));
+        tv.setTextColor(c != null ? PawProtocol.argb(c.color) : C_TEXT);
+        tv.setTextSize(15); tv.setTypeface(null, android.graphics.Typeface.BOLD);
+        box.addView(tv);
+        TextView ti = new TextView(this);
+        String info;
+        boolean old = f != null && "pawprints-old".equals(f.kind);
+        if (old) info = getString(R.string.paw_old);
+        else if (f != null) info = f.name + id + (f.rssi != 0 ? " · " + f.rssi + " dBm" : "");
+        else if (d == null) info = getString(R.string.remembered) + id;
+        else if (d.sim()) info = "✓ " + getString(R.string.sim_state);
+        else if (up) info = "✓ " + getString(R.string.connected) + (d.battery >= 0 ? " " + d.battery + "%" : "") + id;
+        else info = getString(d.waiting ? R.string.waiting_dev : R.string.connecting) + id;
+        if (c != null && !c.calibrated()) info += " · " + getString(R.string.paw_uncal);
+        ti.setText(info); ti.setTextColor(up ? C_GO : old ? C_DANGER : C_MUTED); ti.setTextSize(13);
+        box.addView(ti);
+        if (up) {                                                          // live movement: filled from onState
+            LinearLayout live = new LinearLayout(this);
+            live.setGravity(Gravity.CENTER_VERTICAL);
+            live.setPadding(0, dp(6), 0, 0);
+            ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(100);
+            bar.setTag("pawbar-" + addr);
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(PawProtocol.argb(c.color)));
+            live.addView(bar, new LinearLayout.LayoutParams(0, dp(10), 1));
+            TextView val = new TextView(this);
+            val.setTag("pawval-" + addr);
+            val.setTextColor(C_MUTED); val.setTextSize(12);
+            val.setTypeface(android.graphics.Typeface.MONOSPACE);
+            val.setPadding(dp(8), 0, 0, 0);
+            live.addView(val);
+            box.addView(live);
+            if (d.sim()) {
+                TextView sl = new TextView(this);
+                sl.setText(R.string.paw_sim_slider); sl.setTextColor(C_MUTED); sl.setTextSize(12);
+                sl.setPadding(0, dp(6), 0, 0);
+                box.addView(sl);
+                SeekBar sb = new SeekBar(this);
+                sb.setMax(100);
+                sb.setProgress((int) Math.round(d.simLevel * 100));
+                sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                    @Override public void onProgressChanged(SeekBar b, int v, boolean user) { d.simLevel = v / 100.0; }
+                    @Override public void onStartTrackingTouch(SeekBar b) {}
+                    @Override public void onStopTrackingTouch(SeekBar b) {}
+                });
+                box.addView(sb);
+            }
+        }
+        LinearLayout row = new LinearLayout(this);
+        List<Button> bs = new ArrayList<>();
+        if (up) {
+            Button find = ghostButton(R.string.paw_find);
+            find.setOnClickListener(v -> svc.findPaw(addr));
+            bs.add(find);
+        }
+        if (c != null && c.known) {
+            Button ed = ghostButton(R.string.paw_edit);
+            ed.setOnClickListener(v -> editPaw(c));
+            bs.add(ed);
+        }
+        if (!old) {
+            Button b = ghostButton(d != null ? R.string.btn_disconnect : R.string.btn_connect);
+            b.setOnClickListener(v -> { if (d != null) svc.disconnect(addr); else svc.connect(addr); });
+            bs.add(b);
+        }
+        if (c != null && c.known && !up) {
+            Button fb = ghostButton(R.string.btn_forget);
+            fb.setOnClickListener(v -> svc.forgetPaw(c));
+            bs.add(fb);
+        }
+        for (Button x : bs) {
+            x.setTextSize(12);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1);
+            lp.topMargin = dp(8);
+            if (row.getChildCount() > 0) lp.setMarginStart(dp(6));
+            row.addView(x, lp);
+        }
+        if (!bs.isEmpty()) box.addView(row);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(6);
+        llDevices.addView(box, lp);
+    }
+
+    /** Name and colour of a button. */
+    private void editPaw(PawCfg c) {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(dp(20), dp(8), dp(20), 0);
+        EditText name = new EditText(this);
+        name.setSingleLine(true);
+        name.setHint(R.string.paw_name_hint);
+        name.setText(c.nick);
+        l.addView(name);
+        LinearLayout colors = new LinearLayout(this);
+        colors.setPadding(0, dp(12), 0, 0);
+        int[] pick = {c.color};
+        List<TextView> dots = new ArrayList<>();
+        for (int col : PawProtocol.COLORS) {
+            TextView dot = new TextView(this);
+            dot.setGravity(Gravity.CENTER);
+            dot.setTextSize(26);
+            dot.setTextColor(PawProtocol.argb(col));
+            dot.setText(col == pick[0] ? "◉" : "●");
+            dot.setOnClickListener(v -> { pick[0] = col; for (int i = 0; i < dots.size(); i++) dots.get(i).setText(PawProtocol.COLORS[i] == col ? "◉" : "●"); });
+            dots.add(dot);
+            colors.addView(dot, new LinearLayout.LayoutParams(0, dp(44), 1));
+        }
+        l.addView(colors);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.paw_edit_title)
+                .setView(l)
+                .setPositiveButton(android.R.string.ok, (dlg, w) -> {
+                    c.nick = name.getText().toString().trim();
+                    c.color = pick[0];
+                    svc.savePaw(c);
+                    buildPawControls();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Live movement bars in the device list and the rule line in Settings, every tick. */
+    private void updatePawBars() {
+        for (PawDevice d : svc.paws.values()) {
+            if (!d.connected) continue;
+            ProgressBar bar = llDevices.findViewWithTag("pawbar-" + d.address());
+            TextView val = llDevices.findViewWithTag("pawval-" + d.address());
+            double sc = d.score();
+            boolean fresh = d.meter.lastAt > 0 && java.lang.System.nanoTime() / 1e9 - d.meter.lastAt <= ButtonRule.FRESH_S;
+            if (bar != null) bar.setProgress((int) Math.round(sc * 100));
+            if (val != null) val.setText(fresh ? String.format(java.util.Locale.ROOT, "%3d%% · %3d", Math.round(sc * 100), d.meter.raw) : "—");
+        }
+        if (tvPawLive != null) tvPawLive.setText(pawLiveText());
+    }
+
+    private String pawLiveText() {
+        ButtonRule.Result r = svc.pawRule;
+        if (r.chosen == 0) return getString(R.string.paw_none_chosen);
+        if (r.paused) return getString(R.string.paw_paused);
+        return Lang.str(this, R.string.paw_live, r.live, r.chosen, r.need, (int) Math.round(r.amount * 100),
+                getString(r.moving ? R.string.paw_moving : R.string.paw_still));
+    }
+
+    private TextView tvPawLive;
+    private String pawShown = "";
+    private String pawKey() {
+        StringBuilder sb = new StringBuilder();
+        for (PawCfg c : svc.settings.knownPaws()) sb.append(c.addr).append(c.nick).append(c.color).append(c.calibrated()).append(svc.settings.pawChosen.contains(c.addr)).append('|');
+        return sb.toString();
+    }
+
+    /** Settings card "Movement buttons": which buttons count, how many must move, sensitivity, calibration, where they are used. */
+    private void buildPawControls() {
+        if (llPaws == null || svc == null) return;
+        Settings s = svc.settings;
+        pawShown = pawKey();
+        llPaws.removeAllViews();
+        hint(llPaws, R.string.paw_card_hint);
+        List<PawCfg> known = s.knownPaws();
+        if (known.isEmpty()) { hint(llPaws, R.string.paw_none); tvPawLive = null; return; }
+        subTitle(llPaws, R.string.paw_chosen);
+        for (PawCfg c : known) {
+            CheckBox cb = new CheckBox(this);
+            cb.setText(c.title(this) + (c.calibrated() ? "" : " · " + getString(R.string.paw_uncal)));
+            cb.setTextColor(PawProtocol.argb(c.color));
+            cb.setChecked(s.pawChosen.contains(c.addr));
+            cb.setOnCheckedChangeListener((b, on) -> {
+                if (on) s.pawChosen.add(c.addr); else s.pawChosen.remove(c.addr);
+                changed();
+                buildPawControls();
+            });
+            llPaws.addView(cb);
+        }
+        int chosen = 0;
+        for (PawCfg c : known) if (s.pawChosen.contains(c.addr)) chosen++;
+        final int nChosen = Math.max(1, chosen);
+        addSeek(llPaws, R.string.paw_need, 1, nChosen, s.pawNeed <= 0 ? nChosen : Math.min(s.pawNeed, nChosen),
+                v -> v >= nChosen ? getString(R.string.paw_need_all) + " (" + nChosen + ")" : String.valueOf(v),
+                v -> { s.pawNeed = v >= nChosen ? 0 : v; changed(); });
+        addSeek(llPaws, R.string.paw_sens, R.string.x_paw_sens, R.string.end_still, R.string.end_vigorous, 5, 90, s.pawSensPct,
+                v -> v + "%", v -> { s.pawSensPct = v; changed(); });
+        tvPawLive = new TextView(this);
+        tvPawLive.setTextColor(C_ACCENT);
+        tvPawLive.setTextSize(13);
+        tvPawLive.setPadding(0, dp(8), 0, dp(4));
+        llPaws.addView(tvPawLive);
+        Button cal = ghostButton(R.string.paw_calibrate);
+        cal.setOnClickListener(v -> calibratePaws());
+        llPaws.addView(cal);
+        subTitle(llPaws, R.string.paw_use);
+        addSwitch(llPaws, R.string.paw_use_cage, R.string.x_paw_cage, s.pawCage, v -> { s.pawCage = v; changed(); });
+        addSwitch(llPaws, R.string.paw_use_move, R.string.x_paw_move, s.pawMove, v -> { s.pawMove = v; changed(); });
+        addSwitch(llPaws, R.string.paw_use_gyro, R.string.x_paw_gyro, s.pawGyro, v -> { s.pawGyro = v; changed(); });
+    }
+
+    /** About 15 s, guided by voice: stand still (5 s, rest levels), then dance (8 s, dance levels), per connected button. */
+    private void calibratePaws() {
+        List<PawDevice> on = new ArrayList<>();
+        for (PawDevice d : svc.paws.values()) if (d.connected) on.add(d);
+        if (on.isEmpty()) { Toast.makeText(this, R.string.paw_cal_need, Toast.LENGTH_LONG).show(); return; }
+        TextView big = new TextView(this);
+        big.setTextSize(28); big.setGravity(Gravity.CENTER); big.setTextColor(C_TEXT);
+        big.setPadding(dp(16), dp(28), dp(16), dp(28));
+        android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.paw_cal_title).setView(big)
+                .setNegativeButton(android.R.string.cancel, null).create();
+        java.util.Map<String, List<Double>> still = new java.util.HashMap<>(), dance = new java.util.HashMap<>();
+        for (PawDevice d : on) { still.put(d.address(), new ArrayList<>()); dance.put(d.address(), new ArrayList<>()); }
+        android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        long start = android.os.SystemClock.elapsedRealtime();
+        final int STILL_MS = 5000, GAP_MS = 1500, DANCE_MS = 8000;
+        boolean[] spokeDance = {false};
+        svc.announce(getString(R.string.paw_cal_still));
+        Runnable step = new Runnable() {
+            @Override public void run() {
+                if (!dlg.isShowing()) return;
+                long t = android.os.SystemClock.elapsedRealtime() - start;
+                if (t < STILL_MS) {
+                    big.setText(getString(R.string.paw_cal_still) + "\n" + (STILL_MS - t + 999) / 1000);
+                    if (t > 1000) for (PawDevice d : on) still.get(d.address()).add(d.meter.peak());   // the first second still holds the walk to the spot
+                } else if (t < STILL_MS + GAP_MS + DANCE_MS) {
+                    if (!spokeDance[0]) { spokeDance[0] = true; svc.announce(getString(R.string.paw_cal_dance)); }
+                    long left = STILL_MS + GAP_MS + DANCE_MS - t;
+                    big.setText(getString(R.string.paw_cal_dance) + "\n" + (left + 999) / 1000);
+                    if (t > STILL_MS + GAP_MS) for (PawDevice d : on) dance.get(d.address()).add(d.meter.peak());
+                } else {
+                    StringBuilder out = new StringBuilder(getString(R.string.paw_cal_done));
+                    for (PawDevice d : on) {
+                        double[] r = ButtonRule.calibrate(toArray(still.get(d.address())), toArray(dance.get(d.address())));
+                        d.paw.rest = r[0]; d.paw.dance = r[1];
+                        svc.log(String.format(java.util.Locale.ROOT, "calibrated %s: rest %.0f, dance %.0f (raw)", d.paw.title(MainActivity.this), r[0], r[1]));
+                        if (ButtonRule.hardlyMoved(r[0], r[1])) out.append("\n").append(Lang.str(MainActivity.this, R.string.paw_cal_hardly, d.paw.title(MainActivity.this)));
+                    }
+                    svc.settings.save(MainActivity.this);
+                    svc.announce(getString(R.string.paw_cal_done));
+                    big.setTextSize(16);
+                    big.setText(out);
+                    dlg.getButton(android.app.AlertDialog.BUTTON_NEGATIVE).setText(android.R.string.ok);
+                    buildPawControls();
+                    onDevices();
+                    return;
+                }
+                h.postDelayed(this, 100);
+            }
+        };
+        dlg.show();
+        h.post(step);
+    }
+
+    private static double[] toArray(List<Double> l) {
+        double[] a = new double[l.size()];
+        for (int i = 0; i < a.length; i++) a[i] = l.get(i);
+        return a;
+    }
+
     // ---- small view factories (design system) -------------------------------------------------------
 
     private Button ghostButton(int textRes) {
@@ -2194,6 +2485,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         }
         head = false;
         for (BeatService.Found f : svc.found.values()) {
+            if (f.kind.startsWith("pawprints")) continue;              // listed under PawPrints buttons
             String addr = f.device.getAddress();
             DeviceCfg c = svc.settings.find(addr);
             if (c != null && c.known) continue;
@@ -2202,7 +2494,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             deviceRow(getString("coyote".equals(f.kind) ? R.string.dev_coyote : "yokonex".equals(f.kind) ? R.string.dev_yokonex : R.string.dev_opossum),
                     d != null ? getString(R.string.connecting) : f.name + " · …" + addr.substring(Math.max(0, addr.length() - 5)) + (f.rssi != 0 ? " · " + f.rssi + " dBm" : ""), f.kind, addr, null, d);
         }
-        if (known.isEmpty() && !head) hint(llDevices, svc.scanning ? R.string.scanning : R.string.no_devices);
+        boolean anyPaw = pawRows();
+        if (known.isEmpty() && !head && !anyPaw) hint(llDevices, svc.scanning ? R.string.scanning : R.string.no_devices);
+        if (!pawKey().equals(pawShown)) buildPawControls();
         ((TextView) findViewById(R.id.tvCount)).setText(Lang.str(this, R.string.count_note, up));
         TextView lim = findViewById(R.id.tvLimit);
         boolean failed = !svc.connectFailed.isEmpty();
@@ -2363,6 +2657,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (inFullCage) refreshFullArm();
         btnArm.setTextColor(C_BG);
         updateArmedBar();
+        updatePawBars();
         btnMute.setText(svc.muted ? R.string.btn_unmute : R.string.btn_mute);
         btnMute.setTextColor(svc.muted ? C_DANGER : C_TEXT);
         highlightSource(btnPhoneAudio, "phone".equals(svc.audioSource));
