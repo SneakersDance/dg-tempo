@@ -26,11 +26,11 @@ public class TempoCategoryTest {
 
     @Test public void limitsMatchTheServer() {
         long min = 60_000, mb = 1024 * 1024;
-        assertNull(TempoCategory.limitBroken(10 * min, 1024 * mb));                // exactly at the limits
+        assertNull(TempoCategory.limitBroken(30 * min, 1024 * mb));                // exactly at the limits
         assertNull(TempoCategory.limitBroken(0, 5 * mb));                           // unknown length: the server decides
-        assertEquals("duration", TempoCategory.limitBroken(10 * min + 1, 5 * mb));
+        assertEquals("duration", TempoCategory.limitBroken(30 * min + 1, 5 * mb));
         assertEquals("size", TempoCategory.limitBroken(min, 1024 * mb + 1));
-        assertEquals("duration", TempoCategory.limitBroken(11 * min, 2048 * mb));   // the server checks length first too
+        assertEquals("duration", TempoCategory.limitBroken(31 * min, 2048 * mb));   // the server checks length first too
     }
 
     @Test public void labelsSizes() {

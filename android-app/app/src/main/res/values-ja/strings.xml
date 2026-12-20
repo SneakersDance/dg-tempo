@@ -562,7 +562,7 @@
     <string name="up_started">バックグラウンドでアップロードしています。アプリはそのまま使えます。</string>
     <string name="up_err_closed">共有はまだ始まっていません。</string>
     <string name="up_err_blocked">このアカウントではアップロードが制限されています。</string>
-    <string name="up_err_limit">アップロードの上限に達しました（10分、1 GB、1日10本、合計100本）。</string>
+    <string name="up_err_limit">アップロードの上限に達しました（30分、1 GB、1日10本、合計100本）。</string>
     <string name="up_err_consent">3つの声明すべてにチェックを入れてください。</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Wi-Fi接続時のみアップロード</string>

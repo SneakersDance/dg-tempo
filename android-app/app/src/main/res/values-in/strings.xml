@@ -562,7 +562,7 @@
     <string name="up_started">Mengunggah di latar belakang. Kamu tetap bisa menggunakan aplikasi.</string>
     <string name="up_err_closed">Fitur berbagi belum dibuka.</string>
     <string name="up_err_blocked">Pengunggahan diblokir untuk akun ini.</string>
-    <string name="up_err_limit">Batas unggahan tercapai (10 menit, 1 GB, 10 per hari, 100 video).</string>
+    <string name="up_err_limit">Batas unggahan tercapai (30 menit, 1 GB, 10 per hari, 100 video).</string>
     <string name="up_err_consent">Centang ketiga pernyataan.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Unggah hanya lewat Wi-Fi</string>

@@ -564,7 +564,7 @@
     <string name="up_started">Uploading in the background. You can keep using the app.</string>
     <string name="up_err_closed">Sharing is not open yet.</string>
     <string name="up_err_blocked">Uploading is blocked on this account.</string>
-    <string name="up_err_limit">Upload limit reached (10 minutes, 1 GB, 10 a day, 100 videos).</string>
+    <string name="up_err_limit">Upload limit reached (30 minutes, 1 GB, 10 a day, 100 videos).</string>
     <string name="up_err_consent">Tick all three statements.</string>
     <!-- app navigation, Videos, Me, upload progress (docs/dg-tempo/app-navigation.md) -->
     <string name="rec_opt_wifi">Upload on Wi-Fi only</string>

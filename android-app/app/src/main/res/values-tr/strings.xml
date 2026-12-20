@@ -562,7 +562,7 @@
     <string name="up_started">Arka planda yükleniyor. Uygulamayı kullanmaya devam edebilirsin.</string>
     <string name="up_err_closed">Paylaşım henüz açık değil.</string>
     <string name="up_err_blocked">Bu hesapta yükleme engellendi.</string>
-    <string name="up_err_limit">Yükleme sınırına ulaşıldı (10 dakika, 1 GB, günde 10, 100 video).</string>
+    <string name="up_err_limit">Yükleme sınırına ulaşıldı (30 dakika, 1 GB, günde 10, 100 video).</string>
     <string name="up_err_consent">Üç beyanın hepsini işaretle.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Yalnızca Wi-Fi ile yükle</string>
