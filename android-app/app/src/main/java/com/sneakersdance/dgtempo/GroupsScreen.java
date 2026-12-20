@@ -55,6 +55,15 @@ abstract class GroupsScreen {
     /** Back on top after the screen above closed. */
     void onReturn() { if (stale) { stale = false; reload(); } }
 
+    /** On screen now (top of a tab that is shown, app in the foreground). May be called twice. */
+    void onForeground() {}
+
+    /** Covered by another screen, its tab left, or the app went to the background. May be called twice. */
+    void onBackground() {}
+
+    /** Taken off the stack for good. */
+    void onClosed() {}
+
     interface Work<T> { T run() throws Account.ApiError; }
 
     /** Runs `w` off the main thread, then `ok` on it; errors become a toast in the player's language. */

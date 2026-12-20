@@ -24,7 +24,8 @@ final class GroupsNotifications extends GroupsScreen {
 
     private void row(LinearLayout list, GroupsApi.Notification n) {
         LinearLayout c = ui.tapCard(list, v -> {
-            if (n.postId != null) open(new GroupsPost(tab, n.postId));
+            if ("message_request".equals(n.kind) && n.conversationId != null) open(new MessagesConversation(tab, n.conversationId));
+            else if (n.postId != null) open(new GroupsPost(tab, n.postId));
             else if (n.groupSlug != null) open(new GroupsGroup(tab, n.groupSlug, n.groupName));
         });
         TextView t = ui.text(c, text(n), 14, ui.cText);
@@ -51,6 +52,11 @@ final class GroupsNotifications extends GroupsScreen {
             case "ownership_offered": return ui.s(R.string.gr_n_ownership_offered, who, grp);
             case "ownership_accepted": return ui.s(R.string.gr_n_ownership_accepted, who, grp);
             case "group_hidden": return ui.s(R.string.gr_n_group_hidden, grp);
+            case "listing_confirm": return ui.s(R.string.li_n_confirm, who, grp);
+            case "listing_confirmed": return ui.s(R.string.li_n_confirmed, who, grp);
+            case "listing_declined": return ui.s(R.string.li_n_declined, who, grp);
+            case "listing_withdrawn": return ui.s(R.string.li_n_withdrawn, grp);
+            case "message_request": return ui.s(R.string.msg_n_request, who);
             default: return ui.s(R.string.gr_n_other, grp);
         }
     }

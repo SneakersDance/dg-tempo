@@ -293,6 +293,7 @@
     </LinearLayout>
     <FrameLayout android:id="@+id/pageVideos" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     <FrameLayout android:id="@+id/pageGroups" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
+    <FrameLayout android:id="@+id/pageMessages" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
     <include layout="@layout/tab_me" android:id="@+id/pageMe" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
 </LinearLayout>
 

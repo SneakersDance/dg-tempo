@@ -72,6 +72,55 @@ final class GroupsReport {
         d.show();
     }
 
+    /** The reasons for reporting a private message: as for posts, but copyright has no place in a text message. */
+    static final String[] MESSAGE_REASONS = {"harassment", "scam", "selling", "nudity", "underage", "not_consented", "spam", "other"};
+
+    /**
+     * Report a private message (POST /messages/{id}/report): the site admins see it with the messages
+     * before it (safety.md). `after` runs once the report was sent (e.g. to block the sender too).
+     */
+    static void showMessage(GroupsScreen s, String messageId, Runnable after) {
+        GroupsUi ui = s.ui;
+        ScrollView[] h = new ScrollView[1];
+        LinearLayout box = ui.dialogBody(h);
+        ui.muted(box, s.a.getString(R.string.msg_report_intro));
+        RadioGroup rg = new RadioGroup(s.a);
+        RadioButton[] rb = new RadioButton[MESSAGE_REASONS.length];
+        for (int i = 0; i < rb.length; i++) {
+            rb[i] = new RadioButton(s.a);
+            rb[i].setId(View.generateViewId());
+            rb[i].setText(ui.reasonLabel(MESSAGE_REASONS[i]));
+            rb[i].setTextColor(ui.cText);
+            rg.addView(rb[i]);
+        }
+        box.addView(rg);
+        EditText note = ui.field(box, R.string.gr_report_note, true, 1000, null);
+        AlertDialog d = new AlertDialog.Builder(s.a).setTitle(R.string.msg_report).setView(h[0])
+                .setPositiveButton(R.string.gr_report_send, null).setNegativeButton(R.string.up_cancel, null).create();
+        d.setOnShowListener(x -> d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            int at = -1;
+            for (int i = 0; i < rb.length; i++) if (rb[i].isChecked()) at = i;
+            if (at < 0) { ui.toast(R.string.gr_report_pick); return; }
+            GroupsApi.Report r = new GroupsApi.Report();
+            r.reason = MESSAGE_REASONS[at];
+            String n = note.getText().toString().trim();
+            r.note = n.isEmpty() ? null : n;
+            int problem = problem(r);
+            if (problem != 0) { ui.toast(problem); return; }
+            v.setEnabled(false);
+            s.run(() -> { s.api.reportMessage(messageId, r.reason, r.note); return Boolean.TRUE; }, ok -> {
+                d.dismiss();
+                ui.toast(R.string.gr_report_thanks);
+                if (after != null) after.run();
+            }, e -> {
+                v.setEnabled(true);
+                ui.toast(ui.error(e));
+                if ("ALREADY_REPORTED".equals(e.code)) { d.dismiss(); if (after != null) after.run(); }
+            });
+        }));
+        d.show();
+    }
+
     /** What's missing before a report can be sent, as a string resource, or 0. */
     static int problem(GroupsApi.Report r) {
         if ("other".equals(r.reason) && (r.note == null || r.note.isEmpty())) return R.string.gr_report_note_needed;

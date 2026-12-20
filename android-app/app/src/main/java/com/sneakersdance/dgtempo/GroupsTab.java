@@ -22,8 +22,16 @@ import java.util.List;
  * screens below it (home, a group, a post, members, settings, notifications). The tab only exists
  * when /api/v1/me says `features.groups` (MainActivity). The bell's count is polled every 30 s while
  * the tab is on screen and the app in the foreground; never in the background, no push.
+ *
+ * The same class is the Messages tab (phase 2, `messages` true): the header's button opens the
+ * message settings instead of the bell, the stack starts at the conversation lists, and the bottom
+ * bar's badge (unread + requests) is polled every 30 s while the app is in the foreground.
  */
 final class GroupsTab {
+    /** Whether the site has messages switched on (MainActivity sets it from /api/v1/me): shows "Message" on listings. */
+    static boolean messagesOn = false;
+
+    final boolean messages;
     final Activity a;
     Account acct;              // renewed when the tab is shown: signing in or out happens elsewhere
     GroupsApi api;
@@ -40,9 +48,23 @@ final class GroupsTab {
     private final Handler h = new Handler(Looper.getMainLooper());
     private final PollBackoff backoff = new PollBackoff();
     private int pollGen = 0;
+    /** The screen on show, for its foreground / background hooks. */
+    private GroupsScreen showing;
 
-    GroupsTab(Activity a, FrameLayout host) {
+    // The Messages badge on the bottom bar.
+    private final Handler bh = new Handler(Looper.getMainLooper());
+    private final PollBackoff badgeBackoff = new PollBackoff();
+    private int badgeGen = 0;
+    private boolean badgeOn = false;
+    /** Gets unread + requests for the bottom bar; null in the Groups tab. */
+    java.util.function.IntConsumer onMessageCount;
+
+    GroupsTab(Activity a, FrameLayout host) { this(a, host, false); }
+
+    GroupsTab(Activity a, FrameLayout host, boolean messages) {
         this.a = a;
+        this.messages = messages;
+        if (messages) messagesTab = new java.lang.ref.WeakReference<>(this);
         acct = new Account(a);
         api = new GroupsApi(acct);
         ui = new GroupsUi(a);
@@ -68,10 +90,10 @@ final class GroupsTab {
 
         FrameLayout bell = new FrameLayout(a);
         ImageButton bellBtn = new ImageButton(a);
-        bellBtn.setImageResource(R.drawable.ic_bell);
+        bellBtn.setImageResource(messages ? R.drawable.ic_gear : R.drawable.ic_bell);
         bellBtn.setColorFilter(ui.cText);
         bellBtn.setBackgroundResource(R.drawable.bg_btn_ghost);
-        bellBtn.setOnClickListener(v -> openNotifications());
+        bellBtn.setOnClickListener(v -> { if (messages) openMessageSettings(); else openNotifications(); });
         bell.addView(bellBtn, new FrameLayout.LayoutParams(ui.dp(44), ui.dp(44), Gravity.CENTER));
         badge = new TextView(a);
         badge.setTextSize(10); badge.setTypeface(null, Typeface.BOLD); badge.setTextColor(ui.cBg);
@@ -85,7 +107,7 @@ final class GroupsTab {
         badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         bell.addView(badge, new FrameLayout.LayoutParams(-2, ui.dp(18), Gravity.TOP | Gravity.END));
         head.addView(bell, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(48)));
-        bellBtn.setContentDescription(a.getString(R.string.gr_notifications));
+        bellBtn.setContentDescription(a.getString(messages ? R.string.msg_settings : R.string.gr_notifications));
         root.addView(head);
 
         content = new FrameLayout(a);
@@ -93,7 +115,7 @@ final class GroupsTab {
 
         signedOut = ui.vertical();
         signedOut.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), 0);
-        ui.text(signedOut, a.getString(R.string.gr_signed_out), 14, ui.cText);
+        ui.text(signedOut, a.getString(messages ? R.string.msg_signed_out : R.string.gr_signed_out), 14, ui.cText);
         ui.wide(signedOut, R.string.me_login, true, v -> a.startActivity(new Intent(a, AccountActivity.class)));
         content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
     }
@@ -110,7 +132,7 @@ final class GroupsTab {
         boolean in = acct.signedIn();
         signedOut.setVisibility(in ? View.GONE : View.VISIBLE);
         if (!in) { clear(); showTop(); return; }
-        if (stack.isEmpty()) push(new GroupsHome(this));
+        if (stack.isEmpty()) push(messages ? new MessagesHome(this) : new GroupsHome(this));
         else { showTop(); top().onReturn(); }
         if (myId == null) new Thread(() -> {
             try {
@@ -119,16 +141,22 @@ final class GroupsTab {
                 a.runOnUiThread(() -> myId = id);
             } catch (Account.ApiError ignored) {}
         }, "groups-me").start();
+        if (showing != null) showing.onForeground();
+        if (messages) return;              // its badge is polled on its own (startBadge)
         backoff.reset();
         startPolling(0);
     }
 
     /** The tab left the screen, or the app went to the background: stop polling. */
     void onHide() {
+        boolean was = shown;
         shown = false;
         pollGen++;
         h.removeCallbacksAndMessages(null);
+        if (was && showing != null) showing.onBackground();
     }
+
+    boolean shown() { return shown; }
 
     /** Signed out, or groups were switched off: back to the start. */
     void closed(Account.ApiError e) {
@@ -136,7 +164,8 @@ final class GroupsTab {
     }
 
     private void clear() {
-        for (GroupsScreen s : stack) s.alive = false;
+        for (GroupsScreen s : stack) { s.alive = false; s.onClosed(); }
+        showing = null;
         stack.clear();
         myId = null;
     }
@@ -145,6 +174,19 @@ final class GroupsTab {
 
     private GroupsScreen top() { return stack.get(stack.size() - 1); }
 
+    private void close(GroupsScreen s) {
+        s.alive = false;
+        if (s == showing) showing = null;
+        s.onClosed();
+    }
+
+    /** Back to the first screen (the tab's own button tapped again, or a notification opened). */
+    void popAll() {
+        while (stack.size() > 1) close(stack.remove(stack.size() - 1));
+        showTop();
+        if (!stack.isEmpty()) top().onReturn();
+    }
+
     void push(GroupsScreen s) {
         stack.add(s);
         showTop();
@@ -152,20 +194,20 @@ final class GroupsTab {
 
     /** Replaces the top screen (e.g. Create group → the new group). */
     void replace(GroupsScreen s) {
-        if (!stack.isEmpty()) stack.remove(stack.size() - 1).alive = false;
+        if (!stack.isEmpty()) close(stack.remove(stack.size() - 1));
         push(s);
     }
 
     void pop() {
         if (stack.size() <= 1) return;
-        stack.remove(stack.size() - 1).alive = false;
+        close(stack.remove(stack.size() - 1));
         showTop();
         top().onReturn();
     }
 
     /** Back to the Groups home, reloaded (after leaving or deleting a group). */
     void popToRoot() {
-        while (stack.size() > 1) stack.remove(stack.size() - 1).alive = false;
+        while (stack.size() > 1) close(stack.remove(stack.size() - 1));
         markStale();
         showTop();
         if (!stack.isEmpty()) top().onReturn();
@@ -183,9 +225,15 @@ final class GroupsTab {
 
     private void showTop() {
         content.removeAllViews();
+        GroupsScreen next = stack.isEmpty() ? null : top();
+        if (next != showing) {
+            if (showing != null && shown) showing.onBackground();
+            showing = next;
+            if (next != null && shown) next.onForeground();
+        }
         if (stack.isEmpty()) {
             content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
-            title.setText(R.string.tab_groups);
+            title.setText(messages ? R.string.tab_messages : R.string.tab_groups);
             back.setVisibility(View.GONE);
             return;
         }
@@ -204,6 +252,71 @@ final class GroupsTab {
         if (!acct.signedIn()) return;
         if (!stack.isEmpty() && top() instanceof GroupsNotifications) { top().reload(); return; }
         push(new GroupsNotifications(this));
+    }
+
+    private void openMessageSettings() {
+        if (!acct.signedIn()) return;
+        if (!stack.isEmpty() && top() instanceof MessagesSettings) return;
+        push(new MessagesSettings(this));
+    }
+
+    // ---------------------------------------------------------------- the Messages badge
+
+    /** The app came to the foreground with Messages switched on: poll the badge every 30 s. */
+    void startBadge() {
+        if (!messages || badgeOn) return;
+        badgeOn = true;
+        badgeBackoff.reset();
+        final int gen = ++badgeGen;
+        bh.removeCallbacksAndMessages(null);
+        bh.post(() -> pollBadge(gen));
+    }
+
+    void stopBadge() {
+        badgeOn = false;
+        badgeGen++;
+        bh.removeCallbacksAndMessages(null);
+    }
+
+    /** The Messages tab, for screens in either tab that change its badge. */
+    private static java.lang.ref.WeakReference<GroupsTab> messagesTab = new java.lang.ref.WeakReference<>(null);
+
+    /** A conversation was read or a request answered, in this tab or the other: ask for the badge now. */
+    void refreshMessageBadge() {
+        GroupsTab m = messages ? this : messagesTab.get();
+        if (m != null) m.refreshBadge();
+    }
+
+    /** Ask now (after reading a conversation or answering a request). */
+    void refreshBadge() {
+        if (!messages || !badgeOn) return;
+        final int gen = ++badgeGen;
+        bh.removeCallbacksAndMessages(null);
+        bh.post(() -> pollBadge(gen));
+    }
+
+    private void pollBadge(int gen) {
+        if (gen != badgeGen || !badgeOn) return;
+        Account now = new Account(a);
+        if (!now.signedIn()) { if (onMessageCount != null) onMessageCount.accept(0); badgeOn = false; return; }
+        GroupsApi api = new GroupsApi(now);
+        new Thread(() -> {
+            long next;
+            int n = -1;
+            boolean stop = false;
+            try { n = api.messageCounts().total(); next = badgeBackoff.success(); }
+            catch (Account.ApiError e) {
+                next = badgeBackoff.failure();
+                stop = "UNAUTHORIZED".equals(e.code) || "MESSAGES_CLOSED".equals(e.code);
+            }
+            final long wait = next; final int count = n; final boolean end = stop;
+            a.runOnUiThread(() -> {
+                if (gen != badgeGen || !badgeOn) return;
+                if (count >= 0 && onMessageCount != null) onMessageCount.accept(count);
+                if (end) { badgeOn = false; if (onMessageCount != null) onMessageCount.accept(0); return; }
+                bh.postDelayed(() -> pollBadge(gen), wait);
+            });
+        }, "messages-badge").start();
     }
 
     // ---------------------------------------------------------------- the bell
