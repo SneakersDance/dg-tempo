@@ -504,7 +504,6 @@
     <string name="acct_forgot">கடவுச்சொல் மறந்துவிட்டதா (இணையதளம் திறக்கும்)</string>
     <string name="acct_shared_site">இணையதளத்தில் பகிர்ந்த வீடியோக்கள்</string>
     <string name="acct_log_out">வெளியேறு</string>
-    <string name="acct_delete">கணக்கை நீக்கு (இணையதளம் திறக்கும்)</string>
     <string name="acct_signed_in_as">%1$s ஆக உள்நுழைந்துள்ளீர்கள்</string>
     <string name="acct_unverified">உங்கள் மின்னஞ்சல் இன்னும் சரிபார்க்கப்படவில்லை. வீடியோக்களைப் பகிர சரிபார்க்கப்பட்ட மின்னஞ்சல் தேவை.</string>
     <string name="acct_resend">சரிபார்ப்பு மின்னஞ்சலை மீண்டும் அனுப்பு</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">தேட குறைந்தது 2 எழுத்துகளை உள்ளிடுங்கள்.</string>
     <string name="se_none">“%1$s” க்கு எதுவும் கிடைக்கவில்லை.</string>
     <string name="se_closed">தேடல் இன்னும் திறக்கப்படவில்லை.</string>
+    <string name="del_row">கணக்கை நீக்கு</string>
+    <string name="del_title">உங்கள் கணக்கை நீக்குங்கள்</string>
+    <string name="del_intro">கணக்கை நீக்கினால் இவை நடக்கும்:</string>
+    <string name="del_p_signout">எல்லா இடங்களிலிருந்தும் நீங்கள் வெளியேற்றப்படுவீர்கள், உங்கள் சுயவிவரம் உடனே மறைக்கப்படும்.</string>
+    <string name="del_p_30days">மனம் மாற 30 நாட்கள் உள்ளன: மீண்டும் உள்நுழைந்தால் போதும்.</string>
+    <string name="del_p_erased">அதன் பிறகு உங்கள் இடுகைகள், கருத்துகள், செய்திகள், படங்கள், வீடியோக்கள், சுயவிவரம் அழிக்கப்படும்.</string>
+    <string name="del_p_groups">நீங்கள் உரிமையாளராக உள்ள குழுக்கள் ஒரு மட்டுறுத்துநருக்குச் செல்லும், யாரும் இல்லையெனில் காப்பகப்படுத்தப்படும்.</string>
+    <string name="del_p_payments">கட்டணப் பதிவுகள் உங்கள் பெயர் இல்லாமல் வைக்கப்படும்.</string>
+    <string name="del_p_pass">செயலில் உள்ள பாஸுக்குப் பணம் திருப்பித் தரப்படாது.</string>
+    <string name="del_password">உங்கள் கடவுச்சொல்</string>
+    <string name="del_confirm">புரிந்துகொண்டேன். என் கணக்கை நீக்கு.</string>
+    <string name="del_button">என் கணக்கை நீக்கு</string>
+    <string name="del_wrong_password">அந்தக் கடவுச்சொல் சரியில்லை.</string>
+    <string name="del_admin">தள நிர்வாகிகளின் கணக்குகளை இங்கே நீக்க முடியாது. முதலில் வேறொரு நிர்வாகியிடம் உங்கள் நிர்வாகிப் பங்கை நீக்கச் சொல்லுங்கள்.</string>
+    <string name="del_done_title">உங்கள் கணக்கு நீக்கப்படும்</string>
+    <string name="del_done">இது %1$s அன்று நீக்கப்படும். ரத்து செய்ய அதற்கு முன் உள்நுழையுங்கள்.</string>
+    <string name="del_done_nodate">இது 30 நாட்களில் நீக்கப்படும். ரத்து செய்ய அதற்கு முன் உள்நுழையுங்கள்.</string>
 </resources>

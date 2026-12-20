@@ -504,7 +504,6 @@
     <string name="acct_forgot">ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ (ਵੈੱਬਸਾਈਟ ਖੁੱਲ੍ਹੇਗੀ)</string>
     <string name="acct_shared_site">ਵੈੱਬਸਾਈਟ \'ਤੇ ਸ਼ੇਅਰ ਕੀਤੇ ਵੀਡੀਓ</string>
     <string name="acct_log_out">ਲੌਗ ਆਊਟ</string>
-    <string name="acct_delete">ਖਾਤਾ ਮਿਟਾਓ (ਵੈੱਬਸਾਈਟ ਖੁੱਲ੍ਹੇਗੀ)</string>
     <string name="acct_signed_in_as">%1$s ਵਜੋਂ ਲੌਗ ਇਨ ਹੈ</string>
     <string name="acct_unverified">ਤੁਹਾਡੀ ਈਮੇਲ ਅਜੇ ਤਸਦੀਕ ਨਹੀਂ ਹੋਈ। ਵੀਡੀਓ ਸ਼ੇਅਰ ਕਰਨ ਲਈ ਤਸਦੀਕਸ਼ੁਦਾ ਈਮੇਲ ਲੋੜੀਂਦੀ ਹੈ।</string>
     <string name="acct_resend">ਤਸਦੀਕ ਈਮੇਲ ਮੁੜ ਭੇਜੋ</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">ਖੋਜਣ ਲਈ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ ਲਿਖੋ।</string>
     <string name="se_none">“%1$s” ਲਈ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</string>
     <string name="se_closed">ਖੋਜ ਅਜੇ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="del_row">ਖਾਤਾ ਮਿਟਾਓ</string>
+    <string name="del_title">ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਓ</string>
+    <string name="del_intro">ਖਾਤਾ ਮਿਟਾਉਣ ’ਤੇ ਇਹ ਹੁੰਦਾ ਹੈ:</string>
+    <string name="del_p_signout">ਤੁਸੀਂ ਹਰ ਥਾਂ ਤੋਂ ਲੌਗ ਆਊਟ ਹੋ ਜਾਂਦੇ ਹੋ, ਅਤੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਤੁਰੰਤ ਲੁਕ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="del_p_30days">ਮਨ ਬਦਲਣ ਲਈ ਤੁਹਾਡੇ ਕੋਲ 30 ਦਿਨ ਹਨ: ਬੱਸ ਦੁਬਾਰਾ ਲੌਗ ਇਨ ਕਰੋ।</string>
+    <string name="del_p_erased">ਉਸ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ, ਟਿੱਪਣੀਆਂ, ਸੁਨੇਹੇ, ਤਸਵੀਰਾਂ, ਵੀਡੀਓ ਅਤੇ ਪ੍ਰੋਫਾਈਲ ਮਿਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ।</string>
+    <string name="del_p_groups">ਤੁਹਾਡੀ ਮਲਕੀਅਤ ਵਾਲੇ ਗਰੁੱਪ ਕਿਸੇ ਮਾਡਰੇਟਰ ਨੂੰ ਮਿਲ ਜਾਂਦੇ ਹਨ, ਜਾਂ ਕੋਈ ਨਾ ਹੋਵੇ ਤਾਂ ਆਰਕਾਈਵ ਹੋ ਜਾਂਦੇ ਹਨ।</string>
+    <string name="del_p_payments">ਭੁਗਤਾਨ ਦੇ ਰਿਕਾਰਡ ਰੱਖੇ ਜਾਂਦੇ ਹਨ, ਤੁਹਾਡੇ ਨਾਮ ਤੋਂ ਬਿਨਾਂ।</string>
+    <string name="del_p_pass">ਚਾਲੂ ਪਾਸ ਦੇ ਪੈਸੇ ਵਾਪਸ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।</string>
+    <string name="del_password">ਤੁਹਾਡਾ ਪਾਸਵਰਡ</string>
+    <string name="del_confirm">ਮੈਂ ਸਮਝਦਾ/ਸਮਝਦੀ ਹਾਂ। ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ।</string>
+    <string name="del_button">ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ</string>
+    <string name="del_wrong_password">ਇਹ ਪਾਸਵਰਡ ਸਹੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="del_admin">ਸਾਈਟ ਐਡਮਿਨ ਦੇ ਖਾਤੇ ਇੱਥੋਂ ਨਹੀਂ ਮਿਟਾਏ ਜਾ ਸਕਦੇ। ਪਹਿਲਾਂ ਕਿਸੇ ਹੋਰ ਐਡਮਿਨ ਨੂੰ ਆਪਣੀ ਐਡਮਿਨ ਭੂਮਿਕਾ ਹਟਾਉਣ ਲਈ ਕਹੋ।</string>
+    <string name="del_done_title">ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ</string>
+    <string name="del_done">ਇਹ %1$s ਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਰੱਦ ਕਰਨ ਲਈ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਲੌਗ ਇਨ ਕਰੋ।</string>
+    <string name="del_done_nodate">ਇਹ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਰੱਦ ਕਰਨ ਲਈ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਲੌਗ ਇਨ ਕਰੋ।</string>
 </resources>

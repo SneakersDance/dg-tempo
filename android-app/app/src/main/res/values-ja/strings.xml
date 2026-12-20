@@ -504,7 +504,6 @@
     <string name="acct_forgot">パスワードを忘れた（ウェブサイトが開きます）</string>
     <string name="acct_shared_site">ウェブサイトで共有した動画</string>
     <string name="acct_log_out">ログアウト</string>
-    <string name="acct_delete">アカウントを削除（ウェブサイトが開きます）</string>
     <string name="acct_signed_in_as">%1$s としてログイン中</string>
     <string name="acct_unverified">メールアドレスがまだ確認されていません。動画を共有するには確認済みのメールアドレスが必要です。</string>
     <string name="acct_resend">確認メールを再送信</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">2文字以上入力して検索してください。</string>
     <string name="se_none">「%1$s」に一致するものはありません。</string>
     <string name="se_closed">検索はまだ利用できません。</string>
+    <string name="del_row">アカウントを削除</string>
+    <string name="del_title">アカウントの削除</string>
+    <string name="del_intro">アカウントを削除すると、次のようになります。</string>
+    <string name="del_p_signout">すべての端末からログアウトされ、プロフィールはすぐに非表示になります。</string>
+    <string name="del_p_30days">30日以内なら取り消せます。もう一度ログインするだけです。</string>
+    <string name="del_p_erased">その後、投稿、コメント、メッセージ、画像、動画、プロフィールが消去されます。</string>
+    <string name="del_p_groups">あなたがオーナーのグループはモデレーターに引き継がれます。モデレーターがいない場合はアーカイブされます。</string>
+    <string name="del_p_payments">支払いの記録は、あなたの名前を除いて保管されます。</string>
+    <string name="del_p_pass">有効なパスは返金されません。</string>
+    <string name="del_password">パスワード</string>
+    <string name="del_confirm">理解しました。アカウントを削除します。</string>
+    <string name="del_button">アカウントを削除する</string>
+    <string name="del_wrong_password">パスワードが正しくありません。</string>
+    <string name="del_admin">サイト管理者のアカウントはここでは削除できません。先に別の管理者に管理者の役割を外してもらってください。</string>
+    <string name="del_done_title">アカウントは削除されます</string>
+    <string name="del_done">%1$sに削除されます。それまでにログインすると取り消されます。</string>
+    <string name="del_done_nodate">30日後に削除されます。それまでにログインすると取り消されます。</string>
 </resources>

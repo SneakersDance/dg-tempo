@@ -504,7 +504,6 @@
     <string name="acct_forgot">पासवर्ड विसरलात (वेबसाइट उघडेल)</string>
     <string name="acct_shared_site">वेबसाइटवर शेअर केलेले व्हिडिओ</string>
     <string name="acct_log_out">लॉग आउट</string>
-    <string name="acct_delete">खाते हटवा (वेबसाइट उघडेल)</string>
     <string name="acct_signed_in_as">%1$s म्हणून लॉग इन</string>
     <string name="acct_unverified">तुमचा ईमेल अजून सत्यापित झालेला नाही. व्हिडिओ शेअर करण्यासाठी सत्यापित ईमेल लागतो.</string>
     <string name="acct_resend">सत्यापन ईमेल पुन्हा पाठवा</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">शोधण्यासाठी किमान 2 अक्षरे लिहा.</string>
     <string name="se_none">“%1$s” साठी काहीही सापडले नाही.</string>
     <string name="se_closed">शोध अजून सुरू झालेला नाही.</string>
+    <string name="del_row">खाते हटवा</string>
+    <string name="del_title">तुमचे खाते हटवा</string>
+    <string name="del_intro">खाते हटवल्यावर असे होते:</string>
+    <string name="del_p_signout">तुम्ही सगळीकडून लॉग आउट होता, आणि तुमचे प्रोफाइल लगेच लपवले जाते.</string>
+    <string name="del_p_30days">विचार बदलण्यासाठी तुमच्याकडे 30 दिवस आहेत: फक्त पुन्हा लॉग इन करा.</string>
+    <string name="del_p_erased">त्यानंतर तुमच्या पोस्ट, टिप्पण्या, मेसेज, चित्रे, व्हिडिओ आणि प्रोफाइल पुसले जातात.</string>
+    <string name="del_p_groups">तुमच्या मालकीचे ग्रुप एखाद्या मॉडरेटरकडे जातात, किंवा कोणी नसल्यास संग्रहित केले जातात.</string>
+    <string name="del_p_payments">पेमेंटच्या नोंदी ठेवल्या जातात, तुमच्या नावाशिवाय.</string>
+    <string name="del_p_pass">चालू पासचे पैसे परत केले जात नाहीत.</string>
+    <string name="del_password">तुमचा पासवर्ड</string>
+    <string name="del_confirm">मला समजले. माझे खाते हटवा.</string>
+    <string name="del_button">माझे खाते हटवा</string>
+    <string name="del_wrong_password">हा पासवर्ड बरोबर नाही.</string>
+    <string name="del_admin">साइट ॲडमिनची खाती इथून हटवता येत नाहीत. आधी दुसऱ्या ॲडमिनला तुमची ॲडमिन भूमिका काढायला सांगा.</string>
+    <string name="del_done_title">तुमचे खाते हटवले जाईल</string>
+    <string name="del_done">ते %1$s रोजी हटवले जाईल. रद्द करण्यासाठी त्याआधी लॉग इन करा.</string>
+    <string name="del_done_nodate">ते 30 दिवसांत हटवले जाईल. रद्द करण्यासाठी त्याआधी लॉग इन करा.</string>
 </resources>

@@ -172,6 +172,31 @@ final class Account {
         store(null);
     }
 
+    /**
+     * Account deletion: {requestedAt, dueAt, blocked} (AccountDeletion.status). Works before the
+     * Terms are accepted.
+     */
+    JSONObject deletionStatus() throws ApiError { return call("GET", AccountDeletion.PATH, null).json; }
+
+    /**
+     * Blocking. Asks the site to delete this account in 30 days and returns the due date (ISO). The
+     * server ends every session and removes the push devices itself, so this phone then forgets its
+     * session without calling sign-out or the push unregister (the token no longer works).
+     */
+    String requestDeletion(String password) throws ApiError {
+        JSONObject b;
+        try { b = new JSONObject().put("password", password); } catch (JSONException e) { throw new ApiError(0, "INVALID", e.getMessage()); }
+        String due = AccountDeletion.dueAt(call("POST", AccountDeletion.PATH, b).json);
+        forgetSession();
+        return due;
+    }
+
+    /** Signed out on this phone only, for a session the server already ended. */
+    void forgetSession() {
+        Push.forget(ctx);
+        store(null);
+    }
+
     /** This phone's FCM token for the signed-in member (Push). */
     void registerPushDevice(String token) throws ApiError {
         try { call("POST", "/api/v1/push/devices", new JSONObject().put("token", token)); }

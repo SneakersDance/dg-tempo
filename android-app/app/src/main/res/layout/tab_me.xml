@@ -26,6 +26,7 @@
             <LinearLayout style="@style/Card" android:paddingTop="2dp" android:paddingBottom="2dp">
                 <TextView android:id="@+id/meAccount" style="@style/Row" android:text="@string/me_account"/>
                 <TextView android:id="@+id/meLogout" style="@style/Row" android:text="@string/me_logout"/>
+                <TextView android:id="@+id/meDelete" style="@style/Row" android:textColor="@color/danger" android:text="@string/del_row"/>
             </LinearLayout>
         </LinearLayout>
 

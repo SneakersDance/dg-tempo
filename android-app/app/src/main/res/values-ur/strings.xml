@@ -504,7 +504,6 @@
     <string name="acct_forgot">پاس ورڈ بھول گئے (ویب سائٹ کھلتی ہے)</string>
     <string name="acct_shared_site">ویب سائٹ پر شیئر کی گئی ویڈیوز</string>
     <string name="acct_log_out">لاگ آؤٹ</string>
-    <string name="acct_delete">اکاؤنٹ حذف کریں (ویب سائٹ کھلتی ہے)</string>
     <string name="acct_signed_in_as">بطور %1$s لاگ اِن</string>
     <string name="acct_unverified">آپ کی ای میل کی ابھی تصدیق نہیں ہوئی۔ ویڈیوز شیئر کرنے کے لیے تصدیق شدہ ای میل ضروری ہے۔</string>
     <string name="acct_resend">تصدیقی ای میل دوبارہ بھیجیں</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">تلاش کے لیے کم از کم 2 حروف لکھیں۔</string>
     <string name="se_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
     <string name="se_closed">تلاش ابھی کھلی نہیں ہے۔</string>
+    <string name="del_row">اکاؤنٹ حذف کریں</string>
+    <string name="del_title">اپنا اکاؤنٹ حذف کریں</string>
+    <string name="del_intro">اکاؤنٹ حذف کرنے پر یہ ہوتا ہے:</string>
+    <string name="del_p_signout">آپ ہر جگہ سے لاگ آؤٹ ہو جاتے ہیں، اور آپ کی پروفائل فوراً چھپ جاتی ہے۔</string>
+    <string name="del_p_30days">ارادہ بدلنے کے لیے آپ کے پاس 30 دن ہیں: بس دوبارہ لاگ اِن کریں۔</string>
+    <string name="del_p_erased">اس کے بعد آپ کی پوسٹس، تبصرے، پیغامات، تصاویر، ویڈیوز اور پروفائل مٹا دیے جاتے ہیں۔</string>
+    <string name="del_p_groups">آپ کی ملکیت والے گروپ کسی موڈریٹر کو مل جاتے ہیں، یا کوئی نہ ہو تو آرکائیو ہو جاتے ہیں۔</string>
+    <string name="del_p_payments">ادائیگی کے ریکارڈ رکھے جاتے ہیں، آپ کے نام کے بغیر۔</string>
+    <string name="del_p_pass">فعال پاس کی رقم واپس نہیں کی جاتی۔</string>
+    <string name="del_password">آپ کا پاس ورڈ</string>
+    <string name="del_confirm">میں سمجھ گیا/گئی۔ میرا اکاؤنٹ حذف کریں۔</string>
+    <string name="del_button">میرا اکاؤنٹ حذف کریں</string>
+    <string name="del_wrong_password">یہ پاس ورڈ درست نہیں۔</string>
+    <string name="del_admin">سائٹ ایڈمن کے اکاؤنٹ یہاں سے حذف نہیں ہو سکتے۔ پہلے کسی دوسرے ایڈمن سے اپنا ایڈمن کردار ہٹانے کو کہیں۔</string>
+    <string name="del_done_title">آپ کا اکاؤنٹ حذف کر دیا جائے گا</string>
+    <string name="del_done">یہ %1$s کو حذف کر دیا جائے گا۔ منسوخ کرنے کے لیے اس سے پہلے لاگ اِن کریں۔</string>
+    <string name="del_done_nodate">یہ 30 دن میں حذف کر دیا جائے گا۔ منسوخ کرنے کے لیے اس سے پہلے لاگ اِن کریں۔</string>
 </resources>

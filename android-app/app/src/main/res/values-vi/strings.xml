@@ -504,7 +504,6 @@
     <string name="acct_forgot">Quên mật khẩu (mở trang web)</string>
     <string name="acct_shared_site">Video đã chia sẻ trên trang web</string>
     <string name="acct_log_out">Đăng xuất</string>
-    <string name="acct_delete">Xóa tài khoản (mở trang web)</string>
     <string name="acct_signed_in_as">Đã đăng nhập với tên %1$s</string>
     <string name="acct_unverified">Email của bạn chưa được xác minh. Bạn cần email đã xác minh để chia sẻ video.</string>
     <string name="acct_resend">Gửi lại email xác minh</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Nhập ít nhất 2 ký tự để tìm.</string>
     <string name="se_none">Không tìm thấy kết quả cho “%1$s”.</string>
     <string name="se_closed">Tính năng tìm kiếm chưa mở.</string>
+    <string name="del_row">Xóa tài khoản</string>
+    <string name="del_title">Xóa tài khoản của bạn</string>
+    <string name="del_intro">Đây là những gì xảy ra khi bạn xóa tài khoản:</string>
+    <string name="del_p_signout">Bạn bị đăng xuất ở mọi nơi, và hồ sơ của bạn bị ẩn ngay lập tức.</string>
+    <string name="del_p_30days">Bạn có 30 ngày để đổi ý: chỉ cần đăng nhập lại.</string>
+    <string name="del_p_erased">Sau đó, bài đăng, bình luận, tin nhắn, hình ảnh, video và hồ sơ của bạn sẽ bị xóa.</string>
+    <string name="del_p_groups">Các nhóm bạn sở hữu được chuyển cho một người kiểm duyệt, hoặc được lưu trữ nếu không có ai.</string>
+    <string name="del_p_payments">Hồ sơ thanh toán được giữ lại, không kèm tên bạn.</string>
+    <string name="del_p_pass">Gói pass đang hoạt động không được hoàn tiền.</string>
+    <string name="del_password">Mật khẩu của bạn</string>
+    <string name="del_confirm">Tôi hiểu. Xóa tài khoản của tôi.</string>
+    <string name="del_button">Xóa tài khoản của tôi</string>
+    <string name="del_wrong_password">Mật khẩu không đúng.</string>
+    <string name="del_admin">Không thể xóa tài khoản quản trị viên trang web ở đây. Hãy nhờ một quản trị viên khác gỡ vai trò quản trị của bạn trước.</string>
+    <string name="del_done_title">Tài khoản của bạn sẽ bị xóa</string>
+    <string name="del_done">Tài khoản sẽ bị xóa vào %1$s. Đăng nhập trước ngày đó để hủy.</string>
+    <string name="del_done_nodate">Tài khoản sẽ bị xóa sau 30 ngày. Đăng nhập trước đó để hủy.</string>
 </resources>

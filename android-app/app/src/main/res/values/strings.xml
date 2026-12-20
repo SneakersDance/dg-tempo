@@ -506,7 +506,6 @@
     <string name="acct_forgot">Forgot password (opens the website)</string>
     <string name="acct_shared_site">Shared videos on the website</string>
     <string name="acct_log_out">Log out</string>
-    <string name="acct_delete">Delete account (opens the website)</string>
     <string name="acct_signed_in_as">Logged in as %1$s</string>
     <string name="acct_unverified">Your email is not verified yet. You need a verified email to share videos.</string>
     <string name="acct_resend">Send the verification email again</string>
@@ -1130,4 +1129,21 @@
     <string name="se_min_chars">Type at least 2 characters to search.</string>
     <string name="se_none">Nothing found for “%1$s”.</string>
     <string name="se_closed">Search isn’t open yet.</string>
+    <string name="del_row">Delete account</string>
+    <string name="del_title">Delete your account</string>
+    <string name="del_intro">Here is what happens if you delete your account:</string>
+    <string name="del_p_signout">You are logged out everywhere, and your profile is hidden at once.</string>
+    <string name="del_p_30days">You have 30 days to change your mind: just log in again.</string>
+    <string name="del_p_erased">After that, your posts, comments, messages, pictures, videos and profile are erased.</string>
+    <string name="del_p_groups">Groups you own pass to a moderator, or are archived if there is none.</string>
+    <string name="del_p_payments">Payment records are kept, without your name.</string>
+    <string name="del_p_pass">An active pass isn’t refunded.</string>
+    <string name="del_password">Your password</string>
+    <string name="del_confirm">I understand. Delete my account.</string>
+    <string name="del_button">Delete my account</string>
+    <string name="del_wrong_password">That password isn’t right.</string>
+    <string name="del_admin">Site admin accounts can’t be deleted here. Ask another admin to remove your admin role first.</string>
+    <string name="del_done_title">Your account will be deleted</string>
+    <string name="del_done">It will be deleted on %1$s. Log in before then to cancel.</string>
+    <string name="del_done_nodate">It will be deleted in 30 days. Log in before then to cancel.</string>
 </resources>

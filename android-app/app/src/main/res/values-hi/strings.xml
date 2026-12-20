@@ -504,7 +504,6 @@
     <string name="acct_forgot">पासवर्ड भूल गए (वेबसाइट खुलेगी)</string>
     <string name="acct_shared_site">वेबसाइट पर शेयर किए गए वीडियो</string>
     <string name="acct_log_out">लॉग आउट</string>
-    <string name="acct_delete">अकाउंट मिटाएँ (वेबसाइट खुलेगी)</string>
     <string name="acct_signed_in_as">%1$s के रूप में लॉग इन</string>
     <string name="acct_unverified">आपका ईमेल अभी सत्यापित नहीं है। वीडियो शेयर करने के लिए सत्यापित ईमेल ज़रूरी है।</string>
     <string name="acct_resend">सत्यापन ईमेल फिर से भेजें</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">खोजने के लिए कम से कम 2 अक्षर लिखें।</string>
     <string name="se_none">“%1$s” के लिए कुछ नहीं मिला।</string>
     <string name="se_closed">खोज अभी शुरू नहीं हुई है।</string>
+    <string name="del_row">अकाउंट हटाएँ</string>
+    <string name="del_title">अपना अकाउंट हटाएँ</string>
+    <string name="del_intro">अकाउंट हटाने पर यह होता है:</string>
+    <string name="del_p_signout">आप हर जगह से लॉग आउट हो जाते हैं, और आपकी प्रोफ़ाइल तुरंत छिप जाती है।</string>
+    <string name="del_p_30days">मन बदलने के लिए आपके पास 30 दिन हैं: बस फिर से लॉग इन करें।</string>
+    <string name="del_p_erased">उसके बाद आपकी पोस्ट, टिप्पणियाँ, मैसेज, तस्वीरें, वीडियो और प्रोफ़ाइल मिटा दी जाती हैं।</string>
+    <string name="del_p_groups">आपके मालिकाना हक़ वाले ग्रुप किसी मॉडरेटर को मिल जाते हैं, या कोई मॉडरेटर न हो तो आर्काइव हो जाते हैं।</string>
+    <string name="del_p_payments">भुगतान के रिकॉर्ड रखे जाते हैं, आपके नाम के बिना।</string>
+    <string name="del_p_pass">चालू पास का पैसा वापस नहीं किया जाता।</string>
+    <string name="del_password">आपका पासवर्ड</string>
+    <string name="del_confirm">मैं समझता/समझती हूँ। मेरा अकाउंट हटाएँ।</string>
+    <string name="del_button">मेरा अकाउंट हटाएँ</string>
+    <string name="del_wrong_password">यह पासवर्ड सही नहीं है।</string>
+    <string name="del_admin">साइट एडमिन के अकाउंट यहाँ से नहीं हटाए जा सकते। पहले किसी दूसरे एडमिन से अपनी एडमिन भूमिका हटाने को कहें।</string>
+    <string name="del_done_title">आपका अकाउंट हटा दिया जाएगा</string>
+    <string name="del_done">यह %1$s को हटा दिया जाएगा। रद्द करने के लिए उससे पहले लॉग इन करें।</string>
+    <string name="del_done_nodate">यह 30 दिनों में हटा दिया जाएगा। रद्द करने के लिए उससे पहले लॉग इन करें।</string>
 </resources>

@@ -504,7 +504,6 @@
     <string name="acct_forgot">Esqueci a senha (abre o site)</string>
     <string name="acct_shared_site">Vídeos compartilhados no site</string>
     <string name="acct_log_out">Sair</string>
-    <string name="acct_delete">Excluir conta (abre o site)</string>
     <string name="acct_signed_in_as">Conectado como %1$s</string>
     <string name="acct_unverified">Seu e-mail ainda não foi verificado. Você precisa de um e-mail verificado para compartilhar vídeos.</string>
     <string name="acct_resend">Enviar o e-mail de verificação de novo</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Digite pelo menos 2 caracteres para pesquisar.</string>
     <string name="se_none">Nada encontrado para “%1$s”.</string>
     <string name="se_closed">A pesquisa ainda não está aberta.</string>
+    <string name="del_row">Excluir conta</string>
+    <string name="del_title">Excluir sua conta</string>
+    <string name="del_intro">Veja o que acontece se você excluir sua conta:</string>
+    <string name="del_p_signout">Você sai da conta em todos os lugares, e seu perfil fica oculto na hora.</string>
+    <string name="del_p_30days">Você tem 30 dias para mudar de ideia: é só entrar de novo.</string>
+    <string name="del_p_erased">Depois disso, suas publicações, comentários, mensagens, imagens, vídeos e seu perfil são apagados.</string>
+    <string name="del_p_groups">Os grupos dos quais você é dono passam para um moderador, ou são arquivados se não houver nenhum.</string>
+    <string name="del_p_payments">Os registros de pagamento são mantidos, sem o seu nome.</string>
+    <string name="del_p_pass">Um passe ativo não é reembolsado.</string>
+    <string name="del_password">Sua senha</string>
+    <string name="del_confirm">Entendi. Excluir minha conta.</string>
+    <string name="del_button">Excluir minha conta</string>
+    <string name="del_wrong_password">Essa senha não está correta.</string>
+    <string name="del_admin">Contas de administradores do site não podem ser excluídas aqui. Peça antes a outro administrador para remover sua função de administrador.</string>
+    <string name="del_done_title">Sua conta será excluída</string>
+    <string name="del_done">Ela será excluída em %1$s. Entre antes disso para cancelar.</string>
+    <string name="del_done_nodate">Ela será excluída em 30 dias. Entre antes disso para cancelar.</string>
 </resources>

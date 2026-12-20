@@ -22,7 +22,8 @@ import java.util.concurrent.TimeUnit;
  * Push notifications (Firebase Cloud Messaging). The phone's FCM token is registered for the
  * signed-in member at sign-in, at app start, and when Firebase rotates it (PushService); it is
  * removed at sign-out (before the session ends) and when the member switches push off in the
- * Messages settings or the Groups notifications screen.
+ * Messages settings or the Groups notifications screen. Deleting the account removes it on the
+ * server, so the phone only forgets it (forget()).
  *
  * A build without app/google-services.json has no Firebase app: available() is false and every
  * call here does nothing.
@@ -95,6 +96,9 @@ final class Push {
             prefs(app).edit().remove("token").apply();
         } catch (Account.ApiError e) { Log.w(TAG, "unregister failed: " + e.code); }
     }
+
+    /** The session ended on the server (account deletion), which already removed this phone: forget the sent token, no call. */
+    static void forget(Context c) { prefs(c).edit().remove("token").apply(); }
 
     /** Android 13+: ask once for the notification permission (first visit to Groups or Messages while signed in). */
     static void askPermissionOnce(Activity a) {

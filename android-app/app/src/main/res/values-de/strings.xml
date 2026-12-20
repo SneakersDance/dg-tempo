@@ -504,7 +504,6 @@
     <string name="acct_forgot">Passwort vergessen (öffnet die Website)</string>
     <string name="acct_shared_site">Geteilte Videos auf der Website</string>
     <string name="acct_log_out">Abmelden</string>
-    <string name="acct_delete">Konto löschen (öffnet die Website)</string>
     <string name="acct_signed_in_as">Angemeldet als %1$s</string>
     <string name="acct_unverified">Deine E-Mail-Adresse ist noch nicht bestätigt. Zum Teilen von Videos brauchst du eine bestätigte E-Mail-Adresse.</string>
     <string name="acct_resend">Bestätigungs-E-Mail erneut senden</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Gib mindestens 2 Zeichen ein, um zu suchen.</string>
     <string name="se_none">Nichts gefunden für „%1$s“.</string>
     <string name="se_closed">Die Suche ist noch nicht freigeschaltet.</string>
+    <string name="del_row">Konto löschen</string>
+    <string name="del_title">Dein Konto löschen</string>
+    <string name="del_intro">Das passiert, wenn du dein Konto löschst:</string>
+    <string name="del_p_signout">Du wirst überall abgemeldet, und dein Profil wird sofort ausgeblendet.</string>
+    <string name="del_p_30days">Du hast 30 Tage Zeit, es dir anders zu überlegen: Melde dich einfach wieder an.</string>
+    <string name="del_p_erased">Danach werden deine Beiträge, Kommentare, Nachrichten, Bilder, Videos und dein Profil gelöscht.</string>
+    <string name="del_p_groups">Gruppen, die dir gehören, gehen an einen Moderator über oder werden archiviert, wenn es keinen gibt.</string>
+    <string name="del_p_payments">Zahlungsbelege werden aufbewahrt, ohne deinen Namen.</string>
+    <string name="del_p_pass">Ein aktiver Pass wird nicht erstattet.</string>
+    <string name="del_password">Dein Passwort</string>
+    <string name="del_confirm">Ich habe verstanden. Mein Konto löschen.</string>
+    <string name="del_button">Mein Konto löschen</string>
+    <string name="del_wrong_password">Das Passwort stimmt nicht.</string>
+    <string name="del_admin">Konten von Website-Admins können hier nicht gelöscht werden. Bitte zuerst einen anderen Admin, dir die Admin-Rolle zu entziehen.</string>
+    <string name="del_done_title">Dein Konto wird gelöscht</string>
+    <string name="del_done">Es wird am %1$s gelöscht. Melde dich vorher an, um das abzubrechen.</string>
+    <string name="del_done_nodate">Es wird in 30 Tagen gelöscht. Melde dich vorher an, um das abzubrechen.</string>
 </resources>

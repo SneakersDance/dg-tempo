@@ -504,7 +504,6 @@
     <string name="acct_forgot">Na manta kalmar sirri (yana buɗe shafin)</string>
     <string name="acct_shared_site">Bidiyon da aka raba a shafin</string>
     <string name="acct_log_out">Fita</string>
-    <string name="acct_delete">Share asusu (yana buɗe shafin)</string>
     <string name="acct_signed_in_as">An shiga a matsayin %1$s</string>
     <string name="acct_unverified">Ba a tabbatar da imel ɗinka ba tukuna. Kana buƙatar imel da aka tabbatar don raba bidiyo.</string>
     <string name="acct_resend">Sake aika imel na tabbatarwa</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Rubuta aƙalla haruffa 2 don nema.</string>
     <string name="se_none">Ba a sami komai ba don “%1$s”.</string>
     <string name="se_closed">Ba a buɗe nema ba tukuna.</string>
+    <string name="del_row">Goge asusu</string>
+    <string name="del_title">Goge asusunka</string>
+    <string name="del_intro">Ga abin da zai faru idan ka goge asusunka:</string>
+    <string name="del_p_signout">Za a fitar da kai a ko’ina, kuma za a ɓoye bayananka nan take.</string>
+    <string name="del_p_30days">Kana da kwanaki 30 don ka canza ra’ayi: kawai ka sake shiga.</string>
+    <string name="del_p_erased">Bayan haka, za a share rubuce-rubucenka, sharhohi, saƙonni, hotuna, bidiyo da bayananka.</string>
+    <string name="del_p_groups">Ƙungiyoyin da kake mallaka za su koma hannun mai kula, ko a ajiye su idan babu.</string>
+    <string name="del_p_payments">Za a ajiye bayanan biyan kuɗi, ba tare da sunanka ba.</string>
+    <string name="del_p_pass">Ba a mayar da kuɗin pass mai aiki.</string>
+    <string name="del_password">Kalmar sirrinka</string>
+    <string name="del_confirm">Na fahimta. Goge asusuna.</string>
+    <string name="del_button">Goge asusuna</string>
+    <string name="del_wrong_password">Wannan kalmar sirri ba daidai ba ce.</string>
+    <string name="del_admin">Ba za a iya goge asusun masu gudanar da shafin a nan ba. Ka fara roƙon wani mai gudanarwa ya cire maka matsayin mai gudanarwa.</string>
+    <string name="del_done_title">Za a goge asusunka</string>
+    <string name="del_done">Za a goge shi a ranar %1$s. Ka shiga kafin lokacin don soke shi.</string>
+    <string name="del_done_nodate">Za a goge shi cikin kwanaki 30. Ka shiga kafin lokacin don soke shi.</string>
 </resources>

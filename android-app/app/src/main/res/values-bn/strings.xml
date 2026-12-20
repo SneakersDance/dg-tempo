@@ -504,7 +504,6 @@
     <string name="acct_forgot">পাসওয়ার্ড ভুলে গেছেন (ওয়েবসাইট খুলবে)</string>
     <string name="acct_shared_site">ওয়েবসাইটে শেয়ার করা ভিডিও</string>
     <string name="acct_log_out">লগ আউট</string>
-    <string name="acct_delete">অ্যাকাউন্ট মুছুন (ওয়েবসাইট খুলবে)</string>
     <string name="acct_signed_in_as">%1$s হিসেবে লগ ইন করা আছে</string>
     <string name="acct_unverified">আপনার ইমেল এখনও যাচাই করা হয়নি। ভিডিও শেয়ার করতে যাচাই করা ইমেল লাগবে।</string>
     <string name="acct_resend">যাচাইয়ের ইমেল আবার পাঠান</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">খুঁজতে অন্তত ২টি অক্ষর লিখুন।</string>
     <string name="se_none">“%1$s”-এর জন্য কিছু পাওয়া যায়নি।</string>
     <string name="se_closed">সার্চ এখনও চালু হয়নি।</string>
+    <string name="del_row">অ্যাকাউন্ট মুছুন</string>
+    <string name="del_title">আপনার অ্যাকাউন্ট মুছুন</string>
+    <string name="del_intro">অ্যাকাউন্ট মুছলে যা হয়:</string>
+    <string name="del_p_signout">সব জায়গা থেকে আপনি লগ আউট হয়ে যাবেন, আর আপনার প্রোফাইল সঙ্গে সঙ্গে লুকিয়ে যাবে।</string>
+    <string name="del_p_30days">মত বদলানোর জন্য আপনার হাতে 30 দিন আছে: শুধু আবার লগ ইন করুন।</string>
+    <string name="del_p_erased">তারপর আপনার পোস্ট, মন্তব্য, মেসেজ, ছবি, ভিডিও আর প্রোফাইল মুছে ফেলা হবে।</string>
+    <string name="del_p_groups">আপনার মালিকানাধীন গ্রুপ একজন মডারেটরের কাছে যাবে, কোনো মডারেটর না থাকলে আর্কাইভ করা হবে।</string>
+    <string name="del_p_payments">পেমেন্টের রেকর্ড রাখা হবে, আপনার নাম ছাড়া।</string>
+    <string name="del_p_pass">চালু থাকা পাসের টাকা ফেরত দেওয়া হয় না।</string>
+    <string name="del_password">আপনার পাসওয়ার্ড</string>
+    <string name="del_confirm">আমি বুঝেছি। আমার অ্যাকাউন্ট মুছুন।</string>
+    <string name="del_button">আমার অ্যাকাউন্ট মুছুন</string>
+    <string name="del_wrong_password">পাসওয়ার্ডটি সঠিক নয়।</string>
+    <string name="del_admin">সাইট অ্যাডমিনের অ্যাকাউন্ট এখান থেকে মোছা যায় না। আগে অন্য একজন অ্যাডমিনকে আপনার অ্যাডমিন ভূমিকা সরাতে বলুন।</string>
+    <string name="del_done_title">আপনার অ্যাকাউন্ট মুছে ফেলা হবে</string>
+    <string name="del_done">%1$s তারিখে এটি মুছে ফেলা হবে। বাতিল করতে তার আগে লগ ইন করুন।</string>
+    <string name="del_done_nodate">30 দিনের মধ্যে এটি মুছে ফেলা হবে। বাতিল করতে তার আগে লগ ইন করুন।</string>
 </resources>

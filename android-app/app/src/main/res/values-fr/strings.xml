@@ -504,7 +504,6 @@
     <string name="acct_forgot">Mot de passe oublié (ouvre le site)</string>
     <string name="acct_shared_site">Vidéos partagées sur le site</string>
     <string name="acct_log_out">Se déconnecter</string>
-    <string name="acct_delete">Supprimer le compte (ouvre le site)</string>
     <string name="acct_signed_in_as">Connecté en tant que %1$s</string>
     <string name="acct_unverified">Ton e-mail n’est pas encore vérifié. Il te faut un e-mail vérifié pour partager des vidéos.</string>
     <string name="acct_resend">Renvoyer l’e-mail de vérification</string>
@@ -1128,4 +1127,21 @@
     <string name="se_min_chars">Tapez au moins 2 caractères pour chercher.</string>
     <string name="se_none">Aucun résultat pour « %1$s ».</string>
     <string name="se_closed">La recherche n’est pas encore ouverte.</string>
+    <string name="del_row">Supprimer le compte</string>
+    <string name="del_title">Supprimer votre compte</string>
+    <string name="del_intro">Voici ce qui se passe si vous supprimez votre compte :</string>
+    <string name="del_p_signout">Vous êtes déconnecté partout, et votre profil est masqué immédiatement.</string>
+    <string name="del_p_30days">Vous avez 30 jours pour changer d’avis : il suffit de vous reconnecter.</string>
+    <string name="del_p_erased">Ensuite, vos publications, commentaires, messages, images, vidéos et votre profil sont effacés.</string>
+    <string name="del_p_groups">Les groupes dont vous êtes propriétaire passent à un modérateur, ou sont archivés s’il n’y en a pas.</string>
+    <string name="del_p_payments">Les justificatifs de paiement sont conservés, sans votre nom.</string>
+    <string name="del_p_pass">Un pass actif n’est pas remboursé.</string>
+    <string name="del_password">Votre mot de passe</string>
+    <string name="del_confirm">J’ai compris. Supprimer mon compte.</string>
+    <string name="del_button">Supprimer mon compte</string>
+    <string name="del_wrong_password">Ce mot de passe n’est pas correct.</string>
+    <string name="del_admin">Les comptes des administrateurs du site ne peuvent pas être supprimés ici. Demandez d’abord à un autre administrateur de vous retirer le rôle d’administrateur.</string>
+    <string name="del_done_title">Votre compte sera supprimé</string>
+    <string name="del_done">Il sera supprimé le %1$s. Connectez-vous avant cette date pour annuler.</string>
+    <string name="del_done_nodate">Il sera supprimé dans 30 jours. Connectez-vous avant pour annuler.</string>
 </resources>
