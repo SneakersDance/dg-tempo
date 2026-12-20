@@ -422,7 +422,7 @@
     <string name="update_available">Versión %s disponible. Descargar</string>
     <string name="gest_title">Imita los gestos</string>
     <string name="gest_switch">Descarga si el gesto es incorrecto</string>
-    <string name="x_gest">Haz el gesto que se muestra antes de que se acabe el tiempo. Si fallas, recibes descargas durante el tiempo fijado; cada fallo más durante la descarga suma tiempo, hasta 60 segundos. Con el modo baile, sigue también bailando: el gesto fallado se queda hasta que se reconozca. Vale tanto el lado izquierdo como el derecho. Apaga el vídeo. Un gesto que te ha dado descargas durante un minuto en total se salta y no vuelve a aparecer hasta que vuelvas a activar.</string>
+    <string name="x_gest">Haz el gesto que se muestra antes de que se acabe el tiempo. Si fallas, recibes descargas durante el tiempo fijado; cada fallo más durante la descarga suma tiempo, hasta 60 segundos. Con el modo baile, sigue también bailando: el gesto fallado se queda hasta que se reconozca. Vale tanto el lado izquierdo como el derecho. Apaga el vídeo. Un gesto que te ha dado descargas durante el tiempo de salto en total se salta hasta que vuelvas a activar.</string>
     <string name="gest_library">Biblioteca de gestos</string>
     <string name="gest_library_hint">Toca para elegir. Mantén pulsado uno creado por ti para borrarlo.</string>
     <string name="gest_basic">Básicos</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">¡Haz también el siguiente gesto o la descarga durará más!</string>
     <string name="gest_dance">Sigue bailando y haz el gesto</string>
     <string name="gest_skipped">Demasiado difícil, se salta. Siguiente:</string>
+    <string name="gest_skip">Saltar un gesto tras tanta descarga</string>
+    <string name="x_gest_skip">Cuando un gesto ha dado descargas al jugador durante este tiempo en total, se salta: su descarga termina, llega el siguiente gesto y no vuelve a aparecer hasta que vuelvas a activar. El tiempo fuera del recuadro no cuenta.</string>
     <string name="mirror_sound">Toca para activar el sonido</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

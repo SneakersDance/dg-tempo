@@ -419,11 +419,12 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         int before = gestures.shown, skippedBefore = gestures.skipped;
         boolean shocked = gestures.shocking();
         boolean on = live() && !testArmed && camOk && settings.cageLocked && !settings.cagePaused;
+        gestures.skipAfterS = settings.gestSkipS;
         gestures.step(now, on, cageOut.detected && cageOut.inside && cageOut.state != CageLogic.SHOCK && cageOut.state != CageLogic.WARNING, gestChosen,
                 lm == null ? null : Gesture.features(lm, cage.poseAspect), settings.gestDeg, settings.gestLimitS, settings.gestPauseS, settings.gestShockS, settings.gestHoldS,
                 settings.cageDance ? GestureGame.DANCE : settings.gestRule);
         if (gestures.skipped != skippedBefore) {                         // shocked a minute on one gesture: it was skipped
-            log("gesture: too hard, skipped after " + (int) GestureGame.SKIP_AFTER_S + " s of shock");
+            log("gesture: too hard, skipped after " + settings.gestSkipS + " s of shock");
             speak(Lang.localized(this).getString(R.string.gest_skipped) + " " + gestureName(Lang.localized(this), gestures.now()));
         } else if (gestures.now() != null && (gestures.shown != before || !shocked && gestures.shocking())) sayGesture(!shocked && gestures.shockLeft > 0);
         return gestures.shocking() ? 180 : Double.NaN;

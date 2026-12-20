@@ -422,7 +422,7 @@
     <string name="update_available">È disponibile la versione %s. Scarica</string>
     <string name="gest_title">Imita i gesti</string>
     <string name="gest_switch">Scossa se il gesto è sbagliato</string>
-    <string name="x_gest">Fai il gesto mostrato prima che scada il tempo. Se sbagli, ricevi scosse per la durata impostata; ogni altro errore nel frattempo la allunga, fino a 60 secondi. Con la modalità ballo continua anche a ballare: il gesto mancato resta finché non viene riconosciuto. Vale sia a destra sia a sinistra. Disattiva il video. Un gesto che ti ha dato scosse per un minuto in totale viene saltato e non ricompare finché non riattivi.</string>
+    <string name="x_gest">Fai il gesto mostrato prima che scada il tempo. Se sbagli, ricevi scosse per la durata impostata; ogni altro errore nel frattempo la allunga, fino a 60 secondi. Con la modalità ballo continua anche a ballare: il gesto mancato resta finché non viene riconosciuto. Vale sia a destra sia a sinistra. Disattiva il video. Un gesto che ti ha dato scosse per il tempo di salto in totale viene saltato finché non riattivi.</string>
     <string name="gest_library">Raccolta di gesti</string>
     <string name="gest_library_hint">Tocca per scegliere. Tieni premuto un gesto creato da te per eliminarlo.</string>
     <string name="gest_basic">Semplici</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">Fai anche il prossimo gesto o la scossa durerà di più!</string>
     <string name="gest_dance">Continua a ballare e fai il gesto</string>
     <string name="gest_skipped">Troppo difficile, saltato. Prossimo:</string>
+    <string name="gest_skip">Salta un gesto dopo tante scosse</string>
+    <string name="x_gest_skip">Quando un gesto ha dato scosse al giocatore per questo tempo in totale, viene saltato: la sua scossa finisce, arriva il gesto successivo e non ricompare finché non riattivi. Il tempo fuori dal riquadro non conta.</string>
     <string name="mirror_sound">Tocca per l\'audio</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

@@ -423,7 +423,7 @@
     <string name="update_available">Version %s is available. Download</string>
     <string name="gest_title">Follow the gestures</string>
     <string name="gest_switch">Shock when the gesture is wrong</string>
-    <string name="x_gest">Do the gesture shown before the time runs out. Miss it and you are shocked for the set time; every further miss during the shock adds more, up to 60 seconds. With dance mode on, keep dancing too: a missed gesture stays until it is recognised. Left or right side both count. Turns off the video. A gesture that has shocked you for a minute in all is skipped and not shown again until you arm again.</string>
+    <string name="x_gest">Do the gesture shown before the time runs out. Miss it and you are shocked for the set time; every further miss during the shock adds more, up to 60 seconds. With dance mode on, keep dancing too: a missed gesture stays until it is recognised. Left or right side both count. Turns off the video. A gesture that has shocked you for the skip time in all is skipped until you arm again.</string>
     <string name="gest_library">Gesture library</string>
     <string name="gest_library_hint">Tap to choose. Long-press one you made to delete it.</string>
     <string name="gest_basic">Basic</string>
@@ -445,6 +445,8 @@
     <string name="gest_warn">Do the next gesture too, or the shock gets longer!</string>
     <string name="gest_dance">Keep dancing and do the gesture</string>
     <string name="gest_skipped">Too hard, skipped. Next:</string>
+    <string name="gest_skip">Skip a gesture after this much shock</string>
+    <string name="x_gest_skip">When one gesture has shocked the player for this long in all, it is skipped: its shock ends, the next gesture comes, and it is not shown again until you arm again. Time out of the box does not count.</string>
     <string name="mirror_sound">Tap for sound</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

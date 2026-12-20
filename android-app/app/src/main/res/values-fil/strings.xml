@@ -422,7 +422,7 @@
     <string name="update_available">May bersyon %s na. I-download</string>
     <string name="gest_title">Gayahin ang mga pose</string>
     <string name="gest_switch">Kuryente kapag mali ang pose</string>
-    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, magpatuloy sa pagsayaw: mananatili ang pumalyang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video. Ang gesture na nagdulot ng shock nang isang minuto sa kabuuan ay nilalaktawan at hindi na ipapakita hanggang mag-arm ka ulit.</string>
+    <string name="x_gest">Gawin ang ipinapakitang pose bago maubos ang oras. Kapag pumalya, kukuryentehin ka sa itinakdang tagal; bawat dagdag na palya habang kinukuryente ay nagpapahaba nito, hanggang 60 segundo. Kapag naka-on din ang dance mode, magpatuloy sa pagsayaw: mananatili ang pumalyang pose hanggang makilala ito. Puwede ang kaliwa o kanan. Pinapatay ang video. Ang pose na nagdulot ng kuryente nang kasing-tagal ng skip time sa kabuuan ay nilalaktawan hanggang mag-arm ka ulit.</string>
     <string name="gest_library">Koleksyon ng pose</string>
     <string name="gest_library_hint">I-tap para pumili. Pindutin nang matagal ang gawa mo para burahin.</string>
     <string name="gest_basic">Basic</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">Gawin din ang susunod na pose, kung hindi hahaba ang kuryente!</string>
     <string name="gest_dance">Magpatuloy sa pagsayaw at gawin ang pose</string>
     <string name="gest_skipped">Masyadong mahirap, nilaktawan. Susunod:</string>
+    <string name="gest_skip">Laktawan ang pose pagkatapos ng ganitong tagal ng kuryente</string>
+    <string name="x_gest_skip">Kapag ang isang pose ay nagdulot ng kuryente sa player nang ganito katagal sa kabuuan, nilalaktawan ito: hihinto ang kuryente, darating ang susunod na pose, at hindi na ito ipapakita hanggang mag-arm ka ulit. Hindi binibilang ang oras sa labas ng kahon.</string>
     <string name="mirror_sound">I-tap para sa tunog</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

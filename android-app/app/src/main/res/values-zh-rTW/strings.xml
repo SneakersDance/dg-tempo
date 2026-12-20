@@ -422,7 +422,7 @@
     <string name="update_available">新版本 %s 可用，前往下載</string>
     <string name="gest_title">跟做姿勢</string>
     <string name="gest_switch">姿勢不對就電擊</string>
-    <string name="x_gest">在時間用完前做出顯示的姿勢。沒做到就依設定時長電擊；電擊期間再沒做到會繼續加時，最多 60 秒。同時開啟跳舞模式時要不停跳舞：沒做到的姿勢會一直保留，直到被辨識。左右做反也算對。會關閉影片跟跳。某個手勢累計電擊滿一分鐘，就會略過，直到重新啟動前不再出現。</string>
+    <string name="x_gest">在時間用完前做出顯示的姿勢。沒做到就依設定時長電擊；電擊期間再沒做到會繼續加時，最多 60 秒。同時開啟跳舞模式時要不停跳舞：沒做到的姿勢會一直保留，直到被辨識。左右做反也算對。會關閉影片跟跳。某個姿勢累計電擊滿略過時間，就會略過，直到重新啟動。</string>
     <string name="gest_library">姿勢庫</string>
     <string name="gest_library_hint">點一下選擇。長按自己產生的姿勢可刪除。</string>
     <string name="gest_basic">基本</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">下一個姿勢也要做到，否則電擊加時！</string>
     <string name="gest_dance">繼續跳舞，同時做出姿勢</string>
     <string name="gest_skipped">太難，已略過。下一個：</string>
+    <string name="gest_skip">電擊滿這麼久就略過姿勢</string>
+    <string name="x_gest_skip">某個姿勢累計電擊玩家滿這麼久，就會略過：電擊停止，換下一個姿勢，並且在重新啟動前不再出現。在框外的時間不計入。</string>
     <string name="mirror_sound">點一下開啟聲音</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

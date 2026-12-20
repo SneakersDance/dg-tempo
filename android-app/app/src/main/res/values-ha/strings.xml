@@ -422,7 +422,7 @@
     <string name="update_available">Akwai sigar %s. Sauke</string>
     <string name="gest_title">Kwaikwayi matsayin jiki</string>
     <string name="gest_switch">Girgiza idan matsayin ya yi kuskure</string>
-    <string name="x_gest">Yi matsayin da aka nuna kafin lokaci ya ƙare. Idan ka kasa, za a ba ka girgiza na tsawon lokacin da aka saita; kowace kasawa a lokacin girgizar tana ƙara lokaci, har zuwa daƙiƙa 60. Idan yanayin rawa ma yana kunne, ci gaba da rawa: matsayin da ka kasa yana nan har sai an gane shi. Hagu ko dama duka sun yi. Yana kashe bidiyo. Alamar da ta jawo maka shock na minti ɗaya gaba ɗaya za a tsallake ta, kuma ba za a sake nuna ta ba sai ka sake kunnawa.</string>
+    <string name="x_gest">Yi matsayin da aka nuna kafin lokaci ya ƙare. Idan ka kasa, za a ba ka girgiza na tsawon lokacin da aka saita; kowace kasawa a lokacin girgizar tana ƙara lokaci, har zuwa daƙiƙa 60. Idan yanayin rawa ma yana kunne, ci gaba da rawa: matsayin da ka kasa yana nan har sai an gane shi. Hagu ko dama duka sun yi. Yana kashe bidiyo. Matsayin da ya jawo maka girgiza na tsawon lokacin tsallakewa gaba ɗaya za a tsallake shi sai ka sake kunnawa.</string>
     <string name="gest_library">Tarin matsayi</string>
     <string name="gest_library_hint">Taɓa don zaɓa. Danna ka riƙe wanda ka ƙirƙira don gogewa.</string>
     <string name="gest_basic">Na asali</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">Ka yi matsayi na gaba ma, in ba haka ba girgizar za ta ƙaru!</string>
     <string name="gest_dance">Ci gaba da rawa ka yi matsayin</string>
     <string name="gest_skipped">Ya yi wuya sosai, an tsallake. Na gaba:</string>
+    <string name="gest_skip">Tsallake matsayi bayan wannan girgiza</string>
+    <string name="x_gest_skip">Idan matsayi ɗaya ya jawo wa ɗan wasa girgiza na tsawon wannan lokaci gaba ɗaya, za a tsallake shi: girgizarsa ta tsaya, matsayi na gaba ya zo, kuma ba za a sake nuna shi ba sai ka sake kunnawa. Lokacin da ke wajen akwati ba ya ƙirguwa.</string>
     <string name="mirror_sound">Taɓa don sauti</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

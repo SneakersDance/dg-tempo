@@ -8,7 +8,7 @@ import java.util.Random;
  * TIMED: do it within the limit or be shocked for the set time, and every further miss during the shock adds to it.
  * UNTIL_RIGHT: get into it within the limit and hold it; off the pose shocks until it is right again.
  * DANCE (dance mode is on too): as TIMED, but a missed gesture stays, with a fresh limit, until it is recognised.
- * Any rule: a gesture that has shocked the player for SKIP_AFTER_S in all is too hard for them. It is skipped, its shock
+ * Any rule: a gesture that has shocked the player for skipAfterS in all is too hard for them. It is skipped, its shock
  * ends, and it is not shown again until the game is re-armed.
  */
 final class GestureGame {
@@ -23,8 +23,9 @@ final class GestureGame {
     static final double GRACE_S = 1, GIVE_UP_S = 10;
     /** Missed gestures never add up to more than this. */
     static final double MAX_SHOCK_S = 60;
-    /** Shocked this long in all while one gesture is shown: skip it. */
-    static final double SKIP_AFTER_S = 60;
+    /** Shocked this long in all while one gesture is shown: skip it. The default; the player sets skipAfterS. */
+    static final int SKIP_AFTER_S = 60, SKIP_MIN_S = 10, SKIP_MAX_S = 300;
+    double skipAfterS = SKIP_AFTER_S;
 
     private final Random rng;
     private Gesture now;
@@ -79,7 +80,7 @@ final class GestureGame {
         if (rule != this.rule) { this.rule = rule; rightFor = offFor = 0; left = limit = Math.max(left, limitS); }      // switched mid-game: a fresh start
         need = rule == UNTIL_RIGHT ? Math.max(RECOGNISE_S, holdS) : RECOGNISE_S;
         if (!inside) { offFor = 0; right = rest > 0; off = Double.NaN; return; }
-        if (shocking() && (zapped += dt) >= SKIP_AFTER_S) {               // too hard for this player: move on and end its shock
+        if (shocking() && (zapped += dt) >= skipAfterS) {               // too hard for this player: move on and end its shock
             tooHard.add(now.id); skipped++; shockLeft = 0;
             next(picked, limitS);
             return;

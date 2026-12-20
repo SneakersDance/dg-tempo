@@ -1078,6 +1078,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             if (hold) addSeek(llCage, R.string.gest_hold, 0, R.string.end_short, R.string.end_long, 1, 20, s.gestHoldS, v -> v + " s", v -> { s.gestHoldS = v; changed(); });
             else addSeek(llCage, R.string.gest_shock, 0, R.string.end_short, R.string.end_long, 1, 30, s.gestShockS, v -> v + " s", v -> { s.gestShockS = v; changed(); });
             addSeek(llCage, R.string.gest_pause, 0, R.string.end_short, R.string.end_long, 0, 30, s.gestPauseS, v -> v + " s", v -> { s.gestPauseS = v; changed(); });
+            addSeek(llCage, R.string.gest_skip, R.string.x_gest_skip, R.string.end_sooner, R.string.end_later, GestureGame.SKIP_MIN_S, GestureGame.SKIP_MAX_S, s.gestSkipS,
+                    v -> v + " s", v -> { s.gestSkipS = v; changed(); });
             addSeek(llCage, R.string.cage_follow_strict, 0, R.string.end_strict, R.string.end_loose, 15, 45, s.gestDeg, v -> v + "°", v -> { s.gestDeg = v; changed(); });
         }
         subTitle(llCage, R.string.mirror_switch);

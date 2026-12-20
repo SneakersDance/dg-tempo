@@ -422,7 +422,7 @@
     <string name="update_available">Version %s ist verfügbar. Herunterladen</string>
     <string name="gest_title">Posen nachmachen</string>
     <string name="gest_switch">Schock bei falscher Pose</string>
-    <string name="x_gest">Mach die gezeigte Pose, bevor die Zeit abläuft. Sonst gibt es Schocks für die eingestellte Dauer; jede weitere verpasste Pose währenddessen verlängert sie, bis höchstens 60 Sekunden. Mit Tanzmodus tanz dabei weiter: Eine verpasste Pose bleibt, bis sie erkannt wird. Links oder rechts zählt beides. Schaltet das Video aus. Eine Geste, für die du insgesamt eine Minute lang Schocks bekommen hast, wird übersprungen und erst nach erneutem Scharfschalten wieder gezeigt.</string>
+    <string name="x_gest">Mach die gezeigte Pose, bevor die Zeit abläuft. Sonst gibt es Schocks für die eingestellte Dauer; jede weitere verpasste Pose währenddessen verlängert sie, bis höchstens 60 Sekunden. Mit Tanzmodus tanz dabei weiter: Eine verpasste Pose bleibt, bis sie erkannt wird. Links oder rechts zählt beides. Schaltet das Video aus. Eine Pose, für die du insgesamt die Überspring-Zeit lang Schocks bekommen hast, wird bis zum erneuten Scharfschalten übersprungen.</string>
     <string name="gest_library">Posen-Bibliothek</string>
     <string name="gest_library_hint">Zum Auswählen tippen. Selbst erzeugte lange drücken, um sie zu löschen.</string>
     <string name="gest_basic">Einfach</string>
@@ -444,6 +444,8 @@
     <string name="gest_warn">Mach auch die nächste Pose, sonst dauert der Schock länger!</string>
     <string name="gest_dance">Tanz weiter und mach die Pose</string>
     <string name="gest_skipped">Zu schwer, übersprungen. Als Nächstes:</string>
+    <string name="gest_skip">Pose überspringen nach so viel Schock</string>
+    <string name="x_gest_skip">Hat eine Pose den Spieler insgesamt so lange geschockt, wird sie übersprungen: Ihr Schock endet, die nächste Pose kommt, und sie wird erst nach erneutem Scharfschalten wieder gezeigt. Zeit außerhalb der Box zählt nicht.</string>
     <string name="mirror_sound">Für Ton tippen</string>
     <!-- same order as GestureLib.BUILT_IN -->
     <string-array name="gestures">

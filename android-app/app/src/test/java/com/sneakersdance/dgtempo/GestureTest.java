@@ -205,6 +205,15 @@ public class GestureTest {
         assertEquals(0, g.skipped);
     }
 
+    @Test public void theSkipTimeIsTheirs() {
+        GestureGame g = game();
+        g.skipAfterS = 20;
+        float[] wrong = standing();
+        double at = 0;
+        while (g.skipped == 0 && at < 120) { run(g, at, at + 0.1, true, ONE, wrong, true); at += 0.1; }
+        assertEquals("shocks start at ~8 s, skip 20 s later: " + at, 28, at, 1);
+    }
+
     @Test public void shocksWhileOutOfTheBoxOrBeforeTheMinuteDoNotSkip() {
         GestureGame g = game();
         float[] wrong = standing();
