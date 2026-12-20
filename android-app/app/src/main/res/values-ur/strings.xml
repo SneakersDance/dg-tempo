@@ -622,7 +622,6 @@
     <string name="upl_title">ریکارڈنگ اپ لوڈ کریں</string>
     <string name="upl_record_new">چاک پنجرہ میں نئی ریکارڈ کریں</string>
     <string name="upl_on_phone">اس فون پر موجود ریکارڈنگز</string>
-    <string name="upl_only_ours">صرف DG Tempo میں بنی ریکارڈنگز شیئر کی جا سکتی ہیں۔ اس کے بعد آپ عنوان اور دیکھنے والے چنیں گے، اور رضامندی کے تینوں بیانات پر نشان لگائیں گے۔</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">شروع سے دوبارہ شروع ہوا: اپ لوڈ لنک کی میعاد ختم ہو گئی تھی۔</string>
     <string name="upl_dismiss">ٹھیک ہے</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">اپ لوڈ جاری رکھیں</string>
     <string name="upl_none">اس فون پر کوئی ریکارڈنگ نہیں۔ چاک پنجرہ میں فل اسکرین پر ایک ریکارڈ کریں۔</string>
     <string name="upl_kept_until">%1$s کو ایپ سے حذف ہو جائے گی</string>
+    <string name="upl_pick_phone">اس فون سے ایک ویڈیو چنیں</string>
+    <string name="upl_kinds">چاک پنجرہ میں بنی ریکارڈنگز چاک پنجرہ کے طور پر شیئر ہوتی ہیں۔ آپ کے فون کی کوئی بھی دوسری ویڈیو ویڈیو کے طور پر شیئر ہوتی ہے۔ اس کے بعد عنوان اور کون دیکھ سکتا ہے چنیں، اور رضامندی کے تینوں بیانات پر نشان لگائیں۔</string>
+    <string name="cat_chalk_cage">چاک پنجرہ</string>
+    <string name="cat_video">ویڈیو</string>
+    <string name="vid_cat_all">سب</string>
+    <string name="vid_cat_videos">ویڈیوز</string>
+    <string name="vid_empty_cat">اس زمرے میں ابھی کوئی ویڈیو نہیں۔</string>
+    <string name="up_category">زمرہ: %1$s</string>
+    <string name="upl_too_long">یہ ویڈیو %1$s لمبی ہے۔ ویڈیو زیادہ سے زیادہ %2$s کی ہو سکتی ہے۔</string>
+    <string name="upl_too_large">یہ ویڈیو %1$s کی ہے۔ ویڈیو زیادہ سے زیادہ %2$s کی ہو سکتی ہے۔</string>
+    <string name="upl_unreadable">یہ ویڈیو پڑھی نہیں جا سکتی۔ کوئی اور آزمائیں۔</string>
+    <string name="up_copying">ویڈیو تیار ہو رہی ہے… %1$d%%</string>
+    <string name="up_err_space">یہ ویڈیو تیار کرنے کے لیے اس فون پر کافی خالی جگہ نہیں۔</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints بٹن</string>
     <string name="paw_default_name">بٹن %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">تلاش کے لیے کم از کم 2 حروف لکھیں۔</string>
     <string name="se_none">“%1$s” کے لیے کچھ نہیں ملا۔</string>
     <string name="se_closed">تلاش ابھی کھلی نہیں ہے۔</string>
+    <string name="gr_saving">محفوظ ہو رہا ہے…</string>
 </resources>

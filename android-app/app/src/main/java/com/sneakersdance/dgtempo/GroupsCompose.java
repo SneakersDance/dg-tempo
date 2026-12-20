@@ -38,8 +38,7 @@ final class GroupsCompose extends GroupsScreen {
             if (t.isEmpty() && !hasMedia) { ui.toast(R.string.gr_err_body); return; }
             if (hasMedia && media != null && media.blocker() != 0) { ui.toast(media.blocker()); return; }
             List<String> ids = media == null ? null : media.mediaIds();
-            v.setEnabled(false);
-            run(GroupsMediaPicker.retrying(() -> {
+            submit((android.widget.Button) v, GroupsMediaPicker.retrying(() -> {
                 if (editing == null) return api.newPost(g.slug, t, ids);
                 GroupsApi.Post p = api.editPost(editing.id, t);
                 return ids == null || ids.isEmpty() ? p : api.addPostMedia(editing.id, ids);
@@ -48,7 +47,7 @@ final class GroupsCompose extends GroupsScreen {
                 tab.markStale();
                 if (editing == null && p != null && p.id != null && ids != null && !ids.isEmpty()) tab.replace(new GroupsPost(tab, p.id));
                 else tab.pop();
-            }, e -> { v.setEnabled(true); ui.toast(ui.error(e)); });
+            }, e -> ui.toast(ui.error(e)));
         });
         ui.muted(body, a.getString(R.string.gr_post_note));
     }

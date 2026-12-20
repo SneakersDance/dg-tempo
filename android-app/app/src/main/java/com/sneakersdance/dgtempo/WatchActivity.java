@@ -103,6 +103,13 @@ public final class WatchActivity extends AppCompatActivity {
         TextView title = new TextView(this);
         title.setText(v.optString("title")); title.setTextColor(cText); title.setTextSize(18); title.setTypeface(null, Typeface.BOLD);
         body.addView(title);
+        TextView cat = new TextView(this);
+        cat.setText(VideosTab.categoryName(v)); cat.setTextColor(cMuted); cat.setTextSize(12);
+        cat.setBackgroundResource(R.drawable.bg_card);
+        cat.setPadding(dp(8), dp(2), dp(8), dp(2));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
+        cp.topMargin = dp(6);
+        body.addView(cat, cp);
         JSONObject up = v.optJSONObject("uploader");
         String handle = up == null || up.isNull("handle") ? null : up.optString("handle");
         TextView who = new TextView(this);

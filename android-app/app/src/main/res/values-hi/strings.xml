@@ -622,7 +622,6 @@
     <string name="upl_title">रिकॉर्डिंग अपलोड करें</string>
     <string name="upl_record_new">चॉक केज में नई रिकॉर्डिंग करें</string>
     <string name="upl_on_phone">इस फ़ोन पर रिकॉर्डिंग</string>
-    <string name="upl_only_ours">सिर्फ़ DG Tempo में बनी रिकॉर्डिंग ही शेयर की जा सकती हैं। इसके बाद आप एक शीर्षक और कौन देख सकता है चुनेंगे, और सहमति के तीनों कथनों पर टिक करेंगे।</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">शुरू से दोबारा शुरू हुआ: अपलोड लिंक की समय-सीमा खत्म हो गई थी।</string>
     <string name="upl_dismiss">ठीक है</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">अपलोड जारी रखें</string>
     <string name="upl_none">इस फ़ोन पर कोई रिकॉर्डिंग नहीं है। चॉक केज में फ़ुल स्क्रीन पर एक रिकॉर्ड करें।</string>
     <string name="upl_kept_until">%1$s को ऐप से मिटा दी जाएगी</string>
+    <string name="upl_pick_phone">इस फ़ोन से एक वीडियो चुनें</string>
+    <string name="upl_kinds">चॉक केज में बनी रिकॉर्डिंग चॉक केज के रूप में शेयर होती हैं। आपके फ़ोन का कोई भी दूसरा वीडियो वीडियो के रूप में शेयर होता है। इसके बाद आप शीर्षक और कौन देख सकता है चुनें, और तीनों सहमति कथनों पर टिक करें।</string>
+    <string name="cat_chalk_cage">चॉक केज</string>
+    <string name="cat_video">वीडियो</string>
+    <string name="vid_cat_all">सभी</string>
+    <string name="vid_cat_videos">वीडियो</string>
+    <string name="vid_empty_cat">इस श्रेणी में अभी कोई वीडियो नहीं है।</string>
+    <string name="up_category">श्रेणी: %1$s</string>
+    <string name="upl_too_long">यह वीडियो %1$s लंबा है। वीडियो अधिकतम %2$s का हो सकता है।</string>
+    <string name="upl_too_large">यह वीडियो %1$s का है। वीडियो अधिकतम %2$s का हो सकता है।</string>
+    <string name="upl_unreadable">यह वीडियो पढ़ा नहीं जा सकता। कोई दूसरा आज़माएँ।</string>
+    <string name="up_copying">वीडियो तैयार हो रहा है… %1$d%%</string>
+    <string name="up_err_space">इस वीडियो को तैयार करने के लिए इस फ़ोन पर पर्याप्त खाली जगह नहीं है।</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints बटन</string>
     <string name="paw_default_name">बटन %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">खोजने के लिए कम से कम 2 अक्षर लिखें।</string>
     <string name="se_none">“%1$s” के लिए कुछ नहीं मिला।</string>
     <string name="se_closed">खोज अभी शुरू नहीं हुई है।</string>
+    <string name="gr_saving">सहेजा जा रहा है…</string>
 </resources>

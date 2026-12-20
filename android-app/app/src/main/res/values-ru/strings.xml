@@ -622,7 +622,6 @@
     <string name="upl_title">Загрузить запись</string>
     <string name="upl_record_new">Записать новую в Меловой клетке</string>
     <string name="upl_on_phone">Записи на этом телефоне</string>
-    <string name="upl_only_ours">Публиковать можно только записи, сделанные в DG Tempo. Дальше вы выберете название и кто может смотреть, и отметите три заявления о согласии.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Загрузка начата заново: срок ссылки для загрузки истёк.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Продолжить загрузку</string>
     <string name="upl_none">На этом телефоне нет записей. Запишите видео в Меловой клетке в полноэкранном режиме.</string>
     <string name="upl_kept_until">Будет удалено из приложения %1$s</string>
+    <string name="upl_pick_phone">Выбрать видео с телефона</string>
+    <string name="upl_kinds">Записи из Меловой клетки публикуются в категории «Меловая клетка». Любое другое видео с телефона публикуется в категории «Видео». Затем выберите название и кто может смотреть, и отметьте три заявления о согласии.</string>
+    <string name="cat_chalk_cage">Меловая клетка</string>
+    <string name="cat_video">Видео</string>
+    <string name="vid_cat_all">Все</string>
+    <string name="vid_cat_videos">Видео</string>
+    <string name="vid_empty_cat">В этой категории пока нет видео.</string>
+    <string name="up_category">Категория: %1$s</string>
+    <string name="upl_too_long">Длительность этого видео %1$s. Видео может длиться до %2$s.</string>
+    <string name="upl_too_large">Размер этого видео %1$s. Видео может весить до %2$s.</string>
+    <string name="upl_unreadable">Не удаётся прочитать это видео. Попробуйте другое.</string>
+    <string name="up_copying">Подготовка видео… %1$d%%</string>
+    <string name="up_err_space">На телефоне недостаточно свободного места, чтобы подготовить это видео.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Кнопки PawPrints</string>
     <string name="paw_default_name">Кнопка %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">Введите хотя бы 2 символа для поиска.</string>
     <string name="se_none">По запросу «%1$s» ничего не найдено.</string>
     <string name="se_closed">Поиск пока не открыт.</string>
+    <string name="gr_saving">Сохранение…</string>
 </resources>

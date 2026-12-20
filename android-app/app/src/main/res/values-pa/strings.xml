@@ -622,7 +622,6 @@
     <string name="upl_title">ਰਿਕਾਰਡਿੰਗ ਅੱਪਲੋਡ ਕਰੋ</string>
     <string name="upl_record_new">ਚਾਕ ਕੇਜ ਵਿੱਚ ਨਵੀਂ ਰਿਕਾਰਡ ਕਰੋ</string>
     <string name="upl_on_phone">ਇਸ ਫ਼ੋਨ \'ਤੇ ਰਿਕਾਰਡਿੰਗਾਂ</string>
-    <string name="upl_only_ours">ਸਿਰਫ਼ DG Tempo ਵਿੱਚ ਬਣੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਹੀ ਸ਼ੇਅਰ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਅੱਗੇ ਤੁਸੀਂ ਸਿਰਲੇਖ ਅਤੇ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ ਚੁਣੋਗੇ, ਅਤੇ ਸਹਿਮਤੀ ਦੇ ਤਿੰਨੋਂ ਬਿਆਨਾਂ \'ਤੇ ਟਿੱਕ ਕਰੋਗੇ।</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">ਸ਼ੁਰੂ ਤੋਂ ਮੁੜ ਸ਼ੁਰੂ ਕੀਤਾ: ਅੱਪਲੋਡ ਲਿੰਕ ਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ ਸੀ।</string>
     <string name="upl_dismiss">ਠੀਕ ਹੈ</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">ਅੱਪਲੋਡ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="upl_none">ਇਸ ਫ਼ੋਨ \'ਤੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ। ਚਾਕ ਕੇਜ ਵਿੱਚ ਫੁੱਲ ਸਕ੍ਰੀਨ \'ਤੇ ਇੱਕ ਰਿਕਾਰਡ ਕਰੋ।</string>
     <string name="upl_kept_until">%1$s ਨੂੰ ਐਪ ਤੋਂ ਮਿਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ</string>
+    <string name="upl_pick_phone">ਇਸ ਫ਼ੋਨ ਤੋਂ ਇੱਕ ਵੀਡੀਓ ਚੁਣੋ</string>
+    <string name="upl_kinds">ਚਾਕ ਕੇਜ ਵਿੱਚ ਬਣੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਚਾਕ ਕੇਜ ਵਜੋਂ ਸਾਂਝੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਕੋਈ ਹੋਰ ਵੀਡੀਓ ਵੀਡੀਓ ਵਜੋਂ ਸਾਂਝੀ ਹੁੰਦੀ ਹੈ। ਫਿਰ ਸਿਰਲੇਖ ਅਤੇ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ ਚੁਣੋ, ਅਤੇ ਤਿੰਨੇ ਸਹਿਮਤੀ ਬਿਆਨਾਂ ’ਤੇ ਟਿੱਕ ਕਰੋ।</string>
+    <string name="cat_chalk_cage">ਚਾਕ ਕੇਜ</string>
+    <string name="cat_video">ਵੀਡੀਓ</string>
+    <string name="vid_cat_all">ਸਾਰੇ</string>
+    <string name="vid_cat_videos">ਵੀਡੀਓਜ਼</string>
+    <string name="vid_empty_cat">ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਅਜੇ ਕੋਈ ਵੀਡੀਓ ਨਹੀਂ।</string>
+    <string name="up_category">ਸ਼੍ਰੇਣੀ: %1$s</string>
+    <string name="upl_too_long">ਇਹ ਵੀਡੀਓ %1$s ਲੰਬੀ ਹੈ। ਵੀਡੀਓ ਵੱਧ ਤੋਂ ਵੱਧ %2$s ਦੀ ਹੋ ਸਕਦੀ ਹੈ।</string>
+    <string name="upl_too_large">ਇਹ ਵੀਡੀਓ %1$s ਦੀ ਹੈ। ਵੀਡੀਓ ਵੱਧ ਤੋਂ ਵੱਧ %2$s ਦੀ ਹੋ ਸਕਦੀ ਹੈ।</string>
+    <string name="upl_unreadable">ਇਹ ਵੀਡੀਓ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਕੋਈ ਹੋਰ ਅਜ਼ਮਾਓ।</string>
+    <string name="up_copying">ਵੀਡੀਓ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ… %1$d%%</string>
+    <string name="up_err_space">ਇਹ ਵੀਡੀਓ ਤਿਆਰ ਕਰਨ ਲਈ ਇਸ ਫ਼ੋਨ ’ਤੇ ਕਾਫ਼ੀ ਖਾਲੀ ਥਾਂ ਨਹੀਂ।</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints ਬਟਨ</string>
     <string name="paw_default_name">ਬਟਨ %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">ਖੋਜਣ ਲਈ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ ਲਿਖੋ।</string>
     <string name="se_none">“%1$s” ਲਈ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।</string>
     <string name="se_closed">ਖੋਜ ਅਜੇ ਖੁੱਲ੍ਹੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="gr_saving">ਸੇਵ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
 </resources>

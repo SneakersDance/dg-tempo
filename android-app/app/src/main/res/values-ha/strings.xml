@@ -622,7 +622,6 @@
     <string name="upl_title">Ɗora rikodi</string>
     <string name="upl_record_new">Yi sabon rikodi a Kejin Alli</string>
     <string name="upl_on_phone">Rikodi a wannan wayar</string>
-    <string name="upl_only_ours">Rikodin da aka yi a DG Tempo kaɗai za a iya rabawa. Daga nan za ka zaɓi taken da wanda zai iya kallo, sannan ka yi alama a bayanan amincewa guda uku.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">An sake farawa daga farko: hanyar ɗorawa ta ƙare.</string>
     <string name="upl_dismiss">To</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Ci gaba da ɗorawa</string>
     <string name="upl_none">Babu rikodi a wannan wayar. Yi ɗaya a Kejin Alli a cikakken allo.</string>
     <string name="upl_kept_until">Za a share daga manhajar ranar %1$s</string>
+    <string name="upl_pick_phone">Zaɓi bidiyo daga wannan wayar</string>
+    <string name="upl_kinds">Rikodin da aka yi a Kejin Alli ana raba su a matsayin Kejin Alli. Duk wani bidiyo daga wayarka ana raba shi a matsayin Bidiyo. Sannan ka zaɓi suna da waɗanda za su iya kallo, ka kuma yi alama a kan bayanan yarda guda uku.</string>
+    <string name="cat_chalk_cage">Kejin Alli</string>
+    <string name="cat_video">Bidiyo</string>
+    <string name="vid_cat_all">Duka</string>
+    <string name="vid_cat_videos">Bidiyoyi</string>
+    <string name="vid_empty_cat">Babu bidiyo a wannan rukunin tukuna.</string>
+    <string name="up_category">Rukuni: %1$s</string>
+    <string name="upl_too_long">Tsawon wannan bidiyon %1$s ne. Bidiyo zai iya kai %2$s.</string>
+    <string name="upl_too_large">Girman wannan bidiyon %1$s ne. Bidiyo zai iya kai %2$s.</string>
+    <string name="upl_unreadable">Ba a iya karanta wannan bidiyon ba. Gwada wani.</string>
+    <string name="up_copying">Ana shirya bidiyon… %1$d%%</string>
+    <string name="up_err_space">Babu isasshen wuri a wannan wayar don shirya wannan bidiyon.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Maɓallan PawPrints</string>
     <string name="paw_default_name">Maɓalli %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">Rubuta aƙalla haruffa 2 don nema.</string>
     <string name="se_none">Ba a sami komai ba don “%1$s”.</string>
     <string name="se_closed">Ba a buɗe nema ba tukuna.</string>
+    <string name="gr_saving">Ana adanawa…</string>
 </resources>

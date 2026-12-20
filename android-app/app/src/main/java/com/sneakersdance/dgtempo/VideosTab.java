@@ -29,6 +29,7 @@ import java.util.List;
  * The Videos tab: everyone's shared recordings, saved ones and your own (docs/dg-tempo/sharing.md,
  * app-navigation.md). Lists come from /api/v1/tempo/*, a page at a time; tapping opens WatchActivity.
  * Upload (top right) opens UploadActivity; a running upload shows its percentage above the list.
+ * The feed can be narrowed to one category (All · Chalk Cage · Videos, TempoCategory).
  */
 final class VideosTab implements UploadService.Listener {
     static final String FEED = "feed", SAVED = "saved", MINE = "mine";
@@ -38,6 +39,10 @@ final class VideosTab implements UploadService.Listener {
     private final LinearLayout signedOut, signedIn;
     private final TextView notice, uploadNote, empty;
     private final Button[] lists = new Button[3];
+    private final Button[] chips = new Button[3];
+    private final LinearLayout chipRow;
+    private static final String[] CATS = {null, TempoCategory.CHALK_CAGE, TempoCategory.VIDEO};
+    private String category = null;                    // feed filter; null: all
     private final RecyclerView rv;
     private final Adapter adapter = new Adapter();
     private String list = FEED, cursor = null;
@@ -89,6 +94,23 @@ final class VideosTab implements UploadService.Listener {
             lists[i] = b;
         }
         signedIn.addView(seg);
+
+        chipRow = new LinearLayout(a);
+        chipRow.setPadding(0, 0, 0, dp(6));
+        int[] catNames = {R.string.vid_cat_all, R.string.cat_chalk_cage, R.string.vid_cat_videos};
+        for (int i = 0; i < 3; i++) {
+            Button b = new Button(a, null, 0, R.style.BtnGhost);
+            b.setText(catNames[i]); b.setTextSize(13); b.setAllCaps(false);
+            b.setMinWidth(0); b.setMinimumWidth(0);
+            b.setPadding(dp(12), 0, dp(12), 0);
+            final String c = CATS[i];
+            b.setOnClickListener(v -> { if (!java.util.Objects.equals(category, c)) { category = c; showChips(); load(true); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(36));
+            if (i > 0) lp.setMarginStart(dp(6));
+            chipRow.addView(b, lp);
+            chips[i] = b;
+        }
+        signedIn.addView(chipRow);
 
         uploadNote = note();
         uploadNote.setOnClickListener(v -> a.startActivity(new Intent(a, UploadActivity.class)));
@@ -176,7 +198,18 @@ final class VideosTab implements UploadService.Listener {
             lists[i].setTextColor(on ? cBg : cText);
             lists[i].setSelected(on);
         }
+        showChips();
         if (acct.signedIn()) load(true);
+    }
+
+    private void showChips() {
+        chipRow.setVisibility(FEED.equals(list) ? View.VISIBLE : View.GONE);
+        for (int i = 0; i < 3; i++) {
+            boolean on = java.util.Objects.equals(CATS[i], category);
+            chips[i].setBackgroundResource(on ? R.drawable.bg_btn_accent : R.drawable.bg_btn_ghost);
+            chips[i].setTextColor(on ? cBg : cText);
+            chips[i].setSelected(on);
+        }
     }
 
     @Override public void onUploadsChanged() {
@@ -193,11 +226,11 @@ final class VideosTab implements UploadService.Listener {
         if (loading && !fresh || !more) return;
         loading = true;
         final int gen = generation;
-        final String which = list, from = cursor;
+        final String which = list, from = cursor, cat = FEED.equals(list) ? category : null;
         empty.setVisibility(View.GONE);
         new Thread(() -> {
             try {
-                JSONObject r = acct.videos(which, from);
+                JSONObject r = acct.videos(which, cat, from);
                 a.runOnUiThread(() -> { if (gen == generation) loaded(r); });
             } catch (Account.ApiError e) {
                 String msg = AccountActivity.errorText(a, e);
@@ -232,7 +265,8 @@ final class VideosTab implements UploadService.Listener {
             notice.setVisibility(View.VISIBLE);
         }
         if (adapter.items.isEmpty()) {
-            empty.setText(FEED.equals(list) ? R.string.vid_empty_feed : SAVED.equals(list) ? R.string.vid_empty_saved : R.string.vid_empty_mine);
+            empty.setText(FEED.equals(list) && category != null ? R.string.vid_empty_cat
+                    : FEED.equals(list) ? R.string.vid_empty_feed : SAVED.equals(list) ? R.string.vid_empty_saved : R.string.vid_empty_mine);
             empty.setVisibility(View.VISIBLE);
         }
     }
@@ -240,9 +274,9 @@ final class VideosTab implements UploadService.Listener {
     // ---------------------------------------------------------------- grid
 
     private final class Holder extends RecyclerView.ViewHolder {
-        final ImageView thumb; final TextView dur, badge, title, meta;
-        Holder(LinearLayout v, ImageView thumb, TextView dur, TextView badge, TextView title, TextView meta) {
-            super(v); this.thumb = thumb; this.dur = dur; this.badge = badge; this.title = title; this.meta = meta;
+        final ImageView thumb; final TextView dur, badge, cat, title, meta;
+        Holder(LinearLayout v, ImageView thumb, TextView dur, TextView badge, TextView cat, TextView title, TextView meta) {
+            super(v); this.thumb = thumb; this.dur = dur; this.badge = badge; this.cat = cat; this.title = title; this.meta = meta;
         }
     }
 
@@ -266,6 +300,8 @@ final class VideosTab implements UploadService.Listener {
             box.addView(dur, dur.getLayoutParams());
             TextView badge = tag(Gravity.TOP | Gravity.START);
             box.addView(badge, badge.getLayoutParams());
+            TextView cat = tag(Gravity.BOTTOM | Gravity.START);
+            box.addView(cat, cat.getLayoutParams());
             int w = (parent.getWidth() > 0 ? parent.getWidth() : a.getResources().getDisplayMetrics().widthPixels - dp(24)) / 2 - dp(8);
             cell.addView(box, new LinearLayout.LayoutParams(-1, Math.round(w * 4f / 3f)));
             TextView title = new TextView(a);
@@ -276,7 +312,7 @@ final class VideosTab implements UploadService.Listener {
             meta.setTextColor(cMuted); meta.setTextSize(12); meta.setMaxLines(1); meta.setEllipsize(TextUtils.TruncateAt.END);
             cell.addView(meta);
             cell.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
-            return new Holder(cell, img, dur, badge, title, meta);
+            return new Holder(cell, img, dur, badge, cat, title, meta);
         }
 
         private TextView tag(int gravity) {
@@ -300,16 +336,23 @@ final class VideosTab implements UploadService.Listener {
             String badge = badge(v);
             h.badge.setText(badge);
             h.badge.setVisibility(badge == null ? View.GONE : View.VISIBLE);
+            String cat = a.getString(categoryName(v));
+            h.cat.setText(cat);
             h.title.setText(v.optString("title"));
             JSONObject up = v.optJSONObject("uploader");
             String who = up == null ? "" : up.isNull("handle") ? up.optString("name") : "@" + up.optString("handle");
             long at = WatchActivity.parseTime(v.optString("createdAt"));
             h.meta.setText(at <= 0 ? who : who + " · " + DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
-            h.itemView.setContentDescription(v.optString("title") + ", " + who);
+            h.itemView.setContentDescription(v.optString("title") + ", " + cat + ", " + who);
             h.itemView.setOnClickListener(x -> a.startActivity(new Intent(a, WatchActivity.class).putExtra("video", v.toString())));
         }
 
         @Override public int getItemCount() { return items.size(); }
+    }
+
+    /** "Chalk Cage" or "Video", for the label on a video (a server without categories: Video). */
+    static int categoryName(JSONObject v) {
+        return TempoCategory.CHALK_CAGE.equals(TempoCategory.of(v)) ? R.string.cat_chalk_cage : R.string.cat_video;
     }
 
     /** Status shown on your own videos: processing, hidden, private… */

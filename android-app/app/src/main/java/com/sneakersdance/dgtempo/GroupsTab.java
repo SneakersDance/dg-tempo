@@ -234,6 +234,9 @@ final class GroupsTab {
     }
 
     /** Everything below the top reloads when shown again. */
+    /** Every screen reloads when shown again (an answer that came after its screen closed). */
+    void markAllStale() { for (GroupsScreen s : stack) s.stale = true; if (!stack.isEmpty() && shown) top().onReturn(); }
+
     void markStale() { for (GroupsScreen s : stack) s.stale = true; if (!stack.isEmpty()) top().stale = false; }
 
     private void showTop() {

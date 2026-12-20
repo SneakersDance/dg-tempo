@@ -624,7 +624,6 @@
     <string name="upl_title">Upload a recording</string>
     <string name="upl_record_new">Record a new one in Chalk Cage</string>
     <string name="upl_on_phone">Recordings on this phone</string>
-    <string name="upl_only_ours">Only recordings made in DG Tempo can be shared. Next you choose a title and who can watch, and tick the three consent statements.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Restarted from the beginning: the upload link had expired.</string>
     <string name="upl_dismiss">OK</string>
@@ -632,6 +631,19 @@
     <string name="upl_keep">Keep uploading</string>
     <string name="upl_none">No recordings on this phone. Record one in Chalk Cage full screen.</string>
     <string name="upl_kept_until">Deleted from the app on %1$s</string>
+    <string name="upl_pick_phone">Choose a video from this phone</string>
+    <string name="upl_kinds">Recordings made in Chalk Cage are shared as Chalk Cage. Any other video from your phone is shared as Video. Next you choose a title and who can watch, and tick the three consent statements.</string>
+    <string name="cat_chalk_cage">Chalk Cage</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">All</string>
+    <string name="vid_cat_videos">Videos</string>
+    <string name="vid_empty_cat">No videos in this category yet.</string>
+    <string name="up_category">Category: %1$s</string>
+    <string name="upl_too_long">This video is %1$s long. Videos can be up to %2$s.</string>
+    <string name="upl_too_large">This video is %1$s. Videos can be up to %2$s.</string>
+    <string name="upl_unreadable">This video cannot be read. Try another one.</string>
+    <string name="up_copying">Preparing the video… %1$d%%</string>
+    <string name="up_err_space">Not enough free space on this phone to prepare this video.</string>
     <!-- PawPrints buttons (docs/dg-tempo/pawprints.md) -->
     <string name="paw_section">PawPrints buttons</string>
     <string name="paw_default_name">Button %1$d</string>
@@ -1130,4 +1142,5 @@
     <string name="se_min_chars">Type at least 2 characters to search.</string>
     <string name="se_none">Nothing found for “%1$s”.</string>
     <string name="se_closed">Search isn’t open yet.</string>
+    <string name="gr_saving">Saving…</string>
 </resources>

@@ -119,8 +119,7 @@ final class GroupsListingForm extends GroupsScreen {
             if (bad != null) { ui.toast(problemText(bad)); return; }
             if (media != null && !media.isEmpty() && media.blocker() != 0) { ui.toast(media.blocker()); return; }
             java.util.List<String> ids = media == null ? null : media.mediaIds();
-            v.setEnabled(false);
-            run(GroupsMediaPicker.retrying(() -> {
+            submit((android.widget.Button) v, GroupsMediaPicker.retrying(() -> {
                 if (editing == null) return api.newListing(g.slug, in, ids);
                 GroupsApi.Post p = api.editListing(editing.id, in);
                 return ids == null || ids.isEmpty() ? p : api.addPostMedia(editing.id, ids);
@@ -129,7 +128,7 @@ final class GroupsListingForm extends GroupsScreen {
                 tab.markStale();
                 if (editing == null && p != null && p.id != null) tab.replace(new GroupsPost(tab, p.id));
                 else tab.pop();
-            }, e -> { v.setEnabled(true); ui.toast(ui.error(e)); });
+            }, e -> ui.toast(ui.error(e)));
         });
     }
 

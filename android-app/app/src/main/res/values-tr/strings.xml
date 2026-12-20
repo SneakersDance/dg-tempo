@@ -622,7 +622,6 @@
     <string name="upl_title">Kayıt yükle</string>
     <string name="upl_record_new">Tebeşir Kafes’te yeni bir tane kaydet</string>
     <string name="upl_on_phone">Bu telefondaki kayıtlar</string>
-    <string name="upl_only_ours">Yalnızca DG Tempo’da yapılan kayıtlar paylaşılabilir. Sonra bir başlık ve kimlerin izleyebileceğini seçip üç onay beyanını işaretlersin.</string>
     <string name="upl_pct">%%%1$d</string>
     <string name="upl_restarted">Baştan yeniden başlatıldı: yükleme bağlantısının süresi dolmuştu.</string>
     <string name="upl_dismiss">Tamam</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Yüklemeye devam et</string>
     <string name="upl_none">Bu telefonda kayıt yok. Tebeşir Kafes’te tam ekranda bir tane kaydet.</string>
     <string name="upl_kept_until">%1$s tarihinde uygulamadan silinecek</string>
+    <string name="upl_pick_phone">Bu telefondan bir video seç</string>
+    <string name="upl_kinds">Tebeşir Kafes’te yapılan kayıtlar Tebeşir Kafes olarak paylaşılır. Telefonundaki diğer her video Video olarak paylaşılır. Ardından bir başlık ve kimlerin izleyebileceğini seçer, üç onay beyanını işaretlersin.</string>
+    <string name="cat_chalk_cage">Tebeşir Kafes</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Tümü</string>
+    <string name="vid_cat_videos">Videolar</string>
+    <string name="vid_empty_cat">Bu kategoride henüz video yok.</string>
+    <string name="up_category">Kategori: %1$s</string>
+    <string name="upl_too_long">Bu video %1$s uzunluğunda. Videolar en fazla %2$s olabilir.</string>
+    <string name="upl_too_large">Bu video %1$s boyutunda. Videolar en fazla %2$s olabilir.</string>
+    <string name="upl_unreadable">Bu video okunamıyor. Başka birini dene.</string>
+    <string name="up_copying">Video hazırlanıyor… %1$d%%</string>
+    <string name="up_err_space">Bu videoyu hazırlamak için telefonda yeterli boş alan yok.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints düğmeleri</string>
     <string name="paw_default_name">Düğme %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">Aramak için en az 2 karakter yazın.</string>
     <string name="se_none">“%1$s” için sonuç bulunamadı.</string>
     <string name="se_closed">Arama henüz açılmadı.</string>
+    <string name="gr_saving">Kaydediliyor…</string>
 </resources>

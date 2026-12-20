@@ -622,7 +622,6 @@
     <string name="upl_title">بارگذاری یک ضبط</string>
     <string name="upl_record_new">ضبط یک ویدیوی تازه در قفس گچی</string>
     <string name="upl_on_phone">ضبط‌های روی این گوشی</string>
-    <string name="upl_only_ours">فقط ضبط‌هایی که در DG Tempo ساخته شده‌اند قابل اشتراک‌گذاری‌اند. سپس یک عنوان و اینکه چه کسانی می‌توانند تماشا کنند را انتخاب می‌کنید و سه اظهار رضایت را علامت می‌زنید.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">از اول شروع شد: پیوند بارگذاری منقضی شده بود.</string>
     <string name="upl_dismiss">باشه</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">ادامه بارگذاری</string>
     <string name="upl_none">هیچ ضبطی روی این گوشی نیست. یکی را در قفس گچی به‌صورت تمام‌صفحه ضبط کنید.</string>
     <string name="upl_kept_until">در %1$s از برنامه پاک می‌شود</string>
+    <string name="upl_pick_phone">یک ویدیو از این گوشی انتخاب کنید</string>
+    <string name="upl_kinds">ضبط‌های قفس گچی با دستهٔ قفس گچی به اشتراک گذاشته می‌شوند. هر ویدیوی دیگری از گوشی شما با دستهٔ ویدیو به اشتراک گذاشته می‌شود. سپس عنوان و اینکه چه کسانی ببینند را انتخاب می‌کنید و سه بیانیهٔ رضایت را تیک می‌زنید.</string>
+    <string name="cat_chalk_cage">قفس گچی</string>
+    <string name="cat_video">ویدیو</string>
+    <string name="vid_cat_all">همه</string>
+    <string name="vid_cat_videos">ویدیوها</string>
+    <string name="vid_empty_cat">هنوز ویدیویی در این دسته نیست.</string>
+    <string name="up_category">دسته: %1$s</string>
+    <string name="upl_too_long">این ویدیو %1$s طول دارد. ویدیوها حداکثر %2$s می‌توانند باشند.</string>
+    <string name="upl_too_large">حجم این ویدیو %1$s است. ویدیوها حداکثر %2$s می‌توانند باشند.</string>
+    <string name="upl_unreadable">این ویدیو خوانده نمی‌شود. ویدیوی دیگری را امتحان کنید.</string>
+    <string name="up_copying">در حال آماده‌سازی ویدیو… %1$d%%</string>
+    <string name="up_err_space">فضای خالی کافی روی این گوشی برای آماده‌سازی این ویدیو نیست.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">دکمه‌های PawPrints</string>
     <string name="paw_default_name">دکمهٔ %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">برای جستجو دست‌کم ۲ نویسه بنویسید.</string>
     <string name="se_none">چیزی برای «%1$s» پیدا نشد.</string>
     <string name="se_closed">جستجو هنوز باز نشده است.</string>
+    <string name="gr_saving">در حال ذخیره…</string>
 </resources>

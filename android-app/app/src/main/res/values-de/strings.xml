@@ -622,7 +622,6 @@
     <string name="upl_title">Aufnahme hochladen</string>
     <string name="upl_record_new">Neue im Kreidekäfig aufnehmen</string>
     <string name="upl_on_phone">Aufnahmen auf diesem Handy</string>
-    <string name="upl_only_ours">Nur Aufnahmen aus DG Tempo können geteilt werden. Als Nächstes wählst du einen Titel und wer zusehen darf, und hakst die drei Einverständniserklärungen an.</string>
     <string name="upl_pct">%1$d%%</string>
     <string name="upl_restarted">Von vorn neu gestartet: Der Upload-Link war abgelaufen.</string>
     <string name="upl_dismiss">OK</string>
@@ -630,6 +629,19 @@
     <string name="upl_keep">Weiter hochladen</string>
     <string name="upl_none">Keine Aufnahmen auf diesem Handy. Nimm eine im Kreidekäfig im Vollbild auf.</string>
     <string name="upl_kept_until">Wird am %1$s aus der App gelöscht</string>
+    <string name="upl_pick_phone">Video von diesem Handy wählen</string>
+    <string name="upl_kinds">Aufnahmen aus dem Kreidekäfig werden als Kreidekäfig geteilt. Jedes andere Video von deinem Handy wird als Video geteilt. Danach wählst du einen Titel und wer zusehen darf und hakst die drei Einwilligungen ab.</string>
+    <string name="cat_chalk_cage">Kreidekäfig</string>
+    <string name="cat_video">Video</string>
+    <string name="vid_cat_all">Alle</string>
+    <string name="vid_cat_videos">Videos</string>
+    <string name="vid_empty_cat">In dieser Kategorie gibt es noch keine Videos.</string>
+    <string name="up_category">Kategorie: %1$s</string>
+    <string name="upl_too_long">Dieses Video ist %1$s lang. Videos dürfen bis zu %2$s lang sein.</string>
+    <string name="upl_too_large">Dieses Video ist %1$s groß. Videos dürfen bis zu %2$s groß sein.</string>
+    <string name="upl_unreadable">Dieses Video kann nicht gelesen werden. Versuch ein anderes.</string>
+    <string name="up_copying">Video wird vorbereitet… %1$d%%</string>
+    <string name="up_err_space">Nicht genug freier Speicher auf diesem Handy, um das Video vorzubereiten.</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints-Tasten</string>
     <string name="paw_default_name">Taste %1$d</string>
@@ -1128,4 +1140,5 @@
     <string name="se_min_chars">Gib mindestens 2 Zeichen ein, um zu suchen.</string>
     <string name="se_none">Nichts gefunden für „%1$s“.</string>
     <string name="se_closed">Die Suche ist noch nicht freigeschaltet.</string>
+    <string name="gr_saving">Wird gespeichert…</string>
 </resources>
