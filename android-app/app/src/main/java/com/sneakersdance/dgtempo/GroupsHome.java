@@ -1,0 +1,157 @@
+package com.sneakersdance.dgtempo;
+
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Groups home: My groups (invitations first, with Accept / Decline; unread counts; pending requests),
+ * Browse (search, open / invite-only, paging), Home (posts across my groups), and New group.
+ */
+final class GroupsHome extends GroupsScreen {
+    private static final int MINE = 0, BROWSE = 1, FEED = 2;
+    private int mode = MINE;
+    private String query = "", type = null;
+
+    GroupsHome(GroupsTab t) { super(t); }
+
+    @Override CharSequence title() { return a.getString(R.string.tab_groups); }
+
+    @Override void load() {
+        LinearLayout top = new LinearLayout(a);
+        top.setPadding(0, ui.dp(4), 0, ui.dp(6));
+        int[] names = {R.string.gr_mine, R.string.gr_browse, R.string.gr_home_feed};
+        Button[] seg = new Button[3];
+        for (int i = 0; i < 3; i++) {
+            Button b = new Button(a, null, 0, R.style.BtnGhost);
+            b.setText(names[i]); b.setAllCaps(false);
+            final int m = i;
+            b.setOnClickListener(v -> { mode = m; reload(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(44), 1);
+            if (i > 0) lp.setMarginStart(ui.dp(6));
+            top.addView(b, lp);
+            seg[i] = b;
+        }
+        ui.choose(seg, mode);
+        body.addView(top);
+        LinearLayout list = ui.vertical();
+        if (mode == MINE) mine(list);
+        else if (mode == BROWSE) browse(list);
+        else feed(list);
+        body.addView(list);
+    }
+
+    // ---------------------------------------------------------------- My groups
+
+    private void mine(LinearLayout list) {
+        ui.wide(list, R.string.gr_new_group, true, v -> open(new GroupsCreate(tab)));
+        View sp = spinner(list);
+        run(api::mine, groups -> {
+            list.removeView(sp);
+            List<GroupsApi.Group> invited = new ArrayList<>(), active = new ArrayList<>(), requested = new ArrayList<>();
+            for (GroupsApi.Group g : groups) {
+                if (g.me.invited) invited.add(g);
+                else if (g.me.active()) active.add(g);
+                else if (g.me.requested()) requested.add(g);
+            }
+            if (!invited.isEmpty()) {
+                ui.section(list, a.getString(R.string.gr_invitations));
+                for (GroupsApi.Group g : invited) inviteRow(list, g);
+            }
+            ui.section(list, a.getString(R.string.gr_mine));
+            if (active.isEmpty()) empty(list, R.string.gr_mine_empty);
+            for (GroupsApi.Group g : active) groupRow(list, g);
+            if (!requested.isEmpty()) {
+                ui.section(list, a.getString(R.string.gr_requests_sent));
+                for (GroupsApi.Group g : requested) requestRow(list, g);
+            }
+        }, e -> failed(list, e));
+    }
+
+    /** A group in a list: name, type and size, unread count; opens the group. */
+    void groupRow(LinearLayout list, GroupsApi.Group g) {
+        LinearLayout c = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+        LinearLayout line = new LinearLayout(a);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = ui.text(null, g.name, 16, ui.cText);
+        name.setTypeface(null, android.graphics.Typeface.BOLD);
+        name.setSingleLine(true); name.setEllipsize(TextUtils.TruncateAt.END);
+        line.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        if (g.unread > 0) ui.tag(line, ui.s(R.string.gr_unread_n, g.unread), ui.cAccent);
+        if (g.me.ownershipOffered) ui.tag(line, a.getString(R.string.gr_ownership_offered_tag), ui.cAccent);
+        if (g.me.active() && !"member".equals(g.me.role)) ui.tag(line, ui.roleLabel(g.me.role), ui.cMuted);
+        c.addView(line);
+        ui.muted(c, ui.meta(g));
+        if (!g.description.isEmpty()) {
+            TextView d = ui.text(c, g.description, 13, ui.cText);
+            d.setMaxLines(2); d.setEllipsize(TextUtils.TruncateAt.END);
+        }
+    }
+
+    private void inviteRow(LinearLayout list, GroupsApi.Group g) {
+        LinearLayout c = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+        TextView name = ui.text(c, g.name, 16, ui.cText);
+        name.setTypeface(null, android.graphics.Typeface.BOLD);
+        ui.muted(c, ui.meta(g));
+        ui.text(c, a.getString(R.string.gr_invited_you), 13, ui.cAccent);
+        LinearLayout b = ui.buttons(c);
+        ui.button(b, R.string.gr_accept, true, v -> ui.withRules(g, R.string.gr_accept,
+                agree -> act(() -> api.acceptInvite(g.slug, agree), null)));
+        ui.button(b, R.string.gr_decline, false, v -> act(() -> api.declineInvite(g.slug), null));
+    }
+
+    private void requestRow(LinearLayout list, GroupsApi.Group g) {
+        LinearLayout c = ui.tapCard(list, v -> open(new GroupsGroup(tab, g.slug, g.name)));
+        TextView name = ui.text(c, g.name, 16, ui.cText);
+        name.setTypeface(null, android.graphics.Typeface.BOLD);
+        ui.muted(c, a.getString(R.string.gr_request_pending));
+        LinearLayout b = ui.buttons(c);
+        ui.button(b, R.string.gr_cancel_request, false, v -> act(() -> api.leave(g.slug), null));
+    }
+
+    // ---------------------------------------------------------------- Browse
+
+    private void browse(LinearLayout list) {
+        LinearLayout searchRow = new LinearLayout(a);
+        searchRow.setGravity(Gravity.CENTER_VERTICAL);
+        EditText q = ui.field(null, R.string.gr_search_hint, false, 60, query);
+        q.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        searchRow.addView(q, new LinearLayout.LayoutParams(0, -2, 1));
+        Runnable search = () -> { query = q.getText().toString().trim(); reload(); };
+        q.setOnEditorActionListener((v, id, ev) -> { if (id == EditorInfo.IME_ACTION_SEARCH) { search.run(); return true; } return false; });
+        Button go = ui.button(searchRow, R.string.gr_search, true, v -> search.run());
+        ((LinearLayout.LayoutParams) go.getLayoutParams()).setMarginStart(ui.dp(8));
+        list.addView(searchRow);
+
+        LinearLayout filter = ui.buttons(list);
+        String[] types = {null, "open", "invite"};
+        int[] names = {R.string.gr_filter_all, R.string.gr_type_open, R.string.gr_type_invite};
+        Button[] seg = new Button[3];
+        int on = 0;
+        for (int i = 0; i < 3; i++) {
+            final String t = types[i];
+            seg[i] = ui.button(filter, names[i], false, v -> { type = t; reload(); });
+            if (TextUtils.equals(t, type)) on = i;
+        }
+        ui.choose(seg, on);
+        LinearLayout results = ui.vertical();
+        results.setPadding(0, ui.dp(8), 0, 0);
+        list.addView(results);
+        final String qq = query, tt = type;
+        pages(results, c -> api.browse(qq, tt, c), this::groupRow, null, R.string.gr_browse_empty);
+    }
+
+    // ---------------------------------------------------------------- Home feed
+
+    private void feed(LinearLayout list) {
+        pages(list, api::home, (l, p) -> GroupsGroup.postCard(this, l, p, true), null, R.string.gr_feed_empty);
+    }
+}

@@ -62,6 +62,7 @@ dependencies {
     implementation 'com.google.mlkit:pose-detection:18.0.0-beta5'      // follow-the-video: on-device body pose
     implementation 'com.google.zxing:core:3.5.3'      // QR code for the second screen's address
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'      // real org.json for the Groups DTO tests (android.jar only has stubs)
 }
 
 // AndroidX pulls kotlin-stdlib-jdk7/jdk8 1.6 next to kotlin-stdlib 1.8 (duplicate classes). Align them.

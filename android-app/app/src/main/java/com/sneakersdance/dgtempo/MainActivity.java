@@ -69,6 +69,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private static final int[] TABS = {R.id.tabSession, R.id.tabVideos, R.id.tabGroups, R.id.tabMessages, R.id.tabMe};
     private static int tab = T_SESSION, settingsFrom = 0;
     private VideosTab videosTab;
+    private GroupsTab groupsTab;
+    private static long featuresAt = 0;                  // when /me last told us which community tabs exist
     // static: survive a rotation or a language change, which recreate the activity
     private static int page = P_CONNECT, cameFrom = P_SETTINGS;
     private static String selKind = "coyote";
@@ -227,6 +229,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (inFullCage) exitFullCage();
+                else if (tab == T_GROUPS && groupsTab != null && groupsTab.back()) { /* closed a Groups screen */ }
                 else if (tab != T_SESSION) showSection(T_SESSION);
                 else if (page >= P_HOW) showPage(cameFrom);
                 else if (page == P_SETTINGS) showPage(settingsFrom);
@@ -377,6 +380,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     protected void onResume() {
         UploadService.resume(this);              // an upload that stopped (app closed, phone restarted) carries on by itself
         super.onResume();
+        refreshFeatures();
         showSection(tab);
         refreshPipParams();
         reportSelfWindow();
@@ -402,6 +406,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     protected void onPause() {
         super.onPause();
+        if (groupsTab != null) groupsTab.onHide();         // the bell polls only while the app is in the foreground
         reportSelfWindow();
     }
 
@@ -562,6 +567,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void setupTabs(boolean fresh) {
         if (fresh) tab = T_SESSION;
         videosTab = new VideosTab(this, findViewById(R.id.pageVideos));
+        groupsTab = new GroupsTab(this, findViewById(R.id.pageGroups));
+        applyCommunityTabs();
         for (int i = 0; i < TABS.length; i++) { final int t = i; findViewById(TABS[i]).setOnClickListener(v -> showSection(t)); }
         findViewById(R.id.armedStop).setOnClickListener(v -> { if (svc != null && svc.armed) svc.toggleArm(); });
         findViewById(R.id.armedOpen).setOnClickListener(v -> showSection(T_SESSION));
@@ -599,12 +606,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void showSection(int t) {
         if (findViewById(TABS[t]).getVisibility() != View.VISIBLE) t = T_SESSION;   // a section the site has not switched on
         if (tab == T_VIDEOS && t != T_VIDEOS && videosTab != null) videosTab.onHide();
+        if (t != T_GROUPS && groupsTab != null) groupsTab.onHide();
         tab = t;
         boolean session = t == T_SESSION;
         findViewById(R.id.sessionRoot).setVisibility(session ? View.VISIBLE : View.GONE);
         findViewById(R.id.otherRoot).setVisibility(session ? View.GONE : View.VISIBLE);
         findViewById(R.id.pageVideos).setVisibility(t == T_VIDEOS ? View.VISIBLE : View.GONE);
         findViewById(R.id.pageMe).setVisibility(t == T_ME ? View.VISIBLE : View.GONE);
+        findViewById(R.id.pageGroups).setVisibility(t == T_GROUPS ? View.VISIBLE : View.GONE);
         for (int i = 0; i < TABS.length; i++) {
             ViewGroup item = findViewById(TABS[i]);
             boolean on = i == t;
@@ -615,6 +624,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             label.setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
         }
         if (t == T_VIDEOS && videosTab != null) videosTab.onShow();
+        if (t == T_GROUPS && groupsTab != null) groupsTab.onShow();
         if (t == T_ME) { refreshMe(); checkUpdate(); }
         showPreview();
         updateArmedBar();
@@ -642,7 +652,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false); return; }
+        if (!in) { setCommunityTabs(false, false); featuresAt = 0; return; }
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
@@ -666,9 +676,39 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         }, "me").start();
     }
 
+    /**
+     * Groups appears only when signed in and /api/v1/me says `features.groups` (app-navigation.md).
+     * The last answer is kept so the tab doesn't blink at start; every /me fetch updates it. Messages
+     * is phase 4: not built yet, so its tab stays hidden whatever the site says.
+     */
     private void setCommunityTabs(boolean groups, boolean messages) {
+        getSharedPreferences("account", MODE_PRIVATE).edit().putBoolean("features_groups", groups).apply();
+        featuresAt = System.currentTimeMillis();
+        applyCommunityTabs();
+    }
+
+    private void applyCommunityTabs() {
+        boolean groups = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_groups", false);
         findViewById(R.id.tabGroups).setVisibility(groups ? View.VISIBLE : View.GONE);
-        findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
+        findViewById(R.id.tabMessages).setVisibility(View.GONE);
+        if (!groups && tab == T_GROUPS && getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) showSection(T_SESSION);
+    }
+
+    /** On return to the app: ask /me again (at most every 5 minutes) whether the community tabs are on. */
+    private void refreshFeatures() {
+        Account acct = new Account(this);
+        if (!acct.signedIn()) { applyCommunityTabs(); return; }
+        if (System.currentTimeMillis() - featuresAt < 5 * 60_000) return;
+        featuresAt = System.currentTimeMillis();
+        new Thread(() -> {
+            try {
+                org.json.JSONObject f = acct.me().optJSONObject("features");
+                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages")); });
+            } catch (Account.ApiError e) {
+                featuresAt = 0;
+                runOnUiThread(() -> { if (!isDestroyed()) applyCommunityTabs(); });
+            }
+        }, "features").start();
     }
 
     /** Me → Unlocked by sharing: paid videos earned by sharing; each opens on the website. */

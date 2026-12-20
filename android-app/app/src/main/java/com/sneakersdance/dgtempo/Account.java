@@ -36,7 +36,20 @@ final class Account {
     /** A failed call: `code` is the server's error code (or HTTP / NETWORK), used to pick a translated message. */
     static final class ApiError extends Exception {
         final int status; final String code;
-        ApiError(int status, String code, String message) { super(message); this.status = status; this.code = code; }
+        /** The server's `detail`, e.g. {limit: "posts_per_day"} for LIMIT or {field: "name"} for INVALID; may be null. */
+        final JSONObject detail;
+        ApiError(int status, String code, String message) { this(status, code, message, null); }
+        ApiError(int status, String code, String message, JSONObject detail) { super(message); this.status = status; this.code = code; this.detail = detail; }
+
+        /** From an error answer: `{ error: { code, message, detail? } }` (better-auth answers `{ code, message }`). */
+        static ApiError from(int status, JSONObject j) {
+            JSONObject err = j == null ? null : j.optJSONObject("error");
+            if (err != null) return new ApiError(status, err.optString("code", "HTTP_" + status), err.optString("message", ""), err.optJSONObject("detail"));
+            return new ApiError(status, j == null ? "HTTP_" + status : j.optString("code", "HTTP_" + status), j == null ? "" : j.optString("message", ""));
+        }
+
+        /** detail[key] as text, or null. */
+        String detail(String key) { return detail == null || detail.isNull(key) ? null : detail.optString(key, null); }
     }
 
     private final Context ctx;
@@ -121,12 +134,7 @@ final class Account {
             JSONObject j;
             try { j = text.isEmpty() ? new JSONObject() : new JSONObject(text); } catch (JSONException e) { j = new JSONObject(); }
             if (st == 401 && token != null && !path.startsWith("/api/auth/sign-in")) store(null);   // session ended
-            if (st >= 400) {
-                JSONObject err = j.optJSONObject("error");
-                String code = err != null ? err.optString("code", "HTTP_" + st) : j.optString("code", "HTTP_" + st);
-                String msg = err != null ? err.optString("message", "") : j.optString("message", "");
-                throw new ApiError(st, code, msg);
-            }
+            if (st >= 400) throw ApiError.from(st, j);
             return new Reply(st, j, c.getHeaderField("set-auth-token"));
         } catch (IOException e) {
             throw new ApiError(0, "NETWORK", e.getMessage());
