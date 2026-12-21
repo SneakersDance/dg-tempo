@@ -94,6 +94,8 @@ final class GroupsMediaPicker implements UploadService.Listener {
     private TextView status;
     private Button[] adds;
     private boolean listening = false, released = false;
+    /** Group chat: the post statements ticked once stay for this chat screen (the server takes them for a day). */
+    boolean keepConsent;
     /** Called when the list or a state changes (e.g. to enable Send). */
     Runnable onChange;
     /** Cover mode: the picture is uploaded and can be set. */
@@ -236,7 +238,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
     /** Sent: the uploads now belong to the post or message; the video keeps uploading. */
     void sent() {
         items.clear();
-        if (!"message".equals(context)) consentId = null;        // a new post asks again; a conversation keeps its consent
+        if (!"message".equals(context) && !keepConsent) consentId = null;   // a new post asks again; a conversation or chat keeps its consent
         refresh();
     }
 

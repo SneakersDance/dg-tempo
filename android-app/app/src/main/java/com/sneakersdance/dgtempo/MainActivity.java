@@ -606,14 +606,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         handlePush(intent);
     }
 
-    /** A tapped push (PushService): its conversation, post, shared video or follower's profile, or else the notifications list. */
+    /** A tapped push (PushService): its conversation, post, shared video, follower's profile or group chat, or else the notifications list. */
     private void handlePush(Intent i) {
         if (i == null || i.getStringExtra(PushText.X_PUSH) == null) return;
         String conv = i.getStringExtra(PushText.X_CONVERSATION), post = i.getStringExtra(PushText.X_POST);
         String video = i.getStringExtra(PushText.X_VIDEO), profile = i.getStringExtra(PushText.X_PROFILE);
+        String chat = i.getStringExtra(PushText.X_CHAT), chatName = i.getStringExtra(PushText.X_CHAT_NAME);
         i.removeExtra(PushText.X_PUSH); i.removeExtra(PushText.X_CONVERSATION); i.removeExtra(PushText.X_POST);
         i.removeExtra(PushText.X_VIDEO); i.removeExtra(PushText.X_PROFILE);
-        switch (PushText.route(conv, post, video, profile)) {
+        i.removeExtra(PushText.X_CHAT); i.removeExtra(PushText.X_CHAT_NAME);
+        switch (PushText.route(conv, post, video, profile, chat)) {
             case CONVERSATION:
                 showSection(T_MESSAGES);
                 if (tab == T_MESSAGES) { messagesTab.openFromPush(new MessagesConversation(messagesTab, conv)); return; }
@@ -626,6 +628,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 return;
             case VIDEO:                           // someone I follow shared a video
                 if (new Account(this).signedIn()) WatchActivity.open(this, video);
+                return;
+            case CHAT:                            // mentioned in a group chat, or a message of mine removed there
+                showSection(T_GROUPS);
+                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsChat(groupsTab, chat, chatName));
                 return;
             case PROFILE:                         // someone followed me
                 showSection(T_GROUPS);

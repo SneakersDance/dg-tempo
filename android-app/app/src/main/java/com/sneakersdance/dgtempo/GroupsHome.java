@@ -115,6 +115,7 @@ final class GroupsHome extends GroupsScreen {
         name.setSingleLine(true); name.setEllipsize(TextUtils.TruncateAt.END);
         line.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
         if (g.unread > 0) ui.tag(line, ui.s(R.string.gr_unread_n, g.unread), ui.cAccent);
+        if (g.chatUnread > 0 && g.chatEnabled) ui.tag(line, ui.s(R.string.ch_chat_n, ChatLogic.badge(g.chatUnread)), ui.cAccent);
         if (g.me.ownershipOffered) ui.tag(line, a.getString(R.string.gr_ownership_offered_tag), ui.cAccent);
         if (g.me.active() && !"member".equals(g.me.role)) ui.tag(line, ui.roleLabel(g.me.role), ui.cMuted);
         c.addView(line);

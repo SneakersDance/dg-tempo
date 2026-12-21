@@ -35,6 +35,7 @@ public final class PushService extends FirebaseMessagingService {
         PushText p = PushText.from(data, l::getString);
         if (p == null) return;
         if (p.conversationId != null && p.conversationId.equals(MessagesConversation.openId)) return;   // reading it right now
+        if ("chat_mention".equals(p.kind) && p.chatSlug != null && p.chatSlug.equals(GroupsChat.openSlug)) return;   // in that chat right now
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         Push.channels(this);
 

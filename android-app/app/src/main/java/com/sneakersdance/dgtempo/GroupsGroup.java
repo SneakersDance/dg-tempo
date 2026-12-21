@@ -26,6 +26,17 @@ final class GroupsGroup extends GroupsScreen {
 
     GroupsGroup(GroupsTab t, String slug, String name) { super(t); this.slug = slug; this.name = name; }
 
+    /** The "Chat" segment (members, and moderators while it is off), with the unread count. */
+    private android.widget.Button chatButton;
+    private int chatUnread = 0;
+
+    private void chatLabel(int unread) {
+        if (chatButton == null) return;
+        String n = ChatLogic.badge(unread);
+        if (!g.chatEnabled) chatButton.setText(R.string.ch_chat_off);
+        else chatButton.setText(n.isEmpty() ? a.getString(R.string.ch_chat) : ui.s(R.string.ch_chat_n, n));
+    }
+
     @Override CharSequence title() { return name == null ? a.getString(R.string.tab_groups) : name; }
 
     @Override void load() {
@@ -71,7 +82,7 @@ final class GroupsGroup extends GroupsScreen {
         }
         if (me.active() || me.siteAdmin())
             ui.button(b, me.canModerate ? R.string.gr_members_mod : R.string.gr_members, false, v -> open(new GroupsMembers(tab, g)));
-        if (me.canEdit || me.canOwn) ui.button(b, R.string.gr_settings, false, v -> open(new GroupsSettings(tab, g)));
+        if (me.canEdit || me.canOwn || me.canModerate) ui.button(b, R.string.gr_settings, false, v -> open(new GroupsSettings(tab, g)));
         ui.button(b, R.string.gr_about, false, v -> open(new GroupsAbout(tab, g)));
         if (me.active() && !me.owner()) ui.button(b, R.string.gr_leave, false,
                 v -> ui.confirm(ui.s(R.string.gr_leave_q, g.name), R.string.gr_leave, () -> act(() -> api.leave(slug), tab::popToRoot)));
@@ -89,14 +100,25 @@ final class GroupsGroup extends GroupsScreen {
             ui.text(c, a.getString(R.string.gr_read_only), 13, ui.cMuted);
         }
 
+        // The chat: members only (also in open groups); while it is off, only moderators see it.
+        boolean chatMember = me.active() || me.siteAdmin();
+        if (!chatMember && g.chatEnabled && !"archived".equals(g.status)) ui.text(head, a.getString(R.string.ch_join), 13, ui.cMuted).setPadding(0, ui.dp(6), 0, 0);
+
         if (!me.canRead) {
             empty(body, R.string.gr_members_only);
             return;
         }
+        boolean chat = chatMember && (g.chatEnabled || me.canModerate);
         LinearLayout seg = new LinearLayout(a);
         seg.setPadding(0, 0, 0, ui.dp(6));
         int[] names = {R.string.gr_posts, R.string.li_listings};
         android.widget.Button[] sb = new android.widget.Button[2];
+        if (chat) {
+            chatButton = new android.widget.Button(a, null, 0, R.style.BtnGhost);
+            chatButton.setAllCaps(false);
+            chatLabel(chatUnread);
+            chatButton.setOnClickListener(v -> open(new GroupsChat(tab, g)));
+        } else chatButton = null;
         for (int i = 0; i < 2; i++) {
             android.widget.Button x = new android.widget.Button(a, null, 0, R.style.BtnGhost);
             x.setText(names[i]); x.setAllCaps(false);
@@ -108,6 +130,19 @@ final class GroupsGroup extends GroupsScreen {
             sb[i] = x;
         }
         ui.choose(sb, listings ? 1 : 0);
+        if (chatButton != null) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(42), 1);
+            lp.setMarginStart(ui.dp(6));
+            seg.addView(chatButton, lp);
+            if (g.me.active()) {
+                final android.widget.Button cb = chatButton;
+                run(api::chatUnread, m -> {
+                    Integer n = m.get(g.id);
+                    chatUnread = n == null ? 0 : n;
+                    if (chatButton == cb) chatLabel(chatUnread);
+                }, e -> {});
+            }
+        }
         body.addView(seg);
         LinearLayout feed = ui.vertical();
         if (listings) {

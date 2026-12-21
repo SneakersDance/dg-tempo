@@ -47,6 +47,8 @@ final class GroupsTab {
     private boolean shown = false;
     /** The signed-in member's user id, to hide actions on oneself. */
     String myId;
+    /** My @handle (without @), for highlighting mentions in group chats; null until known. */
+    String myHandle;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final PollBackoff backoff = new PollBackoff();
@@ -150,8 +152,8 @@ final class GroupsTab {
         if (myId == null) new Thread(() -> {
             try {
                 org.json.JSONObject p = acct.me().optJSONObject("profile");
-                String id = GroupsApi.str(p, "id");
-                a.runOnUiThread(() -> myId = id);
+                String id = GroupsApi.str(p, "id"), handle = GroupsApi.str(p, "handle");
+                a.runOnUiThread(() -> { myId = id; myHandle = handle; });
             } catch (Account.ApiError ignored) {}
         }, "groups-me").start();
         if (showing != null) showing.onForeground();
@@ -180,7 +182,7 @@ final class GroupsTab {
         for (GroupsScreen s : stack) { s.alive = false; s.onClosed(); }
         showing = null;
         stack.clear();
-        myId = null;
+        myId = null; myHandle = null;
     }
 
     // ---------------------------------------------------------------- the stack

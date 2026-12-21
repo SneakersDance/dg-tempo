@@ -19,10 +19,10 @@ final class PushText {
 
     /** Intent extras for MainActivity (a tapped push). */
     static final String X_PUSH = "push", X_CONVERSATION = "pushConversation", X_POST = "pushPost",
-            X_VIDEO = "pushVideo", X_PROFILE = "pushProfile";
+            X_VIDEO = "pushVideo", X_PROFILE = "pushProfile", X_CHAT = "pushChat", X_CHAT_NAME = "pushChatName";
 
     /** Where a tapped push (or a row of the bell's list) leads. */
-    enum Route { CONVERSATION, POST, VIDEO, PROFILE, NOTIFICATIONS }
+    enum Route { CONVERSATION, POST, VIDEO, PROFILE, CHAT, NOTIFICATIONS }
 
     /** The app's strings: Context.getString in the app, the English strings.xml in tests. */
     interface Strings { String get(int res); }
@@ -31,25 +31,47 @@ final class PushText {
     final String conversationId, postId;
     /** A shared video (following_video), and a member's handle (followed: whose profile opens). */
     final String videoId, profileHandle;
+    /** A group chat (chat_mention, chat_removed): the group's slug and name, which a tap opens. */
+    final String chatSlug, chatName;
+    /** The kind of a notification push ("" for a message). */
+    final String kind;
 
     private PushText(String title, String text, String channel, String tag, String conversationId, String postId,
                      String videoId, String profileHandle) {
-        this.title = title; this.text = text; this.channel = channel; this.tag = tag;
-        this.conversationId = conversationId; this.postId = postId; this.videoId = videoId; this.profileHandle = profileHandle;
+        this(title, text, channel, tag, conversationId, postId, videoId, profileHandle, null, null, "");
     }
 
-    /** What a tap opens: a conversation, else a post, else a video, else a profile, else the notifications list. */
-    Route route() { return route(conversationId, postId, videoId, profileHandle); }
+    private PushText(String title, String text, String channel, String tag, String conversationId, String postId,
+                     String videoId, String profileHandle, String chatSlug, String chatName, String kind) {
+        this.title = title; this.text = text; this.channel = channel; this.tag = tag;
+        this.conversationId = conversationId; this.postId = postId; this.videoId = videoId; this.profileHandle = profileHandle;
+        this.chatSlug = chatSlug; this.chatName = chatName; this.kind = kind;
+    }
 
-    static Route route(String conversationId, String postId) { return route(conversationId, postId, null, null); }
+    /** What a tap opens: a conversation, else a post, else a video, else a profile, else a group chat, else the notifications list. */
+    Route route() { return route(conversationId, postId, videoId, profileHandle, chatSlug); }
+
+    static Route route(String conversationId, String postId) { return route(conversationId, postId, null, null, null); }
 
     static Route route(String conversationId, String postId, String videoId, String profileHandle) {
+        return route(conversationId, postId, videoId, profileHandle, null);
+    }
+
+    static Route route(String conversationId, String postId, String videoId, String profileHandle, String chatSlug) {
         if (!empty(conversationId)) return Route.CONVERSATION;
         if (!empty(postId)) return Route.POST;
         if (!empty(videoId)) return Route.VIDEO;
         if (!empty(profileHandle)) return Route.PROFILE;
+        if (!empty(chatSlug)) return Route.CHAT;
         return Route.NOTIFICATIONS;
     }
+
+    /** The group chat a notification opens: its group's, only for the chat kinds. */
+    static String chatFor(String kind, String groupSlug) {
+        return isChat(kind) ? blankToNull(groupSlug) : null;
+    }
+
+    static boolean isChat(String kind) { return "chat_mention".equals(kind) || "chat_removed".equals(kind); }
 
     /** The profile a notification opens: the actor's, only for "followed" (other kinds point at their post or group). */
     static String profileFor(String kind, String actorHandle) {
@@ -64,6 +86,7 @@ final class PushText {
         if (!empty(postId)) m.put(X_POST, postId);
         if (!empty(videoId)) m.put(X_VIDEO, videoId);
         if (!empty(profileHandle)) m.put(X_PROFILE, profileHandle);
+        if (!empty(chatSlug)) { m.put(X_CHAT, chatSlug); if (!empty(chatName)) m.put(X_CHAT_NAME, chatName); }
         return m;
     }
 
@@ -86,6 +109,7 @@ final class PushText {
         String grpName = blankToNull(d.get("groupName"));
         String grp = grpName != null ? grpName : s.get(R.string.gr_a_group);
         String video = blankToNull(d.get("tempoVideoId")), profile = profileFor(kind, d.get("actorHandle"));
+        String chat = chatFor(kind, d.get("groupSlug"));
         String text = notificationText(kind, who, grp, s);
         boolean message = "message_request".equals(kind);
         String title = message ? s.get(R.string.tab_messages)
@@ -95,7 +119,7 @@ final class PushText {
         // the same collapse keys as the site (src/lib/notifications.ts): c:, p:, v:
         String tag = conv != null ? "c:" + conv : post != null ? "p:" + post : video != null ? "v:" + video
                 : "n:" + (blankToNull(d.get("notificationId")) != null ? d.get("notificationId") : kind + ":" + grp);
-        return new PushText(title, text, message ? CH_MESSAGES : CH_GROUPS, tag, conv, post, video, profile);
+        return new PushText(title, text, message ? CH_MESSAGES : CH_GROUPS, tag, conv, post, video, profile, chat, grpName, kind);
     }
 
     /** The same sentences as the bell's list (GroupsNotifications). */
@@ -124,6 +148,8 @@ final class PushText {
             case "following_post": return fmt(s, R.string.fo_n_post, who, grp);
             case "following_listing": return fmt(s, R.string.fo_n_listing, who, grp);
             case "following_video": return fmt(s, R.string.fo_n_video, who);
+            case "chat_mention": return fmt(s, R.string.ch_n_mention, who, grp);
+            case "chat_removed": return fmt(s, R.string.ch_n_removed, grp);
             default: return fmt(s, R.string.gr_n_other, grp);
         }
     }
