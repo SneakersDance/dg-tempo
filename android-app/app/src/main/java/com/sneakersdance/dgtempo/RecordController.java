@@ -75,7 +75,7 @@ final class RecordController {
         SharedPreferences p = prefs(a);
         String[] items = { a.getString(R.string.rec_opt_overlay), a.getString(R.string.rec_opt_watermark), a.getString(R.string.rec_opt_mic),
                 a.getString(R.string.rec_opt_wifi) };
-        boolean[] on = { p.getBoolean("overlay", true), p.getBoolean("mark", true), p.getBoolean("mic", false), p.getBoolean("wifiOnly", false) };
+        boolean[] on = { p.getBoolean("overlay", true), p.getBoolean("mark", true), p.getBoolean("mic", true), p.getBoolean("wifiOnly", false) };
         new AlertDialog.Builder(a)
                 .setTitle(R.string.rec_opt_title)
                 .setMultiChoiceItems(items, on, (d, i, v) -> on[i] = v)
@@ -96,7 +96,7 @@ final class RecordController {
         if (!dir.isDirectory() && !dir.mkdirs()) { Toast.makeText(a, R.string.rec_failed, Toast.LENGTH_LONG).show(); return; }
         if (dir.getUsableSpace() < 200L * 1024 * 1024) { Toast.makeText(a, R.string.rec_no_space, Toast.LENGTH_LONG).show(); return; }
         SharedPreferences p = prefs(a);
-        boolean mic = p.getBoolean("mic", false)
+        boolean mic = p.getBoolean("mic", true)
                 && ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
         c.recorder.watermark = p.getBoolean("mark", true);
         boolean withOverlay = p.getBoolean("overlay", true);
