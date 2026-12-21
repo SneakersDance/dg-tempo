@@ -28,6 +28,7 @@ final class GroupsNotifications extends GroupsScreen {
     private void row(LinearLayout list, GroupsApi.Notification n) {
         LinearLayout c = ui.tapCard(list, v -> {
             if ("message_request".equals(n.kind) && n.conversationId != null) open(new MessagesConversation(tab, n.conversationId));
+            else if (PushText.chatFor(n.kind, n.groupSlug) != null) open(new GroupsChat(tab, n.groupSlug, n.groupName));
             else if (n.postId != null) open(new GroupsPost(tab, n.postId));
             else if (n.tempoVideoId != null) WatchActivity.open(a, n.tempoVideoId);
             else if (PushText.profileFor(n.kind, n.actor == null ? null : n.actor.handle) != null) open(new GroupsMemberProfile(tab, n.actor.handle));
@@ -35,7 +36,8 @@ final class GroupsNotifications extends GroupsScreen {
         });
         TextView t = ui.text(c, text(n), 14, ui.cText);
         if (!n.read) t.setTypeface(null, Typeface.BOLD);
-        if (n.detail != null) ui.text(c, n.detail, 13, ui.cMuted);
+        if (n.detail != null && "chat_removed".equals(n.kind)) ui.text(c, ui.s(R.string.gr_removed_reason, n.detail), 13, ui.cMuted);
+        else if (n.detail != null && !"chat_mention".equals(n.kind)) ui.text(c, n.detail, 13, ui.cMuted);   // a mention's detail is a message id
         ui.muted(c, ui.ago(n.createdAt));
     }
 

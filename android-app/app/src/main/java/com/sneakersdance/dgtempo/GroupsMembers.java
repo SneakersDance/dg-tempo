@@ -139,8 +139,8 @@ final class GroupsMembers extends GroupsScreen {
         if (rs.isEmpty()) empty(list, R.string.gr_no_reports);
         for (GroupsApi.ModReport r : rs) {
             LinearLayout c = ui.card(list);
-            boolean post = "post".equals(r.targetKind);
-            ui.text(c, ui.s(post ? R.string.gr_report_on_post : R.string.gr_report_on_comment, r.count), 14, ui.cText)
+            boolean post = "post".equals(r.targetKind), chat = "chat".equals(r.targetKind);
+            ui.text(c, ui.s(chat ? R.string.ch_report_on : post ? R.string.gr_report_on_post : R.string.gr_report_on_comment, r.count), 14, ui.cText)
                     .setTypeface(null, android.graphics.Typeface.BOLD);
             StringBuilder why = new StringBuilder();
             for (Map.Entry<String, Integer> e : r.reasons.entrySet()) {
@@ -153,8 +153,13 @@ final class GroupsMembers extends GroupsScreen {
             TextView ex = ui.text(c, r.excerpt, 14, ui.cText);
             ex.setMaxLines(4); ex.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout b = ui.buttons(c);
-            if (r.postId != null && !r.postId.isEmpty()) ui.button(b, R.string.gr_open, false, v -> open(new GroupsPost(tab, r.postId)));
-            if ("visible".equals(r.status)) ui.button(b, R.string.gr_remove, true, v -> ui.askReason(reason -> act(() -> {
+            if (chat) ui.button(b, R.string.ch_open, false, v -> open(new GroupsChat(tab, g)));
+            else if (r.postId != null && !r.postId.isEmpty()) ui.button(b, R.string.gr_open, false, v -> open(new GroupsPost(tab, r.postId)));
+            if (chat && "visible".equals(r.status)) ui.button(b, R.string.gr_remove, true, v -> GroupsChat.askRemove(ui, reason -> act(() -> {
+                api.moderateChat(r.targetId, true, reason);
+                api.closeReports(g.slug, r.targetKind, r.targetId, true);
+            }, null)));
+            else if ("visible".equals(r.status)) ui.button(b, R.string.gr_remove, true, v -> ui.askReason(reason -> act(() -> {
                 if (post) api.removePost(r.targetId, reason); else api.removeComment(r.targetId, reason);
                 api.closeReports(g.slug, r.targetKind, r.targetId, true);
             }, null)));
@@ -186,6 +191,7 @@ final class GroupsMembers extends GroupsScreen {
             if (e.reason != null) ui.text(c, e.reason, 13, ui.cMuted);
             ui.muted(c, ui.ago(e.createdAt));
             if (e.postId != null) c.setOnClickListener(v -> open(new GroupsPost(tab, e.postId)));
+            else if (e.action.endsWith("_chat") || e.action.startsWith("chat_")) c.setOnClickListener(v -> open(new GroupsChat(tab, g)));
         }
     }
 
@@ -211,6 +217,10 @@ final class GroupsMembers extends GroupsScreen {
             case "offer_ownership": return a.getString(R.string.gr_log_offer_ownership);
             case "ownership_accepted": return a.getString(R.string.gr_log_ownership_accepted);
             case "delete_group": return a.getString(R.string.gr_log_delete_group);
+            case "remove_chat": return a.getString(R.string.ch_log_remove);
+            case "restore_chat": return a.getString(R.string.ch_log_restore);
+            case "chat_on": return a.getString(R.string.ch_log_on);
+            case "chat_off": return a.getString(R.string.ch_log_off);
             default: return action;
         }
     }

@@ -106,7 +106,8 @@ public class PushTest {
         String[] kinds = {"join_approved", "join_refused", "invited", "join_requested", "comment", "reply", "post_removed",
                 "comment_removed", "post_taken_down", "comment_taken_down", "made_moderator", "ownership_offered",
                 "ownership_accepted", "group_hidden", "listing_confirm", "listing_confirmed", "listing_declined",
-                "listing_withdrawn", "message_request", "followed", "following_post", "following_listing", "following_video"};
+                "listing_withdrawn", "message_request", "followed", "following_post", "following_listing", "following_video",
+                "chat_mention", "chat_removed"};
         String other = PushText.notificationText("something_new", "Ann", "Kicks", S);
         assertEquals("Something new in Kicks.", other);
         java.util.Set<String> seen = new java.util.HashSet<>();
@@ -116,6 +117,36 @@ public class PushTest {
             assertFalse(k, t.contains("%"));
             assertTrue(k, seen.add(t));
         }
+    }
+
+    @Test public void chatMentionOpensTheGroupChat() {
+        PushText p = PushText.from(data("type", "notification", "kind", "chat_mention", "notificationId", "n9",
+                "actorHandle", "ann", "actorName", "Ann", "groupSlug", "kicks", "groupName", "Kicks"), S);
+        assertNotNull(p);
+        assertEquals("Ann · @ann mentioned you in the Kicks chat.", p.text);
+        assertEquals("Kicks", p.title);
+        assertEquals(PushText.CH_GROUPS, p.channel);
+        assertEquals("n:n9", p.tag);
+        assertEquals(PushText.Route.CHAT, p.route());
+        assertEquals("kicks", p.extras().get(PushText.X_CHAT));
+        assertEquals("Kicks", p.extras().get(PushText.X_CHAT_NAME));
+        assertEquals("chat_mention", p.kind);
+    }
+
+    @Test public void chatRemovedOpensTheGroupChat() {
+        PushText p = PushText.from(data("type", "notification", "kind", "chat_removed", "notificationId", "n10",
+                "groupSlug", "kicks", "groupName", "Kicks"), S);
+        assertNotNull(p);
+        assertEquals("A moderator removed your message in the Kicks chat.", p.text);
+        assertEquals(PushText.Route.CHAT, p.route());
+        // other kinds with a group still go to the bell's list, not to the chat
+        PushText q = PushText.from(data("type", "notification", "kind", "join_approved", "notificationId", "n11",
+                "groupSlug", "kicks", "groupName", "Kicks"), S);
+        assertEquals(PushText.Route.NOTIFICATIONS, q.route());
+        assertNull(q.extras().get(PushText.X_CHAT));
+        // a chat push without its group: the list
+        PushText r = PushText.from(data("type", "notification", "kind", "chat_mention", "notificationId", "n12"), S);
+        assertEquals(PushText.Route.NOTIFICATIONS, r.route());
     }
 
     @Test public void unknownPushesShowNothing() {

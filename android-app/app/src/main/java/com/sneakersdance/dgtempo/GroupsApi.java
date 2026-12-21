@@ -75,6 +75,10 @@ final class GroupsApi {
         /** Signed address of the cover picture (short-lived), or null. */
         String coverUrl;
         int members, unread = -1;      // unread: only in "My groups", -1 elsewhere
+        /** Unread chat messages (capped at 100 = "99+"): only in "My groups" for active members, -1 elsewhere. */
+        int chatUnread = -1;
+        /** The group chat is on (docs/groups/chat.md); an older server without the field: off. */
+        boolean chatEnabled;
         Profile owner;
         /** Null from an older server without the field; then the app asks the members list. */
         List<Profile> moderators;
@@ -88,6 +92,8 @@ final class GroupsApi {
             g.coverUrl = str(o, "coverUrl");
             g.type = o.optString("type", "open"); g.status = o.optString("status", "active"); g.createdAt = str(o, "createdAt");
             g.members = o.optInt("members"); g.unread = o.has("unread") && !o.isNull("unread") ? o.optInt("unread") : -1;
+            g.chatUnread = o.has("chatUnread") && !o.isNull("chatUnread") ? Math.max(0, o.optInt("chatUnread")) : -1;
+            g.chatEnabled = o.optBoolean("chatEnabled");
             g.owner = Profile.from(o.optJSONObject("owner"));
             JSONArray mods = o.optJSONArray("moderators");
             if (mods != null) {
@@ -99,6 +105,7 @@ final class GroupsApi {
             return g;
         }
         boolean open() { return "open".equals(type); }
+        boolean archived() { return "archived".equals(status); }
         boolean hasRules() { return rules != null && !rules.trim().isEmpty(); }
     }
 
@@ -637,6 +644,62 @@ final class GroupsApi {
         }
     }
 
+    // ---------------------------------------------------------------- group chat (docs/groups/chat.md)
+
+    /** One chat message (website src/lib/groups/chat.ts, ChatMessageDto). */
+    static final class ChatMessage {
+        String id, body, status, createdAt;
+        /** Null for a deleted account. */
+        Profile sender;
+        boolean mine, canDelete, canRemove, canRestore;
+        /** The message this one answers, or null; its sender's name and the start of its text (null: deleted or removed). */
+        String replyToId, replyName, replyExcerpt;
+        List<Media> media = new ArrayList<>();
+        static ChatMessage from(JSONObject o) {
+            ChatMessage m = new ChatMessage();
+            m.id = str(o, "id"); m.sender = Profile.from(o.optJSONObject("sender")); m.mine = o.optBoolean("mine");
+            m.body = str(o, "body"); m.status = o.optString("status", "visible"); m.createdAt = str(o, "createdAt");
+            JSONObject r = o.optJSONObject("replyTo");
+            if (r != null) { m.replyToId = str(r, "id"); m.replyName = str(r, "senderName"); m.replyExcerpt = str(r, "excerpt"); }
+            m.media = list(o.optJSONArray("media"), Media::from);
+            m.canDelete = o.optBoolean("canDelete"); m.canRemove = o.optBoolean("canRemove"); m.canRestore = o.optBoolean("canRestore");
+            return m;
+        }
+        boolean visible() { return "visible".equals(status); }
+        boolean deleted() { return "deleted".equals(status); }
+        /** Removed by a moderator, or hidden after reports. */
+        boolean removed() { return "removed".equals(status) || "taken_down".equals(status); }
+        /** Only a placeholder: deleted, or removed and I'm not a moderator. */
+        boolean gone() { return body == null; }
+        boolean isReply() { return replyToId != null; }
+    }
+
+    /** ChatState: the group, and what I may do in its chat (also the answer to switching it). */
+    static final class ChatState {
+        String groupId, slug, name;
+        boolean chatEnabled, canSend, canModerate;
+        static ChatState from(JSONObject o) {
+            ChatState s = new ChatState();
+            if (o == null) return s;
+            JSONObject g = o.optJSONObject("group");
+            if (g != null) { s.groupId = str(g, "id"); s.slug = str(g, "slug"); s.name = g.optString("name", ""); s.chatEnabled = g.optBoolean("chatEnabled"); }
+            s.canSend = o.optBoolean("canSend"); s.canModerate = o.optBoolean("canModerate");
+            return s;
+        }
+    }
+
+    /** GET /groups/{slug}/chat: oldest first, 50 a page; `changed` with ?since=; `serverTime` is the next `since`. */
+    static final class ChatPage {
+        final ChatState state; final List<ChatMessage> items, changed; final boolean hasOlder; final String serverTime;
+        ChatPage(ChatState st, List<ChatMessage> items, List<ChatMessage> changed, boolean older, String t) {
+            state = st; this.items = items; this.changed = changed; hasOlder = older; serverTime = t;
+        }
+        static ChatPage from(JSONObject o) {
+            return new ChatPage(ChatState.from(o), list(o.optJSONArray("items"), ChatMessage::from), list(o.optJSONArray("changed"), ChatMessage::from),
+                    o.optBoolean("hasOlder"), str(o, "serverTime"));
+        }
+    }
+
     interface Parser<T> { T from(JSONObject o); }
 
     static <T> List<T> list(JSONArray a, Parser<T> p) {
@@ -1027,6 +1090,39 @@ final class GroupsApi {
     /** anyone or groups. */
     MessagePrefs setMessagePrefs(String requestsFrom) throws Account.ApiError {
         return MessagePrefs.from(send("PUT", "/api/v1/me/message-prefs", obj("requestsFrom", requestsFrom)));
+    }
+
+    // ---------------------------------------------------------------- group chat
+
+    static String chatPath(String slug, String after, String before, String since) {
+        return q(g(slug) + "/chat", "after", after, "before", before, "since", since);
+    }
+    /** The newest page (all null), older ones (`before`), or the poll (`after` + `since`). Marks the chat read unless `before`. */
+    ChatPage chat(String slug, String after, String before, String since) throws Account.ApiError {
+        return ChatPage.from(get(chatPath(slug, after, before, since)));
+    }
+    /** Text and/or pictures or a video (uploaded with post statements); optionally a reply to a message. */
+    ChatMessage sendChat(String slug, String body, String replyToId, List<String> mediaIds) throws Account.ApiError {
+        return ChatMessage.from(send("POST", g(slug) + "/chat", withMedia(obj("body", body, "replyToId", replyToId), mediaIds)));
+    }
+    /** The owner or a moderator switches the chat on or off. */
+    ChatState setChatEnabled(String slug, boolean on) throws Account.ApiError {
+        return ChatState.from(send("PATCH", g(slug) + "/chat", obj("enabled", on)));
+    }
+    void deleteChat(String id) throws Account.ApiError { send("DELETE", "/api/v1/chat/" + enc(id), null); }
+    /** A moderator removes (with an optional reason) or restores a message; returns it as it is now. */
+    ChatMessage moderateChat(String id, boolean remove, String reason) throws Account.ApiError {
+        return ChatMessage.from(send("POST", "/api/v1/chat/" + enc(id) + "/moderate", obj("remove", remove, "reason", reason)));
+    }
+    /** Unread chat messages per group id (only groups with any). */
+    Map<String, Integer> chatUnread() throws Account.ApiError {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        JSONArray a = get("/api/v1/chat/unread").optJSONArray("groups");
+        if (a != null) for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o != null && str(o, "groupId") != null) m.put(str(o, "groupId"), Math.max(0, o.optInt("unread")));
+        }
+        return m;
     }
 
     // ---------------------------------------------------------------- media (phase 3)

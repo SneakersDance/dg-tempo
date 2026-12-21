@@ -35,6 +35,7 @@ final class GroupsSettings extends GroupsScreen {
             });
         }
         if (g.me.canEdit && GroupsTab.mediaOn) cover();
+        if (g.me.canModerate) chatSwitch();
         if (!g.me.canOwn) return;
 
         ui.section(body, a.getString(R.string.gr_ownership));
@@ -80,6 +81,30 @@ final class GroupsSettings extends GroupsScreen {
     }
 
     @Override void onClosed() { if (coverPicker != null) coverPicker.release(); }
+
+    /** The owner and moderators switch the group chat on or off (docs/groups/chat.md); messages are kept. */
+    private void chatSwitch() {
+        ui.section(body, a.getString(R.string.ch_switch));
+        androidx.appcompat.widget.SwitchCompat sw = new androidx.appcompat.widget.SwitchCompat(a);
+        sw.setText(R.string.ch_switch);
+        sw.setTextColor(ui.cText);
+        sw.setTextSize(15);
+        sw.setChecked(g.chatEnabled);
+        sw.setOnCheckedChangeListener((v, on) -> {
+            if (on == g.chatEnabled) return;
+            submit(sw, () -> api.setChatEnabled(g.slug, on), st -> {
+                g.chatEnabled = st == null ? on : st.chatEnabled;
+                sw.setChecked(g.chatEnabled);
+                ui.toast(R.string.acct_saved);
+                tab.markStale();
+            }, e -> {
+                sw.setChecked(g.chatEnabled);            // back to what the server has
+                ui.toast(ui.error(e));
+            });
+        });
+        body.addView(sw);
+        ui.muted(body, a.getString(R.string.ch_switch_help));
+    }
 
     private void pickNewOwner() {
         run(() -> api.members(g.slug, "active"), ms -> {
