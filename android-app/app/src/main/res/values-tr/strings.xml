@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Daveti iptal et</string>
     <string name="gr_cancel_invite_q">Bu davet geri alınsın mı?</string>
     <string name="gr_log_cancel_invite">bir daveti geri aldı</string>
+    <string name="fo_follow">Takip et</string>
+    <string name="fo_is_following">Takip ediliyor</string>
+    <string name="fo_unfollow">Takibi bırak</string>
+    <string name="fo_unfollow_q">%1$s takibi bırakılsın mı? Gönderileri ve videoları Takip akışından çıkar.</string>
+    <string name="fo_notify">Paylaşım yaptığında bana bildir</string>
+    <string name="fo_follows_you">Seni takip ediyor</string>
+    <string name="fo_followers">Takipçiler</string>
+    <string name="fo_following">Takip edilenler</string>
+    <string name="fo_remove">Çıkar</string>
+    <string name="fo_remove_q">%1$s takipçilerinden çıkarılsın mı? Kendisine bildirilmez ve seni yeniden takip edebilir.</string>
+    <string name="fo_followers_empty">Henüz takipçi yok.</string>
+    <string name="fo_following_empty">Henüz kimseyi takip etmiyor.</string>
+    <string name="fo_feed">Takip</string>
+    <string name="fo_feed_empty">Burada henüz bir şey yok. Üyeleri profillerinden takip et; gönderileri, ilanları ve videoları burada görünsün.</string>
+    <string name="fo_n_followed">%1$s seni takip etmeye başladı.</string>
+    <string name="fo_n_post">%1$s, %2$s grubunda paylaşım yaptı.</string>
+    <string name="fo_n_listing">%1$s, %2$s grubunda bir ilan yayınladı.</string>
+    <string name="fo_n_video">%1$s yeni bir video paylaştı.</string>
+    <string name="fo_err_blocked">Bu üyeyi engelledin. Takip etmek için engeli kaldır.</string>
+    <string name="fo_err_limit">2.000 üyeyi takip ediyorsun, izin verilen en fazla sayı bu.</string>
+    <string name="fo_err_rate">Kısa sürede çok fazla üyeyi takip ettin. Bir saat sonra yeniden dene.</string>
+    <string name="fo_video_gone">Bu video artık kullanılamıyor.</string>
 </resources>

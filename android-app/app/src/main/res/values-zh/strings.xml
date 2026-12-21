@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">撤回邀请</string>
     <string name="gr_cancel_invite_q">确定撤回此邀请？</string>
     <string name="gr_log_cancel_invite">撤回了一个邀请</string>
+    <string name="fo_follow">关注</string>
+    <string name="fo_is_following">已关注</string>
+    <string name="fo_unfollow">取消关注</string>
+    <string name="fo_unfollow_q">要取消关注 %1$s 吗？对方的帖子和视频将不再出现在你的关注动态中。</string>
+    <string name="fo_notify">对方发帖时通知我</string>
+    <string name="fo_follows_you">关注了你</string>
+    <string name="fo_followers">粉丝</string>
+    <string name="fo_following">关注</string>
+    <string name="fo_remove">移除</string>
+    <string name="fo_remove_q">要将 %1$s 从你的粉丝中移除吗？对方不会收到通知，之后仍可再次关注你。</string>
+    <string name="fo_followers_empty">还没有粉丝。</string>
+    <string name="fo_following_empty">还没有关注任何人。</string>
+    <string name="fo_feed">关注</string>
+    <string name="fo_feed_empty">这里还没有内容。在会员的个人主页关注他们，就能在这里看到他们的帖子、闲置帖和视频。</string>
+    <string name="fo_n_followed">%1$s 关注了你。</string>
+    <string name="fo_n_post">%1$s 在 %2$s 发了帖子。</string>
+    <string name="fo_n_listing">%1$s 在 %2$s 发布了闲置帖。</string>
+    <string name="fo_n_video">%1$s 分享了新视频。</string>
+    <string name="fo_err_blocked">你已拉黑该会员。解除拉黑后才能关注。</string>
+    <string name="fo_err_limit">你已关注 2,000 位会员，已达上限。</string>
+    <string name="fo_err_rate">你在短时间内关注了太多会员，请一小时后再试。</string>
+    <string name="fo_video_gone">该视频已无法观看。</string>
 </resources>

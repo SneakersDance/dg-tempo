@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">초대 취소</string>
     <string name="gr_cancel_invite_q">이 초대를 취소할까요?</string>
     <string name="gr_log_cancel_invite">초대를 취소했습니다</string>
+    <string name="fo_follow">팔로우</string>
+    <string name="fo_is_following">팔로잉</string>
+    <string name="fo_unfollow">팔로우 취소</string>
+    <string name="fo_unfollow_q">%1$s님을 팔로우 취소할까요? 이 회원의 게시물과 영상이 팔로잉 피드에서 사라져요.</string>
+    <string name="fo_notify">글을 올리면 알려 주기</string>
+    <string name="fo_follows_you">나를 팔로우함</string>
+    <string name="fo_followers">팔로워</string>
+    <string name="fo_following">팔로잉</string>
+    <string name="fo_remove">삭제</string>
+    <string name="fo_remove_q">%1$s님을 팔로워에서 삭제할까요? 상대에게 알리지 않으며, 다시 팔로우할 수 있어요.</string>
+    <string name="fo_followers_empty">아직 팔로워가 없어요.</string>
+    <string name="fo_following_empty">아직 팔로우하는 사람이 없어요.</string>
+    <string name="fo_feed">팔로잉</string>
+    <string name="fo_feed_empty">아직 아무것도 없어요. 회원 프로필에서 팔로우하면 그 회원의 게시물, 판매글, 영상이 여기에 표시돼요.</string>
+    <string name="fo_n_followed">%1$s님이 나를 팔로우하기 시작했어요.</string>
+    <string name="fo_n_post">%1$s님이 %2$s에 글을 올렸어요.</string>
+    <string name="fo_n_listing">%1$s님이 %2$s에 판매글을 올렸어요.</string>
+    <string name="fo_n_video">%1$s님이 새 영상을 공유했어요.</string>
+    <string name="fo_err_blocked">이 회원을 차단했어요. 팔로우하려면 차단을 해제하세요.</string>
+    <string name="fo_err_limit">2,000명을 팔로우하고 있어요. 최대 인원이에요.</string>
+    <string name="fo_err_rate">짧은 시간에 너무 많은 회원을 팔로우했어요. 1시간 뒤에 다시 시도하세요.</string>
+    <string name="fo_video_gone">이 영상은 더 이상 볼 수 없어요.</string>
 </resources>

@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">招待を取り消す</string>
     <string name="gr_cancel_invite_q">この招待を取り消しますか？</string>
     <string name="gr_log_cancel_invite">招待を取り消しました</string>
+    <string name="fo_follow">フォロー</string>
+    <string name="fo_is_following">フォロー中</string>
+    <string name="fo_unfollow">フォローをやめる</string>
+    <string name="fo_unfollow_q">%1$s さんのフォローをやめますか？投稿や動画はフォロー中フィードに表示されなくなります。</string>
+    <string name="fo_notify">投稿したら通知する</string>
+    <string name="fo_follows_you">フォローされています</string>
+    <string name="fo_followers">フォロワー</string>
+    <string name="fo_following">フォロー中</string>
+    <string name="fo_remove">削除</string>
+    <string name="fo_remove_q">%1$s さんをフォロワーから削除しますか？相手には通知されず、再びフォローすることもできます。</string>
+    <string name="fo_followers_empty">まだフォロワーはいません。</string>
+    <string name="fo_following_empty">まだ誰もフォローしていません。</string>
+    <string name="fo_feed">フォロー中</string>
+    <string name="fo_feed_empty">まだ何もありません。メンバーのプロフィールからフォローすると、その人の投稿・出品・動画がここに表示されます。</string>
+    <string name="fo_n_followed">%1$s さんがあなたをフォローしました。</string>
+    <string name="fo_n_post">%1$s さんが %2$s に投稿しました。</string>
+    <string name="fo_n_listing">%1$s さんが %2$s に出品しました。</string>
+    <string name="fo_n_video">%1$s さんが新しい動画をシェアしました。</string>
+    <string name="fo_err_blocked">このメンバーをブロックしています。フォローするにはブロックを解除してください。</string>
+    <string name="fo_err_limit">2,000 人をフォローしています。これが上限です。</string>
+    <string name="fo_err_rate">短時間に多くのメンバーをフォローしました。1 時間後にもう一度お試しください。</string>
+    <string name="fo_video_gone">この動画は表示できなくなりました。</string>
 </resources>

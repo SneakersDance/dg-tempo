@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Batalkan undangan</string>
     <string name="gr_cancel_invite_q">Tarik kembali undangan ini?</string>
     <string name="gr_log_cancel_invite">menarik kembali undangan</string>
+    <string name="fo_follow">Ikuti</string>
+    <string name="fo_is_following">Mengikuti</string>
+    <string name="fo_unfollow">Berhenti mengikuti</string>
+    <string name="fo_unfollow_q">Berhenti mengikuti %1$s? Postingan dan videonya akan hilang dari feed Mengikuti-mu.</string>
+    <string name="fo_notify">Beri tahu aku saat mereka memposting</string>
+    <string name="fo_follows_you">Mengikutimu</string>
+    <string name="fo_followers">Pengikut</string>
+    <string name="fo_following">Mengikuti</string>
+    <string name="fo_remove">Hapus</string>
+    <string name="fo_remove_q">Hapus %1$s dari pengikutmu? Mereka tidak diberi tahu dan bisa mengikutimu lagi.</string>
+    <string name="fo_followers_empty">Belum ada pengikut.</string>
+    <string name="fo_following_empty">Belum mengikuti siapa pun.</string>
+    <string name="fo_feed">Mengikuti</string>
+    <string name="fo_feed_empty">Belum ada apa-apa. Ikuti anggota dari profil mereka untuk melihat postingan, iklan, dan video mereka di sini.</string>
+    <string name="fo_n_followed">%1$s mulai mengikutimu.</string>
+    <string name="fo_n_post">%1$s memposting di %2$s.</string>
+    <string name="fo_n_listing">%1$s memasang iklan di %2$s.</string>
+    <string name="fo_n_video">%1$s membagikan video baru.</string>
+    <string name="fo_err_blocked">Kamu memblokir anggota ini. Buka blokirnya untuk mengikutinya.</string>
+    <string name="fo_err_limit">Kamu mengikuti 2.000 anggota, batas maksimalnya.</string>
+    <string name="fo_err_rate">Kamu mengikuti banyak anggota dalam waktu singkat. Coba lagi satu jam lagi.</string>
+    <string name="fo_video_gone">Video ini sudah tidak tersedia.</string>
 </resources>

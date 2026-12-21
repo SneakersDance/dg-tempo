@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Hủy lời mời</string>
     <string name="gr_cancel_invite_q">Rút lại lời mời này?</string>
     <string name="gr_log_cancel_invite">đã rút lại một lời mời</string>
+    <string name="fo_follow">Theo dõi</string>
+    <string name="fo_is_following">Đang theo dõi</string>
+    <string name="fo_unfollow">Bỏ theo dõi</string>
+    <string name="fo_unfollow_q">Bỏ theo dõi %1$s? Bài viết và video của họ sẽ không còn trong bảng tin Đang theo dõi.</string>
+    <string name="fo_notify">Báo cho tôi khi họ đăng bài</string>
+    <string name="fo_follows_you">Theo dõi bạn</string>
+    <string name="fo_followers">Người theo dõi</string>
+    <string name="fo_following">Đang theo dõi</string>
+    <string name="fo_remove">Xóa</string>
+    <string name="fo_remove_q">Xóa %1$s khỏi danh sách người theo dõi? Họ sẽ không được báo và có thể theo dõi bạn lại.</string>
+    <string name="fo_followers_empty">Chưa có người theo dõi.</string>
+    <string name="fo_following_empty">Chưa theo dõi ai.</string>
+    <string name="fo_feed">Đang theo dõi</string>
+    <string name="fo_feed_empty">Chưa có gì ở đây. Theo dõi thành viên từ hồ sơ của họ để xem bài viết, tin đăng và video của họ tại đây.</string>
+    <string name="fo_n_followed">%1$s đã bắt đầu theo dõi bạn.</string>
+    <string name="fo_n_post">%1$s đã đăng bài trong %2$s.</string>
+    <string name="fo_n_listing">%1$s đã đăng một tin trong %2$s.</string>
+    <string name="fo_n_video">%1$s đã chia sẻ một video mới.</string>
+    <string name="fo_err_blocked">Bạn đã chặn thành viên này. Hãy bỏ chặn để theo dõi họ.</string>
+    <string name="fo_err_limit">Bạn đang theo dõi 2.000 thành viên, mức tối đa cho phép.</string>
+    <string name="fo_err_rate">Bạn đã theo dõi nhiều thành viên trong thời gian ngắn. Hãy thử lại sau một giờ.</string>
+    <string name="fo_video_gone">Video này không còn khả dụng.</string>
 </resources>

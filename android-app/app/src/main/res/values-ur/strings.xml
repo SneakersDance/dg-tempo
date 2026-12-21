@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">دعوت منسوخ کریں</string>
     <string name="gr_cancel_invite_q">یہ دعوت واپس لیں؟</string>
     <string name="gr_log_cancel_invite">ایک دعوت واپس لی</string>
+    <string name="fo_follow">فالو کریں</string>
+    <string name="fo_is_following">فالو کر رہے ہیں</string>
+    <string name="fo_unfollow">اَن فالو کریں</string>
+    <string name="fo_unfollow_q">%1$s کو اَن فالو کریں؟ ان کی پوسٹس اور ویڈیوز آپ کی فالوئنگ فیڈ سے ہٹ جائیں گی۔</string>
+    <string name="fo_notify">جب وہ پوسٹ کریں تو مجھے بتائیں</string>
+    <string name="fo_follows_you">آپ کو فالو کرتے ہیں</string>
+    <string name="fo_followers">فالوورز</string>
+    <string name="fo_following">فالوئنگ</string>
+    <string name="fo_remove">ہٹائیں</string>
+    <string name="fo_remove_q">%1$s کو اپنے فالوورز سے ہٹائیں؟ انہیں نہیں بتایا جائے گا، اور وہ آپ کو دوبارہ فالو کر سکتے ہیں۔</string>
+    <string name="fo_followers_empty">ابھی کوئی فالوور نہیں۔</string>
+    <string name="fo_following_empty">ابھی کسی کو فالو نہیں کرتے۔</string>
+    <string name="fo_feed">فالوئنگ</string>
+    <string name="fo_feed_empty">یہاں ابھی کچھ نہیں۔ ممبرز کو ان کی پروفائل سے فالو کریں تاکہ ان کی پوسٹس، اشتہارات اور ویڈیوز یہاں نظر آئیں۔</string>
+    <string name="fo_n_followed">%1$s نے آپ کو فالو کرنا شروع کیا۔</string>
+    <string name="fo_n_post">%1$s نے %2$s میں پوسٹ کی۔</string>
+    <string name="fo_n_listing">%1$s نے %2$s میں ایک اشتہار شائع کیا۔</string>
+    <string name="fo_n_video">%1$s نے ایک نئی ویڈیو شیئر کی۔</string>
+    <string name="fo_err_blocked">آپ نے اس ممبر کو بلاک کیا ہے۔ فالو کرنے کے لیے ان بلاک کریں۔</string>
+    <string name="fo_err_limit">آپ 2,000 ممبرز کو فالو کرتے ہیں، جو زیادہ سے زیادہ حد ہے۔</string>
+    <string name="fo_err_rate">آپ نے کم وقت میں بہت سے ممبرز کو فالو کیا۔ ایک گھنٹے بعد دوبارہ کوشش کریں۔</string>
+    <string name="fo_video_gone">یہ ویڈیو اب دستیاب نہیں۔</string>
 </resources>

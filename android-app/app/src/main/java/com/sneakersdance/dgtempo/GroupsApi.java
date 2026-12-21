@@ -450,17 +450,70 @@ final class GroupsApi {
         }
     }
 
-    /** GET /users/{handle}: the public profile, trust facts, and whether I blocked them. */
+    /** GET /users/{handle}: the public profile, trust facts, whether I blocked them, and following (docs/follows.md). */
     static final class MemberProfile {
         Profile profile; String bio, joinedAt;
         Trust trust;
         boolean blocked;
+        /** Null from a site without follows. */
+        FollowState follow;
         static MemberProfile from(JSONObject o) {
             MemberProfile m = new MemberProfile();
             JSONObject p = o.optJSONObject("profile");
             m.profile = Profile.from(p); m.bio = str(p, "bio"); m.joinedAt = str(p, "joinedAt");
             m.trust = Trust.from(o.optJSONObject("trust")); m.blocked = o.optBoolean("blocked");
+            m.follow = FollowState.from(o.optJSONObject("follow"));
             return m;
+        }
+    }
+
+    /** Me and one member (website src/lib/follows/follows.ts, FollowState): the answer to every follow call. */
+    static final class FollowState {
+        boolean isFollowing, notify, followsYou;
+        int followerCount, followingCount;
+        static FollowState from(JSONObject o) {
+            if (o == null) return null;
+            FollowState f = new FollowState();
+            f.isFollowing = o.optBoolean("isFollowing");
+            f.notify = f.isFollowing && o.optBoolean("notify");          // the bell only means something while following
+            f.followsYou = o.optBoolean("followsYou");
+            f.followerCount = Math.max(0, o.optInt("followerCount")); f.followingCount = Math.max(0, o.optInt("followingCount"));
+            return f;
+        }
+    }
+
+    /** One member in a followers / following list: their profile, and whether I follow them. */
+    static final class FollowMember {
+        Profile profile; String bio;
+        boolean isFollowing;
+        static FollowMember from(JSONObject o) {
+            FollowMember m = new FollowMember();
+            m.profile = Profile.from(o); m.bio = str(o, "bio"); m.isFollowing = o.optBoolean("isFollowing");
+            return m;
+        }
+    }
+
+    /**
+     * One item of the Following feed (website src/lib/follows/feed.ts, FollowingItem): a post or listing,
+     * or a shared video (the same JSON as the Videos tab, for WatchActivity). Unknown types are dropped.
+     */
+    static final class FeedItem {
+        String type, createdAt;
+        Post post;
+        JSONObject video;
+        static FeedItem from(JSONObject o) {
+            FeedItem f = new FeedItem();
+            f.type = o.optString("type"); f.createdAt = str(o, "createdAt");
+            if ("post".equals(f.type)) { JSONObject p = o.optJSONObject("post"); if (p == null) return null; f.post = Post.from(p); }
+            else if ("video".equals(f.type)) { f.video = o.optJSONObject("video"); if (f.video == null || str(f.video, "id") == null) return null; }
+            else return null;
+            return f;
+        }
+        boolean isVideo() { return video != null; }
+        static Page<FeedItem> page(JSONObject o) {
+            List<FeedItem> items = new ArrayList<>();
+            for (FeedItem f : list(o.optJSONArray("items"), FeedItem::from)) if (f != null) items.add(f);
+            return new Page<>(items, new ArrayList<>(), str(o, "nextCursor"));
         }
     }
 
@@ -537,7 +590,7 @@ final class GroupsApi {
     }
 
     static final class Notification {
-        String id, kind, groupSlug, groupName, postId, commentId, conversationId, detail, createdAt;
+        String id, kind, groupSlug, groupName, postId, commentId, conversationId, tempoVideoId, detail, createdAt;
         Profile actor;
         boolean read;
         static Notification from(JSONObject o) {
@@ -546,6 +599,7 @@ final class GroupsApi {
             JSONObject g = o.optJSONObject("group");
             if (g != null) { n.groupSlug = str(g, "slug"); n.groupName = g.optString("name", ""); }
             n.postId = str(o, "postId"); n.commentId = str(o, "commentId"); n.conversationId = str(o, "conversationId"); n.detail = str(o, "detail");
+            n.tempoVideoId = str(o, "tempoVideoId");
             n.read = o.optBoolean("read"); n.createdAt = str(o, "createdAt");
             return n;
         }
@@ -924,6 +978,30 @@ final class GroupsApi {
 
     /** A member's profile by handle; NOT_FOUND also when they blocked me. */
     MemberProfile member(String handle) throws Account.ApiError { return MemberProfile.from(get("/api/v1/users/" + enc(handle))); }
+
+    // ---------------------------------------------------------------- following (docs/follows.md)
+
+    private static String u(String handle) { return "/api/v1/users/" + enc(handle); }
+
+    /** Follow (the bell on, the server's default); following already is fine. */
+    FollowState follow(String handle) throws Account.ApiError { return FollowState.from(send("POST", u(handle) + "/follow", null)); }
+    FollowState unfollow(String handle) throws Account.ApiError { return FollowState.from(send("DELETE", u(handle) + "/follow", null)); }
+    /** The bell for one member I follow. */
+    FollowState setFollowNotify(String handle, boolean on) throws Account.ApiError {
+        return FollowState.from(send("PATCH", u(handle) + "/follow", obj("notify", on)));
+    }
+    Page<FollowMember> followers(String handle, String cursor) throws Account.ApiError {
+        return Page.from(get(q(u(handle) + "/followers", "cursor", cursor)), FollowMember::from);
+    }
+    Page<FollowMember> following(String handle, String cursor) throws Account.ApiError {
+        return Page.from(get(q(u(handle) + "/following", "cursor", cursor)), FollowMember::from);
+    }
+    /** Drops a member from my followers (they aren't told). */
+    FollowState removeFollower(String userId) throws Account.ApiError {
+        return FollowState.from(send("DELETE", "/api/v1/me/followers/" + enc(userId), null));
+    }
+    /** Posts, listings and shared videos from the members I follow, newest first. */
+    Page<FeedItem> followingFeed(String cursor) throws Account.ApiError { return FeedItem.page(get(q("/api/v1/following", "cursor", cursor))); }
 
     Sent sendMessage(String id, String body, String listingPostId) throws Account.ApiError { return sendMessage(id, body, listingPostId, null); }
     Sent sendMessage(String id, String body, String listingPostId, List<String> mediaIds) throws Account.ApiError {

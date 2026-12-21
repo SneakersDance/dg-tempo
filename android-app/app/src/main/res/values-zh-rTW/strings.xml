@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">撤回邀請</string>
     <string name="gr_cancel_invite_q">確定撤回此邀請？</string>
     <string name="gr_log_cancel_invite">撤回了一個邀請</string>
+    <string name="fo_follow">追蹤</string>
+    <string name="fo_is_following">追蹤中</string>
+    <string name="fo_unfollow">取消追蹤</string>
+    <string name="fo_unfollow_q">要取消追蹤 %1$s 嗎？對方的貼文和影片將不再出現在你的追蹤動態中。</string>
+    <string name="fo_notify">對方發文時通知我</string>
+    <string name="fo_follows_you">追蹤了你</string>
+    <string name="fo_followers">粉絲</string>
+    <string name="fo_following">追蹤中</string>
+    <string name="fo_remove">移除</string>
+    <string name="fo_remove_q">要將 %1$s 從你的粉絲中移除嗎？對方不會收到通知，之後仍可再次追蹤你。</string>
+    <string name="fo_followers_empty">還沒有粉絲。</string>
+    <string name="fo_following_empty">還沒有追蹤任何人。</string>
+    <string name="fo_feed">追蹤中</string>
+    <string name="fo_feed_empty">這裡還沒有內容。在會員的個人檔案追蹤他們，就能在這裡看到他們的貼文、刊登和影片。</string>
+    <string name="fo_n_followed">%1$s 開始追蹤你。</string>
+    <string name="fo_n_post">%1$s 在 %2$s 發布了貼文。</string>
+    <string name="fo_n_listing">%1$s 在 %2$s 刊登了商品。</string>
+    <string name="fo_n_video">%1$s 分享了新影片。</string>
+    <string name="fo_err_blocked">你已封鎖這位會員。解除封鎖後才能追蹤。</string>
+    <string name="fo_err_limit">你已追蹤 2,000 位會員，已達上限。</string>
+    <string name="fo_err_rate">你在短時間內追蹤了太多會員，請一小時後再試。</string>
+    <string name="fo_video_gone">這部影片已無法觀看。</string>
 </resources>

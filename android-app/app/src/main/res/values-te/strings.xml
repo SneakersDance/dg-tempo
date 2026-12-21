@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">ఆహ్వానాన్ని రద్దు చేయండి</string>
     <string name="gr_cancel_invite_q">ఈ ఆహ్వానాన్ని వెనక్కి తీసుకోవాలా?</string>
     <string name="gr_log_cancel_invite">ఒక ఆహ్వానాన్ని వెనక్కి తీసుకున్నారు</string>
+    <string name="fo_follow">ఫాలో చేయండి</string>
+    <string name="fo_is_following">ఫాలో చేస్తున్నారు</string>
+    <string name="fo_unfollow">అన్‌ఫాలో చేయండి</string>
+    <string name="fo_unfollow_q">%1$s ని అన్‌ఫాలో చేయాలా? వారి పోస్ట్‌లు, వీడియోలు మీ ఫాలోయింగ్ ఫీడ్ నుండి తొలగిపోతాయి.</string>
+    <string name="fo_notify">వారు పోస్ట్ చేసినప్పుడు నాకు తెలియజేయండి</string>
+    <string name="fo_follows_you">మిమ్మల్ని ఫాలో చేస్తున్నారు</string>
+    <string name="fo_followers">ఫాలోవర్లు</string>
+    <string name="fo_following">ఫాలోయింగ్</string>
+    <string name="fo_remove">తొలగించండి</string>
+    <string name="fo_remove_q">%1$s ని మీ ఫాలోవర్ల నుండి తొలగించాలా? వారికి తెలియజేయబడదు, వారు మిమ్మల్ని మళ్లీ ఫాలో చేయవచ్చు.</string>
+    <string name="fo_followers_empty">ఇంకా ఫాలోవర్లు లేరు.</string>
+    <string name="fo_following_empty">ఇంకా ఎవరినీ ఫాలో చేయడం లేదు.</string>
+    <string name="fo_feed">ఫాలోయింగ్</string>
+    <string name="fo_feed_empty">ఇక్కడ ఇంకా ఏమీ లేదు. సభ్యులను వారి ప్రొఫైల్ నుండి ఫాలో చేయండి, అప్పుడు వారి పోస్ట్‌లు, లిస్టింగ్‌లు, వీడియోలు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="fo_n_followed">%1$s మిమ్మల్ని ఫాలో చేయడం మొదలుపెట్టారు.</string>
+    <string name="fo_n_post">%1$s, %2$s లో పోస్ట్ చేశారు.</string>
+    <string name="fo_n_listing">%1$s, %2$s లో ఒక లిస్టింగ్ ప్రచురించారు.</string>
+    <string name="fo_n_video">%1$s ఒక కొత్త వీడియోను షేర్ చేశారు.</string>
+    <string name="fo_err_blocked">మీరు ఈ సభ్యుడిని బ్లాక్ చేశారు. ఫాలో చేయడానికి అన్‌బ్లాక్ చేయండి.</string>
+    <string name="fo_err_limit">మీరు 2,000 మంది సభ్యులను ఫాలో చేస్తున్నారు, ఇదే గరిష్ఠ పరిమితి.</string>
+    <string name="fo_err_rate">మీరు తక్కువ సమయంలో చాలా మంది సభ్యులను ఫాలో చేశారు. ఒక గంట తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="fo_video_gone">ఈ వీడియో ఇక అందుబాటులో లేదు.</string>
 </resources>

@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">إلغاء الدعوة</string>
     <string name="gr_cancel_invite_q">سحب هذه الدعوة؟</string>
     <string name="gr_log_cancel_invite">سحب دعوة</string>
+    <string name="fo_follow">متابعة</string>
+    <string name="fo_is_following">تتابعه</string>
+    <string name="fo_unfollow">إلغاء المتابعة</string>
+    <string name="fo_unfollow_q">إلغاء متابعة %1$s؟ ستختفي منشوراته وفيديوهاته من موجز المتابَعين.</string>
+    <string name="fo_notify">أعلمني عندما ينشر</string>
+    <string name="fo_follows_you">يتابعك</string>
+    <string name="fo_followers">المتابِعون</string>
+    <string name="fo_following">المتابَعون</string>
+    <string name="fo_remove">إزالة</string>
+    <string name="fo_remove_q">إزالة %1$s من متابِعيك؟ لن يُبلَّغ بذلك، ويمكنه متابعتك مجددًا.</string>
+    <string name="fo_followers_empty">لا متابِعين بعد.</string>
+    <string name="fo_following_empty">لا يتابع أحدًا بعد.</string>
+    <string name="fo_feed">المتابَعون</string>
+    <string name="fo_feed_empty">لا شيء هنا بعد. تابع الأعضاء من ملفاتهم الشخصية لترى منشوراتهم وإعلاناتهم وفيديوهاتهم هنا.</string>
+    <string name="fo_n_followed">بدأ %1$s بمتابعتك.</string>
+    <string name="fo_n_post">نشر %1$s في %2$s.</string>
+    <string name="fo_n_listing">نشر %1$s إعلانًا في %2$s.</string>
+    <string name="fo_n_video">شارك %1$s فيديو جديدًا.</string>
+    <string name="fo_err_blocked">لقد حظرت هذا العضو. ألغِ الحظر لتتابعه.</string>
+    <string name="fo_err_limit">أنت تتابع 2000 عضو، وهو الحد الأقصى.</string>
+    <string name="fo_err_rate">تابعت أعضاء كثيرين في وقت قصير. حاول مجددًا بعد ساعة.</string>
+    <string name="fo_video_gone">هذا الفيديو لم يعد متاحًا.</string>
 </resources>

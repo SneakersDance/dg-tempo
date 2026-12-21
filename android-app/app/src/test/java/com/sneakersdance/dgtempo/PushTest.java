@@ -106,7 +106,7 @@ public class PushTest {
         String[] kinds = {"join_approved", "join_refused", "invited", "join_requested", "comment", "reply", "post_removed",
                 "comment_removed", "post_taken_down", "comment_taken_down", "made_moderator", "ownership_offered",
                 "ownership_accepted", "group_hidden", "listing_confirm", "listing_confirmed", "listing_declined",
-                "listing_withdrawn", "message_request"};
+                "listing_withdrawn", "message_request", "followed", "following_post", "following_listing", "following_video"};
         String other = PushText.notificationText("something_new", "Ann", "Kicks", S);
         assertEquals("Something new in Kicks.", other);
         java.util.Set<String> seen = new java.util.HashSet<>();
@@ -139,5 +139,57 @@ public class PushTest {
         assertNotEquals(a.requestCode(), b.requestCode());
         assertNotEquals(a.requestCode(), c.requestCode());        // "c:c1" vs "p:c1"
         assertEquals(a.requestCode(), PushText.from(data("type", "message", "conversationId", "c1", "messageId", "m2"), S).requestCode());
+    }
+
+    // ---------------------------------------------------------------- following (docs/follows.md)
+
+    @Test public void followedOpensTheFollowersProfile() {
+        PushText p = PushText.from(data("type", "notification", "kind", "followed", "notificationId", "n5",
+                "actorName", "Ann", "actorHandle", "ann"), S);
+        assertEquals("Followers", p.title);
+        assertEquals("Ann · @ann started following you.", p.text);
+        assertEquals(PushText.CH_GROUPS, p.channel);
+        assertEquals("n:n5", p.tag);
+        assertEquals(PushText.Route.PROFILE, p.route());
+        assertEquals("ann", p.extras().get(PushText.X_PROFILE));
+        assertNull(p.extras().get(PushText.X_POST));
+        // no handle: nothing to open but the bell's list
+        PushText q = PushText.from(data("type", "notification", "kind", "followed", "notificationId", "n6", "actorName", "Ann"), S);
+        assertEquals(PushText.Route.NOTIFICATIONS, q.route());
+    }
+
+    @Test public void followingPostAndListingOpenThePost() {
+        PushText p = PushText.from(data("type", "notification", "kind", "following_post", "notificationId", "n7",
+                "actorName", "Kevin", "actorHandle", "kev", "groupSlug", "kicks", "groupName", "Kicks", "postId", "p9"), S);
+        assertEquals("Kicks", p.title);
+        assertEquals("Kevin · @kev posted in Kicks.", p.text);
+        assertEquals("p:p9", p.tag);
+        assertEquals(PushText.Route.POST, p.route());
+        assertNull("only followed opens a profile", p.extras().get(PushText.X_PROFILE));
+        PushText l = PushText.from(data("type", "notification", "kind", "following_listing", "actorName", "Kevin",
+                "groupName", "Kicks", "postId", "p10"), S);
+        assertEquals("Kevin published a listing in Kicks.", l.text);
+        assertEquals(PushText.Route.POST, l.route());
+    }
+
+    @Test public void followingVideoOpensTheVideo() {
+        PushText p = PushText.from(data("type", "notification", "kind", "following_video", "notificationId", "n8",
+                "actorName", "Kevin", "actorHandle", "kev", "tempoVideoId", "v1"), S);
+        assertEquals("Videos", p.title);
+        assertEquals("Kevin · @kev shared a new video.", p.text);
+        assertEquals("v:v1", p.tag);                   // the site's collapse key
+        assertEquals(PushText.Route.VIDEO, p.route());
+        assertEquals("v1", p.extras().get(PushText.X_VIDEO));
+        assertNull(p.extras().get(PushText.X_PROFILE));
+    }
+
+    @Test public void routeOrder() {
+        assertEquals(PushText.Route.POST, PushText.route(null, "p1", "v1", "ann"));
+        assertEquals(PushText.Route.VIDEO, PushText.route(null, null, "v1", "ann"));
+        assertEquals(PushText.Route.PROFILE, PushText.route(null, null, " ", "ann"));
+        assertEquals(PushText.Route.NOTIFICATIONS, PushText.route(null, null, null, ""));
+        assertEquals("ann", PushText.profileFor("followed", "ann"));
+        assertNull(PushText.profileFor("following_post", "ann"));
+        assertNull(PushText.profileFor("followed", " "));
     }
 }

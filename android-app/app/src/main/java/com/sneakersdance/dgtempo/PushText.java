@@ -11,36 +11,49 @@ import java.util.Map;
  * who wrote.
  *
  * Data: `type` "notification" (kind, notificationId, actorHandle, actorName, groupSlug, groupName,
- * postId, commentId, conversationId; any may be absent) or "message" (conversationId, messageId,
- * actorHandle, actorName).
+ * postId, commentId, conversationId, tempoVideoId; any may be absent) or "message" (conversationId,
+ * messageId, actorHandle, actorName).
  */
 final class PushText {
     static final String CH_MESSAGES = "push_messages", CH_GROUPS = "push_groups";
 
     /** Intent extras for MainActivity (a tapped push). */
-    static final String X_PUSH = "push", X_CONVERSATION = "pushConversation", X_POST = "pushPost";
+    static final String X_PUSH = "push", X_CONVERSATION = "pushConversation", X_POST = "pushPost",
+            X_VIDEO = "pushVideo", X_PROFILE = "pushProfile";
 
-    /** Where a tapped push leads. */
-    enum Route { CONVERSATION, POST, NOTIFICATIONS }
+    /** Where a tapped push (or a row of the bell's list) leads. */
+    enum Route { CONVERSATION, POST, VIDEO, PROFILE, NOTIFICATIONS }
 
     /** The app's strings: Context.getString in the app, the English strings.xml in tests. */
     interface Strings { String get(int res); }
 
     final String title, text, channel, tag;
     final String conversationId, postId;
+    /** A shared video (following_video), and a member's handle (followed: whose profile opens). */
+    final String videoId, profileHandle;
 
-    private PushText(String title, String text, String channel, String tag, String conversationId, String postId) {
+    private PushText(String title, String text, String channel, String tag, String conversationId, String postId,
+                     String videoId, String profileHandle) {
         this.title = title; this.text = text; this.channel = channel; this.tag = tag;
-        this.conversationId = conversationId; this.postId = postId;
+        this.conversationId = conversationId; this.postId = postId; this.videoId = videoId; this.profileHandle = profileHandle;
     }
 
-    /** What a tap opens: a conversation, else a post, else the notifications list. */
-    Route route() { return route(conversationId, postId); }
+    /** What a tap opens: a conversation, else a post, else a video, else a profile, else the notifications list. */
+    Route route() { return route(conversationId, postId, videoId, profileHandle); }
 
-    static Route route(String conversationId, String postId) {
+    static Route route(String conversationId, String postId) { return route(conversationId, postId, null, null); }
+
+    static Route route(String conversationId, String postId, String videoId, String profileHandle) {
         if (!empty(conversationId)) return Route.CONVERSATION;
         if (!empty(postId)) return Route.POST;
+        if (!empty(videoId)) return Route.VIDEO;
+        if (!empty(profileHandle)) return Route.PROFILE;
         return Route.NOTIFICATIONS;
+    }
+
+    /** The profile a notification opens: the actor's, only for "followed" (other kinds point at their post or group). */
+    static String profileFor(String kind, String actorHandle) {
+        return "followed".equals(kind) ? blankToNull(actorHandle) : null;
     }
 
     /** The extras MainActivity reads (PushService copies them into the tap's Intent). */
@@ -49,6 +62,8 @@ final class PushText {
         m.put(X_PUSH, "1");
         if (!empty(conversationId)) m.put(X_CONVERSATION, conversationId);
         if (!empty(postId)) m.put(X_POST, postId);
+        if (!empty(videoId)) m.put(X_VIDEO, videoId);
+        if (!empty(profileHandle)) m.put(X_PROFILE, profileHandle);
         return m;
     }
 
@@ -64,18 +79,23 @@ final class PushText {
         if ("message".equals(type)) {
             if (conv == null) return null;
             // never the message itself: the site does not send it, and we would not show it if it did
-            return new PushText(fmt(s, R.string.push_msg_title, who), s.get(R.string.push_msg_text), CH_MESSAGES, "c:" + conv, conv, null);
+            return new PushText(fmt(s, R.string.push_msg_title, who), s.get(R.string.push_msg_text), CH_MESSAGES, "c:" + conv, conv, null, null, null);
         }
         if (!"notification".equals(type)) return null;
         String kind = d.get("kind") == null ? "" : d.get("kind");
         String grpName = blankToNull(d.get("groupName"));
         String grp = grpName != null ? grpName : s.get(R.string.gr_a_group);
+        String video = blankToNull(d.get("tempoVideoId")), profile = profileFor(kind, d.get("actorHandle"));
         String text = notificationText(kind, who, grp, s);
         boolean message = "message_request".equals(kind);
-        String title = message ? s.get(R.string.tab_messages) : grpName != null ? grpName : s.get(R.string.tab_groups);
-        String tag = conv != null ? "c:" + conv : post != null ? "p:" + post
+        String title = message ? s.get(R.string.tab_messages)
+                : "followed".equals(kind) ? s.get(R.string.fo_followers)
+                : "following_video".equals(kind) ? s.get(R.string.tab_videos)
+                : grpName != null ? grpName : s.get(R.string.tab_groups);
+        // the same collapse keys as the site (src/lib/notifications.ts): c:, p:, v:
+        String tag = conv != null ? "c:" + conv : post != null ? "p:" + post : video != null ? "v:" + video
                 : "n:" + (blankToNull(d.get("notificationId")) != null ? d.get("notificationId") : kind + ":" + grp);
-        return new PushText(title, text, message ? CH_MESSAGES : CH_GROUPS, tag, conv, post);
+        return new PushText(title, text, message ? CH_MESSAGES : CH_GROUPS, tag, conv, post, video, profile);
     }
 
     /** The same sentences as the bell's list (GroupsNotifications). */
@@ -100,6 +120,10 @@ final class PushText {
             case "listing_declined": return fmt(s, R.string.li_n_declined, who, grp);
             case "listing_withdrawn": return fmt(s, R.string.li_n_withdrawn, grp);
             case "message_request": return fmt(s, R.string.msg_n_request, who);
+            case "followed": return fmt(s, R.string.fo_n_followed, who);
+            case "following_post": return fmt(s, R.string.fo_n_post, who, grp);
+            case "following_listing": return fmt(s, R.string.fo_n_listing, who, grp);
+            case "following_video": return fmt(s, R.string.fo_n_video, who);
             default: return fmt(s, R.string.gr_n_other, grp);
         }
     }

@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Kanselahin ang imbitasyon</string>
     <string name="gr_cancel_invite_q">Bawiin ang imbitasyong ito?</string>
     <string name="gr_log_cancel_invite">binawi ang isang imbitasyon</string>
+    <string name="fo_follow">I-follow</string>
+    <string name="fo_is_following">Fina-follow</string>
+    <string name="fo_unfollow">I-unfollow</string>
+    <string name="fo_unfollow_q">I-unfollow si %1$s? Mawawala sa Following feed mo ang mga post at video niya.</string>
+    <string name="fo_notify">Abisuhan ako kapag nag-post sila</string>
+    <string name="fo_follows_you">Fina-follow ka</string>
+    <string name="fo_followers">Mga follower</string>
+    <string name="fo_following">Fina-follow</string>
+    <string name="fo_remove">Alisin</string>
+    <string name="fo_remove_q">Alisin si %1$s sa mga follower mo? Hindi siya aabisuhan, at puwede ka niyang i-follow ulit.</string>
+    <string name="fo_followers_empty">Wala pang follower.</string>
+    <string name="fo_following_empty">Wala pang fina-follow.</string>
+    <string name="fo_feed">Following</string>
+    <string name="fo_feed_empty">Wala pa rito. Mag-follow ng mga miyembro mula sa profile nila para makita rito ang mga post, listing at video nila.</string>
+    <string name="fo_n_followed">Fina-follow ka na ni %1$s.</string>
+    <string name="fo_n_post">Nag-post si %1$s sa %2$s.</string>
+    <string name="fo_n_listing">Nag-publish si %1$s ng listing sa %2$s.</string>
+    <string name="fo_n_video">Nagbahagi si %1$s ng bagong video.</string>
+    <string name="fo_err_blocked">Na-block mo ang miyembrong ito. I-unblock siya para ma-follow.</string>
+    <string name="fo_err_limit">Nagfa-follow ka ng 2,000 miyembro, ang pinakamarami.</string>
+    <string name="fo_err_rate">Marami kang na-follow sa maikling oras. Subukan ulit pagkalipas ng isang oras.</string>
+    <string name="fo_video_gone">Hindi na available ang video na ito.</string>
 </resources>

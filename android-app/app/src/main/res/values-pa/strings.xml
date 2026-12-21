@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">ਸੱਦਾ ਰੱਦ ਕਰੋ</string>
     <string name="gr_cancel_invite_q">ਇਹ ਸੱਦਾ ਵਾਪਸ ਲੈਣਾ ਹੈ?</string>
     <string name="gr_log_cancel_invite">ਇੱਕ ਸੱਦਾ ਵਾਪਸ ਲਿਆ</string>
+    <string name="fo_follow">ਫ਼ਾਲੋ ਕਰੋ</string>
+    <string name="fo_is_following">ਫ਼ਾਲੋ ਕਰ ਰਹੇ ਹੋ</string>
+    <string name="fo_unfollow">ਅਨਫ਼ਾਲੋ ਕਰੋ</string>
+    <string name="fo_unfollow_q">ਕੀ %1$s ਨੂੰ ਅਨਫ਼ਾਲੋ ਕਰਨਾ ਹੈ? ਉਨ੍ਹਾਂ ਦੀਆਂ ਪੋਸਟਾਂ ਅਤੇ ਵੀਡੀਓ ਤੁਹਾਡੀ ਫ਼ਾਲੋਇੰਗ ਫ਼ੀਡ ਵਿੱਚੋਂ ਹਟ ਜਾਣਗੀਆਂ।</string>
+    <string name="fo_notify">ਜਦੋਂ ਉਹ ਪੋਸਟ ਕਰਨ ਤਾਂ ਮੈਨੂੰ ਦੱਸੋ</string>
+    <string name="fo_follows_you">ਤੁਹਾਨੂੰ ਫ਼ਾਲੋ ਕਰਦੇ ਹਨ</string>
+    <string name="fo_followers">ਫ਼ਾਲੋਅਰ</string>
+    <string name="fo_following">ਫ਼ਾਲੋਇੰਗ</string>
+    <string name="fo_remove">ਹਟਾਓ</string>
+    <string name="fo_remove_q">ਕੀ %1$s ਨੂੰ ਆਪਣੇ ਫ਼ਾਲੋਅਰਾਂ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ? ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸਿਆ ਨਹੀਂ ਜਾਵੇਗਾ, ਅਤੇ ਉਹ ਤੁਹਾਨੂੰ ਮੁੜ ਫ਼ਾਲੋ ਕਰ ਸਕਦੇ ਹਨ।</string>
+    <string name="fo_followers_empty">ਅਜੇ ਕੋਈ ਫ਼ਾਲੋਅਰ ਨਹੀਂ।</string>
+    <string name="fo_following_empty">ਅਜੇ ਕਿਸੇ ਨੂੰ ਫ਼ਾਲੋ ਨਹੀਂ ਕਰਦੇ।</string>
+    <string name="fo_feed">ਫ਼ਾਲੋਇੰਗ</string>
+    <string name="fo_feed_empty">ਇੱਥੇ ਅਜੇ ਕੁਝ ਨਹੀਂ। ਮੈਂਬਰਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੀ ਪ੍ਰੋਫ਼ਾਈਲ ਤੋਂ ਫ਼ਾਲੋ ਕਰੋ ਤਾਂ ਜੋ ਉਨ੍ਹਾਂ ਦੀਆਂ ਪੋਸਟਾਂ, ਲਿਸਟਿੰਗਾਂ ਅਤੇ ਵੀਡੀਓ ਇੱਥੇ ਦਿਖਣ।</string>
+    <string name="fo_n_followed">%1$s ਨੇ ਤੁਹਾਨੂੰ ਫ਼ਾਲੋ ਕਰਨਾ ਸ਼ੁਰੂ ਕੀਤਾ।</string>
+    <string name="fo_n_post">%1$s ਨੇ %2$s ਵਿੱਚ ਪੋਸਟ ਕੀਤੀ।</string>
+    <string name="fo_n_listing">%1$s ਨੇ %2$s ਵਿੱਚ ਇੱਕ ਲਿਸਟਿੰਗ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੀ।</string>
+    <string name="fo_n_video">%1$s ਨੇ ਇੱਕ ਨਵੀਂ ਵੀਡੀਓ ਸਾਂਝੀ ਕੀਤੀ।</string>
+    <string name="fo_err_blocked">ਤੁਸੀਂ ਇਸ ਮੈਂਬਰ ਨੂੰ ਬਲੌਕ ਕੀਤਾ ਹੈ। ਫ਼ਾਲੋ ਕਰਨ ਲਈ ਅਨਬਲੌਕ ਕਰੋ।</string>
+    <string name="fo_err_limit">ਤੁਸੀਂ 2,000 ਮੈਂਬਰਾਂ ਨੂੰ ਫ਼ਾਲੋ ਕਰਦੇ ਹੋ, ਜੋ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ ਹੈ।</string>
+    <string name="fo_err_rate">ਤੁਸੀਂ ਥੋੜ੍ਹੇ ਸਮੇਂ ਵਿੱਚ ਬਹੁਤ ਸਾਰੇ ਮੈਂਬਰਾਂ ਨੂੰ ਫ਼ਾਲੋ ਕੀਤਾ। ਇੱਕ ਘੰਟੇ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="fo_video_gone">ਇਹ ਵੀਡੀਓ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ।</string>
 </resources>
