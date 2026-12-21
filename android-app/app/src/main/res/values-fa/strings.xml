@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">لغو دعوت</string>
     <string name="gr_cancel_invite_q">این دعوت پس گرفته شود؟</string>
     <string name="gr_log_cancel_invite">یک دعوت را پس گرفت</string>
+    <string name="fo_follow">دنبال کردن</string>
+    <string name="fo_is_following">دنبال می‌کنید</string>
+    <string name="fo_unfollow">لغو دنبال کردن</string>
+    <string name="fo_unfollow_q">دنبال کردن %1$s لغو شود؟ پست‌ها و ویدیوهای او از فید دنبال‌شده‌ها حذف می‌شوند.</string>
+    <string name="fo_notify">وقتی پست گذاشتند به من خبر بده</string>
+    <string name="fo_follows_you">شما را دنبال می‌کند</string>
+    <string name="fo_followers">دنبال‌کنندگان</string>
+    <string name="fo_following">دنبال‌شده‌ها</string>
+    <string name="fo_remove">حذف</string>
+    <string name="fo_remove_q">%1$s از دنبال‌کنندگان شما حذف شود؟ به او اطلاع داده نمی‌شود و می‌تواند دوباره شما را دنبال کند.</string>
+    <string name="fo_followers_empty">هنوز دنبال‌کننده‌ای نیست.</string>
+    <string name="fo_following_empty">هنوز کسی را دنبال نمی‌کند.</string>
+    <string name="fo_feed">دنبال‌شده‌ها</string>
+    <string name="fo_feed_empty">هنوز چیزی اینجا نیست. اعضا را از نمایه‌شان دنبال کنید تا پست‌ها، آگهی‌ها و ویدیوهایشان را اینجا ببینید.</string>
+    <string name="fo_n_followed">%1$s شما را دنبال کرد.</string>
+    <string name="fo_n_post">%1$s در %2$s پست گذاشت.</string>
+    <string name="fo_n_listing">%1$s در %2$s یک آگهی منتشر کرد.</string>
+    <string name="fo_n_video">%1$s یک ویدیوی جدید به اشتراک گذاشت.</string>
+    <string name="fo_err_blocked">شما این عضو را مسدود کرده‌اید. برای دنبال کردن، مسدودیت را بردارید.</string>
+    <string name="fo_err_limit">شما ۲٬۰۰۰ عضو را دنبال می‌کنید، که بیشترین حد مجاز است.</string>
+    <string name="fo_err_rate">در زمان کوتاهی اعضای زیادی را دنبال کردید. یک ساعت دیگر دوباره امتحان کنید.</string>
+    <string name="fo_video_gone">این ویدیو دیگر در دسترس نیست.</string>
 </resources>

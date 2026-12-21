@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">அழைப்பை ரத்துசெய்</string>
     <string name="gr_cancel_invite_q">இந்த அழைப்பைத் திரும்பப் பெறவா?</string>
     <string name="gr_log_cancel_invite">ஒரு அழைப்பைத் திரும்பப் பெற்றார்</string>
+    <string name="fo_follow">பின்தொடர்</string>
+    <string name="fo_is_following">பின்தொடர்கிறீர்கள்</string>
+    <string name="fo_unfollow">பின்தொடர்வதை நிறுத்து</string>
+    <string name="fo_unfollow_q">%1$s ஐப் பின்தொடர்வதை நிறுத்தவா? அவரது இடுகைகளும் வீடியோக்களும் உங்கள் பின்தொடர்பவை ஊட்டத்திலிருந்து நீங்கும்.</string>
+    <string name="fo_notify">அவர் இடுகையிடும்போது எனக்குத் தெரிவி</string>
+    <string name="fo_follows_you">உங்களைப் பின்தொடர்கிறார்</string>
+    <string name="fo_followers">பின்தொடர்பவர்கள்</string>
+    <string name="fo_following">பின்தொடர்பவை</string>
+    <string name="fo_remove">நீக்கு</string>
+    <string name="fo_remove_q">%1$s ஐ உங்கள் பின்தொடர்பவர்களிலிருந்து நீக்கவா? அவருக்குத் தெரிவிக்கப்படாது, மீண்டும் உங்களைப் பின்தொடரலாம்.</string>
+    <string name="fo_followers_empty">இன்னும் பின்தொடர்பவர்கள் இல்லை.</string>
+    <string name="fo_following_empty">இன்னும் யாரையும் பின்தொடரவில்லை.</string>
+    <string name="fo_feed">பின்தொடர்பவை</string>
+    <string name="fo_feed_empty">இங்கே இன்னும் எதுவும் இல்லை. உறுப்பினர்களை அவர்களின் சுயவிவரத்திலிருந்து பின்தொடருங்கள்; அவர்களின் இடுகைகள், பட்டியல்கள், வீடியோக்கள் இங்கே தெரியும்.</string>
+    <string name="fo_n_followed">%1$s உங்களைப் பின்தொடரத் தொடங்கினார்.</string>
+    <string name="fo_n_post">%1$s, %2$s இல் இடுகையிட்டார்.</string>
+    <string name="fo_n_listing">%1$s, %2$s இல் ஒரு பட்டியலை வெளியிட்டார்.</string>
+    <string name="fo_n_video">%1$s ஒரு புதிய வீடியோவைப் பகிர்ந்தார்.</string>
+    <string name="fo_err_blocked">இந்த உறுப்பினரை நீங்கள் தடுத்துள்ளீர்கள். பின்தொடர, தடையை நீக்குங்கள்.</string>
+    <string name="fo_err_limit">நீங்கள் 2,000 உறுப்பினர்களைப் பின்தொடர்கிறீர்கள், இதுவே அதிகபட்சம்.</string>
+    <string name="fo_err_rate">குறுகிய நேரத்தில் பல உறுப்பினர்களைப் பின்தொடர்ந்தீர்கள். ஒரு மணிநேரம் கழித்து மீண்டும் முயலுங்கள்.</string>
+    <string name="fo_video_gone">இந்த வீடியோ இனி கிடைக்காது.</string>
 </resources>

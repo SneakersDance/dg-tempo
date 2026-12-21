@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Einladung zurückziehen</string>
     <string name="gr_cancel_invite_q">Diese Einladung zurückziehen?</string>
     <string name="gr_log_cancel_invite">hat eine Einladung zurückgezogen</string>
+    <string name="fo_follow">Folgen</string>
+    <string name="fo_is_following">Folge ich</string>
+    <string name="fo_unfollow">Nicht mehr folgen</string>
+    <string name="fo_unfollow_q">%1$s nicht mehr folgen? Ihre Beiträge und Videos verschwinden aus deinem Feed „Folge ich“.</string>
+    <string name="fo_notify">Benachrichtige mich, wenn sie etwas posten</string>
+    <string name="fo_follows_you">Folgt dir</string>
+    <string name="fo_followers">Follower</string>
+    <string name="fo_following">Gefolgt</string>
+    <string name="fo_remove">Entfernen</string>
+    <string name="fo_remove_q">%1$s aus deinen Followern entfernen? Die Person erfährt es nicht und kann dir wieder folgen.</string>
+    <string name="fo_followers_empty">Noch keine Follower.</string>
+    <string name="fo_following_empty">Folgt noch niemandem.</string>
+    <string name="fo_feed">Folge ich</string>
+    <string name="fo_feed_empty">Hier ist noch nichts. Folge Mitgliedern über ihr Profil, um hier ihre Beiträge, Angebote und Videos zu sehen.</string>
+    <string name="fo_n_followed">%1$s folgt dir jetzt.</string>
+    <string name="fo_n_post">%1$s hat in %2$s gepostet.</string>
+    <string name="fo_n_listing">%1$s hat in %2$s ein Angebot veröffentlicht.</string>
+    <string name="fo_n_video">%1$s hat ein neues Video geteilt.</string>
+    <string name="fo_err_blocked">Du hast dieses Mitglied blockiert. Hebe die Blockierung auf, um ihm zu folgen.</string>
+    <string name="fo_err_limit">Du folgst 2.000 Mitgliedern, mehr geht nicht.</string>
+    <string name="fo_err_rate">Du bist in kurzer Zeit vielen Mitgliedern gefolgt. Versuch es in einer Stunde noch einmal.</string>
+    <string name="fo_video_gone">Dieses Video ist nicht mehr verfügbar.</string>
 </resources>

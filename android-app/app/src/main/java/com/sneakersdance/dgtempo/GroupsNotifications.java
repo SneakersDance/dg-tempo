@@ -6,7 +6,7 @@ import android.widget.TextView;
 
 /**
  * The bell's list (groups.md, "Notifications"). Opening it marks everything read; tapping one
- * opens its post or group.
+ * opens its post, conversation, shared video (WatchActivity), the follower's profile, or its group.
  */
 final class GroupsNotifications extends GroupsScreen {
     GroupsNotifications(GroupsTab t) { super(t); }
@@ -29,6 +29,8 @@ final class GroupsNotifications extends GroupsScreen {
         LinearLayout c = ui.tapCard(list, v -> {
             if ("message_request".equals(n.kind) && n.conversationId != null) open(new MessagesConversation(tab, n.conversationId));
             else if (n.postId != null) open(new GroupsPost(tab, n.postId));
+            else if (n.tempoVideoId != null) WatchActivity.open(a, n.tempoVideoId);
+            else if (PushText.profileFor(n.kind, n.actor == null ? null : n.actor.handle) != null) open(new GroupsMemberProfile(tab, n.actor.handle));
             else if (n.groupSlug != null) open(new GroupsGroup(tab, n.groupSlug, n.groupName));
         });
         TextView t = ui.text(c, text(n), 14, ui.cText);
@@ -37,30 +39,9 @@ final class GroupsNotifications extends GroupsScreen {
         ui.muted(c, ui.ago(n.createdAt));
     }
 
+    /** The same sentences as a push (PushText). */
     private String text(GroupsApi.Notification n) {
-        String who = ui.who(n.actor);
         String grp = n.groupName != null ? n.groupName : a.getString(R.string.gr_a_group);
-        switch (n.kind) {
-            case "join_approved": return ui.s(R.string.gr_n_join_approved, grp);
-            case "join_refused": return ui.s(R.string.gr_n_join_refused, grp);
-            case "invited": return ui.s(R.string.gr_n_invited, who, grp);
-            case "join_requested": return ui.s(R.string.gr_n_join_requested, who, grp);
-            case "comment": return ui.s(R.string.gr_n_comment, who, grp);
-            case "reply": return ui.s(R.string.gr_n_reply, who, grp);
-            case "post_removed": return ui.s(R.string.gr_n_post_removed, grp);
-            case "comment_removed": return ui.s(R.string.gr_n_comment_removed, grp);
-            case "post_taken_down": return ui.s(R.string.gr_n_post_taken_down, grp);
-            case "comment_taken_down": return ui.s(R.string.gr_n_comment_taken_down, grp);
-            case "made_moderator": return ui.s(R.string.gr_n_made_moderator, who, grp);
-            case "ownership_offered": return ui.s(R.string.gr_n_ownership_offered, who, grp);
-            case "ownership_accepted": return ui.s(R.string.gr_n_ownership_accepted, who, grp);
-            case "group_hidden": return ui.s(R.string.gr_n_group_hidden, grp);
-            case "listing_confirm": return ui.s(R.string.li_n_confirm, who, grp);
-            case "listing_confirmed": return ui.s(R.string.li_n_confirmed, who, grp);
-            case "listing_declined": return ui.s(R.string.li_n_declined, who, grp);
-            case "listing_withdrawn": return ui.s(R.string.li_n_withdrawn, grp);
-            case "message_request": return ui.s(R.string.msg_n_request, who);
-            default: return ui.s(R.string.gr_n_other, grp);
-        }
+        return PushText.notificationText(n.kind, ui.who(n.actor), grp, a::getString);
     }
 }

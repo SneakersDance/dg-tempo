@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">ยกเลิกคำเชิญ</string>
     <string name="gr_cancel_invite_q">ถอนคำเชิญนี้ใช่ไหม</string>
     <string name="gr_log_cancel_invite">ถอนคำเชิญ</string>
+    <string name="fo_follow">ติดตาม</string>
+    <string name="fo_is_following">กำลังติดตาม</string>
+    <string name="fo_unfollow">เลิกติดตาม</string>
+    <string name="fo_unfollow_q">เลิกติดตาม %1$s ไหม โพสต์และวิดีโอของเขาจะหายไปจากฟีดที่ติดตาม</string>
+    <string name="fo_notify">แจ้งฉันเมื่อเขาโพสต์</string>
+    <string name="fo_follows_you">ติดตามคุณ</string>
+    <string name="fo_followers">ผู้ติดตาม</string>
+    <string name="fo_following">กำลังติดตาม</string>
+    <string name="fo_remove">ลบ</string>
+    <string name="fo_remove_q">ลบ %1$s ออกจากผู้ติดตามของคุณไหม เขาจะไม่ได้รับแจ้ง และติดตามคุณอีกได้</string>
+    <string name="fo_followers_empty">ยังไม่มีผู้ติดตาม</string>
+    <string name="fo_following_empty">ยังไม่ได้ติดตามใคร</string>
+    <string name="fo_feed">ที่ติดตาม</string>
+    <string name="fo_feed_empty">ยังไม่มีอะไรที่นี่ ติดตามสมาชิกจากโปรไฟล์ของเขาเพื่อดูโพสต์ ประกาศ และวิดีโอของเขาที่นี่</string>
+    <string name="fo_n_followed">%1$s เริ่มติดตามคุณแล้ว</string>
+    <string name="fo_n_post">%1$s โพสต์ใน %2$s</string>
+    <string name="fo_n_listing">%1$s ลงประกาศใน %2$s</string>
+    <string name="fo_n_video">%1$s แชร์วิดีโอใหม่</string>
+    <string name="fo_err_blocked">คุณบล็อกสมาชิกคนนี้อยู่ เลิกบล็อกก่อนจึงจะติดตามได้</string>
+    <string name="fo_err_limit">คุณติดตามสมาชิก 2,000 คนแล้ว ซึ่งเป็นจำนวนสูงสุด</string>
+    <string name="fo_err_rate">คุณติดตามสมาชิกจำนวนมากในเวลาสั้น ๆ ลองใหม่อีกครั้งในอีกหนึ่งชั่วโมง</string>
+    <string name="fo_video_gone">วิดีโอนี้ไม่มีให้ดูแล้ว</string>
 </resources>

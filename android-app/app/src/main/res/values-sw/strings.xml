@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Ghairi mwaliko</string>
     <string name="gr_cancel_invite_q">Kuondoa mwaliko huu?</string>
     <string name="gr_log_cancel_invite">aliondoa mwaliko</string>
+    <string name="fo_follow">Fuata</string>
+    <string name="fo_is_following">Unafuata</string>
+    <string name="fo_unfollow">Acha kufuata</string>
+    <string name="fo_unfollow_q">Acha kumfuata %1$s? Machapisho na video zake zitaondoka kwenye mlisho wako wa Unaowafuata.</string>
+    <string name="fo_notify">Niarifu wanapochapisha</string>
+    <string name="fo_follows_you">Anakufuata</string>
+    <string name="fo_followers">Wafuasi</string>
+    <string name="fo_following">Anaowafuata</string>
+    <string name="fo_remove">Ondoa</string>
+    <string name="fo_remove_q">Mwondoe %1$s kwenye wafuasi wako? Hataarifiwa, na anaweza kukufuata tena.</string>
+    <string name="fo_followers_empty">Bado hakuna wafuasi.</string>
+    <string name="fo_following_empty">Bado hamfuati mtu yeyote.</string>
+    <string name="fo_feed">Unaowafuata</string>
+    <string name="fo_feed_empty">Bado hakuna kitu hapa. Fuata wanachama kutoka kwenye wasifu wao ili uone machapisho, matangazo na video zao hapa.</string>
+    <string name="fo_n_followed">%1$s ameanza kukufuata.</string>
+    <string name="fo_n_post">%1$s amechapisha katika %2$s.</string>
+    <string name="fo_n_listing">%1$s amechapisha tangazo katika %2$s.</string>
+    <string name="fo_n_video">%1$s ameshiriki video mpya.</string>
+    <string name="fo_err_blocked">Umemzuia mwanachama huyu. Mwondolee kizuizi ili umfuate.</string>
+    <string name="fo_err_limit">Unafuata wanachama 2,000, idadi ya juu inayoruhusiwa.</string>
+    <string name="fo_err_rate">Umefuata wanachama wengi kwa muda mfupi. Jaribu tena baada ya saa moja.</string>
+    <string name="fo_video_gone">Video hii haipatikani tena.</string>
 </resources>

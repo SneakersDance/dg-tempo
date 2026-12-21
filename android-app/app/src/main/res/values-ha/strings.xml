@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Soke gayyata</string>
     <string name="gr_cancel_invite_q">A janye wannan gayyatar?</string>
     <string name="gr_log_cancel_invite">ya janye gayyata</string>
+    <string name="fo_follow">Bi</string>
+    <string name="fo_is_following">Kana bi</string>
+    <string name="fo_unfollow">Daina bi</string>
+    <string name="fo_unfollow_q">Ka daina bin %1$s? Rubuce-rubucensa da bidiyonsa za su bar jerin waɗanda kake bi.</string>
+    <string name="fo_notify">Sanar da ni idan sun wallafa</string>
+    <string name="fo_follows_you">Yana binka</string>
+    <string name="fo_followers">Mabiya</string>
+    <string name="fo_following">Waɗanda yake bi</string>
+    <string name="fo_remove">Cire</string>
+    <string name="fo_remove_q">Ka cire %1$s daga mabiyanka? Ba za a sanar da shi ba, kuma zai iya sake binka.</string>
+    <string name="fo_followers_empty">Babu mabiya tukuna.</string>
+    <string name="fo_following_empty">Bai bi kowa ba tukuna.</string>
+    <string name="fo_feed">Waɗanda kake bi</string>
+    <string name="fo_feed_empty">Babu komai a nan tukuna. Bi mambobi daga bayanansu don ganin rubuce-rubucensu, tallace-tallacensu da bidiyoyinsu a nan.</string>
+    <string name="fo_n_followed">%1$s ya fara binka.</string>
+    <string name="fo_n_post">%1$s ya wallafa a %2$s.</string>
+    <string name="fo_n_listing">%1$s ya wallafa talla a %2$s.</string>
+    <string name="fo_n_video">%1$s ya raba sabon bidiyo.</string>
+    <string name="fo_err_blocked">Ka toshe wannan mamba. Cire toshewar don ka bi shi.</string>
+    <string name="fo_err_limit">Kana bin mambobi 2,000, iyakar da aka yarda.</string>
+    <string name="fo_err_rate">Ka bi mambobi da yawa cikin ɗan lokaci. Sake gwadawa bayan awa ɗaya.</string>
+    <string name="fo_video_gone">Wannan bidiyon ba ya samuwa yanzu.</string>
 </resources>

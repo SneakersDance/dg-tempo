@@ -1146,4 +1146,27 @@
     <string name="gr_cancel_invite">Cancel invite</string>
     <string name="gr_cancel_invite_q">Take back this invite?</string>
     <string name="gr_log_cancel_invite">took back an invite</string>
+    <!-- Following members (website docs/follows.md) -->
+    <string name="fo_follow">Follow</string>
+    <string name="fo_is_following">Following</string>
+    <string name="fo_unfollow">Unfollow</string>
+    <string name="fo_unfollow_q">Unfollow %1$s? Their posts and videos leave your Following feed.</string>
+    <string name="fo_notify">Notify me when they post</string>
+    <string name="fo_follows_you">Follows you</string>
+    <string name="fo_followers">Followers</string>
+    <string name="fo_following">Following</string>
+    <string name="fo_remove">Remove</string>
+    <string name="fo_remove_q">Remove %1$s from your followers? They aren’t told, and they can follow you again.</string>
+    <string name="fo_followers_empty">No followers yet.</string>
+    <string name="fo_following_empty">Not following anyone yet.</string>
+    <string name="fo_feed">Following</string>
+    <string name="fo_feed_empty">Nothing here yet. Follow members from their profile to see their posts, listings and videos here.</string>
+    <string name="fo_n_followed">%1$s started following you.</string>
+    <string name="fo_n_post">%1$s posted in %2$s.</string>
+    <string name="fo_n_listing">%1$s published a listing in %2$s.</string>
+    <string name="fo_n_video">%1$s shared a new video.</string>
+    <string name="fo_err_blocked">You blocked this member. Unblock them to follow them.</string>
+    <string name="fo_err_limit">You follow 2,000 members, the most allowed.</string>
+    <string name="fo_err_rate">You followed many members in a short time. Try again in an hour.</string>
+    <string name="fo_video_gone">This video isn’t available any more.</string>
 </resources>

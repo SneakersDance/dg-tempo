@@ -3,14 +3,11 @@ package com.sneakersdance.dgtempo;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -273,79 +270,22 @@ final class VideosTab implements UploadService.Listener {
 
     // ---------------------------------------------------------------- grid
 
-    private final class Holder extends RecyclerView.ViewHolder {
-        final ImageView thumb; final TextView dur, badge, cat, title, meta;
-        Holder(LinearLayout v, ImageView thumb, TextView dur, TextView badge, TextView cat, TextView title, TextView meta) {
-            super(v); this.thumb = thumb; this.dur = dur; this.badge = badge; this.cat = cat; this.title = title; this.meta = meta;
-        }
+    private static final class Holder extends RecyclerView.ViewHolder {
+        final VideoCell cell;
+        Holder(VideoCell c) { super(c.view); cell = c; }
     }
 
     private final class Adapter extends RecyclerView.Adapter<Holder> {
         final List<JSONObject> items = new ArrayList<>();
 
         @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-            LinearLayout cell = new LinearLayout(a);
-            cell.setOrientation(LinearLayout.VERTICAL);
-            cell.setPadding(dp(4), dp(4), dp(4), dp(8));
-            cell.setBackgroundResource(android.R.drawable.list_selector_background);
-            FrameLayout box = new FrameLayout(a);
-            box.setBackgroundResource(R.drawable.bg_card);
-            box.setClipToOutline(true);
-            ImageView img = new ImageView(a);
-            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            img.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            box.addView(img, new FrameLayout.LayoutParams(-1, -1));
-            TextView dur = tag(Gravity.BOTTOM | Gravity.END);
-            dur.setTypeface(Typeface.MONOSPACE);
-            box.addView(dur, dur.getLayoutParams());
-            TextView badge = tag(Gravity.TOP | Gravity.START);
-            box.addView(badge, badge.getLayoutParams());
-            TextView cat = tag(Gravity.BOTTOM | Gravity.START);
-            box.addView(cat, cat.getLayoutParams());
             int w = (parent.getWidth() > 0 ? parent.getWidth() : a.getResources().getDisplayMetrics().widthPixels - dp(24)) / 2 - dp(8);
-            cell.addView(box, new LinearLayout.LayoutParams(-1, Math.round(w * 4f / 3f)));
-            TextView title = new TextView(a);
-            title.setTextColor(cText); title.setTextSize(14); title.setMaxLines(2); title.setEllipsize(TextUtils.TruncateAt.END);
-            title.setPadding(0, dp(6), 0, 0);
-            cell.addView(title);
-            TextView meta = new TextView(a);
-            meta.setTextColor(cMuted); meta.setTextSize(12); meta.setMaxLines(1); meta.setEllipsize(TextUtils.TruncateAt.END);
-            cell.addView(meta);
-            cell.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
-            return new Holder(cell, img, dur, badge, cat, title, meta);
+            VideoCell c = VideoCell.grid(a, w);
+            c.view.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
+            return new Holder(c);
         }
 
-        private TextView tag(int gravity) {
-            TextView t = new TextView(a);
-            t.setTextColor(cText); t.setTextSize(11);
-            t.setBackgroundColor(0xCC0A0C12);
-            t.setPadding(dp(6), dp(2), dp(6), dp(2));
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, gravity);
-            lp.setMargins(dp(6), dp(6), dp(6), dp(6));
-            t.setLayoutParams(lp);
-            return t;
-        }
-
-        @Override public void onBindViewHolder(@NonNull Holder h, int pos) {
-            JSONObject v = items.get(pos);
-            String id = v.optString("id");
-            Thumbs.load(h.thumb, id, v.isNull("thumbnailUrl") ? null : v.optString("thumbnailUrl"));
-            int sec = v.isNull("durationSec") ? -1 : (int) Math.round(v.optDouble("durationSec"));
-            h.dur.setText(sec < 0 ? "" : DateUtils.formatElapsedTime(sec));
-            h.dur.setVisibility(sec < 0 ? View.GONE : View.VISIBLE);
-            String badge = badge(v);
-            h.badge.setText(badge);
-            h.badge.setVisibility(badge == null ? View.GONE : View.VISIBLE);
-            String cat = a.getString(categoryName(v));
-            h.cat.setText(cat);
-            h.title.setText(v.optString("title"));
-            JSONObject up = v.optJSONObject("uploader");
-            String who = up == null ? "" : up.isNull("handle") ? up.optString("name") : "@" + up.optString("handle");
-            long at = WatchActivity.parseTime(v.optString("createdAt"));
-            h.meta.setText(at <= 0 ? who : who + " · " + DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
-            h.itemView.setContentDescription(v.optString("title") + ", " + cat + ", " + who);
-            h.itemView.setOnClickListener(x -> a.startActivity(new Intent(a, WatchActivity.class).putExtra("video", v.toString())));
-        }
+        @Override public void onBindViewHolder(@NonNull Holder h, int pos) { h.cell.bind(items.get(pos)); }
 
         @Override public int getItemCount() { return items.size(); }
     }
@@ -353,18 +293,5 @@ final class VideosTab implements UploadService.Listener {
     /** "Chalk Cage" or "Video", for the label on a video (a server without categories: Video). */
     static int categoryName(JSONObject v) {
         return TempoCategory.CHALK_CAGE.equals(TempoCategory.of(v)) ? R.string.cat_chalk_cage : R.string.cat_video;
-    }
-
-    /** Status shown on your own videos: processing, hidden, private… */
-    private String badge(JSONObject v) {
-        if (!v.optBoolean("mine")) return null;
-        String status = v.optString("status"), mod = v.optString("moderation", "");
-        if ("hidden".equals(mod)) return a.getString(R.string.vid_badge_hidden);
-        if ("under_review".equals(mod)) return a.getString(R.string.vid_badge_review);
-        if ("uploading".equals(status)) return a.getString(R.string.vid_badge_uploading);
-        if ("processing".equals(status)) return a.getString(R.string.vid_badge_processing);
-        if ("error".equals(status)) return a.getString(R.string.vid_badge_error);
-        if ("private".equals(v.optString("visibility"))) return a.getString(R.string.vid_badge_private);
-        return null;
     }
 }

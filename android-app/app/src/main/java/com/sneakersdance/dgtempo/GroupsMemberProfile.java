@@ -7,8 +7,9 @@ import android.widget.TextView;
 
 /**
  * A member's profile from Groups and Messages (GET /api/v1/users/{handle}): name and @handle, the
- * bio, the trust facts (no ratings), and Message / Block / Unblock. Reached by tapping an author's
- * name. NOT_FOUND also means the member blocked me: "This profile isn't available".
+ * bio, follower / following counts (each opens its list), Follow / Following with the bell, "Follows you",
+ * the trust facts (no ratings), and Message / Block / Unblock. Reached by tapping an author's name. No
+ * follow controls on my own profile or while I block them (the counts stay). NOT_FOUND also means the member blocked me: "This profile isn't available".
  */
 final class GroupsMemberProfile extends GroupsScreen {
     private final String handle;
@@ -46,16 +47,24 @@ final class GroupsMemberProfile extends GroupsScreen {
         GroupsApi.Profile p = member.profile;
         if (p == null) { empty(body, R.string.pr_unavailable); return; }
         android.widget.LinearLayout c = ui.card(body);
-        TextView n = ui.text(c, p.name, 18, ui.cText);
+        android.widget.LinearLayout nameLine = new android.widget.LinearLayout(a);
+        nameLine.setGravity(Gravity.CENTER_VERTICAL);
+        TextView n = ui.text(null, p.name, 18, ui.cText);
         n.setTypeface(null, Typeface.BOLD);
+        nameLine.addView(n, new android.widget.LinearLayout.LayoutParams(0, -2, 1));
+        GroupsApi.FollowState f = member.follow;
+        boolean self = p.id != null && p.id.equals(tab.myId);
+        if (f != null && f.followsYou && !self) ui.tag(nameLine, a.getString(R.string.fo_follows_you), ui.cMuted);
+        c.addView(nameLine);
         if (p.handle != null) ui.muted(c, "@" + p.handle);
+        if (f != null) counts(c, f, self);
         if (member.bio != null && !member.bio.trim().isEmpty()) ui.userText(c, member.bio, 14).setPadding(0, ui.dp(6), 0, ui.dp(2));
         ui.trust(c, member.trust);
 
-        boolean self = p.id != null && p.id.equals(tab.myId);
         if (self) return;
         android.widget.LinearLayout b = ui.buttons(c);
-        if (GroupsTab.messagesOn && !member.blocked) ui.button(b, R.string.li_message, true, v -> MessagesConversation.compose(this, null, p, null));
+        if (f != null && Follows.canFollow(p.id, tab.myId, member.blocked)) followButton(b, c, f);
+        if (GroupsTab.messagesOn && !member.blocked) ui.button(b, R.string.li_message, f == null, v -> MessagesConversation.compose(this, null, p, null));
         if (member.blocked) {
             ui.muted(c, a.getString(R.string.pr_blocked_note));
             ui.button(b, R.string.pr_unblock, false, v -> act(() -> api.unblock(p.id), null));
@@ -63,5 +72,72 @@ final class GroupsMemberProfile extends GroupsScreen {
             ui.button(b, R.string.msg_block, false, v -> ui.confirm(ui.s(R.string.msg_block_q, ui.who(p)), R.string.msg_block,
                     () -> act(() -> api.block(p.id, null), null)));
         }
+        if (f != null && f.isFollowing && !member.blocked) bell(c, f);
+    }
+
+    /** "12 Followers   3 Following": each opens its list. */
+    private void counts(android.widget.LinearLayout c, GroupsApi.FollowState f, boolean self) {
+        android.widget.LinearLayout row = new android.widget.LinearLayout(a);
+        row.setPadding(0, ui.dp(6), 0, ui.dp(2));
+        count(row, f.followerCount, R.string.fo_followers, Follows.FOLLOWERS, self);
+        count(row, f.followingCount, R.string.fo_following, Follows.FOLLOWING, self);
+        c.addView(row);
+    }
+
+    private void count(android.widget.LinearLayout row, int n, int label, int which, boolean self) {
+        android.text.SpannableStringBuilder t = new android.text.SpannableStringBuilder();
+        t.append(java.text.NumberFormat.getIntegerInstance().format(n), new android.text.style.StyleSpan(Typeface.BOLD), 0);
+        t.append(' ').append(a.getString(label));
+        TextView v = ui.text(null, t, 14, ui.cText);
+        v.setPadding(0, ui.dp(6), ui.dp(18), ui.dp(6));
+        v.setBackgroundResource(android.R.drawable.list_selector_background);
+        String h = member.profile.handle;
+        if (h != null && !h.isEmpty()) {
+            v.setClickable(true);
+            v.setOnClickListener(x -> open(new GroupsFollows(tab, h, member.profile.name, which, self)));
+        }
+        row.addView(v);
+    }
+
+    /** Follow, or Following (tap to unfollow, after asking). */
+    private void followButton(android.widget.LinearLayout b, android.widget.LinearLayout card, GroupsApi.FollowState f) {
+        String h = member.profile.handle;
+        if (h == null || h.isEmpty()) return;
+        android.widget.Button fb = ui.button(b, f.isFollowing ? R.string.fo_is_following : R.string.fo_follow, !f.isFollowing, null);
+        fb.setOnClickListener(v -> {
+            if (!f.isFollowing) submit(fb, () -> api.follow(h), this::followed, e -> ui.toast(ui.followError(e)));
+            else ui.confirm(ui.s(R.string.fo_unfollow_q, ui.who(member.profile)), R.string.fo_unfollow,
+                    () -> submit(fb, () -> api.unfollow(h), this::followed, e -> ui.toast(ui.followError(e))));
+        });
+    }
+
+    /** The bell: notify me when they post (on by default when following). */
+    private void bell(android.widget.LinearLayout c, GroupsApi.FollowState f) {
+        String h = member.profile.handle;
+        if (h == null || h.isEmpty()) return;
+        android.widget.CheckBox box = ui.check(c, a.getString(R.string.fo_notify));
+        box.setChecked(f.notify);
+        android.graphics.drawable.Drawable bell = androidx.core.content.ContextCompat.getDrawable(a, R.drawable.ic_bell);
+        if (bell != null) {
+            bell = bell.mutate(); bell.setTint(ui.cMuted); bell.setBounds(0, 0, ui.dp(18), ui.dp(18));
+            box.setCompoundDrawablesRelative(null, null, bell, null);
+            box.setCompoundDrawablePadding(ui.dp(6));
+        }
+        box.setOnCheckedChangeListener((v, on) -> {
+            if (on == f.notify) return;
+            submit(box, () -> api.setFollowNotify(h, on), this::followed, e -> {
+                box.setChecked(f.notify);            // back to what the server has
+                ui.toast(ui.followError(e));
+            });
+        });
+    }
+
+    /** A follow call answered: the new state, drawn again; lists and feeds below reload. */
+    private void followed(GroupsApi.FollowState st) {
+        if (st == null) { reload(); return; }
+        member.follow = st;
+        tab.markStale();
+        body.removeAllViews();
+        render();
     }
 }

@@ -473,6 +473,12 @@ final class GroupsUi {
         }
     }
 
+    /** An error from a follow call (docs/follows.md): BLOCKED means "unblock first" here; LIMIT following / rate. */
+    String followError(Account.ApiError e) {
+        int r = Follows.errorRes(e.code, e.detail("limit"));
+        return r != 0 ? a.getString(r) : error(e);
+    }
+
     /** The server's attach problems (src/lib/groups/media-rules.ts, AttachProblem). */
     String mediaProblem(String problem) {
         switch (problem) {
@@ -497,6 +503,7 @@ final class GroupsUi {
             case "pinned": return a.getString(R.string.gr_err_limit_pinned);
             case "messages_per_day": return a.getString(R.string.msg_err_limit_messages);
             case "conversations_per_day": return a.getString(R.string.msg_err_limit_conversations);
+            case "following": return a.getString(R.string.fo_err_limit);
             default: return a.getString(R.string.gr_err_limit);
         }
     }

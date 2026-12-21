@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Cancelar convite</string>
     <string name="gr_cancel_invite_q">Retirar este convite?</string>
     <string name="gr_log_cancel_invite">retirou um convite</string>
+    <string name="fo_follow">Seguir</string>
+    <string name="fo_is_following">Seguindo</string>
+    <string name="fo_unfollow">Deixar de seguir</string>
+    <string name="fo_unfollow_q">Deixar de seguir %1$s? As publicações e vídeos dessa pessoa saem do seu feed Seguindo.</string>
+    <string name="fo_notify">Avise-me quando publicar</string>
+    <string name="fo_follows_you">Segue você</string>
+    <string name="fo_followers">Seguidores</string>
+    <string name="fo_following">Seguindo</string>
+    <string name="fo_remove">Remover</string>
+    <string name="fo_remove_q">Remover %1$s dos seus seguidores? A pessoa não é avisada e pode seguir você de novo.</string>
+    <string name="fo_followers_empty">Ainda sem seguidores.</string>
+    <string name="fo_following_empty">Ainda não segue ninguém.</string>
+    <string name="fo_feed">Seguindo</string>
+    <string name="fo_feed_empty">Nada aqui ainda. Siga membros pelo perfil deles para ver aqui as publicações, anúncios e vídeos.</string>
+    <string name="fo_n_followed">%1$s começou a seguir você.</string>
+    <string name="fo_n_post">%1$s publicou em %2$s.</string>
+    <string name="fo_n_listing">%1$s publicou um anúncio em %2$s.</string>
+    <string name="fo_n_video">%1$s compartilhou um vídeo novo.</string>
+    <string name="fo_err_blocked">Você bloqueou este membro. Desbloqueie para seguir.</string>
+    <string name="fo_err_limit">Você segue 2.000 membros, o máximo permitido.</string>
+    <string name="fo_err_rate">Você seguiu muitos membros em pouco tempo. Tente de novo daqui a uma hora.</string>
+    <string name="fo_video_gone">Este vídeo não está mais disponível.</string>
 </resources>

@@ -47,6 +47,29 @@ public final class WatchActivity extends AppCompatActivity {
         catch (android.content.ActivityNotFoundException e) { Toast.makeText(c, Account.BASE + path, Toast.LENGTH_LONG).show(); }
     }
 
+    /** Opens a video from the Videos list or the Following feed: the list's JSON is the video. */
+    static void open(Context c, JSONObject video) {
+        c.startActivity(new Intent(c, WatchActivity.class).putExtra("video", video.toString()));
+    }
+
+    /**
+     * Opens a shared video by id (a following_video notification or push): fetches it first
+     * (GET /api/v1/tempo/videos/{id}); a video that is gone or no longer visible gives a toast.
+     */
+    static void open(android.app.Activity a, String id) {
+        if (id == null || !id.matches("[A-Za-z0-9_-]{1,64}")) return;     // an id goes into the path as is
+        Account acct = new Account(a);
+        new Thread(() -> {
+            try {
+                JSONObject v = acct.video(id);
+                a.runOnUiThread(() -> { if (!a.isDestroyed()) open(a, v); });
+            } catch (Account.ApiError e) {
+                String msg = "NOT_FOUND".equals(e.code) ? a.getString(R.string.fo_video_gone) : AccountActivity.errorText(a, e);
+                a.runOnUiThread(() -> { if (!a.isDestroyed()) Toast.makeText(a, msg, Toast.LENGTH_LONG).show(); });
+            }
+        }, "watch-open").start();
+    }
+
     /** ISO 8601 from the API to epoch millis, or 0. */
     static long parseTime(String iso) {
         try { return java.time.Instant.parse(iso).toEpochMilli(); } catch (Exception e) { return 0; }

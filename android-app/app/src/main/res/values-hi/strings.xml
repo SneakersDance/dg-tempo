@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">आमंत्रण रद्द करें</string>
     <string name="gr_cancel_invite_q">यह आमंत्रण वापस लें?</string>
     <string name="gr_log_cancel_invite">एक आमंत्रण वापस लिया</string>
+    <string name="fo_follow">फ़ॉलो करें</string>
+    <string name="fo_is_following">फ़ॉलो कर रहे हैं</string>
+    <string name="fo_unfollow">अनफ़ॉलो करें</string>
+    <string name="fo_unfollow_q">%1$s को अनफ़ॉलो करें? उनकी पोस्ट और वीडियो आपकी फ़ॉलोइंग फ़ीड से हट जाएँगे।</string>
+    <string name="fo_notify">जब वे पोस्ट करें तो मुझे बताएँ</string>
+    <string name="fo_follows_you">आपको फ़ॉलो करते हैं</string>
+    <string name="fo_followers">फ़ॉलोअर</string>
+    <string name="fo_following">फ़ॉलोइंग</string>
+    <string name="fo_remove">हटाएँ</string>
+    <string name="fo_remove_q">%1$s को अपने फ़ॉलोअर से हटाएँ? उन्हें बताया नहीं जाएगा, और वे आपको फिर से फ़ॉलो कर सकते हैं।</string>
+    <string name="fo_followers_empty">अभी कोई फ़ॉलोअर नहीं।</string>
+    <string name="fo_following_empty">अभी किसी को फ़ॉलो नहीं करते।</string>
+    <string name="fo_feed">फ़ॉलोइंग</string>
+    <string name="fo_feed_empty">यहाँ अभी कुछ नहीं है। सदस्यों को उनकी प्रोफ़ाइल से फ़ॉलो करें, ताकि उनकी पोस्ट, लिस्टिंग और वीडियो यहाँ दिखें।</string>
+    <string name="fo_n_followed">%1$s ने आपको फ़ॉलो करना शुरू किया।</string>
+    <string name="fo_n_post">%1$s ने %2$s में पोस्ट किया।</string>
+    <string name="fo_n_listing">%1$s ने %2$s में एक लिस्टिंग प्रकाशित की।</string>
+    <string name="fo_n_video">%1$s ने एक नया वीडियो शेयर किया।</string>
+    <string name="fo_err_blocked">आपने इस सदस्य को ब्लॉक किया है। फ़ॉलो करने के लिए उन्हें अनब्लॉक करें।</string>
+    <string name="fo_err_limit">आप 2,000 सदस्यों को फ़ॉलो करते हैं, जो अधिकतम सीमा है।</string>
+    <string name="fo_err_rate">आपने कम समय में बहुत से सदस्यों को फ़ॉलो किया। एक घंटे बाद फिर कोशिश करें।</string>
+    <string name="fo_video_gone">यह वीडियो अब उपलब्ध नहीं है।</string>
 </resources>

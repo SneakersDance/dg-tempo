@@ -606,12 +606,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         handlePush(intent);
     }
 
-    /** A tapped push (PushService): its conversation, its post, or else the notifications list. */
+    /** A tapped push (PushService): its conversation, post, shared video or follower's profile, or else the notifications list. */
     private void handlePush(Intent i) {
         if (i == null || i.getStringExtra(PushText.X_PUSH) == null) return;
         String conv = i.getStringExtra(PushText.X_CONVERSATION), post = i.getStringExtra(PushText.X_POST);
+        String video = i.getStringExtra(PushText.X_VIDEO), profile = i.getStringExtra(PushText.X_PROFILE);
         i.removeExtra(PushText.X_PUSH); i.removeExtra(PushText.X_CONVERSATION); i.removeExtra(PushText.X_POST);
-        switch (PushText.route(conv, post)) {
+        i.removeExtra(PushText.X_VIDEO); i.removeExtra(PushText.X_PROFILE);
+        switch (PushText.route(conv, post, video, profile)) {
             case CONVERSATION:
                 showSection(T_MESSAGES);
                 if (tab == T_MESSAGES) { messagesTab.openFromPush(new MessagesConversation(messagesTab, conv)); return; }
@@ -621,6 +623,13 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             case POST:
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsPost(groupsTab, post));
+                return;
+            case VIDEO:                           // someone I follow shared a video
+                if (new Account(this).signedIn()) WatchActivity.open(this, video);
+                return;
+            case PROFILE:                         // someone followed me
+                showSection(T_GROUPS);
+                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsMemberProfile(groupsTab, profile));
                 return;
             default:
                 showSection(T_GROUPS);

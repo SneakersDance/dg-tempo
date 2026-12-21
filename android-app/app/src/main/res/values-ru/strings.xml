@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Отменить приглашение</string>
     <string name="gr_cancel_invite_q">Отозвать это приглашение?</string>
     <string name="gr_log_cancel_invite">отозвал(а) приглашение</string>
+    <string name="fo_follow">Подписаться</string>
+    <string name="fo_is_following">Вы подписаны</string>
+    <string name="fo_unfollow">Отписаться</string>
+    <string name="fo_unfollow_q">Отписаться от %1$s? Посты и видео этого участника пропадут из вашей ленты подписок.</string>
+    <string name="fo_notify">Уведомлять о новых публикациях</string>
+    <string name="fo_follows_you">Подписан(а) на вас</string>
+    <string name="fo_followers">Подписчики</string>
+    <string name="fo_following">Подписки</string>
+    <string name="fo_remove">Удалить</string>
+    <string name="fo_remove_q">Удалить %1$s из ваших подписчиков? Участник не получит уведомления и сможет подписаться снова.</string>
+    <string name="fo_followers_empty">Пока нет подписчиков.</string>
+    <string name="fo_following_empty">Пока ни на кого не подписан(а).</string>
+    <string name="fo_feed">Подписки</string>
+    <string name="fo_feed_empty">Здесь пока пусто. Подписывайтесь на участников в их профиле, чтобы видеть здесь их посты, объявления и видео.</string>
+    <string name="fo_n_followed">%1$s подписался(ась) на вас.</string>
+    <string name="fo_n_post">%1$s опубликовал(а) пост в группе %2$s.</string>
+    <string name="fo_n_listing">%1$s опубликовал(а) объявление в группе %2$s.</string>
+    <string name="fo_n_video">%1$s поделился(ась) новым видео.</string>
+    <string name="fo_err_blocked">Вы заблокировали этого участника. Разблокируйте его, чтобы подписаться.</string>
+    <string name="fo_err_limit">Вы подписаны на 2000 участников — это максимум.</string>
+    <string name="fo_err_rate">Вы подписались на слишком многих за короткое время. Попробуйте снова через час.</string>
+    <string name="fo_video_gone">Это видео больше недоступно.</string>
 </resources>

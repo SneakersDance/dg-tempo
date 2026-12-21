@@ -1144,4 +1144,26 @@
     <string name="gr_cancel_invite">Annulla invito</string>
     <string name="gr_cancel_invite_q">Ritirare questo invito?</string>
     <string name="gr_log_cancel_invite">ha ritirato un invito</string>
+    <string name="fo_follow">Segui</string>
+    <string name="fo_is_following">Segui già</string>
+    <string name="fo_unfollow">Non seguire più</string>
+    <string name="fo_unfollow_q">Non seguire più %1$s? I suoi post e video spariranno dal tuo feed Seguiti.</string>
+    <string name="fo_notify">Avvisami quando pubblica</string>
+    <string name="fo_follows_you">Ti segue</string>
+    <string name="fo_followers">Follower</string>
+    <string name="fo_following">Seguiti</string>
+    <string name="fo_remove">Rimuovi</string>
+    <string name="fo_remove_q">Rimuovere %1$s dai tuoi follower? Non riceverà alcun avviso e potrà seguirti di nuovo.</string>
+    <string name="fo_followers_empty">Ancora nessun follower.</string>
+    <string name="fo_following_empty">Non segue ancora nessuno.</string>
+    <string name="fo_feed">Seguiti</string>
+    <string name="fo_feed_empty">Ancora niente qui. Segui i membri dal loro profilo per vedere qui i loro post, annunci e video.</string>
+    <string name="fo_n_followed">%1$s ha iniziato a seguirti.</string>
+    <string name="fo_n_post">%1$s ha pubblicato in %2$s.</string>
+    <string name="fo_n_listing">%1$s ha pubblicato un annuncio in %2$s.</string>
+    <string name="fo_n_video">%1$s ha condiviso un nuovo video.</string>
+    <string name="fo_err_blocked">Hai bloccato questo membro. Sbloccalo per seguirlo.</string>
+    <string name="fo_err_limit">Segui 2.000 membri, il massimo consentito.</string>
+    <string name="fo_err_rate">Hai seguito molti membri in poco tempo. Riprova tra un’ora.</string>
+    <string name="fo_video_gone">Questo video non è più disponibile.</string>
 </resources>
