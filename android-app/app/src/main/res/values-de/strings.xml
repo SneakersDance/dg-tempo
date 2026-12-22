@@ -1205,4 +1205,5 @@
     <string name="ch_log_off">hat den Chat ausgeschaltet</string>
     <string name="ch_n_mention">%1$s hat dich im Chat von %2$s erwähnt.</string>
     <string name="ch_n_removed">Ein Moderator hat deine Nachricht im Chat von %1$s entfernt.</string>
+    <string name="push_ch_news">Ankündigungen</string>
 </resources>

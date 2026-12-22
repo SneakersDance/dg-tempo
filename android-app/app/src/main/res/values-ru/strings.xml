@@ -1205,4 +1205,5 @@
     <string name="ch_log_off">выключил(а) чат</string>
     <string name="ch_n_mention">%1$s упомянул(а) вас в чате группы %2$s.</string>
     <string name="ch_n_removed">Модератор убрал ваше сообщение в чате группы %1$s.</string>
+    <string name="push_ch_news">Объявления сайта</string>
 </resources>

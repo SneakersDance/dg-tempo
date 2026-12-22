@@ -15,7 +15,7 @@ import java.util.Map;
  * messageId, actorHandle, actorName).
  */
 final class PushText {
-    static final String CH_MESSAGES = "push_messages", CH_GROUPS = "push_groups";
+    static final String CH_MESSAGES = "push_messages", CH_GROUPS = "push_groups", CH_NEWS = "push_news";
 
     /** Intent extras for MainActivity (a tapped push). */
     static final String X_PUSH = "push", X_CONVERSATION = "pushConversation", X_POST = "pushPost",
@@ -81,6 +81,7 @@ final class PushText {
     /** The extras MainActivity reads (PushService copies them into the tap's Intent). */
     Map<String, String> extras() {
         Map<String, String> m = new HashMap<>();
+        if ("admin".equals(kind)) return m;            // an announcement: a tap just opens the app
         m.put(X_PUSH, "1");
         if (!empty(conversationId)) m.put(X_CONVERSATION, conversationId);
         if (!empty(postId)) m.put(X_POST, postId);
@@ -89,6 +90,8 @@ final class PushText {
         if (!empty(chatSlug)) { m.put(X_CHAT, chatSlug); if (!empty(chatName)) m.put(X_CHAT_NAME, chatName); }
         return m;
     }
+
+    private static String clip(String s, int max) { return s.length() <= max ? s : s.substring(0, max); }
 
     /** A unique PendingIntent request code per tag, so two pushes don't share one tap's extras. */
     int requestCode() { return tag.hashCode(); }
@@ -103,6 +106,13 @@ final class PushText {
             if (conv == null) return null;
             // never the message itself: the site does not send it, and we would not show it if it did
             return new PushText(fmt(s, R.string.push_msg_title, who), s.get(R.string.push_msg_text), CH_MESSAGES, "c:" + conv, conv, null, null, null);
+        }
+        if ("admin".equals(type)) {
+            // Written by the site's admins (/admin/push) and shown as written; the only push with its own text.
+            String title = blankToNull(d.get("title")), body = blankToNull(d.get("body"));
+            if (title == null || body == null) return null;
+            String id = blankToNull(d.get("pushId"));
+            return new PushText(clip(title, 65), clip(body, 240), CH_NEWS, "a:" + (id != null ? id : title.hashCode()), null, null, null, null, null, null, "admin");
         }
         if (!"notification".equals(type)) return null;
         String kind = d.get("kind") == null ? "" : d.get("kind");

@@ -1205,4 +1205,5 @@
     <string name="ch_log_off">அரட்டையை முடக்கினார்</string>
     <string name="ch_n_mention">%2$s அரட்டையில் %1$s உங்களைக் குறிப்பிட்டார்.</string>
     <string name="ch_n_removed">%1$s அரட்டையில் உங்கள் செய்தியை ஒரு மதிப்பீட்டாளர் அகற்றினார்.</string>
+    <string name="push_ch_news">அறிவிப்புகள்</string>
 </resources>

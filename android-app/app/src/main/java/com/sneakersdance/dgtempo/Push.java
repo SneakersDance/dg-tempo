@@ -112,6 +112,7 @@ final class Push {
         Context l = Lang.localized(c);
         nm.createNotificationChannel(new NotificationChannel(PushText.CH_MESSAGES, l.getString(R.string.tab_messages), NotificationManager.IMPORTANCE_HIGH));
         nm.createNotificationChannel(new NotificationChannel(PushText.CH_GROUPS, l.getString(R.string.tab_groups), NotificationManager.IMPORTANCE_DEFAULT));
+        nm.createNotificationChannel(new NotificationChannel(PushText.CH_NEWS, l.getString(R.string.push_ch_news), NotificationManager.IMPORTANCE_DEFAULT));
     }
 
     /** The on/off switch with its explanation; nothing in a build without Firebase. */
