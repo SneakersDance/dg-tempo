@@ -181,8 +181,26 @@ final class GroupsHome extends GroupsScreen {
 
     // ---------------------------------------------------------------- Home feed
 
+    /** Home: posts and listings together, newest first; null = both, "post" or "listing". */
+    private String homeKind = null;
+
     private void feed(LinearLayout list) {
-        pages(list, api::home, (l, p) -> GroupsGroup.postCard(this, l, p, true), null, R.string.gr_feed_empty);
+        LinearLayout filter = ui.buttons(list);
+        String[] kinds = {null, "post", "listing"};
+        int[] names = {R.string.gr_filter_all, R.string.gr_posts, R.string.li_listings};
+        Button[] seg = new Button[3];
+        int on = 0;
+        for (int i = 0; i < 3; i++) {
+            final String k = kinds[i];
+            seg[i] = ui.button(filter, names[i], false, v -> { if (!TextUtils.equals(k, homeKind)) { homeKind = k; reload(); } });
+            if (TextUtils.equals(k, homeKind)) on = i;
+        }
+        ui.choose(seg, on);
+        LinearLayout results = ui.vertical();
+        results.setPadding(0, ui.dp(8), 0, 0);
+        list.addView(results);
+        final String kind = homeKind;
+        pages(results, c -> api.home(c, kind), (l, p) -> GroupsGroup.postCard(this, l, p, true), null, R.string.gr_feed_empty);
     }
 
     // ---------------------------------------------------------------- Following feed

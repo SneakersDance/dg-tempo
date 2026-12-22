@@ -832,7 +832,9 @@ final class GroupsApi {
         return Page.from(get(q("/api/v1/groups", "q", query, "type", type, "cursor", cursor)), Group::from);
     }
 
-    Page<Post> home(String cursor) throws Account.ApiError { return Page.from(get(q("/api/v1/groups/home", "cursor", cursor)), Post::from); }
+    Page<Post> home(String cursor) throws Account.ApiError { return home(cursor, null); }
+    /** Posts and listings from my groups, newest first; kind "post" or "listing" filters (null = both). */
+    Page<Post> home(String cursor, String kind) throws Account.ApiError { return Page.from(get(q("/api/v1/groups/home", "cursor", cursor, "kind", kind)), Post::from); }
 
     Group create(String name, String description, String rules, String type) throws Account.ApiError {
         return Group.from(send("POST", "/api/v1/groups", obj("name", name, "description", description, "rules", rules, "type", type)));
@@ -884,7 +886,9 @@ final class GroupsApi {
     void cancelOwnership(String slug) throws Account.ApiError { send("DELETE", g(slug) + "/transfer", null); }
     Group acceptOwnership(String slug) throws Account.ApiError { return Group.from(send("POST", g(slug) + "/transfer/accept", null)); }
 
-    Page<Post> posts(String slug, String cursor) throws Account.ApiError { return Page.from(get(q(g(slug) + "/posts", "cursor", cursor)), Post::from); }
+    Page<Post> posts(String slug, String cursor) throws Account.ApiError { return posts(slug, cursor, null); }
+    /** A group's feed: pinned, then posts and listings newest first; kind "post" or "listing" filters (null = both). */
+    Page<Post> posts(String slug, String cursor, String kind) throws Account.ApiError { return Page.from(get(q(g(slug) + "/posts", "cursor", cursor, "kind", kind)), Post::from); }
     Post newPost(String slug, String body) throws Account.ApiError { return newPost(slug, body, null); }
     /** A post with pictures or a video (ordered media ids); the text may be empty then. */
     Post newPost(String slug, String body, List<String> mediaIds) throws Account.ApiError {
