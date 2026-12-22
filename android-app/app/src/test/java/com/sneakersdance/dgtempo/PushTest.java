@@ -223,4 +223,22 @@ public class PushTest {
         assertNull(PushText.profileFor("following_post", "ann"));
         assertNull(PushText.profileFor("followed", " "));
     }
+
+    @Test public void adminPushShowsItsOwnTitleAndText() {
+        PushText p = PushText.from(data("type", "admin", "pushId", "a1", "title", "New feature", "body", "Group chat is live."), S);
+        assertNotNull(p);
+        assertEquals("New feature", p.title);
+        assertEquals("Group chat is live.", p.text);
+        assertEquals(PushText.CH_NEWS, p.channel);
+        assertEquals("a:a1", p.tag);
+        assertTrue("a tap just opens the app", p.extras().isEmpty());
+    }
+
+    @Test public void adminPushNeedsTitleAndTextAndIsClipped() {
+        assertNull(PushText.from(data("type", "admin", "title", "Only a title"), S));
+        assertNull(PushText.from(data("type", "admin", "body", "Only text"), S));
+        PushText p = PushText.from(data("type", "admin", "title", "x".repeat(100), "body", "y".repeat(500)), S);
+        assertEquals(65, p.title.length());
+        assertEquals(240, p.text.length());
+    }
 }

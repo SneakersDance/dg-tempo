@@ -1205,4 +1205,5 @@
     <string name="ch_log_off">sohbeti kapattı</string>
     <string name="ch_n_mention">%1$s, %2$s sohbetinde senden bahsetti.</string>
     <string name="ch_n_removed">Bir moderatör, %1$s sohbetindeki mesajını kaldırdı.</string>
+    <string name="push_ch_news">Duyurular</string>
 </resources>

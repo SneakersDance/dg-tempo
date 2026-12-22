@@ -1205,4 +1205,5 @@
     <string name="ch_log_off">关闭了聊天</string>
     <string name="ch_n_mention">%1$s 在 %2$s 的聊天中提到了你。</string>
     <string name="ch_n_removed">管理员移除了你在 %1$s 聊天中的消息。</string>
+    <string name="push_ch_news">公告</string>
 </resources>

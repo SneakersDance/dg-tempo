@@ -46,6 +46,8 @@ import java.util.function.IntFunction;
 public final class MainActivity extends AppCompatActivity implements BeatService.UiListener {
     private static final int REQ_PERMS = 1, REQ_PROJECTION = 2;
     private BeatService svc;
+    /** Pings the site while on screen or while the service drives a device (admin "Online now"). */
+    private Presence presence;
     private TextView tvStatus, tvState, tvBpm, tvLog, tvSource;
     private ProgressBar meter;
     private OutputView outSelected;                             // Control page: live output of the box on screen
@@ -420,14 +422,21 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     protected void onStop() {
         super.onStop();
         onScreen = false;
+        presence().setVisible(false);
         showPreview();
         if (svc != null) svc.setSelfWindow(false, null);
+    }
+
+    private Presence presence() {
+        if (presence == null) presence = new Presence(this, () -> { BeatService b = svc; return b != null && (b.audioRunning || b.motionRunning); });
+        return presence;
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         onScreen = true;
+        presence().setVisible(true);
         showPreview();
     }
 
