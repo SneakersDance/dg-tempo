@@ -185,4 +185,36 @@ public class PawPrintsTest {
         assertFalse(h.spike("a", 1.10, ABCD, 2));
         assertTrue(h.spike("b", 1.15, ABCD, 2));
     }
+
+    // ---- presses (Multiple Choice Trivia): the D0 button byte, released -> pressed, 300 ms debounce
+
+    /** Feeds D0 readings 100 ms apart with these button bytes; returns the indexes that were presses. */
+    private static List<Integer> presses(int... buttons) {
+        PawPress p = new PawPress();
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        for (int i = 0; i < buttons.length; i++) {
+            byte[] d = {(byte) 0xD0, 5, (byte) i, (byte) buttons[i], 10, 0, 0, 0, 90};
+            PawProtocol.Reading r = PawProtocol.parseRaw(d);
+            if (p.step(r.button, i * 0.1)) out.add(i);
+        }
+        return out;
+    }
+
+    @Test public void aPressIsReleasedToPressed() {
+        assertEquals(Arrays.asList(2), presses(0, 0, 1, 1, 0, 0));
+        assertEquals("any non-zero value is pressed", Arrays.asList(1), presses(0, 0x80, 0));
+    }
+
+    @Test public void heldDownCountsOnce() {
+        assertEquals(Arrays.asList(1), presses(0, 1, 1, 1, 1, 1, 1, 1, 1, 0));
+    }
+
+    @Test public void bouncesWithin300msAreIgnored() {
+        assertEquals(Arrays.asList(1), presses(0, 1, 0, 1, 0, 0, 0));            // pressed again 200 ms later: a bounce
+        assertEquals(Arrays.asList(1, 4), presses(0, 1, 0, 0, 1, 0));            // 300 ms later: a second press
+    }
+
+    @Test public void startingHeldIsOnePress() {
+        assertEquals(Arrays.asList(0), presses(1, 1, 0));
+    }
 }
