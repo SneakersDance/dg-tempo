@@ -84,13 +84,7 @@ public final class CageDetector {
         }, androidx.core.content.ContextCompat.getMainExecutor(ctx));
     }
 
-    private static androidx.camera.core.resolutionselector.ResolutionSelector shape(android.util.Size size) {
-        androidx.camera.core.resolutionselector.ResolutionSelector.Builder b = new androidx.camera.core.resolutionselector.ResolutionSelector.Builder()
-                .setAspectRatioStrategy(androidx.camera.core.resolutionselector.AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY);
-        if (size != null) b.setResolutionStrategy(new androidx.camera.core.resolutionselector.ResolutionStrategy(size,
-                androidx.camera.core.resolutionselector.ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER));
-        return b.build();
-    }
+    private static androidx.camera.core.resolutionselector.ResolutionSelector shape(android.util.Size size) { return ChalkRecorder.shape(size); }
 
     private void bind() {
         if (provider == null) return;
@@ -102,11 +96,11 @@ public final class CageDetector {
                     .build());
         }
         // Both streams in the same shape: the box is drawn over the preview and measured on the analysed picture. (A plain
-        // target resolution is turned with the phone, and could end up as a square picture under a 4:3 preview.)
+        // target resolution is turned with the phone, and could end up as a square picture under a 16:9 preview.)
         preview = new Preview.Builder().setResolutionSelector(shape(null)).build();
         if (pendingSurface != null) preview.setSurfaceProvider(pendingSurface);
         ImageAnalysis analysis = new ImageAnalysis.Builder()
-                .setResolutionSelector(shape(new android.util.Size(640, 480)))
+                .setResolutionSelector(shape(new android.util.Size(640, 360)))
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build();
         analysis.setAnalyzer(exec, this::analyze);

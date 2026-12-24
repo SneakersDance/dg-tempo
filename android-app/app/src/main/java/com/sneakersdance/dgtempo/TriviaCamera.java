@@ -76,7 +76,7 @@ final class TriviaCamera {
     private void bind() {
         if (provider == null) return;
         provider.unbindAll();
-        Preview p = new Preview.Builder().build();
+        Preview p = new Preview.Builder().setResolutionSelector(ChalkRecorder.shape(null)).build();   // the recorded 9:16
         p.setSurfaceProvider(view.getSurfaceProvider());
         try {
             UseCaseGroup g = new UseCaseGroup.Builder().addUseCase(p).addUseCase(recorder.capture()).addEffect(recorder.effect()).build();

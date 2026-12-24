@@ -57,6 +57,7 @@ final class TriviaPage {
         final Button[] answers = new Button[3];
         Button startStop, rec, flip;
         View camRow;                                          // the page's REC / FLIP row (full screen has them in its bar)
+        boolean compact;                                      // full screen over the camera: empty lines take no room
     }
     private Ui page, full;
     private FrameLayout fullRoot;
@@ -125,7 +126,7 @@ final class TriviaPage {
             camBox.addView(recDot, dl);
         }
         camSlot = new FrameLayout(a);
-        root.addView(camSlot, new LinearLayout.LayoutParams(-1, a.dp(220)));
+        root.addView(camSlot, new LinearLayout.LayoutParams(-1, a.dp(300)));   // the 9:16 picture, tall enough to see
         if (full == null) moveCamera(camSlot);               // full screen keeps the picture while it is open
         camSlot.setVisibility(st.triviaFilm ? View.VISIBLE : View.GONE);
         if (st.triviaFilm && (camera == null || !camera.on())) startCamera();
@@ -172,26 +173,28 @@ final class TriviaPage {
 
     /** Meta line, question, A / B / C, timer, shock line, result and explanation, into `card`. */
     private void fillCard(Ui u, LinearLayout card, int questionSp, int answerSp, int answerMinDp) {
+        boolean compact = answerMinDp < 40;                       // full screen while filming: tight spacing
+        u.compact = compact;
         u.meta = text(card, 12, C_MUTED);
         u.question = text(card, questionSp, C_TEXT);
         u.question.setTypeface(null, Typeface.BOLD);
-        u.question.setPadding(0, a.dp(4), 0, a.dp(8));
+        u.question.setPadding(0, a.dp(compact ? 2 : 4), 0, a.dp(compact ? 4 : 8));
         for (int i = 0; i < 3; i++) {
             Button b = new Button(a, null, 0, R.style.BtnGhost);
             b.setAllCaps(false); b.setTextSize(answerSp); b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            b.setPadding(a.dp(14), a.dp(10), a.dp(14), a.dp(10));
+            b.setPadding(a.dp(compact ? 10 : 14), a.dp(compact ? 4 : 10), a.dp(compact ? 10 : 14), a.dp(compact ? 4 : 10));
             b.setMinHeight(a.dp(answerMinDp));
             final int letter = i;
             b.setOnClickListener(v -> { if (svc() != null) svc().triviaTap(letter); refresh(); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.topMargin = a.dp(6);
+            lp.topMargin = a.dp(compact ? 4 : 6);
             card.addView(b, lp);
             u.answers[i] = b;
         }
         u.timerBar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
         u.timerBar.setMax(1000);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, a.dp(8));
-        tl.topMargin = a.dp(10);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, a.dp(compact ? 5 : 8));
+        tl.topMargin = a.dp(compact ? 6 : 10);
         card.addView(u.timerBar, tl);
         u.timerText = text(card, 15, C_TEXT);
         u.timerText.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
@@ -199,6 +202,12 @@ final class TriviaPage {
         u.shocking.setTypeface(null, Typeface.BOLD);
         u.status = text(card, 15, C_TEXT);
         u.explanation = text(card, 13, C_MUTED);
+        if (compact) {
+            u.meta.setVisibility(View.GONE);                      // topic and number: not needed over the picture
+            u.explanation.setMaxLines(2);
+            u.explanation.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            u.question.setMaxLines(3);
+        }
     }
 
     /** The flashing WRONG ANSWER! / TIME'S UP! banner, centred over `over`. */
@@ -259,12 +268,12 @@ final class TriviaPage {
         if (film) col.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(a.dp(12), a.dp(10), a.dp(12), a.dp(10));
-        card.setBackgroundColor(film ? 0xB0000000 : C_CARD);
+        card.setPadding(a.dp(film ? 10 : 12), a.dp(film ? 6 : 10), a.dp(film ? 10 : 12), a.dp(film ? 6 : 10));
+        card.setBackgroundColor(film ? 0x99000000 : C_CARD);
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
         cl.topMargin = a.dp(12);
         col.addView(card, cl);
-        if (film) fillCard(full, card, 18, 16, 52);           // smaller, to leave the picture in view
+        if (film) fillCard(full, card, 15, 13, 34);           // compact: the picture (the player, the PawPrints) stays in view
         else fillCard(full, card, 24, 22, 96);                // big tap targets
         if (!film) col.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout bar = new LinearLayout(a);
@@ -439,7 +448,7 @@ final class TriviaPage {
                 }
             }
             boolean timer = phase == TriviaGame.ANSWERING || phase == TriviaGame.READING;
-            u.timerBar.setVisibility(timer ? View.VISIBLE : View.INVISIBLE);
+            u.timerBar.setVisibility(timer ? View.VISIBLE : u.compact ? View.GONE : View.INVISIBLE);
             u.timerBar.setProgress((int) Math.round(1000 * tLeft / Math.max(1, answerS)));
             u.timerText.setText(phase == TriviaGame.READING ? s(R.string.tr_reading)
                     : phase == TriviaGame.ANSWERING ? String.format(Locale.ROOT, "⏱ %.1f s", tLeft)
@@ -451,6 +460,8 @@ final class TriviaPage {
             else if (revealed && r != null) { u.status.setText(timedOut ? s(R.string.tr_timeup_told) : Lang.str(a, R.string.tr_right_was, ButtonLetters.name(r.correctLetter) + ": " + r.answer(r.correctLetter))); u.status.setTextColor(C_DANGER); }
             else u.status.setText("");
             u.explanation.setText(revealed && r != null && r.q.explanation != null ? r.q.explanation : "");
+            if (u.compact) for (TextView t : new TextView[]{u.timerText, u.status, u.explanation})
+                t.setVisibility(t.getText().length() == 0 ? View.GONE : View.VISIBLE);
             u.banner.setText(timedOut ? R.string.tr_banner_timeup : R.string.tr_banner_wrong);
             u.banner.setVisibility(bannerOn && flash ? View.VISIBLE : View.GONE);
             u.score.setText(Lang.str(a, R.string.tr_score, right, answered, streak));
@@ -661,57 +672,73 @@ final class TriviaPage {
         }
     };
 
-    /** Question, answers, result, countdown, flashing banner, shock, score and reward, in a 720 x 960 picture. */
+    /** The recording's overlay size: 9:16 like the video (ChalkRecorder), stretched over the whole frame. */
+    static final int OVERLAY_W = 720, OVERLAY_H = 1280;
+
+    /**
+     * Question, answers, result, countdown, flashing banner, shock, score and reward for the recording, kept small:
+     * the video is about the player and the PawPrints they press, so the game is a slim card along the bottom and
+     * two short lines in the top-left corner (the watermark has the top-right).
+     */
     private Bitmap drawOverlay() {
         BeatService svc = svc();
         if (svc == null) return null;
-        int w = 720, hh = 960;
+        int w = OVERLAY_W, hh = OVERLAY_H;
         Bitmap b = buffers[next];
-        if (b == null) buffers[next] = b = Bitmap.createBitmap(w, hh, Bitmap.Config.ARGB_8888);
+        if (b == null || b.getWidth() != w || b.getHeight() != hh) buffers[next] = b = Bitmap.createBitmap(w, hh, Bitmap.Config.ARGB_8888);
         next = (next + 1) % buffers.length;
         b.eraseColor(Color.TRANSPARENT);
         Canvas c = new Canvas(b);
         double now = System.nanoTime() / 1e9;
         TriviaGame g = svc.trivia;
+        float pad = 16, m = 14;                                  // inner padding, margin from the frame's edges
         synchronized (svc.triviaLock) {
             TriviaGame.Round r = g.round();
-            Paint bg = new Paint(); bg.setColor(0xB0000000);
             TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG); tp.setColor(Color.WHITE); tp.setShadowLayer(3, 0, 0, Color.BLACK);
-            tp.setTextSize(26); tp.setFakeBoldText(true);
-            c.drawText(Lang.str(a, R.string.tr_score, g.right(), g.answered(), g.streak()), 24, 44, tp);
+            tp.setTextSize(20); tp.setFakeBoldText(true);
+            c.drawText(Lang.str(a, R.string.tr_score, g.right(), g.answered(), g.streak()), m + 4, 40, tp);
             tp.setColor(C_GO);
-            c.drawText(Lang.str(a, R.string.tr_reward_line, clock(g.rewardLeft()), clock(g.rewardEarned())), 24, 80, tp);
+            c.drawText(Lang.str(a, R.string.tr_reward_line, clock(g.rewardLeft()), clock(g.rewardEarned())), m + 4, 66, tp);
             if (r != null) {
-                float top = hh * 0.52f;
-                c.drawRect(0, top, w, hh, bg);
-                tp.setColor(Color.WHITE); tp.setTextSize(30);
-                StaticLayout ql = StaticLayout.Builder.obtain(r.q.question, 0, r.q.question.length(), tp, w - 48).setAlignment(Layout.Alignment.ALIGN_NORMAL).setMaxLines(4).build();
-                c.save(); c.translate(24, top + 16); ql.draw(c); c.restore();
-                float y = top + 32 + ql.getHeight();
-                tp.setTextSize(28);
+                int tw = Math.round(w - 2 * m - 2 * pad);
+                tp.setColor(Color.WHITE); tp.setTextSize(22);
+                StaticLayout ql = StaticLayout.Builder.obtain(r.q.question, 0, r.q.question.length(), tp, tw)
+                        .setMaxLines(3).setEllipsize(android.text.TextUtils.TruncateAt.END).build();
+                tp.setTextSize(19);
+                StaticLayout[] al = new StaticLayout[3];
                 for (int i = 0; i < 3; i++) {
                     boolean right = g.revealed() && i == r.correctLetter, wrong = g.revealed() && i == g.chosen() && !right;
-                    tp.setColor(right ? C_GO : wrong ? C_DANGER : LETTER_ARGB[i]);
                     String t = ButtonLetters.name(i) + "  " + r.answer(i) + (right ? "  ✓" : wrong ? "  ✗" : "");
-                    StaticLayout al = StaticLayout.Builder.obtain(t, 0, t.length(), tp, w - 48).setMaxLines(2).build();
-                    c.save(); c.translate(24, y); al.draw(c); c.restore();
-                    y += al.getHeight() + 10;
+                    TextPaint ap = new TextPaint(tp);
+                    ap.setColor(right ? C_GO : wrong ? C_DANGER : LETTER_ARGB[i]);
+                    al[i] = StaticLayout.Builder.obtain(t, 0, t.length(), ap, tw)
+                            .setMaxLines(1).setEllipsize(android.text.TextUtils.TruncateAt.END).build();
                 }
-                tp.setTextSize(30); tp.setColor(Color.WHITE);
-                String line = g.phase() == TriviaGame.ANSWERING ? String.format(Locale.ROOT, "⏱ %.1f s", g.timerLeft(now))
+                float line = 26;                                 // the status line under the answers
+                float cardH = pad + ql.getHeight() + 6 + al[0].getHeight() * 3 + 4 * 2 + 6 + line + pad;
+                float top = hh - m - cardH;
+                Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG); bg.setColor(0x99000000);
+                c.drawRoundRect(m, top, w - m, hh - m, 18, 18, bg);
+                float x = m + pad, y = top + pad;
+                c.save(); c.translate(x, y); ql.draw(c); c.restore();
+                y += ql.getHeight() + 6;
+                for (int i = 0; i < 3; i++) { c.save(); c.translate(x, y); al[i].draw(c); c.restore(); y += al[i].getHeight() + 4; }
+                tp.setTextSize(21); tp.setColor(Color.WHITE);
+                String st = g.phase() == TriviaGame.ANSWERING ? String.format(Locale.ROOT, "⏱ %.1f s", g.timerLeft(now))
                         : g.phase() == TriviaGame.COUNTDOWN ? Lang.str(a, R.string.tr_shock_in, (int) Math.ceil(g.countdownLeft(now)))
                         : g.phase() == TriviaGame.SHOCKING ? Lang.str(a, R.string.tr_shocking, (int) Math.ceil(g.shockLeft(now)))
                         : g.phase() == TriviaGame.CORRECT ? s(R.string.tr_correct) : "";
                 if (g.phase() == TriviaGame.SHOCKING || g.phase() == TriviaGame.COUNTDOWN) tp.setColor(C_DANGER);
                 if (g.phase() == TriviaGame.CORRECT) tp.setColor(C_GO);
-                c.drawText(line, 24, Math.min(hh - 24, y + 30), tp);
+                c.drawText(st, x, y + 2 + line - 6, tp);
             }
-            if (g.banner() && g.flashOn(now)) {
-                Paint red = new Paint(); red.setColor(0xE6D50000);
-                c.drawRect(0, hh * 0.22f, w, hh * 0.36f, red);
-                TextPaint bp = new TextPaint(Paint.ANTI_ALIAS_FLAG); bp.setColor(Color.WHITE); bp.setTextSize(64); bp.setFakeBoldText(true);
+            if (g.banner() && g.flashOn(now)) {                  // a thin strip, above the card, off the player's middle
+                Paint red = new Paint(); red.setColor(0xD9D50000);
+                float bt = hh * 0.60f, bh = 64;
+                c.drawRect(0, bt, w, bt + bh, red);
+                TextPaint bp = new TextPaint(Paint.ANTI_ALIAS_FLAG); bp.setColor(Color.WHITE); bp.setTextSize(40); bp.setFakeBoldText(true);
                 bp.setTextAlign(Paint.Align.CENTER);
-                c.drawText(s(g.timedOut() ? R.string.tr_banner_timeup : R.string.tr_banner_wrong), w / 2f, hh * 0.31f, bp);
+                c.drawText(s(g.timedOut() ? R.string.tr_banner_timeup : R.string.tr_banner_wrong), w / 2f, bt + bh / 2f + 14, bp);
             }
         }
         return b;
