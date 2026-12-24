@@ -706,9 +706,6 @@
         <item quantity="many">%1$d загрузок началось в фоне. Видео, которые остались здесь, не отправлены.</item>
         <item quantity="other">%1$d загрузки началось в фоне. Видео, которые остались здесь, не отправлены.</item>
     </plurals>
-    <string name="vid_first">Это первое видео</string>
-    <string name="vid_last">Больше видео нет</string>
-    <string name="vid_loading_more">Загружаем ещё видео…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Кнопки PawPrints</string>
     <string name="paw_default_name">Кнопка %1$d</string>

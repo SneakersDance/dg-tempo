@@ -696,9 +696,6 @@
         <item quantity="one">%1$d ਅੱਪਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਏ। ਜੋ ਵੀਡੀਓ ਹਾਲੇ ਇੱਥੇ ਹਨ, ਉਹ ਨਹੀਂ ਭੇਜੇ ਗਏ।</item>
         <item quantity="other">%1$d ਅੱਪਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਏ। ਜੋ ਵੀਡੀਓ ਹਾਲੇ ਇੱਥੇ ਹਨ, ਉਹ ਨਹੀਂ ਭੇਜੇ ਗਏ।</item>
     </plurals>
-    <string name="vid_first">ਇਹ ਪਹਿਲੀ ਵੀਡੀਓ ਹੈ</string>
-    <string name="vid_last">ਹੋਰ ਕੋਈ ਵੀਡੀਓ ਨਹੀਂ</string>
-    <string name="vid_loading_more">ਹੋਰ ਵੀਡੀਓ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints ਬਟਨ</string>
     <string name="paw_default_name">ਬਟਨ %1$d</string>

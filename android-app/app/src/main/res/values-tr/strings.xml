@@ -696,9 +696,6 @@
         <item quantity="one">%1$d yükleme arka planda başladı. Hâlâ burada olan videolar gönderilmedi.</item>
         <item quantity="other">%1$d yükleme arka planda başladı. Hâlâ burada olan videolar gönderilmedi.</item>
     </plurals>
-    <string name="vid_first">Bu ilk video</string>
-    <string name="vid_last">Başka video yok</string>
-    <string name="vid_loading_more">Daha fazla video yükleniyor…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints düğmeleri</string>
     <string name="paw_default_name">Düğme %1$d</string>

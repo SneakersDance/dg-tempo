@@ -696,9 +696,6 @@
         <item quantity="one">%1$d بارگذاری در پس‌زمینه شروع شد. ویدیوهایی که هنوز اینجا هستند فرستاده نشدند.</item>
         <item quantity="other">%1$d بارگذاری در پس‌زمینه شروع شد. ویدیوهایی که هنوز اینجا هستند فرستاده نشدند.</item>
     </plurals>
-    <string name="vid_first">این اولین ویدیو است</string>
-    <string name="vid_last">ویدیوی دیگری نیست</string>
-    <string name="vid_loading_more">در حال بارگیری ویدیوهای بیشتر…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">دکمه‌های PawPrints</string>
     <string name="paw_default_name">دکمهٔ %1$d</string>

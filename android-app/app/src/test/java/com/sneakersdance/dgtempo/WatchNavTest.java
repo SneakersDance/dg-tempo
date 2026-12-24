@@ -26,17 +26,20 @@ public class WatchNavTest {
         assertEquals(-1, WatchNav.indexOf(null, "a", 0));
     }
 
-    @Test public void stepsThroughTheListAndStopsAtTheEnds() {
-        assertEquals(1, WatchNav.step(0, 1, 3, false));
-        assertEquals(2, WatchNav.step(1, 1, 3, true));
-        assertEquals(0, WatchNav.step(1, -1, 3, false));
-        assertEquals(WatchNav.AT_START, WatchNav.step(0, -1, 3, true));
-        assertEquals(WatchNav.AT_END, WatchNav.step(2, 1, 3, false));
-        assertEquals(WatchNav.LOADING, WatchNav.step(2, 1, 3, true));          // a further page: fetch it, then step
-        assertEquals(WatchNav.AT_END, WatchNav.step(0, 1, 1, false));
-        assertEquals(WatchNav.AT_START, WatchNav.step(0, -1, 1, false));
-        assertEquals(WatchNav.NONE, WatchNav.step(0, 1, 0, true));
-        assertEquals(WatchNav.NONE, WatchNav.step(-1, 1, 3, true));
+    @Test public void settlesOnAPageInsideTheList() {
+        assertEquals(0, WatchNav.settled(0, 3));
+        assertEquals(2, WatchNav.settled(2, 3));
+        assertEquals(2, WatchNav.settled(5, 3));                                // the list shrank
+        assertEquals(-1, WatchNav.settled(-1, 3));                              // nothing snapped
+        assertEquals(-1, WatchNav.settled(0, 0));
+    }
+
+    @Test public void aPrefetchedAddressIsUsedOnlyWhileFresh() {
+        assertTrue(WatchNav.fresh(1000, 1000));
+        assertTrue(WatchNav.fresh(1000, 1000 + WatchNav.PLAYBACK_FRESH_MS - 1));
+        assertFalse(WatchNav.fresh(1000, 1000 + WatchNav.PLAYBACK_FRESH_MS));
+        assertFalse(WatchNav.fresh(0, 5));                                      // never fetched
+        assertFalse(WatchNav.fresh(5000, 1000));                                // the clock went back
     }
 
     @Test public void loadsTheNextPageAheadNearTheEnd() {
@@ -47,16 +50,6 @@ public class WatchNavTest {
         assertFalse(WatchNav.loadAhead(9, 10, false));                          // nothing more to load
         assertTrue(WatchNav.loadAhead(0, 2, true));
         assertFalse(WatchNav.loadAhead(-1, 2, true));
-    }
-
-    @Test public void onlyAVerticalFlingMoves() {
-        float t = 60, v = 300;
-        assertEquals(1, WatchNav.fling(5, -200, -1500, t, v));                  // up: next
-        assertEquals(-1, WatchNav.fling(-5, 200, 1500, t, v));                  // down: previous
-        assertEquals(0, WatchNav.fling(300, -100, -1500, t, v));                // sideways (the seek bar)
-        assertEquals(0, WatchNav.fling(0, -40, -1500, t, v));                   // too short
-        assertEquals(0, WatchNav.fling(0, -200, -100, t, v));                   // too slow: a drag that stopped
-        assertEquals(0, WatchNav.fling(0, -200, 1500, t, v));                   // dragged up, flicked back down
     }
 
     @Test public void readsTheCategoryOfAListKey() {

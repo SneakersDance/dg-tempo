@@ -696,9 +696,6 @@
         <item quantity="one">%1$d اپ لوڈ پس منظر میں شروع ہو گئے۔ جو ویڈیوز ابھی یہاں ہیں وہ نہیں بھیجی گئیں۔</item>
         <item quantity="other">%1$d اپ لوڈ پس منظر میں شروع ہو گئے۔ جو ویڈیوز ابھی یہاں ہیں وہ نہیں بھیجی گئیں۔</item>
     </plurals>
-    <string name="vid_first">یہ پہلی ویڈیو ہے</string>
-    <string name="vid_last">مزید کوئی ویڈیو نہیں</string>
-    <string name="vid_loading_more">مزید ویڈیوز لوڈ ہو رہی ہیں…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints بٹن</string>
     <string name="paw_default_name">بٹن %1$d</string>

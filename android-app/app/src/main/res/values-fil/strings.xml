@@ -696,9 +696,6 @@
         <item quantity="one">Nagsimula ang %1$d upload sa background. Hindi pa naipadala ang mga video na nandito pa.</item>
         <item quantity="other">Nagsimula ang %1$d upload sa background. Hindi pa naipadala ang mga video na nandito pa.</item>
     </plurals>
-    <string name="vid_first">Ito ang unang video</string>
-    <string name="vid_last">Wala nang ibang video</string>
-    <string name="vid_loading_more">Naglo-load ng iba pang video…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Mga PawPrints button</string>
     <string name="paw_default_name">Button %1$d</string>

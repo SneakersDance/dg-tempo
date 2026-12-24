@@ -696,9 +696,6 @@
         <item quantity="one">%1$d Upload läuft im Hintergrund. Die Videos, die noch hier sind, wurden nicht gesendet.</item>
         <item quantity="other">%1$d Uploads laufen im Hintergrund. Die Videos, die noch hier sind, wurden nicht gesendet.</item>
     </plurals>
-    <string name="vid_first">Das ist das erste Video</string>
-    <string name="vid_last">Keine weiteren Videos</string>
-    <string name="vid_loading_more">Weitere Videos werden geladen…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints-Tasten</string>
     <string name="paw_default_name">Taste %1$d</string>

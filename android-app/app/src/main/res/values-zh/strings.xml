@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">已在后台开始 %1$d 个上传。仍留在这里的视频尚未发送。</item>
     </plurals>
-    <string name="vid_first">这是第一个视频</string>
-    <string name="vid_last">没有更多视频了</string>
-    <string name="vid_loading_more">正在加载更多视频…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 按钮</string>
     <string name="paw_default_name">按钮 %1$d</string>

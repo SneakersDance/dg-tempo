@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">%1$d unggahan dimulai di latar belakang. Video yang masih di sini belum dikirim.</item>
     </plurals>
-    <string name="vid_first">Ini video pertama</string>
-    <string name="vid_last">Tidak ada video lagi</string>
-    <string name="vid_loading_more">Memuat video lainnya…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Tombol PawPrints</string>
     <string name="paw_default_name">Tombol %1$d</string>

@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">已在背景開始 %1$d 個上傳。仍留在這裡的影片尚未傳送。</item>
     </plurals>
-    <string name="vid_first">這是第一部影片</string>
-    <string name="vid_last">沒有更多影片了</string>
-    <string name="vid_loading_more">正在載入更多影片…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 按鈕</string>
     <string name="paw_default_name">按鈕 %1$d</string>

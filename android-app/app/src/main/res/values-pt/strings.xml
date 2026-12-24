@@ -701,9 +701,6 @@
         <item quantity="many">%1$d envios começaram em segundo plano. Os vídeos que ainda estão aqui não foram enviados.</item>
         <item quantity="other">%1$d envios começaram em segundo plano. Os vídeos que ainda estão aqui não foram enviados.</item>
     </plurals>
-    <string name="vid_first">Este é o primeiro vídeo</string>
-    <string name="vid_last">Não há mais vídeos</string>
-    <string name="vid_loading_more">Carregando mais vídeos…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Botões PawPrints</string>
     <string name="paw_default_name">Botão %1$d</string>

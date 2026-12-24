@@ -696,9 +696,6 @@
         <item quantity="one">%1$d अपलोड बैकग्राउंड में शुरू हुए। जो वीडियो अभी यहाँ हैं, वे नहीं भेजे गए।</item>
         <item quantity="other">%1$d अपलोड बैकग्राउंड में शुरू हुए। जो वीडियो अभी यहाँ हैं, वे नहीं भेजे गए।</item>
     </plurals>
-    <string name="vid_first">यह पहला वीडियो है</string>
-    <string name="vid_last">और कोई वीडियो नहीं</string>
-    <string name="vid_loading_more">और वीडियो लोड हो रहे हैं…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints बटन</string>
     <string name="paw_default_name">बटन %1$d</string>

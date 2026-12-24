@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">เริ่มอัปโหลด %1$d รายการในเบื้องหลังแล้ว วิดีโอที่ยังอยู่ตรงนี้ยังไม่ได้ส่ง</item>
     </plurals>
-    <string name="vid_first">นี่คือวิดีโอแรก</string>
-    <string name="vid_last">ไม่มีวิดีโออีกแล้ว</string>
-    <string name="vid_loading_more">กำลังโหลดวิดีโอเพิ่ม…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">ปุ่ม PawPrints</string>
     <string name="paw_default_name">ปุ่ม %1$d</string>
