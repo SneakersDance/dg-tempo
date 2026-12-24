@@ -36,9 +36,9 @@ final class VideosTab implements UploadService.Listener {
     private final LinearLayout signedOut, signedIn;
     private final TextView notice, uploadNote, empty;
     private final Button[] lists = new Button[3];
-    private final Button[] chips = new Button[3];
+    private final Button[] chips = new Button[4];
     private final LinearLayout chipRow;
-    private static final String[] CATS = {null, TempoCategory.CHALK_CAGE, TempoCategory.VIDEO};
+    private static final String[] CATS = {null, TempoCategory.CHALK_CAGE, TempoCategory.TRIVIA, TempoCategory.VIDEO};
     private String category = null;                    // feed filter; null: all
     private final RecyclerView rv;
     private final Adapter adapter = new Adapter();
@@ -94,8 +94,8 @@ final class VideosTab implements UploadService.Listener {
 
         chipRow = new LinearLayout(a);
         chipRow.setPadding(0, 0, 0, dp(6));
-        int[] catNames = {R.string.vid_cat_all, R.string.cat_chalk_cage, R.string.vid_cat_videos};
-        for (int i = 0; i < 3; i++) {
+        int[] catNames = {R.string.vid_cat_all, R.string.cat_chalk_cage, R.string.cat_trivia, R.string.vid_cat_videos};
+        for (int i = 0; i < catNames.length; i++) {
             Button b = new Button(a, null, 0, R.style.BtnGhost);
             b.setText(catNames[i]); b.setTextSize(13); b.setAllCaps(false);
             b.setMinWidth(0); b.setMinimumWidth(0);
@@ -107,7 +107,10 @@ final class VideosTab implements UploadService.Listener {
             chipRow.addView(b, lp);
             chips[i] = b;
         }
-        signedIn.addView(chipRow);
+        android.widget.HorizontalScrollView chipScroll = new android.widget.HorizontalScrollView(a);    // four chips: may not fit narrow phones
+        chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.addView(chipRow);
+        signedIn.addView(chipScroll);
 
         uploadNote = note();
         uploadNote.setOnClickListener(v -> a.startActivity(new Intent(a, UploadActivity.class)));
@@ -201,7 +204,7 @@ final class VideosTab implements UploadService.Listener {
 
     private void showChips() {
         chipRow.setVisibility(FEED.equals(list) ? View.VISIBLE : View.GONE);
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < chips.length; i++) {
             boolean on = java.util.Objects.equals(CATS[i], category);
             chips[i].setBackgroundResource(on ? R.drawable.bg_btn_accent : R.drawable.bg_btn_ghost);
             chips[i].setTextColor(on ? cBg : cText);
@@ -291,7 +294,10 @@ final class VideosTab implements UploadService.Listener {
     }
 
     /** "Chalk Cage" or "Video", for the label on a video (a server without categories: Video). */
-    static int categoryName(JSONObject v) {
-        return TempoCategory.CHALK_CAGE.equals(TempoCategory.of(v)) ? R.string.cat_chalk_cage : R.string.cat_video;
+    static int categoryName(JSONObject v) { return categoryName(TempoCategory.of(v)); }
+
+    static int categoryName(String category) {
+        String c = TempoCategory.parse(category);
+        return TempoCategory.CHALK_CAGE.equals(c) ? R.string.cat_chalk_cage : TempoCategory.TRIVIA.equals(c) ? R.string.cat_trivia : R.string.cat_video;
     }
 }

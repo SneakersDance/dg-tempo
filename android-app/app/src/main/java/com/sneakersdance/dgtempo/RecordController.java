@@ -167,13 +167,18 @@ final class RecordController {
             Toast.makeText(a, a.getString(R.string.rec_failed) + (err != null ? " (" + err + ")" : ""), Toast.LENGTH_LONG).show();
             return;
         }
+        review(a, f, ms, TempoCategory.CHALK_CAGE);
+    }
+
+    /** A finished recording: save to the phone, upload (in this category), both, or delete. Also used by Trivia. */
+    static void review(Activity a, File f, long ms, String category) {
         if (ms < 1000) { f.delete(); return; }
         String[] items = { a.getString(R.string.rec_save), a.getString(R.string.rec_upload), a.getString(R.string.rec_save_upload), a.getString(R.string.rec_delete) };
         new AlertDialog.Builder(a)
                 .setTitle(a.getString(R.string.rec_done_title, ms / 60000, (ms / 1000) % 60))
                 .setItems(items, (d, which) -> {
-                    if (which == 0 || which == 2) save(f);
-                    if (which == 1 || which == 2) UploadForm.show(a, f, ms);
+                    if (which == 0 || which == 2) save(a, f);
+                    if (which == 1 || which == 2) UploadForm.show(a, f, ms, category);
                     if (which == 0 || which == 3) f.delete();    // saved copy is in the album; or thrown away
                 })
                 .setCancelable(false)
@@ -181,7 +186,7 @@ final class RecordController {
     }
 
     /** Copies to Movies/DG Tempo in the phone's gallery. */
-    private void save(File f) {
+    private static void save(Activity a, File f) {
         try {
             ContentValues v = new ContentValues();
             v.put(MediaStore.Video.Media.DISPLAY_NAME, f.getName());
