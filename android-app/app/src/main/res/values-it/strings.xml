@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Sempre</string>
     <string name="cage_vib_inside">Solo dentro (in pausa fuori)</string>
     <string name="cage_vib_outside">Solo fuori</string>
+    <string name="cage_out_title">Fuori dalla gabbia</string>
+    <string name="cage_out_mode">Come dura la scossa</string>
+    <string name="cage_mode_while">Fino al rientro, poi stop immediato</string>
+    <string name="cage_shock_out">Scossa fuori dalla gabbia</string>
+    <string name="cage_out_level">Livello della scossa fuori</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibra dentro la gabbia</string>
+    <string name="cage_vib_out">Vibra fuori dalla gabbia</string>
+    <string name="cage_max_low">Il MAX è impostato a %1$d nella pagina Controllo. Alzalo lì per una scossa più forte.</string>
+    <string name="cage_out_nodev">Collega un Coyote, YokoNex o Opossum per scegliere cosa fa fuori dalla gabbia.</string>
+    <string name="cage_st_shock_out">⚡ SCOSSA — fino al rientro</string>
     <string name="cage_outside_pct">Parte del corpo all’esterno che conta come “fuori”</string>
     <string name="cage_min_area">Dimensione minima del corpo per essere rilevato</string>
     <string name="cage_notdet">Non rilevato = fuori (a riquadro bloccato)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">sempre</string>
     <string name="hud_vib_inside">dentro</string>
     <string name="hud_vib_outside">fuori</string>
+    <string name="hud_out">Fuori: %1$s</string>
+    <string name="hud_out_until">scossa fino al rientro</string>
+    <string name="hud_out_none">nessuna scossa</string>
+    <string name="hud_opo_on">Opossum attivo</string>
+    <string name="hud_opo_off">Opossum spento</string>
     <string name="hud_dance">ballo ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">IN PAUSA</string>
     <string name="hud_locked">bloccato</string>

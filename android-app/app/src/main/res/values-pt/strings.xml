@@ -222,6 +222,17 @@
     <string name="cage_vib_always">O tempo todo</string>
     <string name="cage_vib_inside">Só enquanto dentro (pausa fora)</string>
     <string name="cage_vib_outside">Só enquanto fora</string>
+    <string name="cage_out_title">Fora da jaula</string>
+    <string name="cage_out_mode">Como o choque funciona</string>
+    <string name="cage_mode_while">Até voltar para dentro, e para na hora</string>
+    <string name="cage_shock_out">Choque quando fora</string>
+    <string name="cage_out_level">Nível do choque fora</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibrar dentro da jaula</string>
+    <string name="cage_vib_out">Vibrar fora da jaula</string>
+    <string name="cage_max_low">O MAX está em %1$d na página Controle. Aumente lá para um choque mais forte.</string>
+    <string name="cage_out_nodev">Pareie um Coyote, YokoNex ou Opossum para escolher o que ele faz fora da jaula.</string>
+    <string name="cage_st_shock_out">⚡ CHOQUE — até voltar para dentro</string>
     <string name="cage_outside_pct">Parte do corpo para fora que conta como “fora”</string>
     <string name="cage_min_area">Tamanho mínimo do corpo para ser detectado</string>
     <string name="cage_notdet">Não detectado = fora (com o quadro travado)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">sempre</string>
     <string name="hud_vib_inside">dentro</string>
     <string name="hud_vib_outside">fora</string>
+    <string name="hud_out">Fora: %1$s</string>
+    <string name="hud_out_until">choque até voltar</string>
+    <string name="hud_out_none">sem choque</string>
+    <string name="hud_opo_on">Opossum ligado</string>
+    <string name="hud_opo_off">Opossum desligado</string>
     <string name="hud_dance">dança ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">PAUSADO</string>
     <string name="hud_locked">travado</string>

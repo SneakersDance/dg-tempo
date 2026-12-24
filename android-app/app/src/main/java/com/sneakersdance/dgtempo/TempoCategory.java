@@ -6,21 +6,21 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 
 /**
- * The two kinds of shared video (docs/dg-tempo/sharing.md): recordings made in Chalk Cage mode
- * ("chalk_cage") and any other video from the phone ("video"). Also the server's upload limits
+ * The kinds of shared video (docs/dg-tempo/sharing.md): recordings made in Chalk Cage mode
+ * ("chalk_cage"), recordings of Multiple Choice Trivia ("trivia") and any other video from the phone ("video"). Also the server's upload limits
  * (src/lib/tempo/rules.ts on the website) and the feed address. Pure logic, tested in TempoCategoryTest.
  */
 final class TempoCategory {
     private TempoCategory() {}
 
-    static final String CHALK_CAGE = "chalk_cage", VIDEO = "video";
+    static final String CHALK_CAGE = "chalk_cage", TRIVIA = "trivia", VIDEO = "video";
 
     /** LIMITS on the website: 10 minutes, 1 GiB. The server checks too; this only warns first. */
     static final long MAX_DURATION_MS = 30 * 60 * 1000L;
     static final long MAX_BYTES = 1024L * 1024 * 1024;
 
-    /** "chalk_cage" or "video"; anything else (missing, unknown, old server) counts as "video". */
-    static String parse(String s) { return CHALK_CAGE.equals(s) ? CHALK_CAGE : VIDEO; }
+    /** "chalk_cage", "trivia" or "video"; anything else (missing, unknown, old server) counts as "video". */
+    static String parse(String s) { return CHALK_CAGE.equals(s) ? CHALK_CAGE : TRIVIA.equals(s) ? TRIVIA : VIDEO; }
 
     /** The category of a video from the API. */
     static String of(JSONObject v) {

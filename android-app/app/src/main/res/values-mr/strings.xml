@@ -222,6 +222,17 @@
     <string name="cage_vib_always">सतत</string>
     <string name="cage_vib_inside">फक्त आत असताना (बाहेर गेल्यास थांबतं)</string>
     <string name="cage_vib_outside">फक्त बाहेर असताना</string>
+    <string name="cage_out_title">पिंजऱ्याबाहेर असताना</string>
+    <string name="cage_out_mode">झटका कसा चालेल</string>
+    <string name="cage_mode_while">आत परत येईपर्यंत, मग लगेच बंद</string>
+    <string name="cage_shock_out">बाहेर असताना झटका</string>
+    <string name="cage_out_level">बाहेरच्या झटक्याची लेव्हल</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">पिंजऱ्यात व्हायब्रेट</string>
+    <string name="cage_vib_out">पिंजऱ्याबाहेर व्हायब्रेट</string>
+    <string name="cage_max_low">कंट्रोल पेजवर MAX %1$d वर सेट आहे. जास्त जोरदार झटक्यासाठी तिथे वाढवा.</string>
+    <string name="cage_out_nodev">पिंजऱ्याबाहेर काय करायचं ते निवडण्यासाठी Coyote, YokoNex किंवा Opossum जोडा.</string>
+    <string name="cage_st_shock_out">⚡ झटका — आत परत येईपर्यंत</string>
     <string name="cage_outside_pct">शरीराचा किती भाग बाहेर असल्यास “बाहेर” मानायचं</string>
     <string name="cage_min_area">ओळखलं जाण्यासाठी शरीराचा किमान आकार</string>
     <string name="cage_notdet">ओळखलं नाही = बाहेर (बॉक्स लॉक झाल्यावर)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">सतत</string>
     <string name="hud_vib_inside">आत</string>
     <string name="hud_vib_outside">बाहेर</string>
+    <string name="hud_out">बाहेर: %1$s</string>
+    <string name="hud_out_until">परत येईपर्यंत झटका</string>
+    <string name="hud_out_none">झटका नाही</string>
+    <string name="hud_opo_on">Opossum चालू</string>
+    <string name="hud_opo_off">Opossum बंद</string>
     <string name="hud_dance">डान्स ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">पॉज आहे</string>
     <string name="hud_locked">लॉक आहे</string>

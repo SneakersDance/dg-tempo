@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Mọi lúc</string>
     <string name="cage_vib_inside">Chỉ khi ở bên trong (ra ngoài thì tạm ngừng)</string>
     <string name="cage_vib_outside">Chỉ khi ở bên ngoài</string>
+    <string name="cage_out_title">Khi ở ngoài lồng</string>
+    <string name="cage_out_mode">Cách giật</string>
+    <string name="cage_mode_while">Đến khi trở lại bên trong, rồi dừng ngay</string>
+    <string name="cage_shock_out">Giật khi ở ngoài</string>
+    <string name="cage_out_level">Mức giật khi ở ngoài</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Rung khi ở trong lồng</string>
+    <string name="cage_vib_out">Rung khi ở ngoài lồng</string>
+    <string name="cage_max_low">MAX đang đặt là %1$d ở trang Điều khiển. Tăng ở đó để giật mạnh hơn.</string>
+    <string name="cage_out_nodev">Ghép nối Coyote, YokoNex hoặc Opossum để chọn việc nó làm khi ở ngoài lồng.</string>
+    <string name="cage_st_shock_out">⚡ ĐANG GIẬT — đến khi trở lại bên trong</string>
     <string name="cage_outside_pct">Phần cơ thể ở ngoài để tính là “bên ngoài”</string>
     <string name="cage_min_area">Kích thước cơ thể tối thiểu để tính là đã phát hiện</string>
     <string name="cage_notdet">Không phát hiện = bên ngoài (sau khi khung đã khóa)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">luôn luôn</string>
     <string name="hud_vib_inside">bên trong</string>
     <string name="hud_vib_outside">bên ngoài</string>
+    <string name="hud_out">Ngoài: %1$s</string>
+    <string name="hud_out_until">giật đến khi trở lại</string>
+    <string name="hud_out_none">không giật</string>
+    <string name="hud_opo_on">Opossum bật</string>
+    <string name="hud_opo_off">Opossum tắt</string>
     <string name="hud_dance">nhảy ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">TẠM DỪNG</string>
     <string name="hud_locked">đã khóa</string>

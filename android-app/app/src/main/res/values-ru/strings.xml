@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Всё время</string>
     <string name="cage_vib_inside">Только внутри (снаружи пауза)</string>
     <string name="cage_vib_outside">Только снаружи</string>
+    <string name="cage_out_title">Вне клетки</string>
+    <string name="cage_out_mode">Как идёт разряд</string>
+    <string name="cage_mode_while">До возвращения внутрь, затем сразу стоп</string>
+    <string name="cage_shock_out">Разряд вне клетки</string>
+    <string name="cage_out_level">Уровень разряда снаружи</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Вибрация в клетке</string>
+    <string name="cage_vib_out">Вибрация вне клетки</string>
+    <string name="cage_max_low">MAX на странице «Управление» равен %1$d. Увеличьте его там для более сильного разряда.</string>
+    <string name="cage_out_nodev">Подключите Coyote, YokoNex или Opossum, чтобы выбрать, что он делает вне клетки.</string>
+    <string name="cage_st_shock_out">⚡ РАЗРЯД — до возвращения внутрь</string>
     <string name="cage_outside_pct">Какая часть тела за рамкой считается как «снаружи»</string>
     <string name="cage_min_area">Минимальный размер тела для обнаружения</string>
     <string name="cage_notdet">Не обнаружен = снаружи (когда рамка закреплена)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">всегда</string>
     <string name="hud_vib_inside">внутри</string>
     <string name="hud_vib_outside">снаружи</string>
+    <string name="hud_out">Снаружи: %1$s</string>
+    <string name="hud_out_until">разряд до возвращения</string>
+    <string name="hud_out_none">без разряда</string>
+    <string name="hud_opo_on">Opossum вкл.</string>
+    <string name="hud_opo_off">Opossum выкл.</string>
     <string name="hud_dance">танец ≥%1$d%% / %2$d с</string>
     <string name="hud_paused">ПАУЗА</string>
     <string name="hud_locked">закреплено</string>

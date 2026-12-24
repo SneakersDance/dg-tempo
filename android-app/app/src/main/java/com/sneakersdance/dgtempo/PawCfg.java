@@ -15,6 +15,8 @@ public final class PawCfg {
     PawCfg(String addr) { this.addr = addr; }
 
     static String simAddr() { return "sim-paw"; }
+    /** The simulated buttons: three, so Multiple Choice Trivia can be played with "buttons" on the emulator. */
+    static String simAddr(int i) { return i <= 1 ? simAddr() : "sim-paw" + i; }
     public boolean sim() { return addr.startsWith("sim-"); }
     public boolean calibrated() { return rest >= 0 && dance >= 0; }
 
@@ -22,7 +24,8 @@ public final class PawCfg {
     public String title(android.content.Context c) {
         String n = nick.trim();
         if (!n.isEmpty()) return n;
-        return sim() ? c.getString(R.string.paw_sim_name) : Lang.str(c, R.string.paw_default_name, num);
+        if (sim()) return c.getString(R.string.paw_sim_name) + (num > 1000 ? " " + (num - 999) : "");
+        return Lang.str(c, R.string.paw_default_name, num);
     }
 
     private static String key(String addr, String k) { return "paw_" + addr + "_" + k; }

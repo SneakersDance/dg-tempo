@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Sepanjang waktu</string>
     <string name="cage_vib_inside">Hanya saat di dalam (jeda saat di luar)</string>
     <string name="cage_vib_outside">Hanya saat di luar</string>
+    <string name="cage_out_title">Saat di luar kandang</string>
+    <string name="cage_out_mode">Cara setruman berjalan</string>
+    <string name="cage_mode_while">Sampai kembali di dalam, lalu langsung berhenti</string>
+    <string name="cage_shock_out">Setrum saat di luar</string>
+    <string name="cage_out_level">Level setruman di luar</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Bergetar di dalam kandang</string>
+    <string name="cage_vib_out">Bergetar di luar kandang</string>
+    <string name="cage_max_low">MAX diatur ke %1$d di halaman Kontrol. Naikkan di sana untuk setruman lebih kuat.</string>
+    <string name="cage_out_nodev">Pasangkan Coyote, YokoNex, atau Opossum untuk memilih apa yang dilakukannya di luar kandang.</string>
+    <string name="cage_st_shock_out">⚡ SETRUM — sampai kembali di dalam</string>
     <string name="cage_outside_pct">Bagian tubuh di luar yang dihitung sebagai “di luar”</string>
     <string name="cage_min_area">Ukuran tubuh minimum agar dianggap terdeteksi</string>
     <string name="cage_notdet">Tidak terdeteksi = di luar (setelah kotak dikunci)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">selalu</string>
     <string name="hud_vib_inside">di dalam</string>
     <string name="hud_vib_outside">di luar</string>
+    <string name="hud_out">Di luar: %1$s</string>
+    <string name="hud_out_until">setrum sampai kembali</string>
+    <string name="hud_out_none">tanpa setrum</string>
+    <string name="hud_opo_on">Opossum aktif</string>
+    <string name="hud_opo_off">Opossum mati</string>
     <string name="hud_dance">menari ≥%1$d%% / %2$d dtk</string>
     <string name="hud_paused">DIJEDA</string>
     <string name="hud_locked">terkunci</string>

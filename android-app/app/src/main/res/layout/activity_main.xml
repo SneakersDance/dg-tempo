@@ -134,6 +134,8 @@
                     app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_motion"/>
                 <Button android:id="@+id/tabCage" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
                     app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_cage"/>
+                <Button android:id="@+id/tabTrivia" style="@style/BtnGhost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:maxLines="2"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="9sp" app:autoSizeMaxTextSize="14sp" app:autoSizeStepGranularity="1sp" android:layout_marginStart="8dp" android:text="@string/tab_trivia"/>
                 </LinearLayout>
 
             <LinearLayout android:id="@+id/pageMusic" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
@@ -186,6 +188,11 @@
                 </LinearLayout>
             </LinearLayout>
 
+
+            <!-- MULTIPLE CHOICE TRIVIA tab: built in TriviaPage -->
+            <LinearLayout android:id="@+id/pageTrivia" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <LinearLayout android:id="@+id/llTrivia" style="@style/Card"/>
+            </LinearLayout>
 
             <LinearLayout android:id="@+id/pageMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <LinearLayout style="@style/Card">

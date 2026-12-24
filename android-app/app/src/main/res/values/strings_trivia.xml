@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Multiple Choice Trivia (docs fix-plans/5-trivia-mode.md). English and Chinese only for now (owner decision 2026-12-24):
+     other languages fall back to English, so these live outside strings.xml (LanguagesTest checks that file is complete)
+     and lint's MissingTranslation is off for them. TriviaStringsTest checks the Chinese files are complete. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="tab_trivia">Trivia</string>
+    <string name="cat_trivia">Trivia</string>
+    <string name="tr_name">Multiple Choice Trivia</string>
+    <string name="paw_sim_press">Press</string>
+    <string name="tr_hint">STEM questions with three answers. Press button A, B or C (or tap on screen). Right: \"Correct!\" and Opossum vibration as a reward. Wrong or too slow: a countdown, then a shock at the MAX set in the app.</string>
+    <string name="tr_film">Film the player</string>
+    <string name="tr_film_hint">Front camera, with the question and answers drawn over the video. When the game ends you can save it, or upload it to shared videos in the Trivia category.</string>
+    <string name="tr_configs">Configs</string>
+    <string name="tr_delay">Delay before the shock</string>
+    <string name="tr_delay_hint">After a wrong answer (or when time runs out) the voice counts down for this long, then the shock starts. 0 = at once.</string>
+    <string name="tr_shock_len">Shock length</string>
+    <string name="tr_answer_time">Time to answer</string>
+    <string name="tr_answer_time_hint">Starts after the question and answers have been read aloud; reading time does not count. Running out counts as a wrong answer.</string>
+    <string name="tr_read">Read the question and answers aloud</string>
+    <string name="tr_reward">Opossum reward per right answer</string>
+    <string name="tr_reward_hint">Seconds of vibration added for each right answer. Rewards add up while it is still vibrating. 0 = off.</string>
+    <string name="tr_topics">Topics</string>
+    <string name="tr_topic_science">Science</string>
+    <string name="tr_topic_technology">Technology</string>
+    <string name="tr_topic_engineering">Engineering</string>
+    <string name="tr_topic_math">Math</string>
+    <string name="tr_topic_other">Other</string>
+    <string name="tr_topic_mine">My questions</string>
+    <string name="tr_difficulty">Difficulty</string>
+    <string name="tr_diff_any">Any</string>
+    <string name="tr_diff_easy">Easy</string>
+    <string name="tr_diff_medium">Medium</string>
+    <string name="tr_diff_hard">Hard</string>
+    <string name="tr_tap_too">Also allow tapping on screen</string>
+    <string name="tr_tap_too_hint">With three buttons connected the game is played with the buttons; the on-screen letters only light up. Switch this on to let taps count too.</string>
+    <string name="tr_boxes">Devices</string>
+    <string name="tr_no_box_known">No devices paired yet. The game still runs: wrong answers only count.</string>
+    <string name="tr_box_shock">Shock on wrong answer</string>
+    <string name="tr_box_level">Shock level</string>
+    <string name="tr_box_reward">Vibrate as a reward for right answers</string>
+    <string name="tr_box_reward_level">At its manual level (%1$d)</string>
+    <string name="tr_more">Buttons and questions</string>
+    <string name="tr_test_buttons">Test buttons (which is A, B, C?)</string>
+    <string name="tr_my_questions">My questions</string>
+    <string name="tr_bank_count">%1$d questions on this phone, %2$d of them yours</string>
+    <string name="tr_pending">%1$d edits waiting to be sent</string>
+    <string name="tr_need_buttons">Connect 3 PawPrints to answer with buttons. For now, tap A, B or C on the screen.</string>
+    <string name="tr_buttons_are">Buttons:</string>
+    <string name="tr_no_shock_box">No shock box connected: wrong answers only count</string>
+    <string name="tr_bank_done">All chosen questions have been asked. Press Start to play them again.</string>
+    <string name="tr_press_start">Press Start for the first question.</string>
+    <string name="tr_question_n">Question %1$d</string>
+    <string name="tr_reading">Reading the question…</string>
+    <string name="tr_shock_in">Shock in %1$d</string>
+    <string name="tr_shocking">⚡ SHOCKING %1$d s</string>
+    <string name="tr_correct">Correct!</string>
+    <string name="tr_right_was">The right answer: %1$s</string>
+    <string name="tr_timeup_told">Time\'s up. Shock coming.</string>
+    <string name="tr_banner_wrong">WRONG ANSWER!</string>
+    <string name="tr_banner_timeup">TIME\'S UP!</string>
+    <string name="tr_score">Score %1$d / %2$d · streak %3$d</string>
+    <string name="tr_reward_line">Reward %1$s left · %2$s earned</string>
+    <string name="tr_start">Start</string>
+    <string name="tr_stop">Stop</string>
+    <string name="tr_idle">not playing</string>
+    <string name="tr_no_questions">No questions in the chosen topics and difficulty.</string>
+    <string name="tr_summary_title">Game over</string>
+    <string name="tr_summary">Right: %1$d of %2$d\nBest streak: %3$d\nReward earned: %4$s</string>
+    <string name="tr_test_hint">Press any PawPrints button: its tile lights up and the voice says its letter. Set A / B / C: tap one, then press the button that should be it.</string>
+    <string name="tr_flash">Flash %1$s</string>
+    <string name="tr_set">Set %1$s</string>
+    <string name="tr_set_press">Press the button that should be %1$s</string>
+    <string name="tr_swap">Swap %1$s</string>
+    <string name="tr_reset_letters">Reset to list order</string>
+    <string name="tr_now_is">%1$s is now %2$s</string>
+    <string name="tr_not_used">Not used: %1$s</string>
+    <string name="tr_pressed">%1$s: %2$s</string>
+    <string name="tr_sign_in_to_sync">Sign in to keep your questions on your account. Until then they stay on this phone.</string>
+    <string name="tr_new_question">New question</string>
+    <string name="tr_edit_question">Edit question</string>
+    <string name="tr_none_yet">No questions of your own yet.</string>
+    <string name="tr_f_question">Question</string>
+    <string name="tr_f_answers">Answers (all different)</string>
+    <string name="tr_f_answer">Answer %1$s</string>
+    <string name="tr_f_correct">Which one is right?</string>
+    <string name="tr_f_topic">Topic</string>
+    <string name="tr_f_difficulty">Difficulty</string>
+    <string name="tr_f_explanation">Explanation (optional, shown after the answer)</string>
+    <string name="tr_delete">Delete</string>
+    <string name="tr_delete_confirm">Delete this question?</string>
+    <string name="tr_err_question">Write a question (up to 300 characters).</string>
+    <string name="tr_err_choices">Three different answers are needed (up to 120 characters each).</string>
+    <string name="tr_err_explanation">The explanation can be up to 300 characters.</string>
+    <string name="tr_err_limit">You have 1,000 questions, the most an account can have.</string>
+    <string name="tr_saved_offline">Saved on this phone. It will be sent to your account when you are online.</string>
+</resources>

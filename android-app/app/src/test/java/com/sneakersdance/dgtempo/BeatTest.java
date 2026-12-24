@@ -388,6 +388,7 @@ public class BeatTest {
         CageLogic g = new CageLogic();
         CageLogic.Config c = new CageLogic.Config();
         c.locked = true; c.warnS = 3; c.shockS = 30;
+        c.shockMode = CageLogic.SHOCK_FULL;      // the default is SHOCK_WHILE_OUTSIDE now (CageTest); this test covers the fixed-length mode
         double t = 0;
         CageLogic.Out o = null;
         // inside for a while: no shock, vibration on (inside-only default)

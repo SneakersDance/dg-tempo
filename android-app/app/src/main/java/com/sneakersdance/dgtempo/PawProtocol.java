@@ -3,7 +3,8 @@ package com.sneakersdance.dgtempo;
 /**
  * DG-LAB PawPrints wireless button, protocol V1.1 (dungeonlab-open/dglab-bluetooth-protocol, paw-prints/README.md).
  * Same service and characteristics as the Coyote 3 (0x180C, write 0x150A, notify 0x150B); the name tells them apart.
- * The app only uses raw mode (D0): a reading every 100 ms, with the movement judged here. A press does nothing.
+ * The app only uses raw mode (D0): a reading every 100 ms, with the movement judged here. Presses (the D0 button
+ * byte, PawPress) are only used by Multiple Choice Trivia.
  */
 final class PawProtocol {
     private PawProtocol() {}
