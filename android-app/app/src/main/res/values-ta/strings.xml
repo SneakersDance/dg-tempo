@@ -607,6 +607,7 @@
     <string name="vid_unlocked">பகிர்ந்ததால் “%1$s” உங்களுக்குத் திறக்கப்பட்டது. பார்க்கத் தட்டுங்கள்.</string>
     <string name="vid_share_to_see">சில வீடியோக்கள் பதிவேற்றியவர்களுக்கு மட்டும். அவற்றைப் பார்க்க ஒரு பொது வீடியோவைப் பகிருங்கள்.</string>
     <string name="vid_empty_feed">இன்னும் பகிர்ந்த வீடியோக்கள் இல்லை.</string>
+    <string name="vid_new_n">↑ புதிய வீடியோக்கள்: %1$d</string>
     <string name="vid_empty_saved">இன்னும் எதுவும் சேமிக்கவில்லை. ஒரு வீடியோவை இங்கே வைத்திருக்க அதில் சேமி என்பதைத் தட்டுங்கள்.</string>
     <string name="vid_empty_mine">நீங்கள் இன்னும் வீடியோ எதுவும் பகிரவில்லை. பதிவேற்று என்பதைத் தட்டுங்கள்.</string>
     <string name="vid_badge_hidden">மறைக்கப்பட்டது</string>

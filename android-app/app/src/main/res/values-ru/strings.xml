@@ -607,6 +607,7 @@
     <string name="vid_unlocked">За публикацию вам открыто «%1$s». Нажмите, чтобы посмотреть.</string>
     <string name="vid_share_to_see">Некоторые видео доступны только авторам. Опубликуйте публичное видео, чтобы их увидеть.</string>
     <string name="vid_empty_feed">Опубликованных видео пока нет.</string>
+    <string name="vid_new_n">↑ Новые видео: %1$d</string>
     <string name="vid_empty_saved">Пока ничего не сохранено. Нажмите «Сохранить» у видео, чтобы оно появилось здесь.</string>
     <string name="vid_empty_mine">Вы ещё не опубликовали ни одного видео. Нажмите «Загрузить».</string>
     <string name="vid_badge_hidden">Скрыто</string>

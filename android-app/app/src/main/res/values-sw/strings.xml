@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Umefungua “%1$s” kwa kushiriki. Gusa ili kuitazama.</string>
     <string name="vid_share_to_see">Baadhi ya video ni za wapakiaji tu. Shiriki video ya umma ili uzione.</string>
     <string name="vid_empty_feed">Bado hakuna video zilizoshirikiwa.</string>
+    <string name="vid_new_n">↑ Video mpya: %1$d</string>
     <string name="vid_empty_saved">Bado hakuna kilichohifadhiwa. Gusa Hifadhi kwenye video ili iwekwe hapa.</string>
     <string name="vid_empty_mine">Bado hujashiriki video. Gusa Pakia.</string>
     <string name="vid_badge_hidden">Imefichwa</string>

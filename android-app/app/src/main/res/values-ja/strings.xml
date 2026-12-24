@@ -607,6 +607,7 @@
     <string name="vid_unlocked">共有のお礼に「%1$s」が解放されました。タップして再生します。</string>
     <string name="vid_share_to_see">投稿者限定の動画もあります。公開動画を共有すると見られるようになります。</string>
     <string name="vid_empty_feed">共有された動画はまだありません。</string>
+    <string name="vid_new_n">↑ 新しい動画：%1$d 件</string>
     <string name="vid_empty_saved">保存した動画はまだありません。動画の「保存」をタップするとここに残ります。</string>
     <string name="vid_empty_mine">まだ動画を共有していません。「アップロード」をタップしてください。</string>
     <string name="vid_badge_hidden">非表示</string>

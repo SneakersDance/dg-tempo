@@ -66,11 +66,21 @@ class Account {
 
     static final class Reply {
         final int status; final JSONObject json; final String authToken;
-        Reply(int s, JSONObject j, String t) { status = s; json = j; authToken = t; }
+        /** The answer's ETag (weak or strong, as sent), or null. */
+        final String etag;
+        Reply(int s, JSONObject j, String t) { this(s, j, t, null); }
+        Reply(int s, JSONObject j, String t, String e) { status = s; json = j; authToken = t; etag = e; }
+        boolean notModified() { return status == 304; }
     }
 
     /** Blocking JSON call. Throws ApiError with the server's code on any non-2xx answer. */
-    Reply call(String method, String path, JSONObject body) throws ApiError {
+    Reply call(String method, String path, JSONObject body) throws ApiError { return call(method, path, body, null); }
+
+    /**
+     * Like call, with If-None-Match: a 304 (no body) comes back as a Reply with status 304 and an
+     * empty json, not as an error. The app keeps its own copy, so the HTTP cache stays off.
+     */
+    Reply call(String method, String path, JSONObject body, String ifNoneMatch) throws ApiError {
         HttpURLConnection c = null;
         try {
             c = (HttpURLConnection) new URL(BASE + path).openConnection();
@@ -82,19 +92,21 @@ class Account {
             c.setRequestProperty("Accept-Language", Lang.tag(ctx));
             String token = session.token();
             if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+            if (ifNoneMatch != null) c.setRequestProperty("If-None-Match", ifNoneMatch);
             if (body != null) {
                 c.setDoOutput(true);
                 c.setRequestProperty("Content-Type", "application/json");
                 try (OutputStream o = c.getOutputStream()) { o.write(body.toString().getBytes(StandardCharsets.UTF_8)); }
             }
             int st = c.getResponseCode();
+            if (st == 304) return new Reply(304, new JSONObject(), null, c.getHeaderField("ETag"));
             InputStream in = st >= 400 ? c.getErrorStream() : c.getInputStream();
             String text = in == null ? "" : read(in);
             JSONObject j;
             try { j = text.isEmpty() ? new JSONObject() : new JSONObject(text); } catch (JSONException e) { j = new JSONObject(); }
             if (st == 401 && token != null && !path.startsWith("/api/auth/sign-in")) session.clearIf(token);   // session ended
             if (st >= 400) throw ApiError.from(st, j);
-            return new Reply(st, j, c.getHeaderField("set-auth-token"));
+            return new Reply(st, j, c.getHeaderField("set-auth-token"), c.getHeaderField("ETag"));
         } catch (IOException e) {
             throw new ApiError(0, "NETWORK", e.getMessage());
         } finally { if (c != null) c.disconnect(); }
@@ -225,6 +237,11 @@ class Account {
     /** category: "chalk_cage", "video" or null (all); only the feed filters by it. */
     JSONObject videos(String list, String category, String cursor) throws ApiError {
         return call("GET", TempoCategory.listPath(list, category, cursor), null).json;
+    }
+
+    /** Page 1 of a list with the cached copy's ETag (null: none); a 304 means the cached copy is current. */
+    Reply videosPage1(String list, String category, String etag) throws ApiError {
+        return call("GET", TempoCategory.listPath(list, category, null), null, etag);
     }
 
     JSONObject video(String id) throws ApiError { return call("GET", "/api/v1/tempo/videos/" + id, null).json; }

@@ -607,6 +607,7 @@
     <string name="vid_unlocked">공유 덕분에 “%1$s” 영상이 잠금 해제되었습니다. 탭해서 보세요.</string>
     <string name="vid_share_to_see">일부 영상은 업로더 전용입니다. 공개 영상을 공유하면 볼 수 있습니다.</string>
     <string name="vid_empty_feed">아직 공유된 영상이 없습니다.</string>
+    <string name="vid_new_n">↑ 새 영상 %1$d개</string>
     <string name="vid_empty_saved">아직 저장한 영상이 없습니다. 영상에서 저장을 탭하면 여기에 보관됩니다.</string>
     <string name="vid_empty_mine">아직 공유한 영상이 없습니다. 업로드를 탭하세요.</string>
     <string name="vid_badge_hidden">숨김</string>

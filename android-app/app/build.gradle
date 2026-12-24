@@ -64,6 +64,7 @@ dependencies {
     implementation 'androidx.camera:camera-effects:1.4.2'     // draws the game overlay onto the recorded frames
     implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
     implementation 'androidx.recyclerview:recyclerview:1.3.2'          // Videos tab lists
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'   // Videos tab: pull to refresh
     implementation 'androidx.media3:media3-exoplayer:1.4.1'            // watching shared videos (signed HLS)
     implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
     implementation 'androidx.media3:media3-ui:1.4.1'

@@ -607,6 +607,7 @@
     <string name="vid_unlocked">షేర్ చేసినందుకు మీరు “%1$s”ను అన్‌లాక్ చేశారు. చూడటానికి ట్యాప్ చేయండి.</string>
     <string name="vid_share_to_see">కొన్ని వీడియోలు అప్‌లోడర్లకు మాత్రమే. వాటిని చూడటానికి ఒక పబ్లిక్ వీడియోను షేర్ చేయండి.</string>
     <string name="vid_empty_feed">ఇంకా షేర్ చేసిన వీడియోలు లేవు.</string>
+    <string name="vid_new_n">↑ కొత్త వీడియోలు: %1$d</string>
     <string name="vid_empty_saved">ఇంకా ఏదీ సేవ్ చేయలేదు. వీడియోను ఇక్కడ ఉంచడానికి దానిపై సేవ్ ట్యాప్ చేయండి.</string>
     <string name="vid_empty_mine">మీరు ఇంకా ఏ వీడియోనూ షేర్ చేయలేదు. అప్‌లోడ్ ట్యాప్ చేయండి.</string>
     <string name="vid_badge_hidden">దాచబడింది</string>

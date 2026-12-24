@@ -607,6 +607,7 @@
     <string name="vid_unlocked">فتحتَ «%1$s» بفضل المشاركة. اضغط لمشاهدته.</string>
     <string name="vid_share_to_see">بعض الفيديوهات للناشرين فقط. شارك فيديو عامًا لتراها.</string>
     <string name="vid_empty_feed">لا توجد فيديوهات مشتركة بعد.</string>
+    <string name="vid_new_n">↑ فيديوهات جديدة: %1$d</string>
     <string name="vid_empty_saved">لم تحفظ شيئًا بعد. اضغط «حفظ» على أي فيديو لتحتفظ به هنا.</string>
     <string name="vid_empty_mine">لم تشارك أي فيديو بعد. اضغط «رفع».</string>
     <string name="vid_badge_hidden">مخفي</string>

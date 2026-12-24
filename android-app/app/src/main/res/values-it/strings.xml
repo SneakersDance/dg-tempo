@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Hai sbloccato “%1$s” condividendo. Tocca per guardarlo.</string>
     <string name="vid_share_to_see">Alcuni video sono solo per gli autori. Condividi un video pubblico per vederli.</string>
     <string name="vid_empty_feed">Ancora nessun video condiviso.</string>
+    <string name="vid_new_n">↑ Nuovi video: %1$d</string>
     <string name="vid_empty_saved">Ancora nulla di salvato. Tocca Salva su un video per tenerlo qui.</string>
     <string name="vid_empty_mine">Non hai ancora condiviso nessun video. Tocca Carica.</string>
     <string name="vid_badge_hidden">Nascosto</string>

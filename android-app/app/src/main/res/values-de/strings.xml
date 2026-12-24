@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Du hast „%1$s“ durch Teilen freigeschaltet. Tippe, um es anzusehen.</string>
     <string name="vid_share_to_see">Manche Videos sind nur für Uploader. Teile ein öffentliches Video, um sie zu sehen.</string>
     <string name="vid_empty_feed">Noch keine geteilten Videos.</string>
+    <string name="vid_new_n">↑ Neue Videos: %1$d</string>
     <string name="vid_empty_saved">Noch nichts gespeichert. Tippe bei einem Video auf Speichern, um es hier aufzubewahren.</string>
     <string name="vid_empty_mine">Du hast noch kein Video geteilt. Tippe auf Hochladen.</string>
     <string name="vid_badge_hidden">Ausgeblendet</string>

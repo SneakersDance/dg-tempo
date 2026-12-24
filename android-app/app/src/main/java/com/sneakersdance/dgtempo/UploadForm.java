@@ -196,7 +196,8 @@ final class UploadForm {
                         synchronized (src) {                              // the dismiss listener deletes a copy nobody took
                             gone = src.closed.get() && src.uri != null;
                             if (!gone) {
-                                UploadService.start(a, r.getString("id"), r.getString("uploadUrl"), file, title.getText().toString().trim());
+                                UploadService.start(a, r.getString("id"), r.getString("uploadUrl"), file, title.getText().toString().trim(),
+                                        UploadService.TARGET_SHARE, body.optString("visibility", null), src.category);
                                 src.handedOver = true;
                             }
                         }

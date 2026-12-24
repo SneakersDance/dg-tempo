@@ -607,6 +607,7 @@
     <string name="vid_unlocked">คุณปลดล็อก “%1$s” จากการแชร์ แตะเพื่อดู</string>
     <string name="vid_share_to_see">วิดีโอบางรายการสำหรับผู้อัปโหลดเท่านั้น แชร์วิดีโอสาธารณะเพื่อดู</string>
     <string name="vid_empty_feed">ยังไม่มีวิดีโอที่แชร์</string>
+    <string name="vid_new_n">↑ วิดีโอใหม่ %1$d รายการ</string>
     <string name="vid_empty_saved">ยังไม่ได้บันทึกอะไร แตะบันทึกบนวิดีโอเพื่อเก็บไว้ที่นี่</string>
     <string name="vid_empty_mine">คุณยังไม่ได้แชร์วิดีโอ แตะอัปโหลด</string>
     <string name="vid_badge_hidden">ซ่อนอยู่</string>

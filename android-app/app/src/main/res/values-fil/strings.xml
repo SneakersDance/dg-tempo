@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Na-unlock mo ang “%1$s” dahil sa pagbabahagi. I-tap para panoorin.</string>
     <string name="vid_share_to_see">May mga video na para sa mga uploader lang. Magbahagi ng pampublikong video para makita ang mga ito.</string>
     <string name="vid_empty_feed">Wala pang ibinahaging video.</string>
+    <string name="vid_new_n">↑ Mga bagong video: %1$d</string>
     <string name="vid_empty_saved">Wala pang naka-save. I-tap ang I-save sa isang video para itago ito rito.</string>
     <string name="vid_empty_mine">Hindi ka pa nagbabahagi ng video. I-tap ang I-upload.</string>
     <string name="vid_badge_hidden">Nakatago</string>

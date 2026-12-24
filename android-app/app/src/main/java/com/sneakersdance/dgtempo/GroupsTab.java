@@ -60,6 +60,8 @@ final class GroupsTab {
     private final PollBackoff badgeBackoff = new PollBackoff();
     private int badgeGen = 0;
     private boolean badgeOn = false;
+    /** The next badge poll asks the server even if the shared answer is recent (something was just read). */
+    private boolean badgeNow = false;
     /** Gets unread + requests for the bottom bar; null in the Groups tab. */
     java.util.function.IntConsumer onMessageCount;
 
@@ -335,7 +337,9 @@ final class GroupsTab {
 
     /** Ask now (after reading a conversation or answering a request). */
     void refreshBadge() {
+        Badges.invalidate();
         if (!messages || !badgeOn) return;
+        badgeNow = true;
         final int gen = ++badgeGen;
         bh.removeCallbacksAndMessages(null);
         bh.post(() -> pollBadge(gen));
@@ -346,11 +350,13 @@ final class GroupsTab {
         Account now = new Account(a);
         if (!now.signedIn()) { if (onMessageCount != null) onMessageCount.accept(0); badgeOn = false; return; }
         GroupsApi api = new GroupsApi(now);
+        final long maxAge = badgeNow ? 0 : Badges.SHARE_MS;
+        badgeNow = false;
         new Thread(() -> {
             long next;
             int n = -1;
             boolean stop = false;
-            try { n = api.messageCounts().total(); next = badgeBackoff.success(); }
+            try { n = Badges.messages(api.badges(), maxAge, System.currentTimeMillis()).total(); next = badgeBackoff.success(); }
             catch (Account.ApiError e) {
                 next = badgeBackoff.failure();
                 stop = "UNAUTHORIZED".equals(e.code) || "MESSAGES_CLOSED".equals(e.code);
@@ -385,7 +391,7 @@ final class GroupsTab {
             long next;
             int n = -1;
             boolean stop = false;
-            try { n = api.unreadCount(); next = backoff.success(); }
+            try { n = Badges.notifications(api.badges(), Badges.SHARE_MS, System.currentTimeMillis()); next = backoff.success(); }
             catch (Account.ApiError e) {
                 next = backoff.failure();
                 stop = "UNAUTHORIZED".equals(e.code) || "GROUPS_CLOSED".equals(e.code);

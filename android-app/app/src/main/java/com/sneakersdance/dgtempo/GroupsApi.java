@@ -972,7 +972,10 @@ final class GroupsApi {
         return Page.from(get(q("/api/v1/notifications", "cursor", cursor)), Notification::from);
     }
     int unreadCount() throws Account.ApiError { return get("/api/v1/notifications/count").optInt("unread"); }
-    void markAllRead() throws Account.ApiError { send("POST", "/api/v1/notifications/read", null); }
+    void markAllRead() throws Account.ApiError { send("POST", "/api/v1/notifications/read", null); Badges.invalidate(); }
+
+    /** GETs for Badges (the bell and the Messages badge share one /api/v1/badges answer). */
+    Badges.Fetcher badges() { return this::get; }
 
     // ---------------------------------------------------------------- listings
 

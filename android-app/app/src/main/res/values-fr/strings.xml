@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Tu as débloqué « %1$s » en partageant. Touche pour la regarder.</string>
     <string name="vid_share_to_see">Certaines vidéos sont réservées aux contributeurs. Partage une vidéo publique pour les voir.</string>
     <string name="vid_empty_feed">Aucune vidéo partagée pour l’instant.</string>
+    <string name="vid_new_n">↑ Nouvelles vidéos : %1$d</string>
     <string name="vid_empty_saved">Rien d’enregistré pour l’instant. Touche Enregistrer sur une vidéo pour la garder ici.</string>
     <string name="vid_empty_mine">Tu n’as encore partagé aucune vidéo. Touche Envoyer.</string>
     <string name="vid_badge_hidden">Masquée</string>

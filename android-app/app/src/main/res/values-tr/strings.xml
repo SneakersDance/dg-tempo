@@ -607,6 +607,7 @@
     <string name="vid_unlocked">Paylaştığın için “%1$s” açıldı. İzlemek için dokun.</string>
     <string name="vid_share_to_see">Bazı videolar yalnızca yükleyenler için. Görmek için herkese açık bir video paylaş.</string>
     <string name="vid_empty_feed">Henüz paylaşılan video yok.</string>
+    <string name="vid_new_n">↑ Yeni videolar: %1$d</string>
     <string name="vid_empty_saved">Henüz kaydedilen bir şey yok. Burada tutmak için bir videoda Kaydet’e dokun.</string>
     <string name="vid_empty_mine">Henüz video paylaşmadın. Yükle’ye dokun.</string>
     <string name="vid_badge_hidden">Gizlendi</string>

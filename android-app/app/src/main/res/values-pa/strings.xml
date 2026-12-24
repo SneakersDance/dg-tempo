@@ -607,6 +607,7 @@
     <string name="vid_unlocked">ਸ਼ੇਅਰ ਕਰਨ ਨਾਲ ਤੁਸੀਂ “%1$s” ਅਨਲੌਕ ਕੀਤਾ। ਦੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_share_to_see">ਕੁਝ ਵੀਡੀਓ ਸਿਰਫ਼ ਅੱਪਲੋਡਰਾਂ ਲਈ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਦੇਖਣ ਲਈ ਕੋਈ ਜਨਤਕ ਵੀਡੀਓ ਸ਼ੇਅਰ ਕਰੋ।</string>
     <string name="vid_empty_feed">ਅਜੇ ਕੋਈ ਸ਼ੇਅਰ ਕੀਤਾ ਵੀਡੀਓ ਨਹੀਂ ਹੈ।</string>
+    <string name="vid_new_n">↑ ਨਵੇਂ ਵੀਡੀਓ: %1$d</string>
     <string name="vid_empty_saved">ਅਜੇ ਕੁਝ ਸੇਵ ਨਹੀਂ ਕੀਤਾ। ਕਿਸੇ ਵੀਡੀਓ ਨੂੰ ਇੱਥੇ ਰੱਖਣ ਲਈ ਉਸ \'ਤੇ ਸੇਵ ਕਰੋ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_empty_mine">ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਵੀਡੀਓ ਸ਼ੇਅਰ ਨਹੀਂ ਕੀਤਾ। ਅੱਪਲੋਡ ਕਰੋ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_badge_hidden">ਲੁਕਿਆ ਹੋਇਆ</string>
