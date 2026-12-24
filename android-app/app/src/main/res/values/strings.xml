@@ -223,6 +223,17 @@
     <string name="cage_vib_always">All the time</string>
     <string name="cage_vib_inside">Only while inside (pauses outside)</string>
     <string name="cage_vib_outside">Only while outside</string>
+    <string name="cage_out_title">When outside the cage</string>
+    <string name="cage_out_mode">How the shock runs</string>
+    <string name="cage_mode_while">Until back inside, then stop at once</string>
+    <string name="cage_shock_out">Shock when outside</string>
+    <string name="cage_out_level">Shock level outside</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibrate inside the cage</string>
+    <string name="cage_vib_out">Vibrate outside the cage</string>
+    <string name="cage_max_low">MAX is set to %1$d on the Control page. Raise it there for a stronger shock.</string>
+    <string name="cage_out_nodev">Pair a Coyote, YokoNex or Opossum to choose what it does outside the cage.</string>
+    <string name="cage_st_shock_out">⚡ SHOCK — until back inside</string>
     <string name="cage_outside_pct">Body share outside that counts as “outside”</string>
     <string name="cage_min_area">Minimum body size to count as detected</string>
     <string name="cage_notdet">Not detected = outside (after the box is locked)</string>
@@ -321,6 +332,11 @@
     <string name="hud_vib_always">always</string>
     <string name="hud_vib_inside">inside</string>
     <string name="hud_vib_outside">outside</string>
+    <string name="hud_out">Outside: %1$s</string>
+    <string name="hud_out_until">shock until back</string>
+    <string name="hud_out_none">no shock</string>
+    <string name="hud_opo_on">Opossum on</string>
+    <string name="hud_opo_off">Opossum off</string>
     <string name="hud_dance">dance ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">PAUSED</string>
     <string name="hud_locked">locked</string>

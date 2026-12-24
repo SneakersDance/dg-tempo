@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Kowane lokaci</string>
     <string name="cage_vib_inside">Yayin da yake ciki kawai (tana dakatawa idan yana waje)</string>
     <string name="cage_vib_outside">Yayin da yake waje kawai</string>
+    <string name="cage_out_title">Idan yana wajen keji</string>
+    <string name="cage_out_mode">Yadda shock ke tafiya</string>
+    <string name="cage_mode_while">Har ya dawo ciki, sai ya tsaya nan take</string>
+    <string name="cage_shock_out">Shock idan yana waje</string>
+    <string name="cage_out_level">Matakin shock a waje</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Girgiza a cikin keji</string>
+    <string name="cage_vib_out">Girgiza a wajen keji</string>
+    <string name="cage_max_low">An saita MAX zuwa %1$d a shafin Sarrafa. Ƙara shi a can don shock mai ƙarfi.</string>
+    <string name="cage_out_nodev">Haɗa Coyote, YokoNex ko Opossum don zaɓar abin da zai yi a wajen keji.</string>
+    <string name="cage_st_shock_out">⚡ SHOCK — har ya dawo ciki</string>
     <string name="cage_outside_pct">Kason jikin da ke waje da ake ɗauka a matsayin “a waje”</string>
     <string name="cage_min_area">Mafi ƙanƙantar girman jiki kafin a ce an gano</string>
     <string name="cage_notdet">Ba a gano ba = a waje (bayan an kulle akwatin)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">koyaushe</string>
     <string name="hud_vib_inside">a ciki</string>
     <string name="hud_vib_outside">a waje</string>
+    <string name="hud_out">A waje: %1$s</string>
+    <string name="hud_out_until">shock har ya dawo</string>
+    <string name="hud_out_none">babu shock</string>
+    <string name="hud_opo_on">Opossum a kunne</string>
+    <string name="hud_opo_off">Opossum a kashe</string>
     <string name="hud_dance">rawa ≥%1$d%% / daƙ. %2$d</string>
     <string name="hud_paused">AN DAKATAR</string>
     <string name="hud_locked">a kulle</string>

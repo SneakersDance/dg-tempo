@@ -222,6 +222,17 @@
     <string name="cage_vib_always">항상</string>
     <string name="cage_vib_inside">안에 있을 때만(밖에서는 멈춤)</string>
     <string name="cage_vib_outside">밖에 있을 때만</string>
+    <string name="cage_out_title">박스 밖에 있을 때</string>
+    <string name="cage_out_mode">전기 충격 방식</string>
+    <string name="cage_mode_while">안으로 돌아올 때까지, 돌아오면 바로 중지</string>
+    <string name="cage_shock_out">밖에 있으면 전기 충격</string>
+    <string name="cage_out_level">밖에서의 전기 충격 세기</string>
+    <string name="cage_max_n">MAX(%1$d)</string>
+    <string name="cage_vib_in">박스 안에서 진동</string>
+    <string name="cage_vib_out">박스 밖에서 진동</string>
+    <string name="cage_max_low">제어 페이지의 MAX가 %1$d(으)로 설정되어 있습니다. 더 세게 하려면 거기서 올리세요.</string>
+    <string name="cage_out_nodev">Coyote, YokoNex 또는 Opossum을 연결하면 박스 밖에서 할 동작을 고를 수 있습니다.</string>
+    <string name="cage_st_shock_out">⚡ 전기 충격 — 안으로 돌아올 때까지</string>
     <string name="cage_outside_pct">몸이 얼마나 나가야 ‘밖’으로 볼지</string>
     <string name="cage_min_area">감지로 인정되는 최소 몸 크기</string>
     <string name="cage_notdet">감지되지 않음 = 밖(상자를 고정한 뒤부터)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">항상</string>
     <string name="hud_vib_inside">안</string>
     <string name="hud_vib_outside">밖</string>
+    <string name="hud_out">밖: %1$s</string>
+    <string name="hud_out_until">돌아올 때까지 충격</string>
+    <string name="hud_out_none">충격 없음</string>
+    <string name="hud_opo_on">Opossum 켜짐</string>
+    <string name="hud_opo_off">Opossum 꺼짐</string>
     <string name="hud_dance">춤 ≥%1$d%% / %2$d초</string>
     <string name="hud_paused">일시정지됨</string>
     <string name="hud_locked">고정됨</string>

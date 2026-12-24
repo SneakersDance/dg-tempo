@@ -222,6 +222,17 @@
     <string name="cage_vib_always">எல்லா நேரமும்</string>
     <string name="cage_vib_inside">உள்ளே இருக்கும்போது மட்டும் (வெளியே நின்றுவிடும்)</string>
     <string name="cage_vib_outside">வெளியே இருக்கும்போது மட்டும்</string>
+    <string name="cage_out_title">கூண்டுக்கு வெளியே இருக்கும்போது</string>
+    <string name="cage_out_mode">ஷாக் எப்படி ஓடும்</string>
+    <string name="cage_mode_while">உள்ளே வரும் வரை, வந்ததும் உடனே நிறுத்து</string>
+    <string name="cage_shock_out">வெளியே இருந்தால் ஷாக்</string>
+    <string name="cage_out_level">வெளியே ஷாக் லெவல்</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">கூண்டுக்குள் அதிர்வு</string>
+    <string name="cage_vib_out">கூண்டுக்கு வெளியே அதிர்வு</string>
+    <string name="cage_max_low">கட்டுப்பாடு பக்கத்தில் MAX %1$d ஆக உள்ளது. வலுவான ஷாக்கிற்கு அங்கே உயர்த்துங்கள்.</string>
+    <string name="cage_out_nodev">கூண்டுக்கு வெளியே அது என்ன செய்ய வேண்டும் என்று தேர்வு செய்ய Coyote, YokoNex அல்லது Opossum இணைக்கவும்.</string>
+    <string name="cage_st_shock_out">⚡ ஷாக் — உள்ளே வரும் வரை</string>
     <string name="cage_outside_pct">உடலின் எவ்வளவு பங்கு வெளியே இருந்தால் “வெளியே” எனக் கணக்கு</string>
     <string name="cage_min_area">கண்டறிந்ததாகக் கணக்கிட குறைந்தபட்ச உடல் அளவு</string>
     <string name="cage_notdet">கண்டறியப்படாவிட்டால் = வெளியே (கட்டம் பூட்டப்பட்ட பிறகு)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">எப்போதும்</string>
     <string name="hud_vib_inside">உள்ளே</string>
     <string name="hud_vib_outside">வெளியே</string>
+    <string name="hud_out">வெளியே: %1$s</string>
+    <string name="hud_out_until">திரும்பும் வரை ஷாக்</string>
+    <string name="hud_out_none">ஷாக் இல்லை</string>
+    <string name="hud_opo_on">Opossum ஆன்</string>
+    <string name="hud_opo_off">Opossum ஆஃப்</string>
     <string name="hud_dance">நடனம் ≥%1$d%% / %2$d வி</string>
     <string name="hud_paused">இடைநிறுத்தப்பட்டது</string>
     <string name="hud_locked">பூட்டியது</string>

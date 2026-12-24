@@ -16,6 +16,11 @@ public final class DeviceCfg {
     public volatile boolean link = true, second = true, enabled = true;
     public volatile boolean follow = true;                    // strength follows the tempo
     public volatile int cageLevel = -1, danceLevel = -1;      // Chalk Cage: -1 = this box's MAX / same as cageLevel
+    // Chalk Cage, outside the cage (docs: fix-plans/3-chalk-cage-outside). Decided in CageOutputs.
+    public volatile boolean cageShockOut = true;              // e-stim: shock while outside (at cageLevel, default MAX)
+    public volatile boolean cageVibIn = true, cageVibOut = false;   // Opossum: vibrate inside / outside the cage
+    /** Per-box pref names (stored as dev_<addr>_<name>). */
+    public static final String K_CAGE_LEVEL = "cage", K_DANCE_LEVEL = "dance", K_SHOCK_OUT = "cageShock", K_VIB_IN = "vibIn", K_VIB_OUT = "vibOut";
 
     public DeviceCfg(String kind, String addr) {
         this.kind = kind; this.addr = addr;
@@ -57,13 +62,16 @@ public final class DeviceCfg {
         return Math.max(0, Math.min(c.max, lvl < 0 ? c.max : lvl));
     }
 
-    private static String key(String addr, String k) { return "dev_" + addr + "_" + k; }
+    static String key(String addr, String k) { return "dev_" + addr + "_" + k; }
+    String key(String k) { return key(addr, k); }
 
     void load(SharedPreferences p) {
         btName = p.getString(key(addr, "bt"), ""); nick = p.getString(key(addr, "nick"), ""); num = p.getInt(key(addr, "num"), 1);
         link = p.getBoolean(key(addr, "link"), true); second = p.getBoolean(key(addr, "second"), true);
         enabled = p.getBoolean(key(addr, "enabled"), true); follow = p.getBoolean(key(addr, "follow"), true);
-        cageLevel = p.getInt(key(addr, "cage"), -1); danceLevel = p.getInt(key(addr, "dance"), -1);
+        cageLevel = p.getInt(key(addr, K_CAGE_LEVEL), -1); danceLevel = p.getInt(key(addr, K_DANCE_LEVEL), -1);
+        cageShockOut = p.getBoolean(key(addr, K_SHOCK_OUT), true);
+        cageVibIn = p.getBoolean(key(addr, K_VIB_IN), true); cageVibOut = p.getBoolean(key(addr, K_VIB_OUT), false);
         a.load(p, "_" + addr + "_A", a); b.load(p, "_" + addr + "_B", a);
         known = true;
     }
@@ -72,7 +80,8 @@ public final class DeviceCfg {
         e.putString(key(addr, "kind"), kind).putString(key(addr, "bt"), btName).putString(key(addr, "nick"), nick).putInt(key(addr, "num"), num)
                 .putBoolean(key(addr, "link"), link).putBoolean(key(addr, "second"), second)
                 .putBoolean(key(addr, "enabled"), enabled).putBoolean(key(addr, "follow"), follow)
-                .putInt(key(addr, "cage"), cageLevel).putInt(key(addr, "dance"), danceLevel);
+                .putInt(key(addr, K_CAGE_LEVEL), cageLevel).putInt(key(addr, K_DANCE_LEVEL), danceLevel)
+                .putBoolean(key(addr, K_SHOCK_OUT), cageShockOut).putBoolean(key(addr, K_VIB_IN), cageVibIn).putBoolean(key(addr, K_VIB_OUT), cageVibOut);
         a.save(e, "_" + addr + "_A"); b.save(e, "_" + addr + "_B");
     }
 

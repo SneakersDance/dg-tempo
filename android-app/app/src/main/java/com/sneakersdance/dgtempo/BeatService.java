@@ -254,16 +254,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         return false;
     }
 
-    private CageLogic.Config cageConfig() {
-        CageLogic.Config c = new CageLogic.Config();
-        c.warnS = settings.cageWarnS; c.shockS = settings.cageShockS; c.shockMode = settings.cageShockMode; c.vibMode = settings.cageVib;
-        c.outsideShare = settings.cageOutsidePct / 100.0; c.minArea = settings.cageMinAreaPct / 100.0;
-        c.notDetectedIsOutside = settings.cageNotDetOut; c.paused = settings.cagePaused; c.locked = settings.cageLocked;
-        c.dance = settings.cageDance; c.danceGraceS = settings.cageDanceGraceS; c.danceMoveMin = settings.cageDanceMovePct / 100.0;
-        c.follow = settings.cageFollow && poseRef != null; c.followGraceS = settings.cageFollowGraceS; c.followMaxErr = settings.cageFollowDeg;
-        if (settings.cageGest) { c.follow = true; c.followGraceS = 0; c.followMaxErr = 90; }
-        return c;
-    }
+    private CageLogic.Config cageConfig() { return CageOutputs.config(settings, poseRef != null); }
 
     // ---- follow-the-video: reference choreography + live comparison
     public volatile PoseTrack poseRef;
@@ -459,7 +450,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (s.cagePaused) return new CageLine(ui.getString(R.string.cage_st_paused), 3);
         if (!s.cageLocked) return new CageLine(ui.getString(R.string.cage_st_draw), 4);
         if (o.state == CageLogic.SHOCK)
-            return new CageLine(Lang.str(ui, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
+            return new CageLine((CageLogic.fixedLength(s.cageShockMode) ? Lang.str(ui, R.string.cage_st_shock, o.shockLeft) : ui.getString(R.string.cage_st_shock_out)) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
         if (o.state == CageLogic.WARNING) return new CageLine(Lang.str(ui, R.string.cage_st_warn, o.warnLeft), 2);
         if (s.cageGest && gestures.shockLeft > 0)
             return new CageLine(Lang.str(ui, R.string.cage_st_shock, Math.ceil(gestures.shockLeft)) + "\n" + ui.getString(gestWarn()), 3);
@@ -1445,7 +1436,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Settings.ChannelCfg c = d.cfg.chan(ch);
         double x;
         if (gyroMode()) x = drive(d.kind);
-        else if (cageMode()) return d.cfg.cageStrength(c, cageOut.danceShock && !cageOut.shock);
+        else if (cageMode()) return CageOutputs.level(d.cfg, c, cageOut);
         else if (coy && settings.coyoteTimerMode == 1 && owed >= 3) x = 1;
         else if (coy && c.randomLevel) x = randLevelX(d, ch);
         else if (tracker.locked()) x = Math.max(0, Math.min(1, (tracker.bpm() - settings.bpmLo) / Math.max(1.0, settings.bpmHi - settings.bpmLo)));
@@ -1582,7 +1573,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         CageLogic.Out o = cageOut;
         if (settings.cagePaused) return ui.getString(R.string.hud_paused);
         if (!settings.cageLocked) return ui.getString(R.string.ov_draw);
-        if (o.state == CageLogic.SHOCK) return String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft);
+        if (o.state == CageLogic.SHOCK) return CageLogic.fixedLength(settings.cageShockMode) ? String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft) : "⚡";
         if (settings.cageGest && gestures.shockLeft > 0) return String.format(java.util.Locale.ROOT, "⚡%.0fs", Math.ceil(gestures.shockLeft));
         if (settings.cageGest && gestures.shocking()) return "⚡";
         if (o.danceShock) return "⚡ 💃";
@@ -1696,7 +1687,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                     boolean chOn = en && (ch == 0 || second);
                     Settings.ChannelCfg c = dc.chan(ch);
                     double x = tempoX(d, ch);
-                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? dc.cageStrength(c, cageOut.danceShock && !cageOut.shock)
+                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? CageOutputs.level(dc, c, cageOut)
                             : d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, c);
                     int prev = ch == 0 ? d.strength : d.strengthB;
                     if (target != prev && d.strengthChangeAllowed()) { anySet = true; }
@@ -1852,7 +1843,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (now < d.testUntil) return true;                    // test pulse on this box
         if (!live()) return false;                             // ... and on no other
         if (gyroMode()) return drive(kind) >= 0.05;            // gyro: tilt/movement decide, music ignored
-        if (cageMode()) return Settings.estim(kind) ? (cageOut.shock || cageOut.danceShock) : cageOut.vib;
+        if (cageMode()) return CageOutputs.on(d.cfg, cageOut);              // per-box switches: see CageOutputs / CageTest
         if (Settings.estim(kind) && now < maxShockUntil && musicOn) return true;      // movement-delay max shock (music playing)
         if (Settings.estim(kind) && coyoteHeld()) return false;             // movement holds the Coyote off
         if (Settings.estim(kind) && now < coyoteForceUntil) return true;   // timer pulse train in progress

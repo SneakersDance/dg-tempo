@@ -222,6 +222,17 @@
     <string name="cage_vib_always">সব সময়</string>
     <string name="cage_vib_inside">শুধু ভেতরে থাকলে (বাইরে গেলে থামে)</string>
     <string name="cage_vib_outside">শুধু বাইরে থাকলে</string>
+    <string name="cage_out_title">খাঁচার বাইরে থাকলে</string>
+    <string name="cage_out_mode">শক কীভাবে চলবে</string>
+    <string name="cage_mode_while">ভেতরে না ফেরা পর্যন্ত, ফিরলেই সঙ্গে সঙ্গে বন্ধ</string>
+    <string name="cage_shock_out">বাইরে থাকলে শক</string>
+    <string name="cage_out_level">বাইরে শকের লেভেল</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">খাঁচার ভেতরে ভাইব্রেট</string>
+    <string name="cage_vib_out">খাঁচার বাইরে ভাইব্রেট</string>
+    <string name="cage_max_low">কন্ট্রোল পেজে MAX %1$d-এ সেট করা আছে। আরও জোরালো শকের জন্য সেখানে বাড়ান।</string>
+    <string name="cage_out_nodev">খাঁচার বাইরে কী করবে তা বেছে নিতে একটি Coyote, YokoNex বা Opossum যুক্ত করুন।</string>
+    <string name="cage_st_shock_out">⚡ শক — ভেতরে না ফেরা পর্যন্ত</string>
     <string name="cage_outside_pct">শরীরের কতটা বাইরে গেলে “বাইরে” ধরা হবে</string>
     <string name="cage_min_area">শনাক্ত হতে শরীরের ন্যূনতম আকার</string>
     <string name="cage_notdet">শনাক্ত হয়নি = বাইরে (বক্স লক করার পরে)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">সব সময়</string>
     <string name="hud_vib_inside">ভেতরে</string>
     <string name="hud_vib_outside">বাইরে</string>
+    <string name="hud_out">বাইরে: %1$s</string>
+    <string name="hud_out_until">ফেরা পর্যন্ত শক</string>
+    <string name="hud_out_none">শক নেই</string>
+    <string name="hud_opo_on">Opossum চালু</string>
+    <string name="hud_opo_off">Opossum বন্ধ</string>
     <string name="hud_dance">নাচ ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">পজ করা</string>
     <string name="hud_locked">লক করা</string>

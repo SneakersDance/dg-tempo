@@ -155,7 +155,10 @@ public final class Settings {
     // ---- Chalk Cage (mode 2): camera box
     public float cageL = 0.2f, cageT = 0.1f, cageR = 0.8f, cageB = 0.9f;
     public boolean cageLocked = false, cageFront = false, cagePaused = false, cageVoice = true, cageNotDetOut = true;
-    public int cageShockS = 30, cageWarnS = 3, cageShockMode = CageLogic.SHOCK_FULL, cageVib = CageLogic.VIB_INSIDE;
+    public int cageShockS = 30, cageWarnS = CageLogic.WARN_DEFAULT_S, cageShockMode = CageLogic.SHOCK_WHILE_OUTSIDE;
+    // Opossum inside / outside and e-stim "shock when outside" are per box: DeviceCfg.cageVibIn / cageVibOut / cageShockOut.
+    /** Chalk Cage settings version. 1 = shock while outside by default, per-box Opossum switches, warning 0-10 s. */
+    static final int CAGE_VER = 1;
     public int cageOutsidePct = 20, cageMinAreaPct = 2;
     public int cageZoomX10 = 10;
     public boolean cageDebug = false;                       // show the detected body mask on the preview
@@ -210,6 +213,22 @@ public final class Settings {
         d.link = p.getBoolean(linkKey, true); d.second = p.getBoolean(secondKey, true);
         d.enabled = p.getBoolean(enabledKey, true); d.follow = p.getBoolean(followKey, true);
         d.cageLevel = p.getInt(cageKey, -1); d.danceLevel = p.getInt(danceKey, -1);
+    }
+
+    /**
+     * Chalk Cage before version 1: the old default "full punishment" (30 s, then another warning) becomes "shock while
+     * outside", once; members who picked stop-early or until-return keep it. The one shared Opossum choice
+     * (off / always / inside / outside) becomes each Opossum's two switches.
+     */
+    void migrateCage1(SharedPreferences p) {
+        if (cageShockMode == CageLogic.SHOCK_FULL) cageShockMode = CageLogic.SHOCK_WHILE_OUTSIDE;
+        int vib = p.getInt("cageVib", CageLogic.VIB_INSIDE);
+        synchronized (devs) {
+            for (DeviceCfg d : devs.values()) if (!estim(d.kind)) {
+                d.cageVibIn = vib == CageLogic.VIB_ALWAYS || vib == CageLogic.VIB_INSIDE;
+                d.cageVibOut = vib == CageLogic.VIB_ALWAYS || vib == CageLogic.VIB_OUTSIDE;
+            }
+        }
     }
 
     /** Wipe everything back to the built-in defaults. */
@@ -277,8 +296,9 @@ public final class Settings {
         s.cageL = p.getFloat("cageL", 0.2f); s.cageT = p.getFloat("cageT", 0.1f); s.cageR = p.getFloat("cageR", 0.8f); s.cageB = p.getFloat("cageB", 0.9f);
         s.cageLocked = p.getBoolean("cageLocked", false); s.cageFront = p.getBoolean("cageFront", false);
         s.cageVoice = p.getBoolean("cageVoice", true); s.cageNotDetOut = p.getBoolean("cageNotDetOut", true);
-        s.cageShockS = p.getInt("cageShockS", 30); s.cageWarnS = p.getInt("cageWarnS", 3);
-        s.cageShockMode = p.getInt("cageShockMode", CageLogic.SHOCK_FULL); s.cageVib = p.getInt("cageVib", CageLogic.VIB_INSIDE);
+        s.cageShockS = p.getInt("cageShockS", 30); s.cageWarnS = CageLogic.clampWarn(p.getInt("cageWarnS", CageLogic.WARN_DEFAULT_S));
+        s.cageShockMode = p.getInt("cageShockMode", CageLogic.SHOCK_WHILE_OUTSIDE);
+        if (p.getInt("cageVer", 0) < 1) s.migrateCage1(p);
         s.cageOutsidePct = p.getInt("cageOutsidePct", 20); s.cageMinAreaPct = p.getInt("cageMinAreaPct", 2);
         s.cageZoomX10 = p.getInt("cageZoomX10", 10);
         s.cageDebug = p.getBoolean("cageDebug", false);
@@ -369,7 +389,7 @@ public final class Settings {
                 .putFloat("cageL", cageL).putFloat("cageT", cageT).putFloat("cageR", cageR).putFloat("cageB", cageB)
                 .putBoolean("cageLocked", cageLocked).putBoolean("cageFront", cageFront).putBoolean("cageVoice", cageVoice).putBoolean("cageNotDetOut", cageNotDetOut)
                 .putInt("cageShockS", cageShockS).putInt("cageWarnS", cageWarnS)
-                .putInt("cageShockMode", cageShockMode).putInt("cageVib", cageVib).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
+                .putInt("cageShockMode", cageShockMode).putInt("cageVer", CAGE_VER).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
                 .putBoolean("cageDance", cageDance).putInt("cageDanceGraceS", cageDanceGraceS).putInt("cageDanceMovePct", cageDanceMovePct)
                 .putBoolean("cageGest", cageGest).putString("gestPicked", gestPicked).putString("gestMine", gestMine)
                 .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestSkipS", gestSkipS).putInt("gestDeg", gestDeg)

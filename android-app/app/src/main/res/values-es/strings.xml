@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Todo el tiempo</string>
     <string name="cage_vib_inside">Solo dentro (se pausa fuera)</string>
     <string name="cage_vib_outside">Solo fuera</string>
+    <string name="cage_out_title">Fuera de la jaula</string>
+    <string name="cage_out_mode">Cómo dura la descarga</string>
+    <string name="cage_mode_while">Hasta volver dentro, y para al instante</string>
+    <string name="cage_shock_out">Descarga fuera de la jaula</string>
+    <string name="cage_out_level">Nivel de descarga fuera</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibrar dentro de la jaula</string>
+    <string name="cage_vib_out">Vibrar fuera de la jaula</string>
+    <string name="cage_max_low">El MAX está en %1$d en la página Control. Súbelo allí para una descarga más fuerte.</string>
+    <string name="cage_out_nodev">Empareja un Coyote, YokoNex u Opossum para elegir qué hace fuera de la jaula.</string>
+    <string name="cage_st_shock_out">⚡ DESCARGA — hasta volver dentro</string>
     <string name="cage_outside_pct">Parte del cuerpo fuera que cuenta como “fuera”</string>
     <string name="cage_min_area">Tamaño mínimo del cuerpo para detectarlo</string>
     <string name="cage_notdet">No detectado = fuera (con el recuadro fijado)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">siempre</string>
     <string name="hud_vib_inside">dentro</string>
     <string name="hud_vib_outside">fuera</string>
+    <string name="hud_out">Fuera: %1$s</string>
+    <string name="hud_out_until">descarga hasta volver</string>
+    <string name="hud_out_none">sin descarga</string>
+    <string name="hud_opo_on">Opossum activado</string>
+    <string name="hud_opo_off">Opossum desactivado</string>
     <string name="hud_dance">baile ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">EN PAUSA</string>
     <string name="hud_locked">fijado</string>

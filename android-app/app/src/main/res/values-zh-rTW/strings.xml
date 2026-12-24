@@ -222,6 +222,17 @@
     <string name="cage_vib_always">一直震動</string>
     <string name="cage_vib_inside">只在框內時（在框外暫停）</string>
     <string name="cage_vib_outside">只在框外時</string>
+    <string name="cage_out_title">出框時</string>
+    <string name="cage_out_mode">電擊方式</string>
+    <string name="cage_mode_while">持續到回到框內，回來立即停止</string>
+    <string name="cage_shock_out">出框時電擊</string>
+    <string name="cage_out_level">出框電擊強度</string>
+    <string name="cage_max_n">MAX（%1$d）</string>
+    <string name="cage_vib_in">框內震動</string>
+    <string name="cage_vib_out">框外震動</string>
+    <string name="cage_max_low">控制頁上的 MAX 設為 %1$d。想要更強的電擊，請在那裡調高。</string>
+    <string name="cage_out_nodev">連接 Coyote、YokoNex 或 Opossum 後，可設定它在出框時的動作。</string>
+    <string name="cage_st_shock_out">⚡ 電擊中 — 直到回到框內</string>
     <string name="cage_outside_pct">身體超出多少才算「框外」</string>
     <string name="cage_min_area">算作偵測到的最小身體大小</string>
     <string name="cage_notdet">未偵測到 = 框外（鎖定方框後）</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">一直</string>
     <string name="hud_vib_inside">框內</string>
     <string name="hud_vib_outside">框外</string>
+    <string name="hud_out">出框：%1$s</string>
+    <string name="hud_out_until">電擊直到回來</string>
+    <string name="hud_out_none">不電擊</string>
+    <string name="hud_opo_on">Opossum 開</string>
+    <string name="hud_opo_off">Opossum 關</string>
     <string name="hud_dance">跳舞 ≥%1$d%% / %2$d 秒</string>
     <string name="hud_paused">已暫停</string>
     <string name="hud_locked">已鎖定</string>
