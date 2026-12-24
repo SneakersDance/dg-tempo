@@ -293,7 +293,7 @@ final class UploadForm {
             UploadBatch.Footer ft = UploadBatch.footer(sts, me != null, statements(), busy);
             send.setEnabled(ft.enabled);
             send.setAlpha(ft.enabled ? 1f : 0.5f);
-            send.setText(cards.size() == 1 ? a.getString(R.string.up_send) : Lang.plural(a, R.plurals.up_send_n, Math.max(1, ft.ready)));
+            send.setText(cards.size() == 1 || ft.ready == 0 ? a.getString(R.string.up_send) : Lang.plural(a, R.plurals.up_send_n, ft.ready));
             StringBuilder sb = new StringBuilder();
             if (cards.size() > 1 || ft.unusable > 0) {
                 if (ft.incomplete > 0) sb.append(Lang.plural(a, R.plurals.up_need_more, ft.incomplete));
