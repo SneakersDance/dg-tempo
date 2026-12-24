@@ -1299,7 +1299,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Notification n = buildNotification();
         int types = 0;
         if (Build.VERSION.SDK_INT >= 29) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE;
-        if (Build.VERSION.SDK_INT >= 30) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        if (Build.VERSION.SDK_INT >= 30
+                && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+            types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;   // claiming it without the permission throws
         if (withProjection && Build.VERSION.SDK_INT >= 29) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
         if (settings != null && settings.mode == 2 && Build.VERSION.SDK_INT >= 30
                 && checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
@@ -1312,7 +1314,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             foregroundStarted = true;
         } catch (Exception e) {
             log("foreground service: " + e.getMessage());
-            if (!foregroundStarted) startForeground(NOTIF_ID, n);
+            // Never fall back to the untyped call on 29+: it claims every type in the manifest (camera
+            // included) and crashes without the camera permission. Connected device needs no runtime permission.
+            if (!foregroundStarted) {
+                if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
+                else startForeground(NOTIF_ID, n);
+                foregroundStarted = true;
+            }
         }
     }
 
