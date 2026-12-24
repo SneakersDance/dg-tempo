@@ -6,7 +6,6 @@ import android.graphics.Typeface;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.OpenableColumns;
 import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -21,7 +20,6 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -266,7 +264,8 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
         row.addView(mid, new LinearLayout.LayoutParams(0, -2, 1));
         Button up = new Button(this, null, 0, R.style.BtnAccent);
         up.setText(R.string.up_send);
-        up.setEnabled(false);
+        long[] known = {0};                        // the length, once read; the form reads it itself until then
+        up.setOnClickListener(x -> UploadForm.show(this, f, known[0], TempoCategory.CHALK_CAGE));
         row.addView(up, new LinearLayout.LayoutParams(-2, dp(44)));
         new Thread(() -> {                         // length and first frame: slow on big files, so off the main thread
             long ms = 0; Bitmap frame = null;
@@ -282,8 +281,7 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
             runOnUiThread(() -> {
                 if (fr != null) thumb.setImageBitmap(fr);
                 if (dur > 0) when.setText(when.getText() + " · " + DateUtils.formatElapsedTime(dur / 1000));
-                up.setEnabled(dur > 0);
-                up.setOnClickListener(x -> UploadForm.show(this, f, dur));
+                known[0] = dur;
             });
         }, "rec-meta").start();
         return row;
@@ -291,38 +289,6 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
 
     // ---------------------------------------------------------------- a video from the phone
 
-    /** Reads the picked video's length and size, says so if it is over the limits, then opens the form. */
-    private void picked(Uri uri) {
-        new Thread(() -> {
-            long size = -1, ms = 0;
-            String name = null;
-            try (android.database.Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.SIZE, OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-                if (c != null && c.moveToFirst()) {
-                    if (!c.isNull(0)) size = c.getLong(0);
-                    if (!c.isNull(1)) name = c.getString(1);
-                }
-            } catch (Exception ignored) {}
-            MediaMetadataRetriever r = new MediaMetadataRetriever();
-            try {
-                r.setDataSource(this, uri);
-                String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
-                ms = d == null ? 0 : Long.parseLong(d);
-            } catch (Exception ignored) {
-            } finally { try { r.release(); } catch (Exception ignored) {} }
-            final long fSize = size, fMs = ms;
-            final String fName = name == null || name.isEmpty() ? "video.mp4" : name;
-            runOnUiThread(() -> {
-                if (isFinishing()) return;
-                String broken = fSize <= 0 || fMs <= 0 ? "unreadable" : TempoCategory.limitBroken(fMs, fSize);
-                if (broken == null) { UploadForm.show(this, uri, fMs, fSize, fName); return; }
-                String msg;
-                if ("duration".equals(broken)) msg = Lang.str(this, R.string.upl_too_long,
-                        DateUtils.formatElapsedTime(fMs / 1000), DateUtils.formatElapsedTime(TempoCategory.MAX_DURATION_MS / 1000));
-                else if ("size".equals(broken)) msg = Lang.str(this, R.string.upl_too_large,
-                        TempoCategory.sizeLabel(fSize), TempoCategory.sizeLabel(TempoCategory.MAX_BYTES));
-                else msg = getString(R.string.upl_unreadable);
-                new AlertDialog.Builder(this).setMessage(msg).setPositiveButton(R.string.upl_dismiss, null).show();
-            });
-        }, "picked-meta").start();
-    }
+    /** Opens the form at once: it reads the video's length, size and still itself, and says there if it is over the limits. */
+    private void picked(Uri uri) { if (!isFinishing()) UploadForm.show(this, uri); }
 }
