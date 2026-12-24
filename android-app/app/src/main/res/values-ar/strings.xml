@@ -656,7 +656,7 @@
     <string name="upl_keep">متابعة الرفع</string>
     <string name="upl_none">لا توجد تسجيلات على هذا الهاتف. سجّل واحدًا في قفص الطباشير بملء الشاشة.</string>
     <string name="upl_kept_until">يُحذف من التطبيق في %1$s</string>
-    <string name="upl_pick_phone">اختر فيديو من هذا الهاتف</string>
+    <string name="upl_pick_phone">اختر فيديوهات من هذا الهاتف</string>
     <string name="upl_kinds">تُشارك التسجيلات المصنوعة في قفص الطباشير ضمن فئة قفص الطباشير. أي فيديو آخر من هاتفك يُشارك ضمن فئة فيديو. بعد ذلك تختار عنوانًا ومن يمكنه المشاهدة، وتحدد بيانات الموافقة الثلاثة.</string>
     <string name="cat_chalk_cage">قفص الطباشير</string>
     <string name="cat_video">فيديو</string>
@@ -674,6 +674,48 @@
     <string name="up_preview_play">تشغيل الفيديو</string>
     <string name="up_mute">كتم الصوت</string>
     <string name="up_unmute">إلغاء كتم الصوت</string>
+    <string name="up_card_n">الفيديو %1$d من %2$d</string>
+    <string name="up_remove">أزل هذا الفيديو</string>
+    <plurals name="up_form_title_n">
+        <item quantity="zero">شارك %1$d فيديو</item>
+        <item quantity="one">شارك %1$d فيديو</item>
+        <item quantity="two">شارك %1$d فيديو</item>
+        <item quantity="few">شارك %1$d فيديوهات</item>
+        <item quantity="many">شارك %1$d فيديو</item>
+        <item quantity="other">شارك %1$d فيديو</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="zero">ارفع %1$d فيديو</item>
+        <item quantity="one">ارفع %1$d فيديو</item>
+        <item quantity="two">ارفع %1$d فيديو</item>
+        <item quantity="few">ارفع %1$d فيديوهات</item>
+        <item quantity="many">ارفع %1$d فيديو</item>
+        <item quantity="other">ارفع %1$d فيديو</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="zero">%1$d فيديو ما زال يحتاج إلى عنوان أو العلامات الثلاث.</item>
+        <item quantity="one">%1$d فيديو ما زال يحتاج إلى عنوان أو العلامات الثلاث.</item>
+        <item quantity="two">%1$d فيديو ما زالا يحتاجان إلى عنوان أو العلامات الثلاث.</item>
+        <item quantity="few">%1$d فيديوهات ما زالت تحتاج إلى عنوان أو العلامات الثلاث.</item>
+        <item quantity="many">%1$d فيديو ما زالت تحتاج إلى عنوان أو العلامات الثلاث.</item>
+        <item quantity="other">%1$d فيديو ما زالت تحتاج إلى عنوان أو العلامات الثلاث.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="zero">لا يمكن مشاركة %1$d فيديو كما هو (انظر بطاقته). أزله بـ ×.</item>
+        <item quantity="one">لا يمكن مشاركة %1$d فيديو كما هو (انظر بطاقته). أزله بـ ×.</item>
+        <item quantity="two">لا يمكن مشاركة %1$d فيديو كما هما (انظر بطاقتيهما). أزلهما بـ ×.</item>
+        <item quantity="few">لا يمكن مشاركة %1$d فيديوهات كما هي (انظر بطاقاتها). أزلها بـ ×.</item>
+        <item quantity="many">لا يمكن مشاركة %1$d فيديو كما هي (انظر بطاقاتها). أزلها بـ ×.</item>
+        <item quantity="other">لا يمكن مشاركة %1$d فيديو كما هي (انظر بطاقاتها). أزلها بـ ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="zero">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+        <item quantity="one">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+        <item quantity="two">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+        <item quantity="few">بدأت %1$d عمليات رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+        <item quantity="many">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+        <item quantity="other">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
+    </plurals>
     <string name="vid_first">هذا أول فيديو</string>
     <string name="vid_last">لا مزيد من الفيديوهات</string>
     <string name="vid_loading_more">جارٍ تحميل المزيد من الفيديوهات…</string>

@@ -674,6 +674,23 @@
     <string name="up_preview_play">영상 재생</string>
     <string name="up_mute">음소거</string>
     <string name="up_unmute">음소거 해제</string>
+    <string name="up_card_n">동영상 %1$d / %2$d</string>
+    <string name="up_remove">이 동영상 빼기</string>
+    <plurals name="up_form_title_n">
+        <item quantity="other">동영상 %1$d개 공유</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="other">동영상 %1$d개 업로드</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="other">동영상 %1$d개에 아직 제목이나 세 가지 체크가 필요합니다.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="other">동영상 %1$d개는 이대로 공유할 수 없습니다(카드 참고). ×로 빼 주세요.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="other">업로드 %1$d개가 백그라운드에서 시작됐습니다. 여기 남은 동영상은 보내지 않았습니다.</item>
+    </plurals>
     <string name="vid_first">첫 번째 영상입니다</string>
     <string name="vid_last">더 이상 영상이 없습니다</string>
     <string name="vid_loading_more">영상을 더 불러오는 중…</string>

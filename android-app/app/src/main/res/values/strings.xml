@@ -658,7 +658,7 @@
     <string name="upl_keep">Keep uploading</string>
     <string name="upl_none">No recordings on this phone. Record one in Chalk Cage full screen.</string>
     <string name="upl_kept_until">Deleted from the app on %1$s</string>
-    <string name="upl_pick_phone">Choose a video from this phone</string>
+    <string name="upl_pick_phone">Choose videos from this phone</string>
     <string name="upl_kinds">Recordings made in Chalk Cage are shared as Chalk Cage. Any other video from your phone is shared as Video. Next you choose a title and who can watch, and tick the three consent statements.</string>
     <string name="cat_chalk_cage">Chalk Cage</string>
     <string name="cat_video">Video</string>
@@ -676,6 +676,28 @@
     <string name="up_preview_play">Play the video</string>
     <string name="up_mute">Mute</string>
     <string name="up_unmute">Unmute</string>
+    <string name="up_card_n">Video %1$d of %2$d</string>
+    <string name="up_remove">Remove this video</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Share %1$d video</item>
+        <item quantity="other">Share %1$d videos</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Upload %1$d video</item>
+        <item quantity="other">Upload %1$d videos</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d video still needs a title or the three ticks.</item>
+        <item quantity="other">%1$d videos still need a title or the three ticks.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d video cannot be shared as it is (see its card). Remove it with ×.</item>
+        <item quantity="other">%1$d videos cannot be shared as they are (see their cards). Remove them with ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d upload started in the background. The videos still here were not sent.</item>
+        <item quantity="other">%1$d uploads started in the background. The videos still here were not sent.</item>
+    </plurals>
     <string name="vid_first">This is the first video</string>
     <string name="vid_last">No more videos</string>
     <string name="vid_loading_more">Loading more videos…</string>

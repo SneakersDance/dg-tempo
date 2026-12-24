@@ -656,7 +656,7 @@
     <string name="upl_keep">আপলোড চালিয়ে যান</string>
     <string name="upl_none">এই ফোনে কোনো রেকর্ডিং নেই। চক কেজে ফুল স্ক্রিনে একটি রেকর্ড করুন।</string>
     <string name="upl_kept_until">%1$s তারিখে অ্যাপ থেকে মুছে যাবে</string>
-    <string name="upl_pick_phone">এই ফোন থেকে একটি ভিডিও বেছে নিন</string>
+    <string name="upl_pick_phone">এই ফোন থেকে ভিডিও বেছে নিন</string>
     <string name="upl_kinds">চক কেজে তৈরি রেকর্ডিং চক কেজ হিসেবে শেয়ার হয়। আপনার ফোনের অন্য যেকোনো ভিডিও ভিডিও হিসেবে শেয়ার হয়। এরপর একটি শিরোনাম ও কারা দেখতে পারবে তা বেছে নিন, এবং তিনটি সম্মতি বিবৃতিতে টিক দিন।</string>
     <string name="cat_chalk_cage">চক কেজ</string>
     <string name="cat_video">ভিডিও</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">ভিডিওটি চালান</string>
     <string name="up_mute">শব্দ বন্ধ করুন</string>
     <string name="up_unmute">শব্দ চালু করুন</string>
+    <string name="up_card_n">%2$dটির মধ্যে %1$d নম্বর ভিডিও</string>
+    <string name="up_remove">এই ভিডিওটি সরান</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$dটি ভিডিও শেয়ার করুন</item>
+        <item quantity="other">%1$dটি ভিডিও শেয়ার করুন</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$dটি ভিডিও আপলোড করুন</item>
+        <item quantity="other">%1$dটি ভিডিও আপলোড করুন</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$dটি ভিডিওতে এখনও শিরোনাম বা তিনটি টিক দরকার।</item>
+        <item quantity="other">%1$dটি ভিডিওতে এখনও শিরোনাম বা তিনটি টিক দরকার।</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$dটি ভিডিও এভাবে শেয়ার করা যাবে না (কার্ড দেখুন)। × দিয়ে সরিয়ে দিন।</item>
+        <item quantity="other">%1$dটি ভিডিও এভাবে শেয়ার করা যাবে না (কার্ড দেখুন)। × দিয়ে সরিয়ে দিন।</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$dটি আপলোড ব্যাকগ্রাউন্ডে শুরু হয়েছে। এখানে থাকা ভিডিওগুলো পাঠানো হয়নি।</item>
+        <item quantity="other">%1$dটি আপলোড ব্যাকগ্রাউন্ডে শুরু হয়েছে। এখানে থাকা ভিডিওগুলো পাঠানো হয়নি।</item>
+    </plurals>
     <string name="vid_first">এটিই প্রথম ভিডিও</string>
     <string name="vid_last">আর কোনো ভিডিও নেই</string>
     <string name="vid_loading_more">আরও ভিডিও লোড হচ্ছে…</string>

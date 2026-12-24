@@ -656,7 +656,7 @@
     <string name="upl_keep">ادامه بارگذاری</string>
     <string name="upl_none">هیچ ضبطی روی این گوشی نیست. یکی را در قفس گچی به‌صورت تمام‌صفحه ضبط کنید.</string>
     <string name="upl_kept_until">در %1$s از برنامه پاک می‌شود</string>
-    <string name="upl_pick_phone">یک ویدیو از این گوشی انتخاب کنید</string>
+    <string name="upl_pick_phone">ویدیوها را از این گوشی انتخاب کنید</string>
     <string name="upl_kinds">ضبط‌های قفس گچی با دستهٔ قفس گچی به اشتراک گذاشته می‌شوند. هر ویدیوی دیگری از گوشی شما با دستهٔ ویدیو به اشتراک گذاشته می‌شود. سپس عنوان و اینکه چه کسانی ببینند را انتخاب می‌کنید و سه بیانیهٔ رضایت را تیک می‌زنید.</string>
     <string name="cat_chalk_cage">قفس گچی</string>
     <string name="cat_video">ویدیو</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">پخش ویدیو</string>
     <string name="up_mute">بی‌صدا</string>
     <string name="up_unmute">صدادار</string>
+    <string name="up_card_n">ویدیوی %1$d از %2$d</string>
+    <string name="up_remove">حذف این ویدیو</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">اشتراک‌گذاری %1$d ویدیو</item>
+        <item quantity="other">اشتراک‌گذاری %1$d ویدیو</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">بارگذاری %1$d ویدیو</item>
+        <item quantity="other">بارگذاری %1$d ویدیو</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d ویدیو هنوز عنوان یا سه علامت را لازم دارد.</item>
+        <item quantity="other">%1$d ویدیو هنوز عنوان یا سه علامت را لازم دارد.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d ویدیو را نمی‌توان همین‌طور به اشتراک گذاشت (کارتش را ببینید). با × حذفش کنید.</item>
+        <item quantity="other">%1$d ویدیو را نمی‌توان همین‌طور به اشتراک گذاشت (کارتش را ببینید). با × حذفش کنید.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d بارگذاری در پس‌زمینه شروع شد. ویدیوهایی که هنوز اینجا هستند فرستاده نشدند.</item>
+        <item quantity="other">%1$d بارگذاری در پس‌زمینه شروع شد. ویدیوهایی که هنوز اینجا هستند فرستاده نشدند.</item>
+    </plurals>
     <string name="vid_first">این اولین ویدیو است</string>
     <string name="vid_last">ویدیوی دیگری نیست</string>
     <string name="vid_loading_more">در حال بارگیری ویدیوهای بیشتر…</string>

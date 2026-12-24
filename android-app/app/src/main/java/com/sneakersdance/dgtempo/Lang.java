@@ -37,4 +37,10 @@ public final class Lang {
         String s = (c instanceof android.app.Service ? localized(c) : c).getString(res);      // an Activity is localized already
         return args.length == 0 ? s : String.format(Locale.ROOT, s, args);
     }
+
+    /** A <plurals> string for n, its %1$d filled with 0-9 digits as in str. */
+    static String plural(Context c, int res, int n) {
+        String s = (c instanceof android.app.Service ? localized(c) : c).getResources().getQuantityString(res, n);
+        return String.format(Locale.ROOT, s, n);
+    }
 }

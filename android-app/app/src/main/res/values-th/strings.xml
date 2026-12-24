@@ -674,6 +674,23 @@
     <string name="up_preview_play">เล่นวิดีโอ</string>
     <string name="up_mute">ปิดเสียง</string>
     <string name="up_unmute">เปิดเสียง</string>
+    <string name="up_card_n">วิดีโอ %1$d จาก %2$d</string>
+    <string name="up_remove">เอาวิดีโอนี้ออก</string>
+    <plurals name="up_form_title_n">
+        <item quantity="other">แชร์วิดีโอ %1$d รายการ</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="other">อัปโหลดวิดีโอ %1$d รายการ</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="other">วิดีโอ %1$d รายการยังต้องมีชื่อเรื่องหรือติ๊กให้ครบสามข้อ</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="other">วิดีโอ %1$d รายการแชร์แบบนี้ไม่ได้ (ดูที่การ์ด) เอาออกด้วยปุ่ม ×</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="other">เริ่มอัปโหลด %1$d รายการในเบื้องหลังแล้ว วิดีโอที่ยังอยู่ตรงนี้ยังไม่ได้ส่ง</item>
+    </plurals>
     <string name="vid_first">นี่คือวิดีโอแรก</string>
     <string name="vid_last">ไม่มีวิดีโออีกแล้ว</string>
     <string name="vid_loading_more">กำลังโหลดวิดีโอเพิ่ม…</string>

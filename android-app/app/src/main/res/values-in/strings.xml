@@ -674,6 +674,23 @@
     <string name="up_preview_play">Putar video</string>
     <string name="up_mute">Bisukan</string>
     <string name="up_unmute">Bunyikan</string>
+    <string name="up_card_n">Video %1$d dari %2$d</string>
+    <string name="up_remove">Hapus video ini</string>
+    <plurals name="up_form_title_n">
+        <item quantity="other">Bagikan %1$d video</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="other">Unggah %1$d video</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="other">%1$d video masih perlu judul atau ketiga centang.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="other">%1$d video tidak bisa dibagikan seperti ini (lihat kartunya). Hapus dengan ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="other">%1$d unggahan dimulai di latar belakang. Video yang masih di sini belum dikirim.</item>
+    </plurals>
     <string name="vid_first">Ini video pertama</string>
     <string name="vid_last">Tidak ada video lagi</string>
     <string name="vid_loading_more">Memuat video lainnya…</string>
