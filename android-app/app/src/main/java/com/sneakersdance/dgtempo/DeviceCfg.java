@@ -19,6 +19,11 @@ public final class DeviceCfg {
     // Chalk Cage, outside the cage (docs: fix-plans/3-chalk-cage-outside). Decided in CageOutputs.
     public volatile boolean cageShockOut = true;              // e-stim: shock while outside (at cageLevel, default MAX)
     public volatile boolean cageVibIn = true, cageVibOut = false;   // Opossum: vibrate inside / outside the cage
+    // Multiple Choice Trivia (docs: fix-plans/5-trivia-mode). Decided in TriviaOutputs.
+    public volatile boolean triviaShock = true;               // e-stim: shock on a wrong answer / time up
+    public volatile int triviaLevel = -1;                     // e-stim: -1 = the channel's in-app MAX (never above it)
+    public volatile boolean triviaReward = true;              // Opossum: vibrate as the reward for right answers
+    public static final String K_TRIVIA_SHOCK = "trShock", K_TRIVIA_LEVEL = "trLevel", K_TRIVIA_REWARD = "trReward";
     /** Per-box pref names (stored as dev_<addr>_<name>). */
     public static final String K_CAGE_LEVEL = "cage", K_DANCE_LEVEL = "dance", K_SHOCK_OUT = "cageShock", K_VIB_IN = "vibIn", K_VIB_OUT = "vibOut";
 
@@ -72,6 +77,8 @@ public final class DeviceCfg {
         cageLevel = p.getInt(key(addr, K_CAGE_LEVEL), -1); danceLevel = p.getInt(key(addr, K_DANCE_LEVEL), -1);
         cageShockOut = p.getBoolean(key(addr, K_SHOCK_OUT), true);
         cageVibIn = p.getBoolean(key(addr, K_VIB_IN), true); cageVibOut = p.getBoolean(key(addr, K_VIB_OUT), false);
+        triviaShock = p.getBoolean(key(addr, K_TRIVIA_SHOCK), true); triviaLevel = p.getInt(key(addr, K_TRIVIA_LEVEL), -1);
+        triviaReward = p.getBoolean(key(addr, K_TRIVIA_REWARD), true);
         a.load(p, "_" + addr + "_A", a); b.load(p, "_" + addr + "_B", a);
         known = true;
     }
@@ -82,6 +89,7 @@ public final class DeviceCfg {
                 .putBoolean(key(addr, "enabled"), enabled).putBoolean(key(addr, "follow"), follow)
                 .putInt(key(addr, K_CAGE_LEVEL), cageLevel).putInt(key(addr, K_DANCE_LEVEL), danceLevel)
                 .putBoolean(key(addr, K_SHOCK_OUT), cageShockOut).putBoolean(key(addr, K_VIB_IN), cageVibIn).putBoolean(key(addr, K_VIB_OUT), cageVibOut);
+        e.putBoolean(key(addr, K_TRIVIA_SHOCK), triviaShock).putInt(key(addr, K_TRIVIA_LEVEL), triviaLevel).putBoolean(key(addr, K_TRIVIA_REWARD), triviaReward);
         a.save(e, "_" + addr + "_A"); b.save(e, "_" + addr + "_B");
     }
 
