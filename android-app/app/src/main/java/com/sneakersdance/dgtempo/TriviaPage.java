@@ -229,6 +229,8 @@ final class TriviaPage {
         androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(b, 8, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, a.dp(48), 1);
         lp.setMarginStart(startMarginPx);
+        row.setBaselineAligned(false);   // else a two-line label ("EXIT FULL SCREEN") drops below the one-line ones
+        row.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(b, lp);
         return b;
     }
