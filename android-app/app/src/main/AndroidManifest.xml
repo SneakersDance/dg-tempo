@@ -115,7 +115,7 @@
         <activity
             android:name=".WatchActivity"
             android:exported="false"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity
             android:name=".UploadActivity"
             android:exported="false"

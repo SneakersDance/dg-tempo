@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Không đọc được video này. Hãy thử video khác.</string>
     <string name="up_copying">Đang chuẩn bị video… %1$d%%</string>
     <string name="up_err_space">Điện thoại không đủ dung lượng trống để chuẩn bị video này.</string>
+    <string name="up_checking">Đang kiểm tra video…</string>
+    <string name="up_loading">Đang tải…</string>
+    <string name="up_preview_play">Phát video</string>
+    <string name="up_mute">Tắt tiếng</string>
+    <string name="up_unmute">Bật tiếng</string>
+    <string name="vid_first">Đây là video đầu tiên</string>
+    <string name="vid_last">Không còn video nào</string>
+    <string name="vid_loading_more">Đang tải thêm video…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Nút PawPrints</string>
     <string name="paw_default_name">Nút %1$d</string>

@@ -669,6 +669,14 @@
     <string name="upl_unreadable">এই ভিডিওটি পড়া যাচ্ছে না। অন্য একটি চেষ্টা করুন।</string>
     <string name="up_copying">ভিডিও প্রস্তুত হচ্ছে… %1$d%%</string>
     <string name="up_err_space">এই ভিডিও প্রস্তুত করার মতো যথেষ্ট জায়গা এই ফোনে নেই।</string>
+    <string name="up_checking">ভিডিওটি যাচাই করা হচ্ছে…</string>
+    <string name="up_loading">লোড হচ্ছে…</string>
+    <string name="up_preview_play">ভিডিওটি চালান</string>
+    <string name="up_mute">শব্দ বন্ধ করুন</string>
+    <string name="up_unmute">শব্দ চালু করুন</string>
+    <string name="vid_first">এটিই প্রথম ভিডিও</string>
+    <string name="vid_last">আর কোনো ভিডিও নেই</string>
+    <string name="vid_loading_more">আরও ভিডিও লোড হচ্ছে…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints বোতাম</string>
     <string name="paw_default_name">বোতাম %1$d</string>

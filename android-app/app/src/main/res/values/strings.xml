@@ -671,6 +671,14 @@
     <string name="upl_unreadable">This video cannot be read. Try another one.</string>
     <string name="up_copying">Preparing the video… %1$d%%</string>
     <string name="up_err_space">Not enough free space on this phone to prepare this video.</string>
+    <string name="up_checking">Checking the video…</string>
+    <string name="up_loading">Loading…</string>
+    <string name="up_preview_play">Play the video</string>
+    <string name="up_mute">Mute</string>
+    <string name="up_unmute">Unmute</string>
+    <string name="vid_first">This is the first video</string>
+    <string name="vid_last">No more videos</string>
+    <string name="vid_loading_more">Loading more videos…</string>
     <!-- PawPrints buttons (docs/dg-tempo/pawprints.md) -->
     <string name="paw_section">PawPrints buttons</string>
     <string name="paw_default_name">Button %1$d</string>

@@ -669,6 +669,14 @@
     <string name="upl_unreadable">この動画を読み込めません。別の動画を試してください。</string>
     <string name="up_copying">動画を準備中… %1$d%%</string>
     <string name="up_err_space">この動画を準備するための空き容量が端末にありません。</string>
+    <string name="up_checking">動画を確認しています…</string>
+    <string name="up_loading">読み込み中…</string>
+    <string name="up_preview_play">動画を再生</string>
+    <string name="up_mute">ミュート</string>
+    <string name="up_unmute">ミュート解除</string>
+    <string name="vid_first">これが最初の動画です</string>
+    <string name="vid_last">これ以上動画はありません</string>
+    <string name="vid_loading_more">動画をさらに読み込んでいます…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints ボタン</string>
     <string name="paw_default_name">ボタン %1$d</string>

@@ -2,12 +2,18 @@ package com.sneakersdance.dgtempo;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
@@ -15,12 +21,20 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.media3.common.ForwardingPlayer;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
+import androidx.media3.common.Player;
+import androidx.media3.common.VideoSize;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
@@ -32,15 +46,28 @@ import org.json.JSONObject;
  * Watches one shared video: signed HLS address from /playback (minted per request, short-lived),
  * title, uploader, save. Reporting, editing and appeals open the website's page for the video,
  * which has the full forms (docs/dg-tempo/safety.md).
+ *
+ * Opened from a list, a vertical fling on the player (or the player's previous / next buttons)
+ * moves to the next or previous video of that list, loading its next page when needed. The
+ * full-screen button hides everything but the player and the system bars, sideways for a wide
+ * video. The screen stays on while a video plays.
  */
 public final class WatchActivity extends AppCompatActivity {
     private JSONObject v;
+    /** The VideoCache list the video was opened from (swipe order), or null (opened by id). */
+    private String listKey;
+    private int index;
     private Account acct;
     private ExoPlayer player;
     private PlayerView pv;
-    private TextView state;
+    private SwipeFrame swipe;
+    private LinearLayout root, head, body;
+    private ScrollView sv;
+    private TextView headTitle, state;
     private Button save;
-    private boolean saved;
+    private boolean saved, full, started;
+    private int cText, cMuted, gen, videoW, videoH;
+    private long resumeMs;
 
     static void openSite(Context c, String path) {
         try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Account.BASE + path))); }
@@ -48,8 +75,21 @@ public final class WatchActivity extends AppCompatActivity {
     }
 
     /** Opens a video from the Videos list or the Following feed: the list's JSON is the video. */
-    static void open(Context c, JSONObject video) {
-        c.startActivity(new Intent(c, WatchActivity.class).putExtra("video", video.toString()));
+    static void open(Context c, JSONObject video) { open(c, video, null); }
+
+    /**
+     * Opens a video of a kept list (VideoCache key, e.g. "feed:trivia"): swiping up and down then
+     * moves through that list. Null: this video only.
+     */
+    static void open(Context c, JSONObject video, String listKey) {
+        Intent i = new Intent(c, WatchActivity.class).putExtra("video", video.toString());
+        if (listKey != null) {
+            VideoCache.Entry e = VideoCache.get(listKey);
+            int at = e == null ? -1 : WatchNav.indexOf(e.items, VideoCache.id(video), -1);
+            if (at >= 0 && e.items.size() > 0 && VideoCache.id(e.items.get(at)).equals(VideoCache.id(video)))
+                i.putExtra("list", listKey).putExtra("index", at);
+        }
+        c.startActivity(i);
     }
 
     /**
@@ -82,14 +122,16 @@ public final class WatchActivity extends AppCompatActivity {
         super.onCreate(b);
         acct = new Account(this);
         try { v = new JSONObject(getIntent().getStringExtra("video")); } catch (JSONException | NullPointerException e) { finish(); return; }
-        int cText = ContextCompat.getColor(this, R.color.text), cMuted = ContextCompat.getColor(this, R.color.muted);
+        listKey = getIntent().getStringExtra("list");
+        index = getIntent().getIntExtra("index", 0);
+        cText = ContextCompat.getColor(this, R.color.text); cMuted = ContextCompat.getColor(this, R.color.muted);
 
-        LinearLayout root = new LinearLayout(this);
+        root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(ContextCompat.getColor(this, R.color.bg));
         root.setFitsSystemWindows(true);
 
-        LinearLayout head = new LinearLayout(this);
+        head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(4), dp(4), dp(12), dp(4));
         ImageButton back = new ImageButton(this);
@@ -99,25 +141,46 @@ public final class WatchActivity extends AppCompatActivity {
         back.setContentDescription(getString(R.string.vid_back));
         back.setOnClickListener(x -> finish());
         head.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        TextView t = new TextView(this);
-        t.setText(v.optString("title")); t.setTextColor(cText); t.setTextSize(17); t.setTypeface(null, Typeface.BOLD);
-        t.setMaxLines(1); t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        headTitle = new TextView(this);
+        headTitle.setTextColor(cText); headTitle.setTextSize(17); headTitle.setTypeface(null, Typeface.BOLD);
+        headTitle.setMaxLines(1); headTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        head.addView(headTitle, new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(head);
 
+        // The player sits in a frame that catches vertical flings: up = next video, down = previous.
+        swipe = new SwipeFrame(this, dir -> go(dir));
+        swipe.setBackgroundColor(0xFF000000);
         pv = new PlayerView(this);
         pv.setBackgroundColor(0xFF000000);
-        int w = v.optInt("width", 3), h = v.optInt("height", 4);
-        if (w <= 0 || h <= 0) { w = 3; h = 4; }
-        int screenW = getResources().getDisplayMetrics().widthPixels, maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f);
-        root.addView(pv, new LinearLayout.LayoutParams(-1, Math.min(maxH, screenW * h / w)));
+        pv.setFullscreenButtonClickListener(this::setFull);
+        pv.setShowPreviousButton(listKey != null);
+        pv.setShowNextButton(listKey != null);
+        swipe.addView(pv, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(swipe);
 
-        ScrollView sv = new ScrollView(this);
-        LinearLayout body = new LinearLayout(this);
+        sv = new ScrollView(this);
+        body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(14), dp(12), dp(14), dp(24));
         sv.addView(body);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        getOnBackPressedDispatcher().addCallback(this, leaveFull);
+        bind();
+        setContentView(root);
+    }
+
+    /** Leaving full screen comes before leaving the screen. */
+    private final OnBackPressedCallback leaveFull = new OnBackPressedCallback(false) {
+        @Override public void handleOnBackPressed() { exitFull(); }
+    };
+
+    /** Title, details and actions of the current video `v`. */
+    private void bind() {
+        headTitle.setText(v.optString("title"));
+        layoutPlayer();
+        body.removeAllViews();
+        save = null;
 
         state = new TextView(this);
         state.setTextColor(cMuted); state.setTextSize(13); state.setVisibility(View.GONE);
@@ -172,7 +235,114 @@ public final class WatchActivity extends AppCompatActivity {
             lp.topMargin = dp(8);
             body.addView(ap, lp);
         }
-        setContentView(root);
+        sv.scrollTo(0, 0);
+    }
+
+    /** The player's box: the whole screen in full screen, else the video's shape up to 60% of the height. */
+    private void layoutPlayer() {
+        LinearLayout.LayoutParams lp;
+        if (full) lp = new LinearLayout.LayoutParams(-1, 0, 1);
+        else {
+            int w = v.optInt("width", 3), h = v.optInt("height", 4);
+            if (w <= 0 || h <= 0) { w = 3; h = 4; }
+            int screenW = getResources().getDisplayMetrics().widthPixels, maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.6f);
+            lp = new LinearLayout.LayoutParams(-1, Math.min(maxH, screenW * h / w));
+        }
+        swipe.setLayoutParams(lp);
+    }
+
+    @Override public void onConfigurationChanged(@NonNull Configuration c) {
+        super.onConfigurationChanged(c);
+        layoutPlayer();                                     // turned: the same player carries on, only the box changes
+    }
+
+    // ---------------------------------------------------------------- full screen
+
+    /** From the player's full-screen button (which keeps its own on/off icon). */
+    private void setFull(boolean on) {
+        full = on;
+        head.setVisibility(on ? View.GONE : View.VISIBLE);
+        sv.setVisibility(on ? View.GONE : View.VISIBLE);
+        layoutPlayer();
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (on) {
+            bars.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            bars.hide(WindowInsetsCompat.Type.systemBars());
+        } else bars.show(WindowInsetsCompat.Type.systemBars());
+        applyOrientation();
+        leaveFull.setEnabled(on);
+    }
+
+    private void applyOrientation() {
+        if (!full) { setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED); return; }
+        int w = videoW > 0 ? videoW : v.optInt("width"), h = videoH > 0 ? videoH : v.optInt("height");
+        setRequestedOrientation(WatchNav.landscape(w, h) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    /** Back in full screen: press the player's own button, so its icon flips back too. */
+    private void exitFull() {
+        View btn = pv.findViewById(androidx.media3.ui.R.id.exo_fullscreen);
+        if (btn != null && btn.getVisibility() == View.VISIBLE && btn.isEnabled()) btn.performClick();
+        if (full) setFull(false);
+    }
+
+    // ---------------------------------------------------------------- next / previous
+
+    /** One step through the list the video was opened from (+1 next, -1 previous). */
+    private void go(int dir) {
+        if (listKey == null) return;
+        VideoCache.Entry e = VideoCache.get(listKey);
+        if (e == null) return;
+        int at = WatchNav.indexOf(e.items, VideoCache.id(v), index);
+        int to = WatchNav.step(at, dir, e.items.size(), e.more());
+        if (to == WatchNav.AT_START) hint(R.string.vid_first);
+        else if (to == WatchNav.AT_END) hint(R.string.vid_last);
+        else if (to == WatchNav.LOADING) { hint(R.string.vid_loading_more); loadMore(() -> go(dir)); }
+        else if (to >= 0) show(e.items.get(to), to, e);
+    }
+
+    private Toast hintToast;
+
+    private void hint(int text) {
+        if (hintToast != null) hintToast.cancel();
+        hintToast = Toast.makeText(this, text, Toast.LENGTH_SHORT);
+        hintToast.show();
+    }
+
+    private void show(JSONObject next, int at, VideoCache.Entry e) {
+        stopPlayer();
+        resumeMs = 0;
+        videoW = 0; videoH = 0;
+        v = VideoCache.copy(next);
+        index = at;
+        bind();
+        if (full) applyOrientation();
+        if (started) startPlayback();
+        if (WatchNav.loadAhead(at, e.items.size(), e.more())) loadMore(null);
+    }
+
+    private boolean paging;
+
+    /** The list's next page, appended to the kept list (the Videos tab sees it too); then `after`. */
+    private void loadMore(Runnable after) {
+        VideoCache.Entry e = VideoCache.get(listKey);
+        if (e == null || !e.more() || paging) return;
+        paging = true;
+        final String key = listKey, from = e.cursor;
+        new Thread(() -> {
+            JSONObject r = null;
+            try { r = acct.videos(VideoCache.listOf(key), WatchNav.categoryOf(key), from); }
+            catch (Account.ApiError ignored) {}
+            final JSONObject page = r;
+            runOnUiThread(() -> {
+                paging = false;
+                if (isDestroyed() || page == null) return;
+                VideoCache.Entry now = VideoCache.get(key);
+                if (now != null && from.equals(now.cursor)) VideoCache.append(key, VideoCache.items(page), VideoCache.nextCursor(page));
+                VideoCache.Entry after2 = VideoCache.get(key);
+                if (after != null && after2 != null && !from.equals(after2.cursor)) after.run();   // only when the list moved on
+            });
+        }, "watch-more").start();
     }
 
     private Button action(LinearLayout row, int text, View.OnClickListener l) {
@@ -193,17 +363,18 @@ public final class WatchActivity extends AppCompatActivity {
     /** Optimistic: the button and every kept list (Saved, the flag elsewhere) change at once; a refusal undoes both. */
     private void toggleSave(String id) {
         boolean want = !saved;
+        final JSONObject cur = v;                       // the member may have swiped on by the time the server answers
         saved = want; showSaved();
-        try { v.put("saved", want); } catch (JSONException ignored) {}
-        VideoCache.Undo undo = VideoCache.setSaved(v, want);
+        try { cur.put("saved", want); } catch (JSONException ignored) {}
+        VideoCache.Undo undo = VideoCache.setSaved(cur, want);
         new Thread(() -> {
             try { acct.setSaved(id, want); }
             catch (Account.ApiError e) {
                 String msg = AccountActivity.errorText(this, e);
                 runOnUiThread(() -> {
                     undo.undo();
-                    saved = !want; showSaved();
-                    try { v.put("saved", !want); } catch (JSONException ignored) {}
+                    try { cur.put("saved", !want); } catch (JSONException ignored) {}
+                    if (cur == v) { saved = !want; showSaved(); }
                     Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                 });
             }
@@ -232,6 +403,13 @@ public final class WatchActivity extends AppCompatActivity {
 
     @Override protected void onStart() {
         super.onStart();
+        started = true;
+        startPlayback();
+    }
+
+    /** Asks for the current video's playback address and plays it; an answer for a video since left is dropped. */
+    private void startPlayback() {
+        final int g = ++gen;
         if (!"ready".equals(v.optString("status"))) {
             state.setText(R.string.vid_not_ready); state.setVisibility(View.VISIBLE);
             return;
@@ -240,25 +418,109 @@ public final class WatchActivity extends AppCompatActivity {
         new Thread(() -> {
             try {
                 String hls = acct.playback(id);
-                runOnUiThread(() -> { if (!isFinishing() && hls != null) play(hls); });
+                runOnUiThread(() -> { if (!isFinishing() && hls != null && g == gen && started) play(hls); });
             } catch (Account.ApiError e) {
                 String msg = AccountActivity.errorText(this, e);
-                runOnUiThread(() -> { state.setText(msg); state.setVisibility(View.VISIBLE); });
+                runOnUiThread(() -> { if (g == gen) { state.setText(msg); state.setVisibility(View.VISIBLE); } });
             }
         }, "playback").start();
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     private void play(String hls) {
-        if (player != null) player.release();
+        stopPlayer();
         player = new ExoPlayer.Builder(this).build();
-        pv.setPlayer(player);
+        player.addListener(new Player.Listener() {
+            // the screen stays on while the video plays, and may sleep again when paused or over
+            @Override public void onIsPlayingChanged(boolean playing) { pv.setKeepScreenOn(playing); }
+            @Override public void onVideoSizeChanged(@NonNull VideoSize s) {
+                if (s.width <= 0 || s.height <= 0) return;
+                videoW = Math.round(s.width * s.pixelWidthHeightRatio); videoH = s.height;
+                if (full) applyOrientation();
+            }
+        });
+        pv.setPlayer(listKey == null ? player : new ForwardingPlayer(player) {
+            // the controller's previous / next buttons step through the list
+            @Override public boolean isCommandAvailable(int c) {
+                return c == COMMAND_SEEK_TO_NEXT || c == COMMAND_SEEK_TO_PREVIOUS || super.isCommandAvailable(c);
+            }
+            @Override public Commands getAvailableCommands() {
+                return super.getAvailableCommands().buildUpon().addAll(COMMAND_SEEK_TO_NEXT, COMMAND_SEEK_TO_PREVIOUS).build();
+            }
+            @Override public void seekToNext() { pv.post(() -> go(1)); }
+            @Override public void seekToPrevious() { pv.post(() -> go(-1)); }
+        });
         player.setMediaItem(new MediaItem.Builder().setUri(hls).setMimeType(MimeTypes.APPLICATION_M3U8).build());
+        if (resumeMs > 0) player.seekTo(resumeMs);
         player.prepare();
         player.play();
     }
 
+    private void stopPlayer() {
+        if (player != null) { player.release(); player = null; pv.setPlayer(null); }
+        pv.setKeepScreenOn(false);
+    }
+
     @Override protected void onStop() {
         super.onStop();
-        if (player != null) { player.release(); player = null; pv.setPlayer(null); }   // the address expires: ask again on return
+        started = false;
+        gen++;
+        if (player != null) resumeMs = player.getCurrentPosition();     // back here: carry on from this point
+        stopPlayer();                                                     // the address expires: ask again on return
+    }
+
+    /** Catches vertical flings over the player without taking taps or the seek bar's sideways drags. */
+    private static final class SwipeFrame extends FrameLayout {
+        interface OnSwipe { void swiped(int dir); }
+        private final OnSwipe cb;
+        private final int slop;
+        private final float minTravel, minSpeed;
+        private float x0, y0;
+        private boolean mine;
+        private VelocityTracker vt;
+
+        SwipeFrame(Context c, OnSwipe cb) {
+            super(c);
+            this.cb = cb;
+            ViewConfiguration vc = ViewConfiguration.get(c);
+            slop = vc.getScaledTouchSlop();
+            float d = c.getResources().getDisplayMetrics().density;
+            minTravel = 60 * d;
+            minSpeed = Math.max(vc.getScaledMinimumFlingVelocity(), 300 * d);
+        }
+
+        private void track(MotionEvent e) {
+            if (vt == null) vt = VelocityTracker.obtain();
+            vt.addMovement(e);
+        }
+
+        @Override public boolean onInterceptTouchEvent(MotionEvent e) {
+            track(e);
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN: x0 = e.getX(); y0 = e.getY(); mine = false; break;
+                case MotionEvent.ACTION_MOVE: {
+                    float dx = e.getX() - x0, dy = e.getY() - y0;
+                    if (Math.abs(dy) > slop && Math.abs(dy) > 1.5f * Math.abs(dx)) mine = true;   // the child gets a cancel
+                    break;
+                }
+                case MotionEvent.ACTION_UP: case MotionEvent.ACTION_CANCEL: recycle(); break;
+                default: break;
+            }
+            return mine;
+        }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            track(e);
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_UP) {
+                vt.computeCurrentVelocity(1000);
+                int dir = WatchNav.fling(e.getX() - x0, e.getY() - y0, vt.getYVelocity(), minTravel, minSpeed);
+                recycle();
+                if (dir != 0) cb.swiped(dir);
+            } else if (a == MotionEvent.ACTION_CANCEL) recycle();
+            return true;
+        }
+
+        private void recycle() { if (vt != null) { vt.recycle(); vt = null; } mine = false; }
     }
 }

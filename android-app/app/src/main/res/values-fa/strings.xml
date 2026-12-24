@@ -669,6 +669,14 @@
     <string name="upl_unreadable">این ویدیو خوانده نمی‌شود. ویدیوی دیگری را امتحان کنید.</string>
     <string name="up_copying">در حال آماده‌سازی ویدیو… %1$d%%</string>
     <string name="up_err_space">فضای خالی کافی روی این گوشی برای آماده‌سازی این ویدیو نیست.</string>
+    <string name="up_checking">در حال بررسی ویدیو…</string>
+    <string name="up_loading">در حال بارگیری…</string>
+    <string name="up_preview_play">پخش ویدیو</string>
+    <string name="up_mute">بی‌صدا</string>
+    <string name="up_unmute">صدادار</string>
+    <string name="vid_first">این اولین ویدیو است</string>
+    <string name="vid_last">ویدیوی دیگری نیست</string>
+    <string name="vid_loading_more">در حال بارگیری ویدیوهای بیشتر…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">دکمه‌های PawPrints</string>
     <string name="paw_default_name">دکمهٔ %1$d</string>

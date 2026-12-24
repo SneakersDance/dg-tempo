@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Не удаётся прочитать это видео. Попробуйте другое.</string>
     <string name="up_copying">Подготовка видео… %1$d%%</string>
     <string name="up_err_space">На телефоне недостаточно свободного места, чтобы подготовить это видео.</string>
+    <string name="up_checking">Проверяем видео…</string>
+    <string name="up_loading">Загрузка…</string>
+    <string name="up_preview_play">Воспроизвести видео</string>
+    <string name="up_mute">Выключить звук</string>
+    <string name="up_unmute">Включить звук</string>
+    <string name="vid_first">Это первое видео</string>
+    <string name="vid_last">Больше видео нет</string>
+    <string name="vid_loading_more">Загружаем ещё видео…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Кнопки PawPrints</string>
     <string name="paw_default_name">Кнопка %1$d</string>

@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Ba a iya karanta wannan bidiyon ba. Gwada wani.</string>
     <string name="up_copying">Ana shirya bidiyon… %1$d%%</string>
     <string name="up_err_space">Babu isasshen wuri a wannan wayar don shirya wannan bidiyon.</string>
+    <string name="up_checking">Ana duba bidiyon…</string>
+    <string name="up_loading">Ana lodawa…</string>
+    <string name="up_preview_play">Kunna bidiyon</string>
+    <string name="up_mute">Kashe sauti</string>
+    <string name="up_unmute">Kunna sauti</string>
+    <string name="vid_first">Wannan shi ne bidiyo na farko</string>
+    <string name="vid_last">Babu sauran bidiyo</string>
+    <string name="vid_loading_more">Ana lodo ƙarin bidiyo…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Maɓallan PawPrints</string>
     <string name="paw_default_name">Maɓalli %1$d</string>
