@@ -26,6 +26,8 @@ final class VideoCell {
     private final ImageView thumb;
     private final TextView dur, badge, cat, title, meta;
     private final int cText, cMuted;
+    /** The VideoCache list this cell is drawn in (Watch then swipes through it), or null. */
+    String listKey;
 
     private VideoCell(Activity a, boolean row, int thumbW) {
         this.a = a;
@@ -113,7 +115,7 @@ final class VideoCell {
         long at = WatchActivity.parseTime(v.optString("createdAt"));
         meta.setText(at <= 0 ? who : who + " · " + DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
         view.setContentDescription(v.optString("title") + ", " + c + ", " + who);
-        view.setOnClickListener(x -> WatchActivity.open(a, v));
+        view.setOnClickListener(x -> WatchActivity.open(a, v, listKey));
     }
 
     /**

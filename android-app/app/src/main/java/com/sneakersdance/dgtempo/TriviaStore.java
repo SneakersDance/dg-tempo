@@ -31,7 +31,31 @@ final class TriviaStore {
     static final String LOCAL = "local-";
 
     /** "zh" for the Chinese app languages, else "en": the bank has these two for now. */
-    static String locale(String appTag) { return appTag != null && appTag.startsWith("zh") ? "zh" : "en"; }
+    /** Question languages, the same list as the server's TRIVIA_LOCALES (src/lib/trivia/rules.ts). */
+    static final String[] LOCALES = {"en", "zh", "zh-Hant", "ar", "bn", "de", "es", "fa", "fil", "fr", "ha", "hi", "id", "it",
+            "ja", "ko", "mr", "pa", "pt", "ru", "sw", "ta", "te", "th", "tr", "ur", "vi"};
+
+    /** The question language for an app language tag (zh-CN → zh, zh-TW / zh-HK → zh-Hant, in → id); English otherwise. */
+    static String locale(String appTag) {
+        String t = appTag == null ? "" : appTag.replace('_', '-').toLowerCase(java.util.Locale.ROOT);
+        if (t.matches("zh-(tw|hk|mo|hant).*")) return "zh-Hant";
+        String base = t.split("-")[0];
+        if (base.equals("in")) return "id";
+        if (base.equals("tl")) return "fil";
+        for (String l : LOCALES) if (l.equals(base)) return l;
+        return "en";
+    }
+
+    /** Chinese and Japanese: full-width punctuation and a slower reading estimate. */
+    static boolean cjk(String loc) { return loc != null && (loc.startsWith("zh") || loc.equals("ja")); }
+
+    /** The speech engine's language for a question language. */
+    static java.util.Locale ttsLocale(String loc) {
+        if ("zh".equals(loc)) return java.util.Locale.SIMPLIFIED_CHINESE;
+        if ("zh-Hant".equals(loc)) return java.util.Locale.TRADITIONAL_CHINESE;
+        if (loc == null || "en".equals(loc)) return java.util.Locale.US;
+        return java.util.Locale.forLanguageTag(loc);
+    }
 
     static boolean mine(JSONObject o) { return "me".equals(o.optString("owner")); }
 

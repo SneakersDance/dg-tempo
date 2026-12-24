@@ -396,7 +396,12 @@ public class TriviaGameTest {
         assertEquals("choices", TriviaStore.invalid("Why?", new String[]{"a", "", "c"}, null));
         assertEquals("choices", TriviaStore.invalid("Why?", new String[]{"a", new String(new char[121]).replace('\0', 'x'), "c"}, null));
         assertEquals("explanation", TriviaStore.invalid("Why?", ok, new String(new char[301]).replace('\0', 'x')));
-        assertEquals("zh", TriviaStore.locale("zh-TW")); assertEquals("en", TriviaStore.locale("ja"));
+        assertEquals("zh", TriviaStore.locale("zh-CN")); assertEquals("zh-Hant", TriviaStore.locale("zh-TW"));
+        assertEquals("zh-Hant", TriviaStore.locale("zh-HK")); assertEquals("ja", TriviaStore.locale("ja"));
+        assertEquals("id", TriviaStore.locale("in")); assertEquals("fil", TriviaStore.locale("fil"));
+        assertEquals("en", TriviaStore.locale("nl")); assertEquals("en", TriviaStore.locale(null));
+        for (String l : TriviaStore.LOCALES) assertEquals(l, TriviaStore.locale(l));
+        assertEquals(27, TriviaStore.LOCALES.length);
     }
 
     @Test public void readTextHasTheAnswersInShuffledOrder() {

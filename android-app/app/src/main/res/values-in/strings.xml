@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Video ini tidak bisa dibaca. Coba yang lain.</string>
     <string name="up_copying">Menyiapkan video… %1$d%%</string>
     <string name="up_err_space">Ruang kosong di ponsel ini tidak cukup untuk menyiapkan video ini.</string>
+    <string name="up_checking">Memeriksa video…</string>
+    <string name="up_loading">Memuat…</string>
+    <string name="up_preview_play">Putar video</string>
+    <string name="up_mute">Bisukan</string>
+    <string name="up_unmute">Bunyikan</string>
+    <string name="vid_first">Ini video pertama</string>
+    <string name="vid_last">Tidak ada video lagi</string>
+    <string name="vid_loading_more">Memuat video lainnya…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Tombol PawPrints</string>
     <string name="paw_default_name">Tombol %1$d</string>

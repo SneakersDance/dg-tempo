@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Video hii haiwezi kusomwa. Jaribu nyingine.</string>
     <string name="up_copying">Inaandaa video… %1$d%%</string>
     <string name="up_err_space">Hakuna nafasi ya kutosha kwenye simu hii kuandaa video hii.</string>
+    <string name="up_checking">Inakagua video…</string>
+    <string name="up_loading">Inapakia…</string>
+    <string name="up_preview_play">Cheza video</string>
+    <string name="up_mute">Zima sauti</string>
+    <string name="up_unmute">Washa sauti</string>
+    <string name="vid_first">Hii ndiyo video ya kwanza</string>
+    <string name="vid_last">Hakuna video zaidi</string>
+    <string name="vid_loading_more">Inapakia video zaidi…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Vitufe vya PawPrints</string>
     <string name="paw_default_name">Kitufe %1$d</string>

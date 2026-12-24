@@ -669,6 +669,14 @@
     <string name="upl_unreadable">ఈ వీడియోను చదవలేకపోయాం. మరొకటి ప్రయత్నించండి.</string>
     <string name="up_copying">వీడియోను సిద్ధం చేస్తోంది… %1$d%%</string>
     <string name="up_err_space">ఈ వీడియోను సిద్ధం చేయడానికి ఈ ఫోన్‌లో తగినంత ఖాళీ స్థలం లేదు.</string>
+    <string name="up_checking">వీడియోను తనిఖీ చేస్తోంది…</string>
+    <string name="up_loading">లోడ్ అవుతోంది…</string>
+    <string name="up_preview_play">వీడియోను ప్లే చేయండి</string>
+    <string name="up_mute">మ్యూట్ చేయండి</string>
+    <string name="up_unmute">అన్‌మ్యూట్ చేయండి</string>
+    <string name="vid_first">ఇదే మొదటి వీడియో</string>
+    <string name="vid_last">ఇంకా వీడియోలు లేవు</string>
+    <string name="vid_loading_more">మరిన్ని వీడియోలు లోడ్ అవుతున్నాయి…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints బటన్‌లు</string>
     <string name="paw_default_name">బటన్ %1$d</string>

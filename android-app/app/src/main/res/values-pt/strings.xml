@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Não foi possível ler este vídeo. Tente outro.</string>
     <string name="up_copying">Preparando o vídeo… %1$d%%</string>
     <string name="up_err_space">Não há espaço livre suficiente neste celular para preparar este vídeo.</string>
+    <string name="up_checking">Verificando o vídeo…</string>
+    <string name="up_loading">Carregando…</string>
+    <string name="up_preview_play">Reproduzir o vídeo</string>
+    <string name="up_mute">Silenciar</string>
+    <string name="up_unmute">Ativar som</string>
+    <string name="vid_first">Este é o primeiro vídeo</string>
+    <string name="vid_last">Não há mais vídeos</string>
+    <string name="vid_loading_more">Carregando mais vídeos…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Botões PawPrints</string>
     <string name="paw_default_name">Botão %1$d</string>

@@ -669,6 +669,14 @@
     <string name="upl_unreadable">تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.</string>
     <string name="up_copying">جارٍ تجهيز الفيديو… %1$d%%</string>
     <string name="up_err_space">لا توجد مساحة كافية على هذا الهاتف لتجهيز هذا الفيديو.</string>
+    <string name="up_checking">جارٍ فحص الفيديو…</string>
+    <string name="up_loading">جارٍ التحميل…</string>
+    <string name="up_preview_play">تشغيل الفيديو</string>
+    <string name="up_mute">كتم الصوت</string>
+    <string name="up_unmute">إلغاء كتم الصوت</string>
+    <string name="vid_first">هذا أول فيديو</string>
+    <string name="vid_last">لا مزيد من الفيديوهات</string>
+    <string name="vid_loading_more">جارٍ تحميل المزيد من الفيديوهات…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">أزرار PawPrints</string>
     <string name="paw_default_name">الزر %1$d</string>

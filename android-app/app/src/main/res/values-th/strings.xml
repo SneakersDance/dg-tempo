@@ -669,6 +669,14 @@
     <string name="upl_unreadable">อ่านวิดีโอนี้ไม่ได้ ลองเลือกวิดีโออื่น</string>
     <string name="up_copying">กำลังเตรียมวิดีโอ… %1$d%%</string>
     <string name="up_err_space">พื้นที่ว่างในมือถือเครื่องนี้ไม่พอสำหรับเตรียมวิดีโอนี้</string>
+    <string name="up_checking">กำลังตรวจสอบวิดีโอ…</string>
+    <string name="up_loading">กำลังโหลด…</string>
+    <string name="up_preview_play">เล่นวิดีโอ</string>
+    <string name="up_mute">ปิดเสียง</string>
+    <string name="up_unmute">เปิดเสียง</string>
+    <string name="vid_first">นี่คือวิดีโอแรก</string>
+    <string name="vid_last">ไม่มีวิดีโออีกแล้ว</string>
+    <string name="vid_loading_more">กำลังโหลดวิดีโอเพิ่ม…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">ปุ่ม PawPrints</string>
     <string name="paw_default_name">ปุ่ม %1$d</string>

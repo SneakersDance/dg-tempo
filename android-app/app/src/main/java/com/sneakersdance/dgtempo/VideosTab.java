@@ -499,7 +499,7 @@ final class VideosTab implements UploadService.Listener {
             return new Holder(c);
         }
 
-        @Override public void onBindViewHolder(@NonNull Holder h, int pos) { h.cell.bind(items.get(pos)); }
+        @Override public void onBindViewHolder(@NonNull Holder h, int pos) { h.cell.listKey = key; h.cell.bind(items.get(pos)); }
 
         @Override public int getItemCount() { return items.size(); }
     }

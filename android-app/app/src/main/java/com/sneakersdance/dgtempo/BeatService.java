@@ -168,7 +168,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** Signed in, out or as someone else: drop the old account's own questions from both language copies. */
     public synchronized void resetTriviaAccount() {
         TriviaBank b = triviaBank();
-        for (String loc : new String[]{"en", "zh"}) { b.use(loc); b.resetSync(); }
+        for (String loc : TriviaStore.LOCALES) { b.use(loc); b.resetSync(); }
         b.use(TriviaStore.locale(Lang.tag(this)));
     }
 
@@ -352,7 +352,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     /** What is read aloud: the question, then "A: … B: … C: …". */
     static String readText(TriviaGame.Round r) {
-        boolean zh = "zh".equals(r.q.locale);
+        boolean zh = TriviaStore.cjk(r.q.locale);
         StringBuilder b = new StringBuilder(r.q.question.trim());
         for (int i = 0; i < 3; i++) b.append(zh ? "。 " : ". ").append(ButtonLetters.name(i)).append(zh ? "： " : ": ").append(r.answer(i));
         return b.append(zh ? "。" : ".").toString();
@@ -361,7 +361,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** If the speech engine can't say when it is done: a rough reading time from the text length. */
     static double readEstimateS(TriviaGame.Round r) {
         String t = readText(r);
-        return 1.0 + t.length() / ("zh".equals(r.q.locale) ? 4.5 : 14.0);
+        return 1.0 + t.length() / (TriviaStore.cjk(r.q.locale) ? 4.5 : 14.0);
     }
 
     /** Reads the question over the speaker in its own language; the answer timer starts when the engine is done. */
@@ -373,7 +373,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         boolean ok = false;
         if (t != null && ttsReady) {
             try {
-                java.util.Locale l = "zh".equals(r.q.locale) ? java.util.Locale.SIMPLIFIED_CHINESE : java.util.Locale.US;
+                java.util.Locale l = TriviaStore.ttsLocale(r.q.locale);
                 if (t.isLanguageAvailable(l) >= android.speech.tts.TextToSpeech.LANG_AVAILABLE && t.setLanguage(l) >= android.speech.tts.TextToSpeech.LANG_AVAILABLE) {
                     t.setAudioAttributes(new android.media.AudioAttributes.Builder()
                             .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)

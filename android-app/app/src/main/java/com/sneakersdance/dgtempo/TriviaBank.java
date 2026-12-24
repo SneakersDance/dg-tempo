@@ -44,7 +44,7 @@ final class TriviaBank {
         loadSeen();
     }
 
-    /** Switch to a language's copy ("en" / "zh"), loading it (or the bundled set) if needed. */
+    /** Switch to a language's copy (TriviaStore.LOCALES), loading it (or the bundled set) if needed. */
     void use(String loc) {
         synchronized (lock) {
             if (loc.equals(locale)) return;
@@ -57,6 +57,8 @@ final class TriviaBank {
                 syncedAt = f.isNull("syncedAt") ? null : f.optString("syncedAt", null);
             }
             if (items.isEmpty() && syncedAt == null) items = bundled(loc);
+            // Only en and zh are bundled: until the first sync brings this language, play the English set.
+            if (items.isEmpty() && syncedAt == null) items = bundled("en");
         }
     }
 

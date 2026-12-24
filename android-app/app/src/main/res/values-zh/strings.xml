@@ -669,6 +669,14 @@
     <string name="upl_unreadable">无法读取这个视频，请换一个试试。</string>
     <string name="up_copying">正在准备视频… %1$d%%</string>
     <string name="up_err_space">手机剩余空间不足，无法准备这个视频。</string>
+    <string name="up_checking">正在检查视频…</string>
+    <string name="up_loading">加载中…</string>
+    <string name="up_preview_play">播放视频</string>
+    <string name="up_mute">静音</string>
+    <string name="up_unmute">取消静音</string>
+    <string name="vid_first">这是第一个视频</string>
+    <string name="vid_last">没有更多视频了</string>
+    <string name="vid_loading_more">正在加载更多视频…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 按钮</string>
     <string name="paw_default_name">按钮 %1$d</string>

@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Bu video okunamıyor. Başka birini dene.</string>
     <string name="up_copying">Video hazırlanıyor… %1$d%%</string>
     <string name="up_err_space">Bu videoyu hazırlamak için telefonda yeterli boş alan yok.</string>
+    <string name="up_checking">Video kontrol ediliyor…</string>
+    <string name="up_loading">Yükleniyor…</string>
+    <string name="up_preview_play">Videoyu oynat</string>
+    <string name="up_mute">Sesi kapat</string>
+    <string name="up_unmute">Sesi aç</string>
+    <string name="vid_first">Bu ilk video</string>
+    <string name="vid_last">Başka video yok</string>
+    <string name="vid_loading_more">Daha fazla video yükleniyor…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints düğmeleri</string>
     <string name="paw_default_name">Düğme %1$d</string>

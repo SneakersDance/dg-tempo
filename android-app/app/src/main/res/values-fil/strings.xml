@@ -669,6 +669,14 @@
     <string name="upl_unreadable">Hindi mabasa ang video na ito. Sumubok ng iba.</string>
     <string name="up_copying">Inihahanda ang video… %1$d%%</string>
     <string name="up_err_space">Kulang ang libreng espasyo sa phone na ito para ihanda ang video.</string>
+    <string name="up_checking">Sinusuri ang video…</string>
+    <string name="up_loading">Naglo-load…</string>
+    <string name="up_preview_play">I-play ang video</string>
+    <string name="up_mute">I-mute</string>
+    <string name="up_unmute">I-unmute</string>
+    <string name="vid_first">Ito ang unang video</string>
+    <string name="vid_last">Wala nang ibang video</string>
+    <string name="vid_loading_more">Naglo-load ng iba pang video…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Mga PawPrints button</string>
     <string name="paw_default_name">Button %1$d</string>

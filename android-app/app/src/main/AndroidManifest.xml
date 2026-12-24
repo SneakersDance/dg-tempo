@@ -61,8 +61,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" />
+                <!-- www only: the bare domain redirects, so it can't be verified, and on Android 11 and
+                     older one unverified host turns off verification for the whole filter -->
                 <data android:host="www.sneakersdance.com" />
-                <data android:host="sneakersdance.com" />
                 <data android:path="/app/verify" />
                 <data android:path="/app/verified" />
             </intent-filter>
@@ -115,7 +116,7 @@
         <activity
             android:name=".WatchActivity"
             android:exported="false"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />
         <activity
             android:name=".UploadActivity"
             android:exported="false"
