@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Ka fara tabbatar da imel ɗinka: buɗe hanyar haɗin da muka aiko maka.</string>
     <string name="acct_err_invalid">Da fatan ka duba abin da ka shigar.</string>
     <string name="acct_err_logged_out">An fitar da kai, da fatan ka sake shiga.</string>
+    <string name="acct_name_optional">Sunan nuni (na zaɓi)</string>
+    <string name="acct_err_handle_format">Sunan mai amfani yana da haruffa 3–20: ƙananan haruffa, lambobi da _.</string>
+    <string name="acct_err_handle_reserved">An keɓe wannan sunan mai amfani don shafin. Da fatan za a zaɓi wani.</string>
+    <string name="acct_handle_available">\@%1$s yana nan.</string>
+    <string name="acct_handle_notice">Sunan mai amfaninka shi ne @%1$s. Kana iya canza shi a bayananka.</string>
+    <string name="acct_handle_change">Canza sunan mai amfani</string>
+    <string name="acct_verified">An tabbatar da imel.</string>
+    <string name="acct_verify_expired">Wannan hanyar haɗi ta ƙare. Aika sabuwa.</string>
+    <string name="acct_verify_invalid">Wannan hanyar tabbatarwa ba ta aiki. Aika sabuwa.</string>
+    <string name="me_unverified">Ba a tabbatar da imel ba</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Fara rikodi</string>

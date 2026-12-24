@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Сначала подтвердите почту: откройте ссылку из нашего письма.</string>
     <string name="acct_err_invalid">Проверьте введённые данные.</string>
     <string name="acct_err_logged_out">Вы вышли из аккаунта, войдите снова.</string>
+    <string name="acct_name_optional">Отображаемое имя (необязательно)</string>
+    <string name="acct_err_handle_format">Ник — 3–20 символов: строчные буквы, цифры и _.</string>
+    <string name="acct_err_handle_reserved">Этот ник зарезервирован для сайта. Выберите другой.</string>
+    <string name="acct_handle_available">\@%1$s свободен.</string>
+    <string name="acct_handle_notice">Ваш ник — @%1$s. Его можно сменить в профиле.</string>
+    <string name="acct_handle_change">Сменить ник</string>
+    <string name="acct_verified">Почта подтверждена.</string>
+    <string name="acct_verify_expired">Срок действия ссылки истёк. Отправьте новую.</string>
+    <string name="acct_verify_invalid">Эта ссылка для подтверждения не работает. Отправьте новую.</string>
+    <string name="me_unverified">Почта не подтверждена</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Начать запись</string>

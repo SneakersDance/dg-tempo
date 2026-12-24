@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Vérifie d’abord ton e-mail : ouvre le lien que nous t’avons envoyé.</string>
     <string name="acct_err_invalid">Vérifie ce que tu as saisi.</string>
     <string name="acct_err_logged_out">Déconnecté, reconnecte-toi.</string>
+    <string name="acct_name_optional">Nom affiché (facultatif)</string>
+    <string name="acct_err_handle_format">Les identifiants font 3 à 20 caractères : minuscules, chiffres et _.</string>
+    <string name="acct_err_handle_reserved">Cet identifiant est réservé au site. Choisis-en un autre.</string>
+    <string name="acct_handle_available">\@%1$s est disponible.</string>
+    <string name="acct_handle_notice">Ton identifiant est @%1$s. Tu peux le changer dans ton profil.</string>
+    <string name="acct_handle_change">Changer d\'identifiant</string>
+    <string name="acct_verified">E-mail vérifié.</string>
+    <string name="acct_verify_expired">Ce lien a expiré. Demande-en un nouveau.</string>
+    <string name="acct_verify_invalid">Ce lien de vérification ne fonctionne pas. Demande-en un nouveau.</string>
+    <string name="me_unverified">E-mail non vérifié</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Lancer l’enregistrement</string>

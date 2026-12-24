@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Thibitisha barua pepe yako kwanza: fungua kiungo tulichokutumia.</string>
     <string name="acct_err_invalid">Tafadhali kagua ulichoingiza.</string>
     <string name="acct_err_logged_out">Umetolewa, tafadhali ingia tena.</string>
+    <string name="acct_name_optional">Jina la kuonyesha (si lazima)</string>
+    <string name="acct_err_handle_format">Majina ya mtumiaji yana herufi 3–20: herufi ndogo, nambari na _.</string>
+    <string name="acct_err_handle_reserved">Jina hili la mtumiaji limehifadhiwa kwa ajili ya tovuti. Tafadhali chagua jingine.</string>
+    <string name="acct_handle_available">\@%1$s linapatikana.</string>
+    <string name="acct_handle_notice">Jina lako la mtumiaji ni @%1$s. Unaweza kulibadilisha kwenye wasifu wako.</string>
+    <string name="acct_handle_change">Badilisha jina la mtumiaji</string>
+    <string name="acct_verified">Barua pepe imethibitishwa.</string>
+    <string name="acct_verify_expired">Kiungo hicho kimeisha muda. Tuma kipya.</string>
+    <string name="acct_verify_invalid">Kiungo hicho cha uthibitisho hakifanyi kazi. Tuma kipya.</string>
+    <string name="me_unverified">Barua pepe haijathibitishwa</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Anza kurekodi</string>

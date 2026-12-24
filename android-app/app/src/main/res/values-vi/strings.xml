@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Hãy xác minh email trước: mở liên kết chúng tôi đã gửi cho bạn.</string>
     <string name="acct_err_invalid">Vui lòng kiểm tra thông tin bạn đã nhập.</string>
     <string name="acct_err_logged_out">Đã đăng xuất, vui lòng đăng nhập lại.</string>
+    <string name="acct_name_optional">Tên hiển thị (không bắt buộc)</string>
+    <string name="acct_err_handle_format">Tên người dùng gồm 3–20 ký tự: chữ thường, số và _.</string>
+    <string name="acct_err_handle_reserved">Tên người dùng này được dành riêng cho trang web. Hãy chọn tên khác.</string>
+    <string name="acct_handle_available">\@%1$s có thể dùng.</string>
+    <string name="acct_handle_notice">Tên người dùng của bạn là @%1$s. Bạn có thể đổi trong hồ sơ.</string>
+    <string name="acct_handle_change">Đổi tên người dùng</string>
+    <string name="acct_verified">Đã xác minh email.</string>
+    <string name="acct_verify_expired">Liên kết đó đã hết hạn. Hãy gửi liên kết mới.</string>
+    <string name="acct_verify_invalid">Liên kết xác minh đó không dùng được. Hãy gửi liên kết mới.</string>
+    <string name="me_unverified">Email chưa xác minh</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Bắt đầu ghi hình</string>

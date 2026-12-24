@@ -526,6 +526,16 @@
     <string name="acct_err_verify">先にメールアドレスを確認してください。お送りしたメールのリンクを開いてください。</string>
     <string name="acct_err_invalid">入力内容を確認してください。</string>
     <string name="acct_err_logged_out">ログアウトされました。もう一度ログインしてください。</string>
+    <string name="acct_name_optional">表示名（任意）</string>
+    <string name="acct_err_handle_format">ハンドルは3〜20文字の小文字・数字・_ です。</string>
+    <string name="acct_err_handle_reserved">このハンドルはサイト用に予約されています。別のものを選んでください。</string>
+    <string name="acct_handle_available">\@%1$s は使用できます。</string>
+    <string name="acct_handle_notice">あなたのハンドルは @%1$s です。プロフィールで変更できます。</string>
+    <string name="acct_handle_change">ハンドルを変更</string>
+    <string name="acct_verified">メールアドレスを確認しました。</string>
+    <string name="acct_verify_expired">このリンクは期限切れです。新しいリンクを送信してください。</string>
+    <string name="acct_verify_invalid">この確認リンクは使用できません。新しいリンクを送信してください。</string>
+    <string name="me_unverified">メール未確認</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">録画を開始</string>

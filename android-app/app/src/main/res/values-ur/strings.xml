@@ -526,6 +526,16 @@
     <string name="acct_err_verify">پہلے اپنی ای میل کی تصدیق کریں: ہمارا بھیجا ہوا لنک کھولیں۔</string>
     <string name="acct_err_invalid">براہِ کرم اپنا درج کردہ مواد چیک کریں۔</string>
     <string name="acct_err_logged_out">آپ لاگ آؤٹ ہو گئے ہیں، براہِ کرم دوبارہ لاگ اِن کریں۔</string>
+    <string name="acct_name_optional">ظاہری نام (اختیاری)</string>
+    <string name="acct_err_handle_format">ہینڈل 3–20 حروف کا ہوتا ہے: چھوٹے حروف، ہندسے اور _۔</string>
+    <string name="acct_err_handle_reserved">یہ ہینڈل سائٹ کے لیے مخصوص ہے۔ براہ کرم کوئی اور چنیں۔</string>
+    <string name="acct_handle_available">‎@%1$s دستیاب ہے۔</string>
+    <string name="acct_handle_notice">آپ کا ہینڈل ‎@%1$s ہے۔ آپ اسے اپنی پروفائل میں بدل سکتے ہیں۔</string>
+    <string name="acct_handle_change">ہینڈل بدلیں</string>
+    <string name="acct_verified">ای میل کی تصدیق ہو گئی۔</string>
+    <string name="acct_verify_expired">اس لنک کی میعاد ختم ہو گئی ہے۔ نیا لنک بھیجیں۔</string>
+    <string name="acct_verify_invalid">یہ تصدیقی لنک کام نہیں کر رہا۔ نیا لنک بھیجیں۔</string>
+    <string name="me_unverified">ای میل کی تصدیق نہیں ہوئی</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">ریکارڈنگ شروع کریں</string>

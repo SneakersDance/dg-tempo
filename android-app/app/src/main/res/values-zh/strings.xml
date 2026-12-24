@@ -526,6 +526,16 @@
     <string name="acct_err_verify">请先验证邮箱：打开我们发给你的链接。</string>
     <string name="acct_err_invalid">请检查你输入的内容。</string>
     <string name="acct_err_logged_out">已退出登录，请重新登录。</string>
+    <string name="acct_name_optional">显示名称（可选）</string>
+    <string name="acct_err_handle_format">用户名为 3–20 个字符：小写字母、数字和 _。</string>
+    <string name="acct_err_handle_reserved">该用户名为网站保留，请换一个。</string>
+    <string name="acct_handle_available">\@%1$s 可以使用。</string>
+    <string name="acct_handle_notice">你的用户名是 @%1$s，可以在个人资料中修改。</string>
+    <string name="acct_handle_change">修改用户名</string>
+    <string name="acct_verified">邮箱已验证。</string>
+    <string name="acct_verify_expired">该链接已过期，请重新发送。</string>
+    <string name="acct_verify_invalid">该验证链接无效，请重新发送。</string>
+    <string name="me_unverified">邮箱未验证</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">开始录制</string>

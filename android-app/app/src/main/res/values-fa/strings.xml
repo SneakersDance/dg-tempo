@@ -526,6 +526,16 @@
     <string name="acct_err_verify">اول ایمیل خود را تأیید کنید: پیوندی را که برایتان فرستادیم باز کنید.</string>
     <string name="acct_err_invalid">لطفاً آنچه را وارد کرده‌اید بررسی کنید.</string>
     <string name="acct_err_logged_out">از حساب خارج شدید، لطفاً دوباره وارد شوید.</string>
+    <string name="acct_name_optional">نام نمایشی (اختیاری)</string>
+    <string name="acct_err_handle_format">نام کاربری ۳ تا ۲۰ نویسه است: حروف کوچک، اعداد و _.</string>
+    <string name="acct_err_handle_reserved">این نام کاربری برای سایت رزرو شده است. لطفاً نام دیگری انتخاب کنید.</string>
+    <string name="acct_handle_available">‎@%1$s در دسترس است.</string>
+    <string name="acct_handle_notice">نام کاربری شما ‎@%1$s است. می‌توانید آن را در نمایه‌تان تغییر دهید.</string>
+    <string name="acct_handle_change">تغییر نام کاربری</string>
+    <string name="acct_verified">ایمیل تأیید شد.</string>
+    <string name="acct_verify_expired">این پیوند منقضی شده است. پیوند تازه‌ای بفرستید.</string>
+    <string name="acct_verify_invalid">این پیوند تأیید کار نمی‌کند. پیوند تازه‌ای بفرستید.</string>
+    <string name="me_unverified">ایمیل تأیید نشده</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">شروع ضبط</string>

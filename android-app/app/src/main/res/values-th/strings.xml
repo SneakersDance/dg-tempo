@@ -526,6 +526,16 @@
     <string name="acct_err_verify">ยืนยันอีเมลของคุณก่อน: เปิดลิงก์ที่เราส่งให้</string>
     <string name="acct_err_invalid">โปรดตรวจสอบสิ่งที่คุณกรอก</string>
     <string name="acct_err_logged_out">ออกจากระบบแล้ว โปรดเข้าสู่ระบบอีกครั้ง</string>
+    <string name="acct_name_optional">ชื่อที่แสดง (ไม่บังคับ)</string>
+    <string name="acct_err_handle_format">แฮนเดิลมี 3–20 ตัวอักษร: ตัวพิมพ์เล็ก ตัวเลข และ _</string>
+    <string name="acct_err_handle_reserved">แฮนเดิลนี้สงวนไว้สำหรับเว็บไซต์ โปรดเลือกชื่ออื่น</string>
+    <string name="acct_handle_available">\@%1$s ใช้ได้</string>
+    <string name="acct_handle_notice">แฮนเดิลของคุณคือ @%1$s เปลี่ยนได้ในโปรไฟล์ของคุณ</string>
+    <string name="acct_handle_change">เปลี่ยนแฮนเดิล</string>
+    <string name="acct_verified">ยืนยันอีเมลแล้ว</string>
+    <string name="acct_verify_expired">ลิงก์นี้หมดอายุแล้ว ส่งลิงก์ใหม่</string>
+    <string name="acct_verify_invalid">ลิงก์ยืนยันนี้ใช้ไม่ได้ ส่งลิงก์ใหม่</string>
+    <string name="me_unverified">ยังไม่ได้ยืนยันอีเมล</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">เริ่มบันทึก</string>

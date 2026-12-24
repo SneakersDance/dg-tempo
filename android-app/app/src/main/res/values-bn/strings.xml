@@ -526,6 +526,16 @@
     <string name="acct_err_verify">আগে আপনার ইমেল যাচাই করুন: আমাদের পাঠানো লিংকটি খুলুন।</string>
     <string name="acct_err_invalid">আপনি যা লিখেছেন তা একবার দেখে নিন।</string>
     <string name="acct_err_logged_out">লগ আউট হয়ে গেছে, আবার লগ ইন করুন।</string>
+    <string name="acct_name_optional">প্রদর্শিত নাম (ঐচ্ছিক)</string>
+    <string name="acct_err_handle_format">হ্যান্ডেল ৩–২০ অক্ষরের: ছোট হাতের অক্ষর, সংখ্যা ও _।</string>
+    <string name="acct_err_handle_reserved">এই হ্যান্ডেলটি সাইটের জন্য সংরক্ষিত। অন্য একটি বেছে নিন।</string>
+    <string name="acct_handle_available">\@%1$s পাওয়া যাচ্ছে।</string>
+    <string name="acct_handle_notice">আপনার হ্যান্ডেল @%1$s। প্রোফাইলে গিয়ে এটি বদলাতে পারেন।</string>
+    <string name="acct_handle_change">হ্যান্ডেল বদলান</string>
+    <string name="acct_verified">ইমেল যাচাই হয়েছে।</string>
+    <string name="acct_verify_expired">লিঙ্কটির মেয়াদ শেষ। নতুন একটি পাঠান।</string>
+    <string name="acct_verify_invalid">এই যাচাই লিঙ্কটি কাজ করছে না। নতুন একটি পাঠান।</string>
+    <string name="me_unverified">ইমেল যাচাই হয়নি</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">রেকর্ডিং শুরু করুন</string>

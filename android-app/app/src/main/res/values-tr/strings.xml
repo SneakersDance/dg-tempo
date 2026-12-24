@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Önce e-postanı doğrula: gönderdiğimiz bağlantıyı aç.</string>
     <string name="acct_err_invalid">Lütfen girdiklerini kontrol et.</string>
     <string name="acct_err_logged_out">Oturum kapandı, lütfen tekrar giriş yap.</string>
+    <string name="acct_name_optional">Görünen ad (isteğe bağlı)</string>
+    <string name="acct_err_handle_format">Kullanıcı adları 3–20 karakterdir: küçük harf, rakam ve _.</string>
+    <string name="acct_err_handle_reserved">Bu kullanıcı adı site için ayrılmıştır. Lütfen başka bir tane seç.</string>
+    <string name="acct_handle_available">\@%1$s kullanılabilir.</string>
+    <string name="acct_handle_notice">Kullanıcı adın @%1$s. Profilinden değiştirebilirsin.</string>
+    <string name="acct_handle_change">Kullanıcı adını değiştir</string>
+    <string name="acct_verified">E-posta doğrulandı.</string>
+    <string name="acct_verify_expired">Bu bağlantının süresi doldu. Yenisini gönder.</string>
+    <string name="acct_verify_invalid">Bu doğrulama bağlantısı çalışmıyor. Yenisini gönder.</string>
+    <string name="me_unverified">E-posta doğrulanmadı</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Kaydı başlat</string>

@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Prima verifica la tua email: apri il link che ti abbiamo inviato.</string>
     <string name="acct_err_invalid">Controlla i dati inseriti.</string>
     <string name="acct_err_logged_out">Disconnesso, accedi di nuovo.</string>
+    <string name="acct_name_optional">Nome visualizzato (facoltativo)</string>
+    <string name="acct_err_handle_format">Gli handle hanno 3–20 caratteri: lettere minuscole, numeri e _.</string>
+    <string name="acct_err_handle_reserved">Questo handle è riservato al sito. Scegline un altro.</string>
+    <string name="acct_handle_available">\@%1$s è disponibile.</string>
+    <string name="acct_handle_notice">Il tuo handle è @%1$s. Puoi cambiarlo nel tuo profilo.</string>
+    <string name="acct_handle_change">Cambia handle</string>
+    <string name="acct_verified">Email verificata.</string>
+    <string name="acct_verify_expired">Il link è scaduto. Richiedine uno nuovo.</string>
+    <string name="acct_verify_invalid">Questo link di verifica non funziona. Richiedine uno nuovo.</string>
+    <string name="me_unverified">Email non verificata</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Avvia registrazione</string>

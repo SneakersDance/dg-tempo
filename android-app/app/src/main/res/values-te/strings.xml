@@ -526,6 +526,16 @@
     <string name="acct_err_verify">ముందుగా మీ ఇమెయిల్‌ను ధృవీకరించండి: మేము పంపిన లింక్‌ను తెరవండి.</string>
     <string name="acct_err_invalid">దయచేసి మీరు నమోదు చేసినదాన్ని తనిఖీ చేయండి.</string>
     <string name="acct_err_logged_out">లాగ్ అవుట్ అయ్యారు, దయచేసి మళ్లీ లాగిన్ అవ్వండి.</string>
+    <string name="acct_name_optional">ప్రదర్శన పేరు (ఐచ్ఛికం)</string>
+    <string name="acct_err_handle_format">హ్యాండిల్ 3–20 అక్షరాలు: చిన్న అక్షరాలు, అంకెలు మరియు _.</string>
+    <string name="acct_err_handle_reserved">ఈ హ్యాండిల్ సైట్ కోసం రిజర్వ్ చేయబడింది. దయచేసి వేరొకటి ఎంచుకోండి.</string>
+    <string name="acct_handle_available">\@%1$s అందుబాటులో ఉంది.</string>
+    <string name="acct_handle_notice">మీ హ్యాండిల్ @%1$s. దీన్ని మీ ప్రొఫైల్‌లో మార్చవచ్చు.</string>
+    <string name="acct_handle_change">హ్యాండిల్ మార్చండి</string>
+    <string name="acct_verified">ఈమెయిల్ ధృవీకరించబడింది.</string>
+    <string name="acct_verify_expired">ఆ లింక్ గడువు ముగిసింది. కొత్తది పంపండి.</string>
+    <string name="acct_verify_invalid">ఆ ధృవీకరణ లింక్ పనిచేయడం లేదు. కొత్తది పంపండి.</string>
+    <string name="me_unverified">ఈమెయిల్ ధృవీకరించబడలేదు</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">రికార్డింగ్ ప్రారంభించండి</string>

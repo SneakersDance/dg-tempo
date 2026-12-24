@@ -528,6 +528,16 @@
     <string name="acct_err_verify">Verify your email first: open the link we sent you.</string>
     <string name="acct_err_invalid">Please check what you entered.</string>
     <string name="acct_err_logged_out">Logged out, please log in again.</string>
+    <string name="acct_name_optional">Display name (optional)</string>
+    <string name="acct_err_handle_format">Handles are 3–20 characters: lowercase letters, numbers and _.</string>
+    <string name="acct_err_handle_reserved">This handle is reserved for the site. Please pick another one.</string>
+    <string name="acct_handle_available">\@%1$s is available.</string>
+    <string name="acct_handle_notice">Your handle is @%1$s. You can change it in your profile.</string>
+    <string name="acct_handle_change">Change handle</string>
+    <string name="acct_verified">Email verified.</string>
+    <string name="acct_verify_expired">That link has expired. Send a new one.</string>
+    <string name="acct_verify_invalid">That verification link doesn\'t work. Send a new one.</string>
+    <string name="me_unverified">Email not verified</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Start recording</string>

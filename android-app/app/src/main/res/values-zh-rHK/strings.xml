@@ -526,6 +526,16 @@
     <string name="acct_err_verify">請先驗證電郵：開啟我們發給你的連結。</string>
     <string name="acct_err_invalid">請檢查你輸入的內容。</string>
     <string name="acct_err_logged_out">已登出，請重新登入。</string>
+    <string name="acct_name_optional">顯示名稱（可選）</string>
+    <string name="acct_err_handle_format">用戶名為 3–20 個字元：小寫字母、數字和 _。</string>
+    <string name="acct_err_handle_reserved">此用戶名為網站保留，請換一個。</string>
+    <string name="acct_handle_available">\@%1$s 可以使用。</string>
+    <string name="acct_handle_notice">你的用戶名是 @%1$s，可以在個人檔案中修改。</string>
+    <string name="acct_handle_change">修改用戶名</string>
+    <string name="acct_verified">電郵已驗證。</string>
+    <string name="acct_verify_expired">此連結已過期，請重新發送。</string>
+    <string name="acct_verify_invalid">此驗證連結無效，請重新發送。</string>
+    <string name="me_unverified">電郵未驗證</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">開始錄影</string>

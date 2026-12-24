@@ -526,6 +526,16 @@
     <string name="acct_err_verify">I-verify muna ang email mo: buksan ang link na ipinadala namin sa iyo.</string>
     <string name="acct_err_invalid">Pakisuri ang inilagay mo.</string>
     <string name="acct_err_logged_out">Na-log out ka, mag-log in ulit.</string>
+    <string name="acct_name_optional">Display name (opsyonal)</string>
+    <string name="acct_err_handle_format">Ang handle ay 3–20 character: maliliit na titik, numero at _.</string>
+    <string name="acct_err_handle_reserved">Nakareserba ang handle na ito para sa site. Pumili ng iba.</string>
+    <string name="acct_handle_available">Available ang @%1$s.</string>
+    <string name="acct_handle_notice">Ang handle mo ay @%1$s. Mapapalitan mo ito sa iyong profile.</string>
+    <string name="acct_handle_change">Palitan ang handle</string>
+    <string name="acct_verified">Na-verify na ang email.</string>
+    <string name="acct_verify_expired">Nag-expire na ang link na iyon. Magpadala ng bago.</string>
+    <string name="acct_verify_invalid">Hindi gumagana ang verification link na iyon. Magpadala ng bago.</string>
+    <string name="me_unverified">Hindi pa verified ang email</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Simulan ang pag-record</string>

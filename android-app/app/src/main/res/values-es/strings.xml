@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Primero verifica tu correo: abre el enlace que te enviamos.</string>
     <string name="acct_err_invalid">Revisa lo que has introducido.</string>
     <string name="acct_err_logged_out">Se cerró la sesión; vuelve a iniciarla.</string>
+    <string name="acct_name_optional">Nombre visible (opcional)</string>
+    <string name="acct_err_handle_format">Los nombres de usuario tienen 3–20 caracteres: minúsculas, números y _.</string>
+    <string name="acct_err_handle_reserved">Este nombre de usuario está reservado para el sitio. Elige otro.</string>
+    <string name="acct_handle_available">\@%1$s está disponible.</string>
+    <string name="acct_handle_notice">Tu nombre de usuario es @%1$s. Puedes cambiarlo en tu perfil.</string>
+    <string name="acct_handle_change">Cambiar nombre de usuario</string>
+    <string name="acct_verified">Correo verificado.</string>
+    <string name="acct_verify_expired">Ese enlace ha caducado. Envía uno nuevo.</string>
+    <string name="acct_verify_invalid">Ese enlace de verificación no funciona. Envía uno nuevo.</string>
+    <string name="me_unverified">Correo sin verificar</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Empezar a grabar</string>

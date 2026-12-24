@@ -526,6 +526,16 @@
     <string name="acct_err_verify">आधी तुमचा ईमेल सत्यापित करा: आम्ही पाठवलेली लिंक उघडा.</string>
     <string name="acct_err_invalid">कृपया तुम्ही काय भरले ते तपासा.</string>
     <string name="acct_err_logged_out">लॉग आउट झाले, कृपया पुन्हा लॉग इन करा.</string>
+    <string name="acct_name_optional">दिसणारे नाव (ऐच्छिक)</string>
+    <string name="acct_err_handle_format">हँडल 3–20 अक्षरांचे असते: लहान अक्षरे, अंक आणि _.</string>
+    <string name="acct_err_handle_reserved">हे हँडल साइटसाठी राखीव आहे. कृपया दुसरे निवडा.</string>
+    <string name="acct_handle_available">\@%1$s उपलब्ध आहे.</string>
+    <string name="acct_handle_notice">तुमचे हँडल @%1$s आहे. ते तुम्ही तुमच्या प्रोफाइलमध्ये बदलू शकता.</string>
+    <string name="acct_handle_change">हँडल बदला</string>
+    <string name="acct_verified">ईमेल सत्यापित झाला.</string>
+    <string name="acct_verify_expired">ही लिंक कालबाह्य झाली आहे. नवीन लिंक पाठवा.</string>
+    <string name="acct_verify_invalid">ही सत्यापन लिंक चालत नाही. नवीन लिंक पाठवा.</string>
+    <string name="me_unverified">ईमेल सत्यापित नाही</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">रेकॉर्डिंग सुरू करा</string>

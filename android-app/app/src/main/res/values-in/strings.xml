@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Verifikasi email-mu dulu: buka tautan yang kami kirim.</string>
     <string name="acct_err_invalid">Periksa lagi yang kamu masukkan.</string>
     <string name="acct_err_logged_out">Kamu telah keluar, silakan masuk lagi.</string>
+    <string name="acct_name_optional">Nama tampilan (opsional)</string>
+    <string name="acct_err_handle_format">Handle terdiri dari 3–20 karakter: huruf kecil, angka, dan _.</string>
+    <string name="acct_err_handle_reserved">Handle ini dicadangkan untuk situs. Silakan pilih yang lain.</string>
+    <string name="acct_handle_available">\@%1$s tersedia.</string>
+    <string name="acct_handle_notice">Handle kamu @%1$s. Kamu bisa mengubahnya di profil.</string>
+    <string name="acct_handle_change">Ubah handle</string>
+    <string name="acct_verified">Email terverifikasi.</string>
+    <string name="acct_verify_expired">Tautan itu sudah kedaluwarsa. Kirim yang baru.</string>
+    <string name="acct_verify_invalid">Tautan verifikasi itu tidak berfungsi. Kirim yang baru.</string>
+    <string name="me_unverified">Email belum diverifikasi</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Mulai merekam</string>

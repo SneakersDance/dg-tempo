@@ -526,6 +526,16 @@
     <string name="acct_err_verify">ਪਹਿਲਾਂ ਆਪਣੀ ਈਮੇਲ ਤਸਦੀਕ ਕਰੋ: ਸਾਡਾ ਭੇਜਿਆ ਲਿੰਕ ਖੋਲ੍ਹੋ।</string>
     <string name="acct_err_invalid">ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚੋ ਕਿ ਤੁਸੀਂ ਕੀ ਲਿਖਿਆ ਹੈ।</string>
     <string name="acct_err_logged_out">ਲੌਗ ਆਊਟ ਹੋ ਗਏ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਲੌਗ ਇਨ ਕਰੋ।</string>
+    <string name="acct_name_optional">ਦਿਖਣ ਵਾਲਾ ਨਾਂ (ਵਿਕਲਪਿਕ)</string>
+    <string name="acct_err_handle_format">ਹੈਂਡਲ 3–20 ਅੱਖਰਾਂ ਦਾ ਹੁੰਦਾ ਹੈ: ਛੋਟੇ ਅੱਖਰ, ਅੰਕ ਅਤੇ _।</string>
+    <string name="acct_err_handle_reserved">ਇਹ ਹੈਂਡਲ ਸਾਈਟ ਲਈ ਰਾਖਵਾਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਚੁਣੋ।</string>
+    <string name="acct_handle_available">\@%1$s ਉਪਲਬਧ ਹੈ।</string>
+    <string name="acct_handle_notice">ਤੁਹਾਡਾ ਹੈਂਡਲ @%1$s ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
+    <string name="acct_handle_change">ਹੈਂਡਲ ਬਦਲੋ</string>
+    <string name="acct_verified">ਈਮੇਲ ਤਸਦੀਕ ਹੋ ਗਈ।</string>
+    <string name="acct_verify_expired">ਇਹ ਲਿੰਕ ਮਿਆਦ ਪੁੱਗ ਗਿਆ ਹੈ। ਨਵਾਂ ਭੇਜੋ।</string>
+    <string name="acct_verify_invalid">ਇਹ ਤਸਦੀਕ ਲਿੰਕ ਕੰਮ ਨਹੀਂ ਕਰਦਾ। ਨਵਾਂ ਭੇਜੋ।</string>
+    <string name="me_unverified">ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ</string>

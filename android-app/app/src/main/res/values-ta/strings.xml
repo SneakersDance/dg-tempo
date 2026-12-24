@@ -526,6 +526,16 @@
     <string name="acct_err_verify">முதலில் உங்கள் மின்னஞ்சலைச் சரிபாருங்கள்: நாங்கள் அனுப்பிய இணைப்பைத் திறங்கள்.</string>
     <string name="acct_err_invalid">நீங்கள் உள்ளிட்டதைச் சரிபாருங்கள்.</string>
     <string name="acct_err_logged_out">வெளியேற்றப்பட்டீர்கள், மீண்டும் உள்நுழையுங்கள்.</string>
+    <string name="acct_name_optional">காட்சிப் பெயர் (விருப்பத்தேர்வு)</string>
+    <string name="acct_err_handle_format">கைப்பெயர் 3–20 எழுத்துகள்: சிறிய எழுத்துகள், எண்கள் மற்றும் _.</string>
+    <string name="acct_err_handle_reserved">இந்தக் கைப்பெயர் தளத்துக்காக ஒதுக்கப்பட்டது. வேறொன்றைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="acct_handle_available">\@%1$s கிடைக்கிறது.</string>
+    <string name="acct_handle_notice">உங்கள் கைப்பெயர் @%1$s. அதை உங்கள் சுயவிவரத்தில் மாற்றலாம்.</string>
+    <string name="acct_handle_change">கைப்பெயரை மாற்று</string>
+    <string name="acct_verified">மின்னஞ்சல் சரிபார்க்கப்பட்டது.</string>
+    <string name="acct_verify_expired">அந்த இணைப்பு காலாவதியானது. புதியதை அனுப்பவும்.</string>
+    <string name="acct_verify_invalid">அந்தச் சரிபார்ப்பு இணைப்பு வேலை செய்யவில்லை. புதியதை அனுப்பவும்.</string>
+    <string name="me_unverified">மின்னஞ்சல் சரிபார்க்கப்படவில்லை</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">பதிவைத் தொடங்கு</string>

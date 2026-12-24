@@ -526,6 +526,16 @@
     <string name="acct_err_verify">Bestätige zuerst deine E-Mail-Adresse: Öffne den Link, den wir dir geschickt haben.</string>
     <string name="acct_err_invalid">Bitte prüfe deine Eingaben.</string>
     <string name="acct_err_logged_out">Abgemeldet, bitte melde dich erneut an.</string>
+    <string name="acct_name_optional">Anzeigename (optional)</string>
+    <string name="acct_err_handle_format">Nutzernamen haben 3–20 Zeichen: Kleinbuchstaben, Ziffern und _.</string>
+    <string name="acct_err_handle_reserved">Dieser Nutzername ist für die Website reserviert. Bitte wähle einen anderen.</string>
+    <string name="acct_handle_available">\@%1$s ist frei.</string>
+    <string name="acct_handle_notice">Dein Nutzername ist @%1$s. Du kannst ihn in deinem Profil ändern.</string>
+    <string name="acct_handle_change">Nutzernamen ändern</string>
+    <string name="acct_verified">E-Mail bestätigt.</string>
+    <string name="acct_verify_expired">Dieser Link ist abgelaufen. Lass dir einen neuen schicken.</string>
+    <string name="acct_verify_invalid">Dieser Bestätigungslink funktioniert nicht. Lass dir einen neuen schicken.</string>
+    <string name="me_unverified">E-Mail nicht bestätigt</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Aufnahme starten</string>
