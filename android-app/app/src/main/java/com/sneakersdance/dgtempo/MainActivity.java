@@ -1158,9 +1158,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc.cage != null && svc.cage.running) { zmin = Math.round(svc.cage.zoomMin * 10); zmax = Math.round(svc.cage.zoomMax * 10); }
         addSeek(llCage, R.string.cage_zoom, 0, R.string.end_wide, R.string.end_tele, zmin, Math.max(zmin + 1, zmax),
                 Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format(java.util.Locale.ROOT, "%.1f×", v / 10.0), v -> svc.setCageZoom(v));
-        addSeek(llCage, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
-        addSeek(llCage, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, 0, 30, s.cageWarnS, v -> v + " s", v -> { s.cageWarnS = v; changed(); });
-        addChoice(llCage, R.string.cage_shock_mode, new int[]{R.string.cage_mode_full, R.string.cage_mode_early, R.string.cage_mode_until}, s.cageShockMode, v -> { s.cageShockMode = v; changed(); });
+        // always visible, never folded: these have gone missing in refactors before (CageTest guards CageSection)
+        subTitle(llCage, R.string.cage_out_title);
+        addCageItems(llCage, CageSection.outside(s, s.known()), this::buildControls);
         subTitle(llCage, R.string.cage_dance_title);
         addSwitch(llCage, R.string.cage_dance, R.string.x_cage_dance, s.cageDance, v -> { s.cageDance = v; changed(); buildControls(); });
         if (s.cageDance) {
@@ -1220,6 +1220,60 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSwitch(llCage, R.string.cage_notdet, 0, s.cageNotDetOut, v -> { s.cageNotDetOut = v; changed(); });
         addSeek(llCage, R.string.cage_outside_pct, 0, R.string.end_hand, R.string.end_body, 5, 80, s.cageOutsidePct, v -> v + " %", v -> { s.cageOutsidePct = v; changed(); });
         addSeek(llCage, R.string.cage_min_area, 0, R.string.end_small, R.string.end_big, 1, 30, s.cageMinAreaPct, v -> v + " %", v -> { s.cageMinAreaPct = v; changed(); });
+    }
+
+    /** Draws the "When outside the cage" controls CageSection lists (the Chalk Cage tab and the device Control page). */
+    private void addCageItems(LinearLayout p, List<CageSection.Item> items, Runnable rebuild) {
+        Settings s = svc.settings;
+        for (CageSection.Item it : items) {
+            DeviceCfg d = it.dev;
+            switch (it.type) {
+                case CageSection.MODE: {
+                    int[] names = new int[CageSection.MODES.length];
+                    for (int i = 0; i < names.length; i++) {
+                        int m = CageSection.MODES[i];
+                        names[i] = m == CageLogic.SHOCK_WHILE_OUTSIDE ? R.string.cage_mode_while : m == CageLogic.SHOCK_FULL ? R.string.cage_mode_full
+                                : m == CageLogic.SHOCK_STOP_EARLY ? R.string.cage_mode_early : R.string.cage_mode_until;
+                    }
+                    addChoice(p, R.string.cage_out_mode, names, CageSection.modeIndex(s.cageShockMode), v -> { s.cageShockMode = CageSection.MODES[v]; changed(); rebuild.run(); });
+                    break;
+                }
+                case CageSection.WARN:
+                    addSeek(p, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, CageLogic.WARN_MIN_S, CageLogic.WARN_MAX_S, CageLogic.clampWarn(s.cageWarnS),
+                            v -> v + " s", v -> { s.cageWarnS = CageLogic.clampWarn(v); changed(); });
+                    break;
+                case CageSection.LENGTH:
+                    addSeek(p, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
+                    break;
+                case CageSection.NO_DEVICE: hint(p, R.string.cage_out_nodev); break;
+                case CageSection.DEVICE: {
+                    TextView t = new TextView(this);
+                    t.setText(d.title());
+                    t.setTextColor(color(d.kind)); t.setTextSize(14); t.setTypeface(null, android.graphics.Typeface.BOLD);
+                    t.setPadding(0, dp(12), 0, 0);
+                    p.addView(t);
+                    break;
+                }
+                case CageSection.SHOCK_OUT:
+                    addSwitch(p, R.string.cage_shock_out, d.cageShockOut, v -> { d.cageShockOut = v; changed(); rebuild.run(); });
+                    break;
+                case CageSection.LEVEL:
+                    addSeek(p, R.string.cage_out_level, 0, R.string.end_gentle, R.string.end_hard, 0, d.scale(), Math.max(0, d.cageLevel),
+                            v -> v == 0 ? Lang.str(this, R.string.cage_max_n, CageOutputs.maxLevel(d.a)) : String.valueOf(Math.min(v, CageOutputs.maxLevel(d.a))),
+                            v -> { d.cageLevel = v == 0 ? -1 : v; changed(); }, power(d.kind));
+                    break;
+                case CageSection.MAX_HINT: {
+                    TextView t = new TextView(this);
+                    t.setText(Lang.str(this, R.string.cage_max_low, CageOutputs.maxLevel(d.a)));
+                    t.setTextColor(0xFFFFB300); t.setTextSize(12); t.setPadding(0, dp(4), 0, dp(4));
+                    p.addView(t);
+                    break;
+                }
+                case CageSection.VIB_IN: addSwitch(p, R.string.cage_vib_in, d.cageVibIn, v -> { d.cageVibIn = v; changed(); }); break;
+                case CageSection.VIB_OUT: addSwitch(p, R.string.cage_vib_out, d.cageVibOut, v -> { d.cageVibOut = v; changed(); }); break;
+                default: break;
+            }
+        }
     }
 
     // ---- gesture library -------------------------------------------------------------------------------
@@ -1390,17 +1444,22 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             // corner HUD: top-left = status; bottom-left = devices + rules; bottom-right = timers + flags
             fullTL.setText(txt); fullTL.setTextColor(col);
             StringBuilder lv = new StringBuilder(), caps = new StringBuilder();
+            boolean anyShock = false, anyOpo = false, opoOut = false;
             for (BleDevice d : svc.connected()) {
                 lv.append(lv.length() == 0 ? "" : "  ").append(d.cfg.tag()).append(' ').append(Math.max(0, d.strength)).append(d.strength > 0 && Settings.estim(d.kind) ? "⚡" : "");
-                if (Settings.estim(d.kind)) caps.append(caps.length() == 0 ? "" : "/").append(d.cfg.cageStrength(d.cfg.a, false));
+                if (Settings.estim(d.kind)) {
+                    if (d.cfg.cageShockOut) { anyShock = true; caps.append(caps.length() == 0 ? "" : "/").append(CageOutputs.shockLevel(d.cfg, d.cfg.a)); }
+                } else { anyOpo = true; opoOut |= d.cfg.cageVibOut; }
             }
-            int[] vib = {R.string.off, R.string.hud_vib_always, R.string.hud_vib_inside, R.string.hud_vib_outside};
-            fullBL.setText(String.format(java.util.Locale.ROOT, "%s\n%s\n%s\n%s%s",
+            boolean fixed = CageLogic.fixedLength(s.cageShockMode);
+            String outShock = !anyShock ? getString(R.string.hud_out_none)
+                    : fixed ? Lang.str(this, R.string.hud_shock, caps.toString(), s.cageShockS) : getString(R.string.hud_out_until) + " ⚡" + caps;
+            String outLine = Lang.str(this, R.string.hud_out, outShock) + (anyOpo ? " · " + getString(opoOut ? R.string.hud_opo_on : R.string.hud_opo_off) : "");
+            fullBL.setText(String.format(java.util.Locale.ROOT, "%s\n%s\n%s%s",
                     lv.length() == 0 ? "--" : lv,
-                    Lang.str(this, R.string.hud_shock, caps.length() == 0 ? "--" : caps.toString(), s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
-                    Lang.str(this, R.string.hud_vib, getString(vib[Math.max(0, Math.min(3, s.cageVib))])),
+                    outLine, Lang.str(this, R.string.hud_warn, CageLogic.clampWarn(s.cageWarnS)),
                     s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.pawCage ? s.pawSensPct : s.cageDanceMovePct, s.cageDanceGraceS) + (s.pawCage ? " 🐾" : "") : ""));
-            String timers = o.state == CageLogic.SHOCK ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft)
+            String timers = o.state == CageLogic.SHOCK ? (fixed ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft) : "⚡")
                     : o.state == CageLogic.WARNING ? String.format(java.util.Locale.ROOT, "⚠ %.0f s", o.warnLeft)
                     : s.cageFollow && o.offS > 0.3 ? String.format(java.util.Locale.ROOT, "🎯 %.0f / %d s", o.offS, s.cageFollowGraceS)
                     : s.cageDance && o.stillS > 0.5 ? String.format(java.util.Locale.ROOT, "💃 %.0f / %d s", o.stillS, s.cageDanceGraceS) : "";
@@ -1671,17 +1730,18 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.a, split ? R.string.chan_a : one);
             if (split) addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.b, R.string.chan_b);
         }
-        if (s.mode != 2 || vib) hint(p, vib ? R.string.rules_vib : R.string.rules_estim);
+        if (s.mode != 2) hint(p, vib ? R.string.rules_vib : R.string.rules_estim);
         if (s.mode == 0) { if (vib) musicRulesVib(p, s); else musicRulesEstim(p, s); }
         else if (s.mode == 1) gyroRules(p, s, vib);
-        else if (vib) addChoice(p, R.string.cage_vib, new int[]{R.string.cage_vib_off, R.string.cage_vib_always, R.string.cage_vib_inside, R.string.cage_vib_outside}, s.cageVib, v -> { s.cageVib = v; changed(); });
         else {
-            boolean yk = "yokonex".equals(c.kind);
-            addSeek(p, yk ? R.string.yk_cage_level : R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.cageLevel),
-                    v -> v == 0 ? "MAX" : String.valueOf(v), v -> { c.cageLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
-            if (s.cageDance || s.cageFollow || s.cageGest)
+            // Chalk Cage: the same per-box controls (same prefs) as the cage tab's "When outside the cage"
+            subTitle(p, R.string.cage_out_title);
+            addCageItems(p, CageSection.forDevice(c), this::buildControl);
+            if (!vib && (s.cageDance || s.cageFollow || s.cageGest)) {
+                boolean yk = "yokonex".equals(c.kind);
                 addSeek(p, yk ? R.string.yk_dance_level : R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.danceLevel),
                         v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { c.danceLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
+            }
         }
     }
 
