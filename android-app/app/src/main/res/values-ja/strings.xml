@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">%1$d件のアップロードをバックグラウンドで開始しました。ここに残っている動画は送信されていません。</item>
     </plurals>
-    <string name="vid_first">これが最初の動画です</string>
-    <string name="vid_last">これ以上動画はありません</string>
-    <string name="vid_loading_more">動画をさらに読み込んでいます…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints ボタン</string>
     <string name="paw_default_name">ボタン %1$d</string>

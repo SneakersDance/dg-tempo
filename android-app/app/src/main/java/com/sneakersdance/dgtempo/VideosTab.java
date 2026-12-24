@@ -415,8 +415,23 @@ final class VideosTab implements UploadService.Listener {
 
     // ---------------------------------------------------------------- disk copy of page 1
 
+    /**
+     * The disk copies of the signed-in account (a folder per session, "anon" signed out): a new
+     * account never reads the last one's lists, even before the old folder is deleted.
+     */
+    static String accountDir(android.content.Context c) {
+        String t = Session.get(c).token();
+        if (t == null) return "anon";
+        try {
+            byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(t.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < 8; i++) b.append(String.format(java.util.Locale.ROOT, "%02x", h[i]));
+            return b.toString();
+        } catch (java.security.NoSuchAlgorithmException e) { return "acct"; }
+    }
+
     private static java.io.File diskFile(android.content.Context c, String key) {
-        return new java.io.File(new java.io.File(c.getFilesDir(), "videos"), key.replace(':', '_') + ".json");
+        return new java.io.File(new java.io.File(new java.io.File(c.getFilesDir(), "videos"), accountDir(c)), key.replace(':', '_') + ".json");
     }
 
     static String readDisk(android.content.Context c, String key) {
@@ -451,13 +466,21 @@ final class VideosTab implements UploadService.Listener {
 
     private static final java.util.concurrent.ExecutorService DISK = java.util.concurrent.Executors.newSingleThreadExecutor();
 
-    /** Sign-out: the disk copies go too. */
+    /** Sign-in, sign-out or another account: every other account's disk copies go (the current folder stays). */
     static void clearDisk(android.content.Context c) {
         java.io.File dir = new java.io.File(c.getFilesDir(), "videos");
-        DISK.execute(() -> {
-            java.io.File[] fs = dir.listFiles();
-            if (fs != null) for (java.io.File f : fs) f.delete();
-        });
+        String keep = accountDir(c);
+        DISK.execute(() -> deleteAllBut(dir, keep));
+    }
+
+    private static void deleteAllBut(java.io.File dir, String keep) {
+        java.io.File[] fs = dir.listFiles();
+        if (fs == null) return;
+        for (java.io.File f : fs) {
+            if (f.getName().equals(keep)) continue;
+            if (f.isDirectory()) { deleteAllBut(f, null); }
+            f.delete();
+        }
     }
 
     /** Holds the tab weakly, so the static cache never keeps a finished activity alive. */

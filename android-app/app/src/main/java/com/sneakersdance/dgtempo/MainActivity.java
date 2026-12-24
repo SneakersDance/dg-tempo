@@ -666,6 +666,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (groupsTab != null) groupsTab.onSessionChanged();
         if (messagesTab != null) messagesTab.onSessionChanged();
         if (videosTab != null) videosTab.onSessionChanged();
+        ((TextView) findViewById(R.id.meName)).setText("");          // never the last account's name while /me loads
+        ((TextView) findViewById(R.id.meHandle)).setText("…");
         if (svc != null) { BeatService s = svc; new Thread(s::resetTriviaAccount, "trivia-reset").start(); }
         refreshMe();                               // Me, the tab bar and the community switches
         applyCommunityTabs();
@@ -845,7 +847,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     String sub = (handle != null ? "@" + handle : getString(R.string.me_no_handle))
                             + (since > 0 ? " · " + Lang.str(this, R.string.me_since,
                                 android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "")
-                            + (meUnverified ? " · " + getString(R.string.me_unverified) : "");
+                            + (meUnverified ? " · " + getString(R.string.me_unverified) : "")
+                            + (me.optString("email").isEmpty() ? "" : "\n" + me.optString("email"));   // who is signed in
                     ((TextView) findViewById(R.id.meName)).setText(name);
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");

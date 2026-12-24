@@ -701,9 +701,6 @@
         <item quantity="many">%1$d caricamenti sono partiti in background. I video ancora qui non sono stati inviati.</item>
         <item quantity="other">%1$d caricamenti sono partiti in background. I video ancora qui non sono stati inviati.</item>
     </plurals>
-    <string name="vid_first">Questo è il primo video</string>
-    <string name="vid_last">Non ci sono altri video</string>
-    <string name="vid_loading_more">Caricamento di altri video…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Pulsanti PawPrints</string>
     <string name="paw_default_name">Pulsante %1$d</string>

@@ -716,9 +716,6 @@
         <item quantity="many">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
         <item quantity="other">بدأت %1$d عملية رفع في الخلفية. الفيديوهات الباقية هنا لم تُرسل.</item>
     </plurals>
-    <string name="vid_first">هذا أول فيديو</string>
-    <string name="vid_last">لا مزيد من الفيديوهات</string>
-    <string name="vid_loading_more">جارٍ تحميل المزيد من الفيديوهات…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">أزرار PawPrints</string>
     <string name="paw_default_name">الزر %1$d</string>

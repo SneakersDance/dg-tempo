@@ -696,9 +696,6 @@
         <item quantity="one">Upakiaji %1$d umeanza chinichini. Video zilizobaki hapa hazijatumwa.</item>
         <item quantity="other">Upakiaji %1$d umeanza chinichini. Video zilizobaki hapa hazijatumwa.</item>
     </plurals>
-    <string name="vid_first">Hii ndiyo video ya kwanza</string>
-    <string name="vid_last">Hakuna video zaidi</string>
-    <string name="vid_loading_more">Inapakia video zaidi…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Vitufe vya PawPrints</string>
     <string name="paw_default_name">Kitufe %1$d</string>

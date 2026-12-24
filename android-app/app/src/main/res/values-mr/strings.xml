@@ -696,9 +696,6 @@
         <item quantity="one">%1$d अपलोड पार्श्वभूमीत सुरू झाले. इथे उरलेले व्हिडिओ पाठवले गेले नाहीत.</item>
         <item quantity="other">%1$d अपलोड पार्श्वभूमीत सुरू झाले. इथे उरलेले व्हिडिओ पाठवले गेले नाहीत.</item>
     </plurals>
-    <string name="vid_first">हा पहिला व्हिडिओ आहे</string>
-    <string name="vid_last">आणखी व्हिडिओ नाहीत</string>
-    <string name="vid_loading_more">आणखी व्हिडिओ लोड होत आहेत…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints बटणे</string>
     <string name="paw_default_name">बटण %1$d</string>

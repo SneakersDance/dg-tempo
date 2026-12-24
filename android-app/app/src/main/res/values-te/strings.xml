@@ -696,9 +696,6 @@
         <item quantity="one">%1$d అప్‌లోడ్ బ్యాక్‌గ్రౌండ్‌లో మొదలైంది. ఇక్కడ మిగిలిన వీడియోలు పంపబడలేదు.</item>
         <item quantity="other">%1$d అప్‌లోడ్‌లు బ్యాక్‌గ్రౌండ్‌లో మొదలయ్యాయి. ఇక్కడ మిగిలిన వీడియోలు పంపబడలేదు.</item>
     </plurals>
-    <string name="vid_first">ఇదే మొదటి వీడియో</string>
-    <string name="vid_last">ఇంకా వీడియోలు లేవు</string>
-    <string name="vid_loading_more">మరిన్ని వీడియోలు లోడ్ అవుతున్నాయి…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints బటన్‌లు</string>
     <string name="paw_default_name">బటన్ %1$d</string>

@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">업로드 %1$d개가 백그라운드에서 시작됐습니다. 여기 남은 동영상은 보내지 않았습니다.</item>
     </plurals>
-    <string name="vid_first">첫 번째 영상입니다</string>
-    <string name="vid_last">더 이상 영상이 없습니다</string>
-    <string name="vid_loading_more">영상을 더 불러오는 중…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">PawPrints 버튼</string>
     <string name="paw_default_name">버튼 %1$d</string>

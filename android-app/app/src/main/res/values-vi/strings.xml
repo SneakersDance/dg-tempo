@@ -691,9 +691,6 @@
     <plurals name="up_started_some">
         <item quantity="other">Đã bắt đầu %1$d lượt tải lên ở chế độ nền. Các video còn ở đây chưa được gửi.</item>
     </plurals>
-    <string name="vid_first">Đây là video đầu tiên</string>
-    <string name="vid_last">Không còn video nào</string>
-    <string name="vid_loading_more">Đang tải thêm video…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Nút PawPrints</string>
     <string name="paw_default_name">Nút %1$d</string>

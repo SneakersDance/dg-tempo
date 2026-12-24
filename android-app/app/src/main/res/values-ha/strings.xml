@@ -696,9 +696,6 @@
         <item quantity="one">Ɗorawa %1$d ta fara a bango. Ba a aika bidiyoyin da suke nan har yanzu ba.</item>
         <item quantity="other">Ɗorawa %1$d ta fara a bango. Ba a aika bidiyoyin da suke nan har yanzu ba.</item>
     </plurals>
-    <string name="vid_first">Wannan shi ne bidiyo na farko</string>
-    <string name="vid_last">Babu sauran bidiyo</string>
-    <string name="vid_loading_more">Ana lodo ƙarin bidiyo…</string>
     <!-- PawPrints buttons -->
     <string name="paw_section">Maɓallan PawPrints</string>
     <string name="paw_default_name">Maɓalli %1$d</string>
