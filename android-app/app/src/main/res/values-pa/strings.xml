@@ -656,7 +656,7 @@
     <string name="upl_keep">ਅੱਪਲੋਡ ਜਾਰੀ ਰੱਖੋ</string>
     <string name="upl_none">ਇਸ ਫ਼ੋਨ \'ਤੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ। ਚਾਕ ਕੇਜ ਵਿੱਚ ਫੁੱਲ ਸਕ੍ਰੀਨ \'ਤੇ ਇੱਕ ਰਿਕਾਰਡ ਕਰੋ।</string>
     <string name="upl_kept_until">%1$s ਨੂੰ ਐਪ ਤੋਂ ਮਿਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ</string>
-    <string name="upl_pick_phone">ਇਸ ਫ਼ੋਨ ਤੋਂ ਇੱਕ ਵੀਡੀਓ ਚੁਣੋ</string>
+    <string name="upl_pick_phone">ਇਸ ਫ਼ੋਨ ਤੋਂ ਵੀਡੀਓ ਚੁਣੋ</string>
     <string name="upl_kinds">ਚਾਕ ਕੇਜ ਵਿੱਚ ਬਣੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਚਾਕ ਕੇਜ ਵਜੋਂ ਸਾਂਝੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ ਕੋਈ ਹੋਰ ਵੀਡੀਓ ਵੀਡੀਓ ਵਜੋਂ ਸਾਂਝੀ ਹੁੰਦੀ ਹੈ। ਫਿਰ ਸਿਰਲੇਖ ਅਤੇ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ ਚੁਣੋ, ਅਤੇ ਤਿੰਨੇ ਸਹਿਮਤੀ ਬਿਆਨਾਂ ’ਤੇ ਟਿੱਕ ਕਰੋ।</string>
     <string name="cat_chalk_cage">ਚਾਕ ਕੇਜ</string>
     <string name="cat_video">ਵੀਡੀਓ</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">ਵੀਡੀਓ ਚਲਾਓ</string>
     <string name="up_mute">ਅਵਾਜ਼ ਬੰਦ ਕਰੋ</string>
     <string name="up_unmute">ਅਵਾਜ਼ ਚਾਲੂ ਕਰੋ</string>
+    <string name="up_card_n">ਵੀਡੀਓ %1$d / %2$d</string>
+    <string name="up_remove">ਇਹ ਵੀਡੀਓ ਹਟਾਓ</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$d ਵੀਡੀਓ ਸ਼ੇਅਰ ਕਰੋ</item>
+        <item quantity="other">%1$d ਵੀਡੀਓ ਸ਼ੇਅਰ ਕਰੋ</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$d ਵੀਡੀਓ ਅੱਪਲੋਡ ਕਰੋ</item>
+        <item quantity="other">%1$d ਵੀਡੀਓ ਅੱਪਲੋਡ ਕਰੋ</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d ਵੀਡੀਓ ਨੂੰ ਹਾਲੇ ਸਿਰਲੇਖ ਜਾਂ ਤਿੰਨੋਂ ਟਿੱਕਾਂ ਚਾਹੀਦੀਆਂ ਹਨ।</item>
+        <item quantity="other">%1$d ਵੀਡੀਓ ਨੂੰ ਹਾਲੇ ਸਿਰਲੇਖ ਜਾਂ ਤਿੰਨੋਂ ਟਿੱਕਾਂ ਚਾਹੀਦੀਆਂ ਹਨ।</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d ਵੀਡੀਓ ਇਸ ਤਰ੍ਹਾਂ ਸ਼ੇਅਰ ਨਹੀਂ ਹੋ ਸਕਦੇ (ਉਹਨਾਂ ਦਾ ਕਾਰਡ ਵੇਖੋ)। ਉਹਨਾਂ ਨੂੰ × ਨਾਲ ਹਟਾਓ।</item>
+        <item quantity="other">%1$d ਵੀਡੀਓ ਇਸ ਤਰ੍ਹਾਂ ਸ਼ੇਅਰ ਨਹੀਂ ਹੋ ਸਕਦੇ (ਉਹਨਾਂ ਦਾ ਕਾਰਡ ਵੇਖੋ)। ਉਹਨਾਂ ਨੂੰ × ਨਾਲ ਹਟਾਓ।</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d ਅੱਪਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਏ। ਜੋ ਵੀਡੀਓ ਹਾਲੇ ਇੱਥੇ ਹਨ, ਉਹ ਨਹੀਂ ਭੇਜੇ ਗਏ।</item>
+        <item quantity="other">%1$d ਅੱਪਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਏ। ਜੋ ਵੀਡੀਓ ਹਾਲੇ ਇੱਥੇ ਹਨ, ਉਹ ਨਹੀਂ ਭੇਜੇ ਗਏ।</item>
+    </plurals>
     <string name="vid_first">ਇਹ ਪਹਿਲੀ ਵੀਡੀਓ ਹੈ</string>
     <string name="vid_last">ਹੋਰ ਕੋਈ ਵੀਡੀਓ ਨਹੀਂ</string>
     <string name="vid_loading_more">ਹੋਰ ਵੀਡੀਓ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</string>

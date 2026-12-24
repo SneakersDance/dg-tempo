@@ -656,7 +656,7 @@
     <string name="upl_keep">అప్‌లోడ్ కొనసాగించండి</string>
     <string name="upl_none">ఈ ఫోన్‌లో రికార్డింగ్‌లు లేవు. సుద్ద బోనులో ఫుల్ స్క్రీన్‌లో ఒకటి రికార్డ్ చేయండి.</string>
     <string name="upl_kept_until">%1$s న యాప్ నుండి తొలగించబడుతుంది</string>
-    <string name="upl_pick_phone">ఈ ఫోన్ నుండి ఒక వీడియోను ఎంచుకోండి</string>
+    <string name="upl_pick_phone">ఈ ఫోన్ నుండి వీడియోలను ఎంచుకోండి</string>
     <string name="upl_kinds">సుద్ద బోనులో చేసిన రికార్డింగ్‌లు సుద్ద బోను‌గా షేర్ అవుతాయి. మీ ఫోన్‌లోని ఇతర ఏ వీడియో అయినా వీడియోగా షేర్ అవుతుంది. తర్వాత శీర్షికను, ఎవరు చూడవచ్చో ఎంచుకుని, మూడు సమ్మతి ప్రకటనలను టిక్ చేయండి.</string>
     <string name="cat_chalk_cage">సుద్ద బోను</string>
     <string name="cat_video">వీడియో</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">వీడియోను ప్లే చేయండి</string>
     <string name="up_mute">మ్యూట్ చేయండి</string>
     <string name="up_unmute">అన్‌మ్యూట్ చేయండి</string>
+    <string name="up_card_n">వీడియో %1$d / %2$d</string>
+    <string name="up_remove">ఈ వీడియోను తీసివేయండి</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$d వీడియోను షేర్ చేయండి</item>
+        <item quantity="other">%1$d వీడియోలను షేర్ చేయండి</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$d వీడియోను అప్‌లోడ్ చేయండి</item>
+        <item quantity="other">%1$d వీడియోలను అప్‌లోడ్ చేయండి</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d వీడియోకు ఇంకా శీర్షిక లేదా మూడు టిక్‌లు కావాలి.</item>
+        <item quantity="other">%1$d వీడియోలకు ఇంకా శీర్షిక లేదా మూడు టిక్‌లు కావాలి.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d వీడియోను ఇలాగే షేర్ చేయలేరు (దాని కార్డ్ చూడండి). × తో తీసివేయండి.</item>
+        <item quantity="other">%1$d వీడియోలను ఇలాగే షేర్ చేయలేరు (వాటి కార్డ్‌లు చూడండి). × తో తీసివేయండి.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d అప్‌లోడ్ బ్యాక్‌గ్రౌండ్‌లో మొదలైంది. ఇక్కడ మిగిలిన వీడియోలు పంపబడలేదు.</item>
+        <item quantity="other">%1$d అప్‌లోడ్‌లు బ్యాక్‌గ్రౌండ్‌లో మొదలయ్యాయి. ఇక్కడ మిగిలిన వీడియోలు పంపబడలేదు.</item>
+    </plurals>
     <string name="vid_first">ఇదే మొదటి వీడియో</string>
     <string name="vid_last">ఇంకా వీడియోలు లేవు</string>
     <string name="vid_loading_more">మరిన్ని వీడియోలు లోడ్ అవుతున్నాయి…</string>

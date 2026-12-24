@@ -656,7 +656,7 @@
     <string name="upl_keep">பதிவேற்றத்தைத் தொடர்</string>
     <string name="upl_none">இந்தப் போனில் பதிவுகள் இல்லை. சாக் கூண்டில் முழுத் திரையில் ஒன்றைப் பதிவுசெய்யுங்கள்.</string>
     <string name="upl_kept_until">%1$s அன்று ஆப்பிலிருந்து நீக்கப்படும்</string>
-    <string name="upl_pick_phone">இந்தப் போனிலிருந்து ஒரு வீடியோவைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="upl_pick_phone">இந்தப் போனிலிருந்து வீடியோக்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="upl_kinds">சாக் கூண்டில் எடுத்த பதிவுகள் சாக் கூண்டு எனப் பகிரப்படும். உங்கள் போனின் வேறு எந்த வீடியோவும் வீடியோ எனப் பகிரப்படும். அடுத்து தலைப்பையும் யார் பார்க்கலாம் என்பதையும் தேர்ந்தெடுத்து, மூன்று ஒப்புதல் கூற்றுகளையும் டிக் செய்யுங்கள்.</string>
     <string name="cat_chalk_cage">சாக் கூண்டு</string>
     <string name="cat_video">வீடியோ</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">வீடியோவை இயக்கு</string>
     <string name="up_mute">ஒலியடக்கு</string>
     <string name="up_unmute">ஒலியை இயக்கு</string>
+    <string name="up_card_n">வீடியோ %1$d / %2$d</string>
+    <string name="up_remove">இந்த வீடியோவை நீக்கு</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$d வீடியோவைப் பகிர்</item>
+        <item quantity="other">%1$d வீடியோக்களைப் பகிர்</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$d வீடியோவைப் பதிவேற்று</item>
+        <item quantity="other">%1$d வீடியோக்களைப் பதிவேற்று</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d வீடியோவுக்கு இன்னும் தலைப்பு அல்லது மூன்று டிக்குகள் தேவை.</item>
+        <item quantity="other">%1$d வீடியோக்களுக்கு இன்னும் தலைப்பு அல்லது மூன்று டிக்குகள் தேவை.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d வீடியோவை இப்படியே பகிர முடியாது (அதன் கார்டைப் பாருங்கள்). × மூலம் நீக்குங்கள்.</item>
+        <item quantity="other">%1$d வீடியோக்களை இப்படியே பகிர முடியாது (அவற்றின் கார்டுகளைப் பாருங்கள்). × மூலம் நீக்குங்கள்.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d பதிவேற்றம் பின்னணியில் தொடங்கியது. இங்கே மீதமுள்ள வீடியோக்கள் அனுப்பப்படவில்லை.</item>
+        <item quantity="other">%1$d பதிவேற்றங்கள் பின்னணியில் தொடங்கின. இங்கே மீதமுள்ள வீடியோக்கள் அனுப்பப்படவில்லை.</item>
+    </plurals>
     <string name="vid_first">இதுவே முதல் வீடியோ</string>
     <string name="vid_last">மேலும் வீடியோக்கள் இல்லை</string>
     <string name="vid_loading_more">மேலும் வீடியோக்கள் ஏற்றப்படுகின்றன…</string>

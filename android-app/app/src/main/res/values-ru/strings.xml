@@ -674,6 +674,38 @@
     <string name="up_preview_play">Воспроизвести видео</string>
     <string name="up_mute">Выключить звук</string>
     <string name="up_unmute">Включить звук</string>
+    <string name="up_card_n">Видео %1$d из %2$d</string>
+    <string name="up_remove">Убрать это видео</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Опубликовать %1$d видео</item>
+        <item quantity="few">Опубликовать %1$d видео</item>
+        <item quantity="many">Опубликовать %1$d видео</item>
+        <item quantity="other">Опубликовать %1$d видео</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Загрузить %1$d видео</item>
+        <item quantity="few">Загрузить %1$d видео</item>
+        <item quantity="many">Загрузить %1$d видео</item>
+        <item quantity="other">Загрузить %1$d видео</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d видео ещё нужно название или все три отметки.</item>
+        <item quantity="few">%1$d видео ещё нужны название или все три отметки.</item>
+        <item quantity="many">%1$d видео ещё нужны название или все три отметки.</item>
+        <item quantity="other">%1$d видео ещё нужны название или все три отметки.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d видео нельзя опубликовать в таком виде (см. его карточку). Уберите его кнопкой ×.</item>
+        <item quantity="few">%1$d видео нельзя опубликовать в таком виде (см. их карточки). Уберите их кнопкой ×.</item>
+        <item quantity="many">%1$d видео нельзя опубликовать в таком виде (см. их карточки). Уберите их кнопкой ×.</item>
+        <item quantity="other">%1$d видео нельзя опубликовать в таком виде (см. их карточки). Уберите их кнопкой ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d загрузка началась в фоне. Видео, которые остались здесь, не отправлены.</item>
+        <item quantity="few">%1$d загрузки начались в фоне. Видео, которые остались здесь, не отправлены.</item>
+        <item quantity="many">%1$d загрузок началось в фоне. Видео, которые остались здесь, не отправлены.</item>
+        <item quantity="other">%1$d загрузки началось в фоне. Видео, которые остались здесь, не отправлены.</item>
+    </plurals>
     <string name="vid_first">Это первое видео</string>
     <string name="vid_last">Больше видео нет</string>
     <string name="vid_loading_more">Загружаем ещё видео…</string>

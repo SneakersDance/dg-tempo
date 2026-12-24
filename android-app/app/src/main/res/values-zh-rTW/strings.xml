@@ -674,6 +674,23 @@
     <string name="up_preview_play">播放影片</string>
     <string name="up_mute">靜音</string>
     <string name="up_unmute">取消靜音</string>
+    <string name="up_card_n">第 %1$d 部，共 %2$d 部</string>
+    <string name="up_remove">移除這部影片</string>
+    <plurals name="up_form_title_n">
+        <item quantity="other">分享 %1$d 部影片</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="other">上傳 %1$d 部影片</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="other">還有 %1$d 部影片缺少標題或三項勾選。</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="other">%1$d 部影片無法照現狀分享（見其卡片），請點 × 移除。</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="other">已在背景開始 %1$d 個上傳。仍留在這裡的影片尚未傳送。</item>
+    </plurals>
     <string name="vid_first">這是第一部影片</string>
     <string name="vid_last">沒有更多影片了</string>
     <string name="vid_loading_more">正在載入更多影片…</string>

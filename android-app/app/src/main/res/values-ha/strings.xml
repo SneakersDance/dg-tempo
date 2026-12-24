@@ -656,7 +656,7 @@
     <string name="upl_keep">Ci gaba da ɗorawa</string>
     <string name="upl_none">Babu rikodi a wannan wayar. Yi ɗaya a Kejin Alli a cikakken allo.</string>
     <string name="upl_kept_until">Za a share daga manhajar ranar %1$s</string>
-    <string name="upl_pick_phone">Zaɓi bidiyo daga wannan wayar</string>
+    <string name="upl_pick_phone">Zaɓi bidiyoyi daga wannan wayar</string>
     <string name="upl_kinds">Rikodin da aka yi a Kejin Alli ana raba su a matsayin Kejin Alli. Duk wani bidiyo daga wayarka ana raba shi a matsayin Bidiyo. Sannan ka zaɓi suna da waɗanda za su iya kallo, ka kuma yi alama a kan bayanan yarda guda uku.</string>
     <string name="cat_chalk_cage">Kejin Alli</string>
     <string name="cat_video">Bidiyo</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">Kunna bidiyon</string>
     <string name="up_mute">Kashe sauti</string>
     <string name="up_unmute">Kunna sauti</string>
+    <string name="up_card_n">Bidiyo %1$d cikin %2$d</string>
+    <string name="up_remove">Cire wannan bidiyon</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Raba bidiyo %1$d</item>
+        <item quantity="other">Raba bidiyo %1$d</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Ɗora bidiyo %1$d</item>
+        <item quantity="other">Ɗora bidiyo %1$d</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">Bidiyo %1$d har yanzu suna buƙatar take ko alamomi ukun.</item>
+        <item quantity="other">Bidiyo %1$d har yanzu suna buƙatar take ko alamomi ukun.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">Ba za a iya raba bidiyo %1$d kamar yadda suke ba (duba katinsu). Cire su da ×.</item>
+        <item quantity="other">Ba za a iya raba bidiyo %1$d kamar yadda suke ba (duba katinsu). Cire su da ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">Ɗorawa %1$d ta fara a bango. Ba a aika bidiyoyin da suke nan har yanzu ba.</item>
+        <item quantity="other">Ɗorawa %1$d ta fara a bango. Ba a aika bidiyoyin da suke nan har yanzu ba.</item>
+    </plurals>
     <string name="vid_first">Wannan shi ne bidiyo na farko</string>
     <string name="vid_last">Babu sauran bidiyo</string>
     <string name="vid_loading_more">Ana lodo ƙarin bidiyo…</string>

@@ -64,6 +64,40 @@ public class LanguagesTest {
         assertEquals("locales_config.xml and Lang.java", listed, config);
     }
 
+    /** Every language has every <plurals>, each with an "other" form and the English placeholders in every form. */
+    @Test public void everyLanguageHasThePlurals() throws Exception {
+        Map<String, List<Element>> en = plurals("values");
+        assertFalse(en.isEmpty());
+        for (File d : Objects.requireNonNull(RES.listFiles())) {
+            if (!new File(d, "strings.xml").exists()) continue;
+            Map<String, List<Element>> m = plurals(d.getName());
+            assertEquals(d.getName(), en.keySet(), m.keySet());
+            for (String k : en.keySet()) {
+                List<String> want = specs(en.get(k).get(0));
+                Set<String> quantities = new HashSet<>();
+                for (Element item : m.get(k)) {
+                    assertTrue(d.getName() + " " + k + " has a quantity twice", quantities.add(item.getAttribute("quantity")));
+                    assertEquals(d.getName() + " " + k + " " + item.getAttribute("quantity"), want, specs(item));
+                    assertFalse(d.getName() + " " + k + " is empty", item.getTextContent().trim().isEmpty());
+                }
+                assertTrue(d.getName() + " " + k + " has no \"other\"", quantities.contains("other"));
+            }
+        }
+    }
+
+    private static Map<String, List<Element>> plurals(String dir) throws Exception {
+        Map<String, List<Element>> m = new TreeMap<>();
+        NodeList l = read(new File(RES, dir + "/strings.xml"), "plurals");
+        for (int i = 0; i < l.getLength(); i++) {
+            Element e = (Element) l.item(i);
+            List<Element> items = new ArrayList<>();
+            NodeList it = e.getElementsByTagName("item");
+            for (int j = 0; j < it.getLength(); j++) items.add((Element) it.item(j));
+            assertNull(dir + " has " + e.getAttribute("name") + " twice", m.put(e.getAttribute("name"), items));
+        }
+        return m;
+    }
+
     @Test public void everyWaveformHasAName() throws Exception {
         Set<String> names = strings("values").keySet();
         assertTrue(names.contains("wf_" + Waveforms.SIMPLE_ID.toLowerCase(Locale.ROOT)));
@@ -77,7 +111,7 @@ public class LanguagesTest {
             if (!f.exists()) continue;
             assertEquals(d.getName(), 1, read(f, "string-array").getLength());
             Set<String> names = new HashSet<>();
-            NodeList l = read(f, "item");
+            NodeList l = ((Element) read(f, "string-array").item(0)).getElementsByTagName("item");   // not the <plurals> items
             for (int i = 0; i < l.getLength(); i++) names.add(l.item(i).getTextContent().trim());
             assertFalse(d.getName(), names.contains(""));
             assertEquals(d.getName(), GestureLib.BUILT_IN.length, names.size());

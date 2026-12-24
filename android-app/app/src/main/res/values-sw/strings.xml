@@ -674,6 +674,28 @@
     <string name="up_preview_play">Cheza video</string>
     <string name="up_mute">Zima sauti</string>
     <string name="up_unmute">Washa sauti</string>
+    <string name="up_card_n">Video %1$d kati ya %2$d</string>
+    <string name="up_remove">Ondoa video hii</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Shiriki video %1$d</item>
+        <item quantity="other">Shiriki video %1$d</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Pakia video %1$d</item>
+        <item quantity="other">Pakia video %1$d</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">Video %1$d bado inahitaji kichwa au alama zote tatu.</item>
+        <item quantity="other">Video %1$d bado zinahitaji kichwa au alama zote tatu.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">Video %1$d haiwezi kushirikiwa hivi (tazama kadi yake). Iondoe kwa ×.</item>
+        <item quantity="other">Video %1$d haziwezi kushirikiwa hivi (tazama kadi zao). Ziondoe kwa ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">Upakiaji %1$d umeanza chinichini. Video zilizobaki hapa hazijatumwa.</item>
+        <item quantity="other">Upakiaji %1$d umeanza chinichini. Video zilizobaki hapa hazijatumwa.</item>
+    </plurals>
     <string name="vid_first">Hii ndiyo video ya kwanza</string>
     <string name="vid_last">Hakuna video zaidi</string>
     <string name="vid_loading_more">Inapakia video zaidi…</string>

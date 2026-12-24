@@ -656,7 +656,7 @@
     <string name="upl_keep">अपलोड सुरू ठेवा</string>
     <string name="upl_none">या फोनवर कोणतेही रेकॉर्डिंग नाही. चॉक केजमध्ये फुल स्क्रीनवर एक रेकॉर्ड करा.</string>
     <string name="upl_kept_until">%1$s रोजी ॲपमधून हटवले जाईल</string>
-    <string name="upl_pick_phone">या फोनमधून एक व्हिडिओ निवडा</string>
+    <string name="upl_pick_phone">या फोनमधून व्हिडिओ निवडा</string>
     <string name="upl_kinds">चॉक केजमध्ये केलेली रेकॉर्डिंग चॉक केज म्हणून शेअर होतात. तुमच्या फोनमधील इतर कोणताही व्हिडिओ व्हिडिओ म्हणून शेअर होतो. त्यानंतर शीर्षक आणि कोण पाहू शकेल ते निवडा, आणि तीन संमती विधानांवर टिक करा.</string>
     <string name="cat_chalk_cage">चॉक केज</string>
     <string name="cat_video">व्हिडिओ</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">व्हिडिओ चालवा</string>
     <string name="up_mute">आवाज बंद करा</string>
     <string name="up_unmute">आवाज सुरू करा</string>
+    <string name="up_card_n">व्हिडिओ %1$d / %2$d</string>
+    <string name="up_remove">हा व्हिडिओ काढा</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$d व्हिडिओ शेअर करा</item>
+        <item quantity="other">%1$d व्हिडिओ शेअर करा</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$d व्हिडिओ अपलोड करा</item>
+        <item quantity="other">%1$d व्हिडिओ अपलोड करा</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d व्हिडिओंना अजून शीर्षक किंवा तिन्ही टिक हवे आहेत.</item>
+        <item quantity="other">%1$d व्हिडिओंना अजून शीर्षक किंवा तिन्ही टिक हवे आहेत.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d व्हिडिओ असेच शेअर करता येणार नाहीत (त्यांचे कार्ड पाहा). ते × ने काढा.</item>
+        <item quantity="other">%1$d व्हिडिओ असेच शेअर करता येणार नाहीत (त्यांचे कार्ड पाहा). ते × ने काढा.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d अपलोड पार्श्वभूमीत सुरू झाले. इथे उरलेले व्हिडिओ पाठवले गेले नाहीत.</item>
+        <item quantity="other">%1$d अपलोड पार्श्वभूमीत सुरू झाले. इथे उरलेले व्हिडिओ पाठवले गेले नाहीत.</item>
+    </plurals>
     <string name="vid_first">हा पहिला व्हिडिओ आहे</string>
     <string name="vid_last">आणखी व्हिडिओ नाहीत</string>
     <string name="vid_loading_more">आणखी व्हिडिओ लोड होत आहेत…</string>

@@ -656,7 +656,7 @@
     <string name="upl_keep">Continuer l’envoi</string>
     <string name="upl_none">Aucun enregistrement sur ce téléphone. Enregistres-en un dans la Cage de craie en plein écran.</string>
     <string name="upl_kept_until">Supprimé de l’appli le %1$s</string>
-    <string name="upl_pick_phone">Choisir une vidéo de ce téléphone</string>
+    <string name="upl_pick_phone">Choisir des vidéos de ce téléphone</string>
     <string name="upl_kinds">Les enregistrements faits dans la Cage de craie sont partagés comme Cage de craie. Toute autre vidéo de ton téléphone est partagée comme Vidéo. Ensuite tu choisis un titre et qui peut regarder, et tu coches les trois déclarations de consentement.</string>
     <string name="cat_chalk_cage">Cage de craie</string>
     <string name="cat_video">Vidéo</string>
@@ -674,6 +674,33 @@
     <string name="up_preview_play">Lire la vidéo</string>
     <string name="up_mute">Couper le son</string>
     <string name="up_unmute">Activer le son</string>
+    <string name="up_card_n">Vidéo %1$d sur %2$d</string>
+    <string name="up_remove">Retirer cette vidéo</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Partager %1$d vidéo</item>
+        <item quantity="many">Partager %1$d vidéos</item>
+        <item quantity="other">Partager %1$d vidéos</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Envoyer %1$d vidéo</item>
+        <item quantity="many">Envoyer %1$d vidéos</item>
+        <item quantity="other">Envoyer %1$d vidéos</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">Il manque encore un titre ou les trois coches à %1$d vidéo.</item>
+        <item quantity="many">Il manque encore un titre ou les trois coches à %1$d vidéos.</item>
+        <item quantity="other">Il manque encore un titre ou les trois coches à %1$d vidéos.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d vidéo ne peut pas être partagée telle quelle (voir sa carte). Retire-la avec ×.</item>
+        <item quantity="many">%1$d vidéos ne peuvent pas être partagées telles quelles (voir leurs cartes). Retire-les avec ×.</item>
+        <item quantity="other">%1$d vidéos ne peuvent pas être partagées telles quelles (voir leurs cartes). Retire-les avec ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d envoi a commencé en arrière-plan. Les vidéos encore ici n’ont pas été envoyées.</item>
+        <item quantity="many">%1$d envois ont commencé en arrière-plan. Les vidéos encore ici n’ont pas été envoyées.</item>
+        <item quantity="other">%1$d envois ont commencé en arrière-plan. Les vidéos encore ici n’ont pas été envoyées.</item>
+    </plurals>
     <string name="vid_first">C’est la première vidéo</string>
     <string name="vid_last">Plus d’autres vidéos</string>
     <string name="vid_loading_more">Chargement d’autres vidéos…</string>

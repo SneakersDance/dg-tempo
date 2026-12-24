@@ -656,7 +656,7 @@
     <string name="upl_keep">اپ لوڈ جاری رکھیں</string>
     <string name="upl_none">اس فون پر کوئی ریکارڈنگ نہیں۔ چاک پنجرہ میں فل اسکرین پر ایک ریکارڈ کریں۔</string>
     <string name="upl_kept_until">%1$s کو ایپ سے حذف ہو جائے گی</string>
-    <string name="upl_pick_phone">اس فون سے ایک ویڈیو چنیں</string>
+    <string name="upl_pick_phone">اس فون سے ویڈیوز چنیں</string>
     <string name="upl_kinds">چاک پنجرہ میں بنی ریکارڈنگز چاک پنجرہ کے طور پر شیئر ہوتی ہیں۔ آپ کے فون کی کوئی بھی دوسری ویڈیو ویڈیو کے طور پر شیئر ہوتی ہے۔ اس کے بعد عنوان اور کون دیکھ سکتا ہے چنیں، اور رضامندی کے تینوں بیانات پر نشان لگائیں۔</string>
     <string name="cat_chalk_cage">چاک پنجرہ</string>
     <string name="cat_video">ویڈیو</string>
@@ -674,6 +674,28 @@
     <string name="up_preview_play">ویڈیو چلائیں</string>
     <string name="up_mute">آواز بند کریں</string>
     <string name="up_unmute">آواز کھولیں</string>
+    <string name="up_card_n">ویڈیو %1$d / %2$d</string>
+    <string name="up_remove">یہ ویڈیو ہٹائیں</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">%1$d ویڈیو شیئر کریں</item>
+        <item quantity="other">%1$d ویڈیو شیئر کریں</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">%1$d ویڈیو اپ لوڈ کریں</item>
+        <item quantity="other">%1$d ویڈیو اپ لوڈ کریں</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d ویڈیو کو ابھی بھی عنوان یا تینوں نشان چاہییں۔</item>
+        <item quantity="other">%1$d ویڈیو کو ابھی بھی عنوان یا تینوں نشان چاہییں۔</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d ویڈیو اس حالت میں شیئر نہیں ہو سکتیں (ان کا کارڈ دیکھیں)۔ انہیں × سے ہٹائیں۔</item>
+        <item quantity="other">%1$d ویڈیو اس حالت میں شیئر نہیں ہو سکتیں (ان کا کارڈ دیکھیں)۔ انہیں × سے ہٹائیں۔</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d اپ لوڈ پس منظر میں شروع ہو گئے۔ جو ویڈیوز ابھی یہاں ہیں وہ نہیں بھیجی گئیں۔</item>
+        <item quantity="other">%1$d اپ لوڈ پس منظر میں شروع ہو گئے۔ جو ویڈیوز ابھی یہاں ہیں وہ نہیں بھیجی گئیں۔</item>
+    </plurals>
     <string name="vid_first">یہ پہلی ویڈیو ہے</string>
     <string name="vid_last">مزید کوئی ویڈیو نہیں</string>
     <string name="vid_loading_more">مزید ویڈیوز لوڈ ہو رہی ہیں…</string>

@@ -656,7 +656,7 @@
     <string name="upl_keep">Tiếp tục tải lên</string>
     <string name="upl_none">Không có bản ghi nào trên điện thoại này. Hãy ghi một bản trong Lồng Phấn ở chế độ toàn màn hình.</string>
     <string name="upl_kept_until">Sẽ bị xóa khỏi ứng dụng vào %1$s</string>
-    <string name="upl_pick_phone">Chọn một video từ điện thoại này</string>
+    <string name="upl_pick_phone">Chọn video từ điện thoại này</string>
     <string name="upl_kinds">Bản ghi làm trong Lồng Phấn được chia sẻ ở mục Lồng Phấn. Mọi video khác trên điện thoại được chia sẻ ở mục Video. Tiếp theo, bạn chọn tiêu đề và ai được xem, rồi đánh dấu ba tuyên bố đồng ý.</string>
     <string name="cat_chalk_cage">Lồng Phấn</string>
     <string name="cat_video">Video</string>
@@ -674,6 +674,23 @@
     <string name="up_preview_play">Phát video</string>
     <string name="up_mute">Tắt tiếng</string>
     <string name="up_unmute">Bật tiếng</string>
+    <string name="up_card_n">Video %1$d / %2$d</string>
+    <string name="up_remove">Bỏ video này</string>
+    <plurals name="up_form_title_n">
+        <item quantity="other">Chia sẻ %1$d video</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="other">Tải lên %1$d video</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="other">%1$d video vẫn cần tiêu đề hoặc đủ ba dấu tích.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="other">%1$d video không thể chia sẻ như hiện tại (xem thẻ của video). Bỏ bằng nút ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="other">Đã bắt đầu %1$d lượt tải lên ở chế độ nền. Các video còn ở đây chưa được gửi.</item>
+    </plurals>
     <string name="vid_first">Đây là video đầu tiên</string>
     <string name="vid_last">Không còn video nào</string>
     <string name="vid_loading_more">Đang tải thêm video…</string>

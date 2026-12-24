@@ -656,7 +656,7 @@
     <string name="upl_keep">Continuar enviando</string>
     <string name="upl_none">Nenhuma gravação neste celular. Grave uma na Jaula de giz em tela cheia.</string>
     <string name="upl_kept_until">Apagado do app em %1$s</string>
-    <string name="upl_pick_phone">Escolher um vídeo deste celular</string>
+    <string name="upl_pick_phone">Escolher vídeos deste celular</string>
     <string name="upl_kinds">Gravações feitas na Jaula de giz são compartilhadas como Jaula de giz. Qualquer outro vídeo do seu celular é compartilhado como Vídeo. Depois você escolhe um título e quem pode assistir, e marca as três declarações de consentimento.</string>
     <string name="cat_chalk_cage">Jaula de giz</string>
     <string name="cat_video">Vídeo</string>
@@ -674,6 +674,33 @@
     <string name="up_preview_play">Reproduzir o vídeo</string>
     <string name="up_mute">Silenciar</string>
     <string name="up_unmute">Ativar som</string>
+    <string name="up_card_n">Vídeo %1$d de %2$d</string>
+    <string name="up_remove">Remover este vídeo</string>
+    <plurals name="up_form_title_n">
+        <item quantity="one">Compartilhar %1$d vídeo</item>
+        <item quantity="many">Compartilhar %1$d vídeos</item>
+        <item quantity="other">Compartilhar %1$d vídeos</item>
+    </plurals>
+    <plurals name="up_send_n">
+        <item quantity="one">Enviar %1$d vídeo</item>
+        <item quantity="many">Enviar %1$d vídeos</item>
+        <item quantity="other">Enviar %1$d vídeos</item>
+    </plurals>
+    <plurals name="up_need_more">
+        <item quantity="one">%1$d vídeo ainda precisa de um título ou das três marcações.</item>
+        <item quantity="many">%1$d vídeos ainda precisam de um título ou das três marcações.</item>
+        <item quantity="other">%1$d vídeos ainda precisam de um título ou das três marcações.</item>
+    </plurals>
+    <plurals name="up_cannot_share">
+        <item quantity="one">%1$d vídeo não pode ser compartilhado assim (veja o cartão dele). Remova com ×.</item>
+        <item quantity="many">%1$d vídeos não podem ser compartilhados assim (veja os cartões deles). Remova com ×.</item>
+        <item quantity="other">%1$d vídeos não podem ser compartilhados assim (veja os cartões deles). Remova com ×.</item>
+    </plurals>
+    <plurals name="up_started_some">
+        <item quantity="one">%1$d envio começou em segundo plano. Os vídeos que ainda estão aqui não foram enviados.</item>
+        <item quantity="many">%1$d envios começaram em segundo plano. Os vídeos que ainda estão aqui não foram enviados.</item>
+        <item quantity="other">%1$d envios começaram em segundo plano. Os vídeos que ainda estão aqui não foram enviados.</item>
+    </plurals>
     <string name="vid_first">Este é o primeiro vídeo</string>
     <string name="vid_last">Não há mais vídeos</string>
     <string name="vid_loading_more">Carregando mais vídeos…</string>

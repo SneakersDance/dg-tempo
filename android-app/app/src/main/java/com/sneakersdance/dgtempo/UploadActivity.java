@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.Gravity;
@@ -42,8 +43,21 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
     private LinearLayout jobsBox, lastBox, filesBox;
     private final Map<String, View[]> jobViews = new HashMap<>();     // id → {card, title, bar, pct, state, cancel}
     private int cText, cMuted, cAccent;
-    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideo =
-            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> { if (uri != null) picked(uri); });
+    /** Several videos at once (one card each in the form); picking one still works. */
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideos =
+            registerForActivityResult(new ActivityResultContracts.PickMultipleVisualMedia(pickMax()), uris -> { if (uris != null && !uris.isEmpty()) picked(uris); });
+
+    /** The picker refuses a limit over the system's own (MediaStore.getPickImagesMaxLimit) where the system picker is used. */
+    @android.annotation.SuppressLint({"NewApi", "ClassVerificationFailure"})
+    private static int pickMax() {
+        int sys = 0;
+        try {
+            if (Build.VERSION.SDK_INT >= 33
+                    || (Build.VERSION.SDK_INT >= 30 && android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.R) >= 2))
+                sys = android.provider.MediaStore.getPickImagesMaxLimit();
+        } catch (Throwable ignored) {}
+        return UploadBatch.pickMax(sys);
+    }
 
     private int dp(int x) { return Math.round(x * getResources().getDisplayMetrics().density); }
 
@@ -100,7 +114,7 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
         pick.setText(R.string.upl_pick_phone);
         pick.setOnClickListener(x -> {
             try {
-                pickVideo.launch(new PickVisualMediaRequest.Builder()
+                pickVideos.launch(new PickVisualMediaRequest.Builder()
                         .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE).build());
             } catch (android.content.ActivityNotFoundException e) {
                 android.widget.Toast.makeText(this, R.string.upl_unreadable, android.widget.Toast.LENGTH_LONG).show();
@@ -289,6 +303,6 @@ public final class UploadActivity extends AppCompatActivity implements UploadSer
 
     // ---------------------------------------------------------------- a video from the phone
 
-    /** Opens the form at once: it reads the video's length, size and still itself, and says there if it is over the limits. */
-    private void picked(Uri uri) { if (!isFinishing()) UploadForm.show(this, uri); }
+    /** Opens the form at once, a card per video: it reads each one's length, size and still itself, and says there if one is over the limits. */
+    private void picked(List<Uri> uris) { if (!isFinishing()) UploadForm.showPicked(this, uris); }
 }
