@@ -250,6 +250,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (inFullCage) exitFullCage();
+                else if (triviaPage != null && triviaPage.back()) { /* closed Trivia full screen */ }
                 else if (tab == T_GROUPS && groupsTab != null && groupsTab.back()) { /* closed a Groups screen */ }
                 else if (tab == T_MESSAGES && messagesTab != null && messagesTab.back()) { /* closed a Messages screen */ }
                 else if (tab != T_SESSION) showSection(T_SESSION);
@@ -496,6 +497,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         inPip = isInPip;
         pipView.setVisibility(isInPip ? View.VISIBLE : View.GONE);
         mainRoot.setVisibility(isInPip ? View.GONE : View.VISIBLE);
+        if (triviaPage != null) triviaPage.pip(isInPip);
         pipTimer.removeCallbacks(pipTick);
         if (isInPip) pipTimer.post(pipTick);        // own refresh loop: independent of service callbacks while paused
         reportSelfWindow();
@@ -1242,6 +1244,18 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         showPreview();
         refreshCageButtons();
         updateCageStatus();
+    }
+
+    /** The window's top layer, where full-screen views go over everything. */
+    ViewGroup screenRoot() { return (ViewGroup) mainRoot.getParent(); }
+
+    /** Full screen hides the status and navigation bars (a swipe shows them for a moment), as full-screen Chalk Cage. */
+    void immersive(boolean on) {
+        androidx.core.view.WindowInsetsControllerCompat ic = androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (on) {
+            ic.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            ic.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
+        } else ic.show(androidx.core.view.WindowInsetsCompat.Type.systemBars());
     }
 
     private void exitFullCage() {

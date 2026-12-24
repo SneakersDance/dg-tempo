@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">Oui : l’état et la mini-fenêtre affichent la limite aléatoire en cours à côté du temps écoulé, p. ex. ⏳ 12/23s, pour que la personne qui saute puisse jouer avec. Non : seul le temps écoulé est affiché et la limite reste le secret de la personne aux commandes.</string>
     <string name="cage_full">CAMÉRA EN PLEIN ÉCRAN</string>
     <string name="cage_exit_full">QUITTER LE PLEIN ÉCRAN</string>
+    <string name="tr_full">PLEIN ÉCRAN</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">Fais glisser pour retracer le cadre s’il n’est pas fixé</string>
     <string name="btn_arm_short">ARMER</string>
     <string name="ov_dancing">ÇA DANSE</string>

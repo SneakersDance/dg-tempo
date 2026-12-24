@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">عند التشغيل: يعرض سطر الحالة والنافذة المصغّرة الحد العشوائي الحالي بجانب الوقت المنقضي، مثل ⏳ 12/23s، ليتمكن من يقفز من اللعب على أساسه. عند التعطيل: يظهر الوقت المنقضي فقط ويبقى الحد سرًّا لدى من يتحكم.</string>
     <string name="cage_full">الكاميرا بملء الشاشة</string>
     <string name="cage_exit_full">إنهاء ملء الشاشة</string>
+    <string name="tr_full">ملء الشاشة</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">اسحب لإعادة رسم المربع ما دام غير مثبّت</string>
     <string name="btn_arm_short">تفعيل</string>
     <string name="ov_dancing">رقص</string>

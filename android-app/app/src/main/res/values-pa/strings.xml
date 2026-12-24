@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">ਚਾਲੂ: ਸਟੇਟਸ ਤੇ ਮਿੰਨੀ ਵਿੰਡੋ ਵਿੱਚ ਬੀਤੇ ਸਮੇਂ ਦੇ ਨਾਲ ਮੌਜੂਦਾ ਰੈਂਡਮ ਲਿਮਿਟ ਦਿਸਦੀ ਹੈ, ਜਿਵੇਂ ⏳ 12/23s, ਤਾਂ ਜੋ ਛਾਲਾਂ ਮਾਰਨ ਵਾਲਾ ਉਸ ਮੁਤਾਬਕ ਖੇਡ ਸਕੇ। ਬੰਦ: ਸਿਰਫ਼ ਬੀਤਿਆ ਸਮਾਂ ਦਿਸਦਾ ਹੈ ਤੇ ਲਿਮਿਟ ਕੰਟਰੋਲ ਕਰਨ ਵਾਲੇ ਦਾ ਭੇਤ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="cage_full">ਫੁੱਲ ਸਕ੍ਰੀਨ ਕੈਮਰਾ</string>
     <string name="cage_exit_full">ਫੁੱਲ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ</string>
+    <string name="tr_full">ਫੁੱਲ ਸਕ੍ਰੀਨ</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">ਅਨਲੌਕ ਹੋਣ ’ਤੇ ਬਾਕਸ ਦੁਬਾਰਾ ਬਣਾਉਣ ਲਈ ਖਿੱਚੋ</string>
     <string name="btn_arm_short">ਚਾਲੂ ਕਰੋ</string>
     <string name="ov_dancing">ਡਾਂਸ ਜਾਰੀ</string>

@@ -70,12 +70,24 @@ final class ChalkRecorder {
 
     boolean recording() { return recording != null; }
 
+    /**
+     * The shape every camera stream of a recording game uses (preview, analysis, video): 16:9, which is 9:16 upright,
+     * so the preview shows what is recorded and boxes drawn over it match the video.
+     */
+    static androidx.camera.core.resolutionselector.ResolutionSelector shape(android.util.Size size) {
+        androidx.camera.core.resolutionselector.ResolutionSelector.Builder b = new androidx.camera.core.resolutionselector.ResolutionSelector.Builder()
+                .setAspectRatioStrategy(androidx.camera.core.resolutionselector.AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY);
+        if (size != null) b.setResolutionStrategy(new androidx.camera.core.resolutionselector.ResolutionStrategy(size,
+                androidx.camera.core.resolutionselector.ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER));
+        return b.build();
+    }
+
     /** The use case to bind next to preview and analysis; made once per recording. */
     VideoCapture<Recorder> capture() {
         if (capture == null) {
             Recorder rec = new Recorder.Builder()
                     .setQualitySelector(QualitySelector.from(Quality.HD, FallbackStrategy.lowerQualityOrHigherThan(Quality.SD)))
-                    .setAspectRatio(AspectRatio.RATIO_4_3)
+                    .setAspectRatio(AspectRatio.RATIO_16_9)       // 9:16 upright, the shape of phone videos
                     .setTargetVideoEncodingBitRate(4_000_000)
                     .build();
             capture = new VideoCapture.Builder<>(rec)
@@ -114,7 +126,7 @@ final class ChalkRecorder {
         Bitmap o = source.overlay();
         if (o != null && !o.isRecycled()) c.drawBitmap(o, null, new RectF(0, 0, uw, uh), bmp);
         if (watermark) {
-            mark.setTextSize(uh * 0.028f);
+            mark.setTextSize(Math.min(uh * 0.028f, uw * 0.03f));   // by width too: a tall 9:16 frame must not make it run across the corner text
             String s = "DG Tempo · sneakersdance.com";
             // Top-right: the bottom corners hold the read-out panels.
             c.drawText(s, uw - mark.measureText(s) - uw * 0.03f, uh * 0.025f + mark.getTextSize(), mark);

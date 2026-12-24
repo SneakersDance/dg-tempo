@@ -9,7 +9,7 @@
     <string name="paw_sim_press">Press</string>
     <string name="tr_hint">STEM questions with three answers. Press button A, B or C (or tap on screen). Right: \"Correct!\" and Opossum vibration as a reward. Wrong or too slow: a countdown, then a shock at the MAX set in the app.</string>
     <string name="tr_film">Film the player</string>
-    <string name="tr_film_hint">Front camera, with the question and answers drawn over the video. When the game ends you can save it, or upload it to shared videos in the Trivia category.</string>
+    <string name="tr_film_hint">Front or back camera (FLIP CAMERA: a co-player can film with the back one), with the question and answers drawn over the video. Starting the game records by itself; ● REC starts or stops it at any time. When a recording ends you can save it, or upload it to shared videos in the Trivia category.</string>
     <string name="tr_configs">Configs</string>
     <string name="tr_delay">Delay before the shock</string>
     <string name="tr_delay_hint">After a wrong answer (or when time runs out) the voice counts down for this long, then the shock starts. 0 = at once.</string>

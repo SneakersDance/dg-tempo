@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">آن: اسٹیٹس اور چھوٹی ونڈو گزرے ہوئے وقت کے ساتھ موجودہ رینڈم حد دکھاتی ہیں، مثلاً ⏳ 12/23s، تاکہ اچھلنے والا اس کے مطابق کھیل سکے۔ آف: صرف گزرا ہوا وقت نظر آتا ہے اور حد کنٹرول کرنے والے فرد کا راز رہتی ہے۔</string>
     <string name="cage_full">فل اسکرین کیمرا</string>
     <string name="cage_exit_full">فل اسکرین ختم</string>
+    <string name="tr_full">فل اسکرین</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">باکس لاک نہ ہو تو اسے دوبارہ بنانے کے لیے گھسیٹیں</string>
     <string name="btn_arm_short">فعال کریں</string>
     <string name="ov_dancing">ڈانس جاری</string>
