@@ -175,7 +175,7 @@ public final class Settings {
     // ---- Multiple Choice Trivia (mode 3): docs fix-plans/5-trivia-mode.md. Per box: DeviceCfg.triviaShock / triviaLevel / triviaReward.
     public int triviaDelayS = TriviaGame.DELAY_DEFAULT, triviaShockS = TriviaGame.SHOCK_DEFAULT, triviaAnswerS = TriviaGame.ANSWER_DEFAULT,
             triviaRewardS = TriviaGame.REWARD_DEFAULT;
-    public boolean triviaRead = true, triviaTapToo = false, triviaFilm = false;
+    public boolean triviaRead = true, triviaTapToo = false, triviaFilm = false, triviaFront = true;   // triviaFront: the selfie camera films
     public String triviaTopics = "science,technology,engineering,math,mine", triviaDifficulty = TriviaStore.ANY;
     public String triviaLetters = "";                      // ButtonLetters.save(): which button is A, B, C
     public java.util.Set<String> triviaTopicSet() {
@@ -334,7 +334,7 @@ public final class Settings {
         s.triviaShockS = TriviaGame.clamp(p.getInt("triviaShockS", s.triviaShockS), TriviaGame.SHOCK_MIN, TriviaGame.SHOCK_MAX);
         s.triviaAnswerS = TriviaGame.clamp(p.getInt("triviaAnswerS", s.triviaAnswerS), TriviaGame.ANSWER_MIN, TriviaGame.ANSWER_MAX);
         s.triviaRewardS = TriviaGame.clamp(p.getInt("triviaRewardS", s.triviaRewardS), TriviaGame.REWARD_MIN, TriviaGame.REWARD_MAX);
-        s.triviaRead = p.getBoolean("triviaRead", true); s.triviaTapToo = p.getBoolean("triviaTapToo", false); s.triviaFilm = p.getBoolean("triviaFilm", false);
+        s.triviaRead = p.getBoolean("triviaRead", true); s.triviaTapToo = p.getBoolean("triviaTapToo", false); s.triviaFilm = p.getBoolean("triviaFilm", false); s.triviaFront = p.getBoolean("triviaFront", true);
         s.triviaTopics = p.getString("triviaTopics", s.triviaTopics); s.triviaDifficulty = p.getString("triviaDifficulty", s.triviaDifficulty);
         s.triviaLetters = p.getString("triviaLetters", "");
         s.cageVideoW = p.getFloat("cageVideoW", 0.45f); s.cageVideoX = p.getFloat("cageVideoX", 0.53f); s.cageVideoY = p.getFloat("cageVideoY", 0.08f);
@@ -422,7 +422,7 @@ public final class Settings {
                 .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestSkipS", gestSkipS).putInt("gestDeg", gestDeg)
                 .putBoolean("cageFollow", cageFollow).putBoolean("cageFollowMirror", cageFollowMirror).putString("cageVideoUri", cageVideoUri).putString("cageVideoLocal", cageVideoLocal).putInt("cageFollowDeg", cageFollowDeg).putInt("cageFollowGraceS", cageFollowGraceS).putFloat("cageVideoW", cageVideoW).putFloat("cageVideoX", cageVideoX).putFloat("cageVideoY", cageVideoY)
                 .putInt("triviaDelayS", triviaDelayS).putInt("triviaShockS", triviaShockS).putInt("triviaAnswerS", triviaAnswerS).putInt("triviaRewardS", triviaRewardS)
-                .putBoolean("triviaRead", triviaRead).putBoolean("triviaTapToo", triviaTapToo).putBoolean("triviaFilm", triviaFilm)
+                .putBoolean("triviaRead", triviaRead).putBoolean("triviaTapToo", triviaTapToo).putBoolean("triviaFilm", triviaFilm).putBoolean("triviaFront", triviaFront)
                 .putString("triviaTopics", triviaTopics).putString("triviaDifficulty", triviaDifficulty).putString("triviaLetters", triviaLetters)
                 .putFloat("bpmLo", (float) bpmLo).putFloat("bpmHi", (float) bpmHi)
                 .putInt("latencyMs", latencyMs).putBoolean("everyBeat", everyBeat)

@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">開：狀態列和子母畫面會在已經過的時間旁顯示目前的隨機上限，例如 ⏳ 12/23s，讓跳的人可以照著玩。關：只顯示已經過的時間，上限仍是控制者的秘密。</string>
     <string name="cage_full">全螢幕相機</string>
     <string name="cage_exit_full">離開全螢幕</string>
+    <string name="tr_full">全螢幕</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">未鎖定時拖曳可重畫方框</string>
     <string name="btn_arm_short">啟動</string>
     <string name="ov_dancing">跳舞中</string>

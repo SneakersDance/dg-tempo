@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">ஆன்: நிலைப் பட்டியும் மினி விண்டோவும் கடந்த நேரத்துக்கு அருகில் தற்போதைய ரேண்டம் வரம்பைக் காட்டும், எ.கா. ⏳ 12/23s, அதனால் குதிப்பவர் அதற்கேற்ப விளையாடலாம். ஆஃப்: கடந்த நேரம் மட்டுமே காட்டப்படும், வரம்பு கட்டுப்படுத்துபவரின் ரகசியமாகவே இருக்கும்.</string>
     <string name="cage_full">முழுத்திரை கேமரா</string>
     <string name="cage_exit_full">முழுத்திரையை விடு</string>
+    <string name="tr_full">முழுத்திரை</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">பூட்டாதபோது கட்டத்தை மீண்டும் வரைய இழுங்கள்</string>
     <string name="btn_arm_short">அவுட்புட் ஆன்</string>
     <string name="ov_dancing">நடனமாடுகிறார்</string>

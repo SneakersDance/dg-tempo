@@ -9,7 +9,7 @@
     <string name="paw_sim_press">按下</string>
     <string name="tr_hint">STEM 知识题，每题三个选项。按 A、B 或 C 按钮作答（或点屏幕）。答对：“回答正确！”并奖励 Opossum 振动。答错或超时：倒计时后以 App 中设定的最大强度电击。</string>
     <string name="tr_film">拍摄玩家</string>
-    <string name="tr_film_hint">使用前置相机，视频上叠加题目和选项。游戏结束后可保存，或上传到共享视频的“有罚竞猜”分类。</string>
+    <string name="tr_film_hint">使用前置或后置相机（切换摄像头：同伴可用后置相机拍摄），视频上叠加题目和选项。开始游戏时会自动录制；随时可用 ● REC 开始或停止录制。录制结束后可保存，或上传到共享视频的“有罚竞猜”分类。</string>
     <string name="tr_configs">设置</string>
     <string name="tr_delay">电击前的倒计时</string>
     <string name="tr_delay_hint">答错（或超时）后语音倒数这段时间，然后开始电击。0 = 立即电击。</string>

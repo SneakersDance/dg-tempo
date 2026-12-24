@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">Вкл: в строке состояния и мини-окне рядом с прошедшим временем виден текущий случайный предел, например ⏳ 12/23s, и прыгающий может на него ориентироваться. Выкл: показывается только прошедшее время, а предел остаётся секретом ведущего.</string>
     <string name="cage_full">КАМЕРА НА ВЕСЬ ЭКРАН</string>
     <string name="cage_exit_full">ВЫЙТИ ИЗ ПОЛНОГО ЭКРАНА</string>
+    <string name="tr_full">НА ВЕСЬ ЭКРАН</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">Проведите, чтобы нарисовать рамку заново, пока она не закреплена</string>
     <string name="btn_arm_short">ВКЛЮЧИТЬ</string>
     <string name="ov_dancing">ТАНЕЦ ИДЁТ</string>

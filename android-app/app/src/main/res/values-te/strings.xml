@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">ఆన్: స్టేటస్‌లోనూ మినీ విండోలోనూ గడిచిన సమయం పక్కన ప్రస్తుత ర్యాండమ్ పరిమితి కనిపిస్తుంది, ఉదా. ⏳ 12/23s, కాబట్టి గెంతేవారు దానికి తగ్గట్టు ఆడవచ్చు. ఆఫ్: గడిచిన సమయం మాత్రమే కనిపిస్తుంది, పరిమితి కంట్రోల్ చేసేవారి రహస్యంగానే ఉంటుంది.</string>
     <string name="cage_full">ఫుల్ స్క్రీన్ కెమెరా</string>
     <string name="cage_exit_full">ఫుల్ స్క్రీన్ వద్దు</string>
+    <string name="tr_full">ఫుల్ స్క్రీన్</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">అన్‌లాక్‌లో ఉన్నప్పుడు బాక్స్‌ను మళ్లీ గీయడానికి లాగండి</string>
     <string name="btn_arm_short">అవుట్‌పుట్ ఆన్</string>
     <string name="ov_dancing">డ్యాన్స్ చేస్తున్నారు</string>

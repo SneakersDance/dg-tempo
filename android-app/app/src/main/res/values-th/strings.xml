@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">เปิด: แถบสถานะและหน้าต่างเล็กจะแสดงขีดจำกัดที่สุ่มได้ในรอบนี้ข้างเวลาที่ผ่านไป เช่น ⏳ 12/23s ผู้เล่นจึงเล่นให้พอดีกับเวลานั้นได้ ปิด: แสดงเฉพาะเวลาที่ผ่านไป และขีดจำกัดยังเป็นความลับของผู้คุม</string>
     <string name="cage_full">กล้องเต็มจอ</string>
     <string name="cage_exit_full">ออกจากเต็มจอ</string>
+    <string name="tr_full">เต็มจอ</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">ลากเพื่อวาดกรอบใหม่ขณะยังไม่ล็อก</string>
     <string name="btn_arm_short">เปิดเอาต์พุต</string>
     <string name="ov_dancing">กำลังเต้น</string>

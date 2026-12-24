@@ -49,16 +49,26 @@ final class TriviaPage {
 
     private final MainActivity a;
     private final LinearLayout root;
-    private TextView inputLine, noBoxLine, meta, question, timerText, status, explanation, score, reward, banner, shocking;
-    private ProgressBar timerBar;
-    private final Button[] answers = new Button[3];
-    private Button startStop;
+    private TextView inputLine, noBoxLine;
+    /** The views one game screen shows: the page's, and full screen's while it is open. refresh() fills both. */
+    private static final class Ui {
+        TextView meta, question, timerText, status, explanation, score, reward, banner, shocking;
+        ProgressBar timerBar;
+        final Button[] answers = new Button[3];
+        Button startStop, rec, flip;
+        View camRow;                                          // the page's REC / FLIP row (full screen has them in its bar)
+    }
+    private Ui page, full;
+    private FrameLayout fullRoot;
     private LinearLayout simRow;
-    private FrameLayout camBox;
+    private FrameLayout camSlot, camBox;
     private PreviewView camView;
+    private TextView recDot;
     private TriviaCamera camera;
     private int endedSeen = -1;
     private File recFile;
+    /** A recording asked for and starting (the camera may still be binding), and whether the game asked for it. */
+    private boolean recPending, recByGame;
     private final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
 
     TriviaPage(MainActivity a, LinearLayout root) { this.a = a; this.root = root; }
@@ -73,8 +83,8 @@ final class TriviaPage {
         new Thread(() -> { TriviaBank b = svc.triviaBank(); b.sync(); a.runOnUiThread(() -> { if (svc() != null && svc().triviaMode()) build(); }); }).start();
     }
 
-    /** Another tab: the camera goes off (a recording ends and is offered for review). */
-    void hidden() { stopCamera(); }
+    /** Another tab: full screen closes, the camera goes off (a recording ends and is offered for review). */
+    void hidden() { exitFull(); stopCamera(); }
 
     // ---- building ----------------------------------------------------------------------------------------
 
@@ -88,24 +98,47 @@ final class TriviaPage {
         root.addView(title);
         a.hint(root, R.string.tr_hint);
         inputLine = line(13, C_WARN); noBoxLine = line(13, C_MUTED);
+        page = new Ui();
 
         // film the player
         a.addSwitch(root, R.string.tr_film, R.string.tr_film_hint, st.triviaFilm, v -> {
             st.triviaFilm = v; a.changed();
             if (v) startCamera(); else stopCamera();
-            camBox.setVisibility(v ? View.VISIBLE : View.GONE);
+            camSlot.setVisibility(v ? View.VISIBLE : View.GONE);
+            refresh();
         });
         if (camBox == null) {                                 // made once: rebuilding the page must not cut a recording
             camBox = new FrameLayout(a);
             camBox.setBackgroundColor(Color.BLACK);
             camView = new PreviewView(a);
+            // A TextureView: the picture moves between the page and full screen without the camera restarting.
+            camView.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
             camView.setScaleType(PreviewView.ScaleType.FIT_CENTER);
             camBox.addView(camView, new FrameLayout.LayoutParams(-1, -1));
+            recDot = new TextView(a);
+            recDot.setTextColor(C_DANGER); recDot.setTextSize(14); recDot.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+            recDot.setBackgroundColor(0xAA000000); recDot.setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6));
+            recDot.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            recDot.setVisibility(View.GONE);
+            FrameLayout.LayoutParams dl = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+            dl.setMargins(a.dp(10), a.dp(10), a.dp(10), a.dp(10));
+            camBox.addView(recDot, dl);
         }
-        if (camBox.getParent() != null) ((ViewGroup) camBox.getParent()).removeView(camBox);
-        root.addView(camBox, new LinearLayout.LayoutParams(-1, a.dp(220)));
-        camBox.setVisibility(st.triviaFilm ? View.VISIBLE : View.GONE);
+        camSlot = new FrameLayout(a);
+        root.addView(camSlot, new LinearLayout.LayoutParams(-1, a.dp(220)));
+        if (full == null) moveCamera(camSlot);               // full screen keeps the picture while it is open
+        camSlot.setVisibility(st.triviaFilm ? View.VISIBLE : View.GONE);
         if (st.triviaFilm && (camera == null || !camera.on())) startCamera();
+        LinearLayout camRow = new LinearLayout(a);
+        page.rec = barButton(camRow, R.string.rec_record, R.style.BtnGhost, 0);
+        page.flip = barButton(camRow, R.string.cage_flip, R.style.BtnGhost, a.dp(8));
+        page.rec.setTextColor(C_DANGER);
+        page.rec.setOnClickListener(v -> recordToggle());
+        page.flip.setOnClickListener(v -> flip());
+        page.camRow = camRow;
+        LinearLayout.LayoutParams crl = new LinearLayout.LayoutParams(-1, -2);
+        crl.topMargin = a.dp(6);
+        root.addView(camRow, crl);
 
         // the question card, with the banner over it
         FrameLayout stage = new FrameLayout(a);
@@ -114,55 +147,162 @@ final class TriviaPage {
         card.setPadding(a.dp(12), a.dp(10), a.dp(12), a.dp(10));
         card.setBackgroundColor(C_CARD);
         stage.addView(card, new FrameLayout.LayoutParams(-1, -2));
-        meta = text(card, 12, C_MUTED);
-        question = text(card, 19, C_TEXT);
-        question.setTypeface(null, Typeface.BOLD);
-        question.setPadding(0, a.dp(4), 0, a.dp(8));
-        for (int i = 0; i < 3; i++) {
-            Button b = new Button(a, null, 0, R.style.BtnGhost);
-            b.setAllCaps(false); b.setTextSize(17); b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            b.setPadding(a.dp(14), a.dp(10), a.dp(14), a.dp(10));
-            b.setMinHeight(a.dp(64));
-            final int letter = i;
-            b.setOnClickListener(v -> { if (svc() != null) svc().triviaTap(letter); refresh(); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.topMargin = a.dp(6);
-            card.addView(b, lp);
-            answers[i] = b;
-        }
-        timerBar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
-        timerBar.setMax(1000);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, a.dp(8));
-        tl.topMargin = a.dp(10);
-        card.addView(timerBar, tl);
-        timerText = text(card, 15, C_TEXT);
-        timerText.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-        shocking = text(card, 18, C_DANGER);
-        shocking.setTypeface(null, Typeface.BOLD);
-        status = text(card, 15, C_TEXT);
-        explanation = text(card, 13, C_MUTED);
-        banner = new TextView(a);
-        banner.setGravity(Gravity.CENTER);
-        banner.setTextColor(Color.WHITE); banner.setTextSize(34); banner.setTypeface(null, Typeface.BOLD);
-        banner.setBackgroundColor(0xE6D50000);
-        banner.setVisibility(View.GONE);
-        stage.addView(banner, new FrameLayout.LayoutParams(-1, a.dp(120), Gravity.CENTER));
+        fillCard(page, card, 19, 17, 64);
+        page.banner = banner(stage, a.dp(120));
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2);
         sl.topMargin = a.dp(8);
         root.addView(stage, sl);
 
-        score = line(15, C_TEXT); reward = line(14, C_GO);
-        startStop = new Button(a, null, 0, R.style.BtnAccent);
-        startStop.setOnClickListener(v -> toggle());
+        page.score = line(15, C_TEXT); page.reward = line(14, C_GO);
+        page.startStop = new Button(a, null, 0, R.style.BtnAccent);
+        page.startStop.setOnClickListener(v -> toggle());
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-1, a.dp(56));
         bl.topMargin = a.dp(10);
-        root.addView(startStop, bl);
+        root.addView(page.startStop, bl);
+        Button fs = a.ghostButton(R.string.tr_full);
+        fs.setOnClickListener(v -> enterFull());
+        root.addView(fs);
         simRow = new LinearLayout(a);
+        sims = "";
         root.addView(simRow);
 
         buildConfigs(st);
         refresh();
     }
+
+    /** Meta line, question, A / B / C, timer, shock line, result and explanation, into `card`. */
+    private void fillCard(Ui u, LinearLayout card, int questionSp, int answerSp, int answerMinDp) {
+        u.meta = text(card, 12, C_MUTED);
+        u.question = text(card, questionSp, C_TEXT);
+        u.question.setTypeface(null, Typeface.BOLD);
+        u.question.setPadding(0, a.dp(4), 0, a.dp(8));
+        for (int i = 0; i < 3; i++) {
+            Button b = new Button(a, null, 0, R.style.BtnGhost);
+            b.setAllCaps(false); b.setTextSize(answerSp); b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            b.setPadding(a.dp(14), a.dp(10), a.dp(14), a.dp(10));
+            b.setMinHeight(a.dp(answerMinDp));
+            final int letter = i;
+            b.setOnClickListener(v -> { if (svc() != null) svc().triviaTap(letter); refresh(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.topMargin = a.dp(6);
+            card.addView(b, lp);
+            u.answers[i] = b;
+        }
+        u.timerBar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
+        u.timerBar.setMax(1000);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-1, a.dp(8));
+        tl.topMargin = a.dp(10);
+        card.addView(u.timerBar, tl);
+        u.timerText = text(card, 15, C_TEXT);
+        u.timerText.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        u.shocking = text(card, 18, C_DANGER);
+        u.shocking.setTypeface(null, Typeface.BOLD);
+        u.status = text(card, 15, C_TEXT);
+        u.explanation = text(card, 13, C_MUTED);
+    }
+
+    /** The flashing WRONG ANSWER! / TIME'S UP! banner, centred over `over`. */
+    private TextView banner(FrameLayout over, int heightPx) {
+        TextView t = new TextView(a);
+        t.setGravity(Gravity.CENTER);
+        t.setTextColor(Color.WHITE); t.setTextSize(34); t.setTypeface(null, Typeface.BOLD);
+        t.setBackgroundColor(0xE6D50000);
+        t.setVisibility(View.GONE);
+        over.addView(t, new FrameLayout.LayoutParams(-1, heightPx, Gravity.CENTER));
+        return t;
+    }
+
+    /** An equal-width button in a row, as in the Chalk Cage full-screen bar. */
+    private Button barButton(LinearLayout row, int textRes, int style, int startMarginPx) {
+        Button b = new Button(a, null, 0, style);
+        b.setText(textRes);
+        b.setTextSize(12); b.setMaxLines(2);
+        androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(b, 8, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, a.dp(48), 1);
+        lp.setMarginStart(startMarginPx);
+        row.addView(b, lp);
+        return b;
+    }
+
+    /** The camera picture (with its REC dot) into `parent`, filling it. */
+    private void moveCamera(ViewGroup parent) {
+        if (camBox.getParent() == parent) return;
+        if (camBox.getParent() != null) ((ViewGroup) camBox.getParent()).removeView(camBox);
+        parent.addView(camBox, 0, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    // ---- full screen: the questions over the camera picture (or just the questions, big, when not filming) ------
+
+    boolean inFull() { return full != null; }
+
+    void enterFull() {
+        BeatService svc = svc();
+        if (svc == null || full != null) return;
+        boolean film = svc.settings.triviaFilm;
+        full = new Ui();
+        fullRoot = new FrameLayout(a);
+        fullRoot.setBackgroundColor(film ? Color.BLACK : 0xFF0A0C12);
+        fullRoot.setKeepScreenOn(true);
+        fullRoot.setClickable(true);                          // nothing under it takes taps
+        if (film) {
+            moveCamera(fullRoot);
+            if (camera == null || !camera.on()) startCamera();
+        }
+        LinearLayout col = new LinearLayout(a);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(a.dp(12), a.dp(20), a.dp(12), a.dp(12));
+        fullRoot.addView(col, new FrameLayout.LayoutParams(-1, -1));
+        full.score = text(col, 15, C_TEXT); full.reward = text(col, 14, C_GO);
+        for (TextView t : new TextView[]{full.score, full.reward}) { t.setShadowLayer(4, 0, 0, Color.BLACK); t.setTypeface(null, Typeface.BOLD); }
+        // Filming: the card sits at the bottom, over the lower part of the picture. Not filming: right under the score,
+        // so it does not jump as the result lines come and go.
+        if (film) col.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(a.dp(12), a.dp(10), a.dp(12), a.dp(10));
+        card.setBackgroundColor(film ? 0xB0000000 : C_CARD);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.topMargin = a.dp(12);
+        col.addView(card, cl);
+        if (film) fillCard(full, card, 18, 16, 52);           // smaller, to leave the picture in view
+        else fillCard(full, card, 24, 22, 96);                // big tap targets
+        if (!film) col.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout bar = new LinearLayout(a);
+        bar.setPadding(a.dp(6), a.dp(6), a.dp(6), a.dp(6));
+        bar.setBackgroundColor(0xCC0A0C12);
+        full.startStop = barButton(bar, R.string.tr_start, R.style.BtnAccent, 0);
+        full.startStop.setOnClickListener(v -> toggle());
+        full.rec = barButton(bar, R.string.rec_record, R.style.BtnGhost, a.dp(6));
+        full.rec.setTextColor(C_DANGER);
+        full.rec.setOnClickListener(v -> recordToggle());
+        full.flip = barButton(bar, R.string.cage_flip, R.style.BtnGhost, a.dp(6));
+        full.flip.setOnClickListener(v -> flip());
+        Button exit = barButton(bar, R.string.cage_exit_full, R.style.BtnGhost, a.dp(6));
+        exit.setOnClickListener(v -> exitFull());
+        LinearLayout.LayoutParams barl = new LinearLayout.LayoutParams(-1, -2);
+        barl.topMargin = a.dp(8);
+        col.addView(bar, barl);
+        full.banner = banner(fullRoot, a.dp(140));
+        a.screenRoot().addView(fullRoot, new FrameLayout.LayoutParams(-1, -1));
+        a.immersive(true);
+        refresh();
+    }
+
+    void exitFull() {
+        if (full == null) return;
+        full = null;
+        if (camSlot != null) moveCamera(camSlot);              // a recording carries on in the page
+        a.screenRoot().removeView(fullRoot);
+        fullRoot = null;
+        a.immersive(false);
+        refresh();
+    }
+
+    /** Back: closes full screen first. */
+    boolean back() { if (full == null) return false; exitFull(); return true; }
+
+    /** In the mini window the full-screen view steps aside for it. */
+    void pip(boolean inPip) { if (fullRoot != null) fullRoot.setVisibility(inPip ? View.GONE : View.VISIBLE); }
 
     private TextView line(int sp, int color) { return text(root, sp, color); }
 
@@ -254,7 +394,7 @@ final class TriviaPage {
 
     void refresh() {
         BeatService svc = svc();
-        if (svc == null || question == null) return;
+        if (svc == null || page == null) return;
         double now = System.nanoTime() / 1e9;
         TriviaGame g = svc.trivia;
         int phase, chosen, right, answered, streak; TriviaGame.Round r; boolean revealed, flash, bannerOn, timedOut;
@@ -281,39 +421,49 @@ final class TriviaPage {
         noBoxLine.setVisibility(anyShockBox ? View.GONE : View.VISIBLE);
         noBoxLine.setText(R.string.tr_no_shock_box);
 
-        if (r == null) {
-            meta.setText("");
-            question.setText(phase == TriviaGame.DONE ? R.string.tr_bank_done : R.string.tr_press_start);
-            for (int i = 0; i < 3; i++) { answers[i].setText(ButtonLetters.name(i) + "   —"); styleAnswer(i, false, false, false, false); }
-        } else {
-            meta.setText(topicName(r.q.topic) + " · " + diffName(r.q.difficulty) + " · " + Lang.str(a, R.string.tr_question_n, g.asked()));
-            question.setText(r.q.question);
-            boolean lit = now - svc.triviaLitAt < 0.6;
-            for (int i = 0; i < 3; i++) {
-                answers[i].setText(ButtonLetters.name(i) + "   " + r.answer(i));
-                styleAnswer(i, revealed && i == r.correctLetter, revealed && i == chosen && i != r.correctLetter, chosen == i || (lit && svc.triviaLitLetter == i), !svc.triviaTapsCount());
+        boolean film = svc.settings.triviaFilm, busy = recBusy();
+        TriviaFilm.Controls ctl = TriviaFilm.controls(film, busy);
+        boolean lit = now - svc.triviaLitAt < 0.6, noTaps = !svc.triviaTapsCount();
+        for (Ui u : new Ui[]{page, full}) {
+            if (u == null) continue;
+            if (r == null) {
+                u.meta.setText("");
+                u.question.setText(phase == TriviaGame.DONE ? R.string.tr_bank_done : R.string.tr_press_start);
+                for (int i = 0; i < 3; i++) { u.answers[i].setText(ButtonLetters.name(i) + "   —"); styleAnswer(u, i, false, false, false, false); }
+            } else {
+                u.meta.setText(topicName(r.q.topic) + " · " + diffName(r.q.difficulty) + " · " + Lang.str(a, R.string.tr_question_n, g.asked()));
+                u.question.setText(r.q.question);
+                for (int i = 0; i < 3; i++) {
+                    u.answers[i].setText(ButtonLetters.name(i) + "   " + r.answer(i));
+                    styleAnswer(u, i, revealed && i == r.correctLetter, revealed && i == chosen && i != r.correctLetter, chosen == i || (lit && svc.triviaLitLetter == i), noTaps);
+                }
             }
+            boolean timer = phase == TriviaGame.ANSWERING || phase == TriviaGame.READING;
+            u.timerBar.setVisibility(timer ? View.VISIBLE : View.INVISIBLE);
+            u.timerBar.setProgress((int) Math.round(1000 * tLeft / Math.max(1, answerS)));
+            u.timerText.setText(phase == TriviaGame.READING ? s(R.string.tr_reading)
+                    : phase == TriviaGame.ANSWERING ? String.format(Locale.ROOT, "⏱ %.1f s", tLeft)
+                    : phase == TriviaGame.COUNTDOWN ? Lang.str(a, R.string.tr_shock_in, (int) Math.ceil(cLeft)) : "");
+            u.timerText.setTextColor(phase == TriviaGame.COUNTDOWN ? C_DANGER : tLeft < 2 && phase == TriviaGame.ANSWERING ? C_WARN : C_TEXT);
+            u.shocking.setVisibility(phase == TriviaGame.SHOCKING ? View.VISIBLE : View.GONE);
+            u.shocking.setText(Lang.str(a, R.string.tr_shocking, (int) Math.ceil(sLeft)));
+            if (phase == TriviaGame.CORRECT) { u.status.setText(R.string.tr_correct); u.status.setTextColor(C_GO); }
+            else if (revealed && r != null) { u.status.setText(timedOut ? s(R.string.tr_timeup_told) : Lang.str(a, R.string.tr_right_was, ButtonLetters.name(r.correctLetter) + ": " + r.answer(r.correctLetter))); u.status.setTextColor(C_DANGER); }
+            else u.status.setText("");
+            u.explanation.setText(revealed && r != null && r.q.explanation != null ? r.q.explanation : "");
+            u.banner.setText(timedOut ? R.string.tr_banner_timeup : R.string.tr_banner_wrong);
+            u.banner.setVisibility(bannerOn && flash ? View.VISIBLE : View.GONE);
+            u.score.setText(Lang.str(a, R.string.tr_score, right, answered, streak));
+            u.reward.setText(Lang.str(a, R.string.tr_reward_line, clock(rLeft), clock(rEarned)));
+            u.startStop.setText(running ? R.string.tr_stop : R.string.tr_start);
+            u.startStop.setBackgroundResource(running ? R.drawable.bg_btn_ghost : R.drawable.bg_btn_accent);
+            u.startStop.setTextColor(running ? C_DANGER : 0xFF0A0C12);
+            u.rec.setVisibility(ctl.record ? View.VISIBLE : View.GONE);
+            u.rec.setText(ctl.recordStops ? R.string.tr_rec_stop : R.string.rec_record);   // "■ REC": not mixed up with the game's Stop
+            u.flip.setVisibility(ctl.flip ? View.VISIBLE : View.GONE);
+            if (u.camRow != null) u.camRow.setVisibility(ctl.record || ctl.flip ? View.VISIBLE : View.GONE);
         }
-        boolean timer = phase == TriviaGame.ANSWERING || phase == TriviaGame.READING;
-        timerBar.setVisibility(timer ? View.VISIBLE : View.INVISIBLE);
-        timerBar.setProgress((int) Math.round(1000 * tLeft / Math.max(1, answerS)));
-        timerText.setText(phase == TriviaGame.READING ? s(R.string.tr_reading)
-                : phase == TriviaGame.ANSWERING ? String.format(Locale.ROOT, "⏱ %.1f s", tLeft)
-                : phase == TriviaGame.COUNTDOWN ? Lang.str(a, R.string.tr_shock_in, (int) Math.ceil(cLeft)) : "");
-        timerText.setTextColor(phase == TriviaGame.COUNTDOWN ? C_DANGER : tLeft < 2 && phase == TriviaGame.ANSWERING ? C_WARN : C_TEXT);
-        shocking.setVisibility(phase == TriviaGame.SHOCKING ? View.VISIBLE : View.GONE);
-        shocking.setText(Lang.str(a, R.string.tr_shocking, (int) Math.ceil(sLeft)));
-        if (phase == TriviaGame.CORRECT) { status.setText(R.string.tr_correct); status.setTextColor(C_GO); }
-        else if (revealed && r != null) { status.setText(timedOut ? s(R.string.tr_timeup_told) : Lang.str(a, R.string.tr_right_was, ButtonLetters.name(r.correctLetter) + ": " + r.answer(r.correctLetter))); status.setTextColor(C_DANGER); }
-        else status.setText("");
-        explanation.setText(revealed && r != null && r.q.explanation != null ? r.q.explanation : "");
-        banner.setText(timedOut ? R.string.tr_banner_timeup : R.string.tr_banner_wrong);
-        banner.setVisibility(bannerOn && flash ? View.VISIBLE : View.GONE);
-        score.setText(Lang.str(a, R.string.tr_score, right, answered, streak));
-        reward.setText(Lang.str(a, R.string.tr_reward_line, clock(rLeft), clock(rEarned)));
-        startStop.setText(running ? R.string.tr_stop : R.string.tr_start);
-        startStop.setBackgroundResource(running ? R.drawable.bg_btn_ghost : R.drawable.bg_btn_accent);
-        startStop.setTextColor(running ? C_DANGER : 0xFF0A0C12);
+        updateRecDot();
         refreshSimRow(svc, map);
         if (svc.triviaEnded != endedSeen) {
             boolean first = endedSeen < 0;
@@ -346,8 +496,8 @@ final class TriviaPage {
         }
     }
 
-    private void styleAnswer(int i, boolean right, boolean wrong, boolean lit, boolean noTaps) {
-        Button b = answers[i];
+    private void styleAnswer(Ui u, int i, boolean right, boolean wrong, boolean lit, boolean noTaps) {
+        Button b = u.answers[i];
         int col = LETTER_ARGB[i];
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setCornerRadius(a.dp(10));
@@ -394,12 +544,13 @@ final class TriviaPage {
         List<TriviaGame.Q> pool = TriviaStore.pool(svc.triviaBank().all(), svc.settings.triviaTopicSet(), svc.settings.triviaDifficulty);
         if (pool.isEmpty()) { Toast.makeText(a, R.string.tr_no_questions, Toast.LENGTH_LONG).show(); return; }
         svc.startTrivia();
-        if (svc.settings.triviaFilm) startRecording();
+        if (TriviaFilm.autoRecord(svc.settings.triviaFilm, recBusy())) startRecording(true);
         refresh();
     }
 
     private void ended(int right, int answered, int best, double earned) {
-        if (camera != null && camera.recording()) camera.stopRecording();
+        if (recByGame && recPending) cancelPending();
+        if (camera != null && TriviaFilm.stopAtGameEnd(camera.recording(), recByGame)) camera.stopRecording();
         if (answered == 0) return;
         new AlertDialog.Builder(a).setTitle(R.string.tr_summary_title)
                 .setMessage(Lang.str(a, R.string.tr_summary, right, answered, best, clock(earned)))
@@ -412,31 +563,89 @@ final class TriviaPage {
             return;
         }
         if (camera == null) camera = new TriviaCamera(a, a);
+        if (svc() != null) camera.setFront(svc().settings.triviaFront);
         camera.start(camView);
     }
 
     private void stopCamera() {
+        cancelPending();
         h.removeCallbacks(snap);
         if (camera != null) camera.stop();
+        if (recDot != null) recDot.setVisibility(View.GONE);
     }
 
-    private void startRecording() {
+    /** Recording, or about to. */
+    private boolean recBusy() { return recPending || (camera != null && camera.recording()); }
+
+    /** The ● REC / ■ STOP button, on the page and in full screen. */
+    private void recordToggle() {
+        if (recBusy()) {
+            if (recPending) cancelPending();
+            else camera.stopRecording();                      // done() offers it for review
+        } else startRecording(false);
+        refresh();
+    }
+
+    /** FLIP CAMERA: front (selfie) or back, remembered. A running recording ends first, as in Chalk Cage. */
+    private void flip() {
+        BeatService svc = svc();
+        if (svc == null) return;
+        if (TriviaFilm.flip(recBusy()) == TriviaFilm.Flip.STOP_THEN_REBIND) {
+            if (recPending) cancelPending();
+            else camera.stopRecording();
+        }
+        svc.settings.triviaFront = !svc.settings.triviaFront;
+        a.changed();
+        if (camera != null) camera.setFront(svc.settings.triviaFront);   // while a recording is being written: once it is
+        refresh();
+    }
+
+    private void cancelPending() {
+        h.removeCallbacks(recStart);
+        recPending = false; recByGame = false;
+    }
+
+    private void startRecording(boolean byGame) {
         if (camera == null || !camera.on()) startCamera();
-        if (camera == null) return;
+        if (camera == null || recBusy()) return;
         File dir = new File(a.getFilesDir(), "recordings");
         if (!dir.isDirectory() && !dir.mkdirs()) { Toast.makeText(a, R.string.rec_failed, Toast.LENGTH_LONG).show(); return; }
         if (dir.getUsableSpace() < 200L * 1024 * 1024) { Toast.makeText(a, R.string.rec_no_space, Toast.LENGTH_LONG).show(); return; }
-        android.content.SharedPreferences p = RecordController.prefs(a);
-        boolean mic = p.getBoolean("mic", true) && ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
-        camera.recorder.watermark = p.getBoolean("mark", true);
-        recFile = new File(dir, "trivia-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new java.util.Date()) + ".mp4");
+        recPending = true; recByGame = byGame;
         // the camera may still be binding: give it a moment
-        h.postDelayed(() -> camera.record(recFile, mic, (f, ms, err) -> {
-            h.removeCallbacks(snap);
-            if (f == null) { Toast.makeText(a, s(R.string.rec_failed) + (err != null ? " (" + err + ")" : ""), Toast.LENGTH_LONG).show(); return; }
-            RecordController.review(a, f, ms, TempoCategory.TRIVIA);
-        }), 600);
+        h.postDelayed(recStart, 600);
+        h.removeCallbacks(snap);
         h.postDelayed(snap, 700);
+    }
+
+    private final Runnable recStart = new Runnable() {
+        @Override public void run() {
+            recPending = false;
+            if (camera == null || !camera.on()) { recByGame = false; refresh(); return; }
+            android.content.SharedPreferences p = RecordController.prefs(a);
+            boolean mic = p.getBoolean("mic", true) && ContextCompat.checkSelfPermission(a, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+            camera.recorder.watermark = p.getBoolean("mark", true);
+            recFile = new File(new File(a.getFilesDir(), "recordings"),
+                    "trivia-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new java.util.Date()) + ".mp4");
+            camera.record(recFile, mic, (f, ms, err) -> {
+                recByGame = false;
+                updateRecDot();
+                refresh();
+                if (f == null) { Toast.makeText(a, s(R.string.rec_failed) + (err != null ? " (" + err + ")" : ""), Toast.LENGTH_LONG).show(); return; }
+                RecordController.review(a, f, ms, TempoCategory.TRIVIA);
+            });
+            refresh();
+        }
+    };
+
+    /** "● REC 1:23" over the picture while recording (the same read-out as Chalk Cage). */
+    private void updateRecDot() {
+        if (recDot == null) return;
+        boolean rec = camera != null && camera.recording();
+        recDot.setVisibility(rec ? View.VISIBLE : View.GONE);
+        if (!rec) return;
+        long t = (System.currentTimeMillis() - camera.recorder.startedAt) / 1000;
+        recDot.setText(String.format(Locale.ROOT, "● REC %d:%02d", t / 60, t % 60));
     }
 
     private final Bitmap[] buffers = new Bitmap[3];
@@ -447,6 +656,7 @@ final class TriviaPage {
         @Override public void run() {
             if (camera == null || !camera.recording()) { if (camera != null && camera.on()) h.postDelayed(this, 300); return; }
             try { camera.overlay = drawOverlay(); } catch (RuntimeException | OutOfMemoryError e) { android.util.Log.w("Trivia", "overlay", e); }
+            updateRecDot();
             h.postDelayed(this, 140);
         }
     };

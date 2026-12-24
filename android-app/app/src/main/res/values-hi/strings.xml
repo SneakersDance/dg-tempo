@@ -265,6 +265,8 @@
     <string name="x_move_delay_show">चालू: स्टेटस और मिनी विंडो में बीते समय के साथ मौजूदा रैंडम लिमिट दिखती है, जैसे ⏳ 12/23s, ताकि कूदने वाला उसके हिसाब से खेल सके। बंद: सिर्फ़ बीता समय दिखता है और लिमिट कंट्रोल करने वाले का राज़ रहती है।</string>
     <string name="cage_full">फ़ुल स्क्रीन कैमरा</string>
     <string name="cage_exit_full">फ़ुल स्क्रीन से बाहर</string>
+    <string name="tr_full">फ़ुल स्क्रीन</string>
+    <string name="tr_rec_stop">■ REC</string>
     <string name="cage_tap_hint">अनलॉक रहते हुए बॉक्स दोबारा बनाने के लिए खींचें</string>
     <string name="btn_arm_short">चालू करें</string>
     <string name="ov_dancing">डांस जारी</string>
