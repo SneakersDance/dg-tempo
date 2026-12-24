@@ -222,6 +222,17 @@
     <string name="cage_vib_always">همیشه</string>
     <string name="cage_vib_inside">فقط در داخل (در بیرون مکث می‌کند)</string>
     <string name="cage_vib_outside">فقط در بیرون</string>
+    <string name="cage_out_title">بیرون از قفس</string>
+    <string name="cage_out_mode">روش شوک</string>
+    <string name="cage_mode_while">تا برگشتن به داخل، بعد فوراً قطع</string>
+    <string name="cage_shock_out">شوک هنگام بیرون بودن</string>
+    <string name="cage_out_level">شدت شوک در بیرون</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">لرزش داخل قفس</string>
+    <string name="cage_vib_out">لرزش بیرون قفس</string>
+    <string name="cage_max_low">مقدار MAX در صفحهٔ کنترل روی %1$d است. برای شوک قوی‌تر آن را آنجا بالا ببرید.</string>
+    <string name="cage_out_nodev">یک Coyote، YokoNex یا Opossum جفت کنید تا انتخاب کنید بیرون از قفس چه کند.</string>
+    <string name="cage_st_shock_out">⚡ شوک — تا برگشتن به داخل</string>
     <string name="cage_outside_pct">سهمی از بدن که بیرون بودنش «بیرون» حساب می‌شود</string>
     <string name="cage_min_area">حداقل اندازهٔ بدن برای شناسایی</string>
     <string name="cage_notdet">شناسایی نشدن = بیرون (پس از قفل شدن کادر)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">همیشه</string>
     <string name="hud_vib_inside">داخل</string>
     <string name="hud_vib_outside">بیرون</string>
+    <string name="hud_out">بیرون: %1$s</string>
+    <string name="hud_out_until">شوک تا برگشتن</string>
+    <string name="hud_out_none">بدون شوک</string>
+    <string name="hud_opo_on">Opossum روشن</string>
+    <string name="hud_opo_off">Opossum خاموش</string>
     <string name="hud_dance">رقص ≥%1$d%% / %2$d ثانیه</string>
     <string name="hud_paused">مکث</string>
     <string name="hud_locked">قفل</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">اول ایمیل خود را تأیید کنید: پیوندی را که برایتان فرستادیم باز کنید.</string>
     <string name="acct_err_invalid">لطفاً آنچه را وارد کرده‌اید بررسی کنید.</string>
     <string name="acct_err_logged_out">از حساب خارج شدید، لطفاً دوباره وارد شوید.</string>
+    <string name="acct_name_optional">نام نمایشی (اختیاری)</string>
+    <string name="acct_err_handle_format">نام کاربری ۳ تا ۲۰ نویسه است: حروف کوچک، اعداد و _.</string>
+    <string name="acct_err_handle_reserved">این نام کاربری برای سایت رزرو شده است. لطفاً نام دیگری انتخاب کنید.</string>
+    <string name="acct_handle_available">‎@%1$s در دسترس است.</string>
+    <string name="acct_handle_notice">نام کاربری شما ‎@%1$s است. می‌توانید آن را در نمایه‌تان تغییر دهید.</string>
+    <string name="acct_handle_change">تغییر نام کاربری</string>
+    <string name="acct_verified">ایمیل تأیید شد.</string>
+    <string name="acct_verify_expired">این پیوند منقضی شده است. پیوند تازه‌ای بفرستید.</string>
+    <string name="acct_verify_invalid">این پیوند تأیید کار نمی‌کند. پیوند تازه‌ای بفرستید.</string>
+    <string name="me_unverified">ایمیل تأیید نشده</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">شروع ضبط</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">«%1$s» با اشتراک‌گذاری برایتان باز شد. برای تماشا ضربه بزنید.</string>
     <string name="vid_share_to_see">برخی ویدیوها فقط برای بارگذارهاست. برای دیدن آن‌ها یک ویدیوی عمومی به اشتراک بگذارید.</string>
     <string name="vid_empty_feed">هنوز ویدیویی به اشتراک گذاشته نشده.</string>
+    <string name="vid_new_n">↑ ویدیوهای جدید: %1$d</string>
     <string name="vid_empty_saved">هنوز چیزی ذخیره نشده. روی «ذخیره» در یک ویدیو ضربه بزنید تا اینجا بماند.</string>
     <string name="vid_empty_mine">هنوز ویدیویی به اشتراک نگذاشته‌اید. روی «بارگذاری» ضربه بزنید.</string>
     <string name="vid_badge_hidden">پنهان</string>

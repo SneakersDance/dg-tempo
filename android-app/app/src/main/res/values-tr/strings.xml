@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Her zaman</string>
     <string name="cage_vib_inside">Yalnızca içerideyken (dışarıda duraklar)</string>
     <string name="cage_vib_outside">Yalnızca dışarıdayken</string>
+    <string name="cage_out_title">Kafesin dışındayken</string>
+    <string name="cage_out_mode">Şok nasıl sürer</string>
+    <string name="cage_mode_while">İçeri dönene kadar, dönünce hemen dur</string>
+    <string name="cage_shock_out">Dışarıdayken şok ver</string>
+    <string name="cage_out_level">Dışarıdaki şok seviyesi</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Kafesin içinde titreş</string>
+    <string name="cage_vib_out">Kafesin dışında titreş</string>
+    <string name="cage_max_low">Kontrol sayfasında MAX %1$d olarak ayarlı. Daha güçlü şok için orada artırın.</string>
+    <string name="cage_out_nodev">Kafesin dışında ne yapacağını seçmek için bir Coyote, YokoNex veya Opossum eşleyin.</string>
+    <string name="cage_st_shock_out">⚡ ŞOK — içeri dönene kadar</string>
     <string name="cage_outside_pct">“Dışarıda” sayılmak için vücudun dışarıda kalan oranı</string>
     <string name="cage_min_area">Algılanmış sayılmak için en küçük vücut boyutu</string>
     <string name="cage_notdet">Algılanmadı = dışarıda (kutu kilitlendikten sonra)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">her zaman</string>
     <string name="hud_vib_inside">içeride</string>
     <string name="hud_vib_outside">dışarıda</string>
+    <string name="hud_out">Dışarıda: %1$s</string>
+    <string name="hud_out_until">dönene kadar şok</string>
+    <string name="hud_out_none">şok yok</string>
+    <string name="hud_opo_on">Opossum açık</string>
+    <string name="hud_opo_off">Opossum kapalı</string>
     <string name="hud_dance">dans ≥%1$d%% / %2$d sn</string>
     <string name="hud_paused">DURAKLATILDI</string>
     <string name="hud_locked">kilitli</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">Önce e-postanı doğrula: gönderdiğimiz bağlantıyı aç.</string>
     <string name="acct_err_invalid">Lütfen girdiklerini kontrol et.</string>
     <string name="acct_err_logged_out">Oturum kapandı, lütfen tekrar giriş yap.</string>
+    <string name="acct_name_optional">Görünen ad (isteğe bağlı)</string>
+    <string name="acct_err_handle_format">Kullanıcı adları 3–20 karakterdir: küçük harf, rakam ve _.</string>
+    <string name="acct_err_handle_reserved">Bu kullanıcı adı site için ayrılmıştır. Lütfen başka bir tane seç.</string>
+    <string name="acct_handle_available">\@%1$s kullanılabilir.</string>
+    <string name="acct_handle_notice">Kullanıcı adın @%1$s. Profilinden değiştirebilirsin.</string>
+    <string name="acct_handle_change">Kullanıcı adını değiştir</string>
+    <string name="acct_verified">E-posta doğrulandı.</string>
+    <string name="acct_verify_expired">Bu bağlantının süresi doldu. Yenisini gönder.</string>
+    <string name="acct_verify_invalid">Bu doğrulama bağlantısı çalışmıyor. Yenisini gönder.</string>
+    <string name="me_unverified">E-posta doğrulanmadı</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Kaydı başlat</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Paylaştığın için “%1$s” açıldı. İzlemek için dokun.</string>
     <string name="vid_share_to_see">Bazı videolar yalnızca yükleyenler için. Görmek için herkese açık bir video paylaş.</string>
     <string name="vid_empty_feed">Henüz paylaşılan video yok.</string>
+    <string name="vid_new_n">↑ Yeni videolar: %1$d</string>
     <string name="vid_empty_saved">Henüz kaydedilen bir şey yok. Burada tutmak için bir videoda Kaydet’e dokun.</string>
     <string name="vid_empty_mine">Henüz video paylaşmadın. Yükle’ye dokun.</string>
     <string name="vid_badge_hidden">Gizlendi</string>

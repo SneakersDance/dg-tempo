@@ -222,6 +222,17 @@
     <string name="cage_vib_always">ਹਰ ਸਮੇਂ</string>
     <string name="cage_vib_inside">ਸਿਰਫ਼ ਅੰਦਰ ਹੁੰਦਿਆਂ (ਬਾਹਰ ਜਾਣ ’ਤੇ ਬੰਦ)</string>
     <string name="cage_vib_outside">ਸਿਰਫ਼ ਬਾਹਰ ਹੁੰਦਿਆਂ</string>
+    <string name="cage_out_title">ਪਿੰਜਰੇ ਤੋਂ ਬਾਹਰ ਹੋਣ \'ਤੇ</string>
+    <string name="cage_out_mode">ਝਟਕਾ ਕਿਵੇਂ ਚੱਲੇ</string>
+    <string name="cage_mode_while">ਅੰਦਰ ਮੁੜਨ ਤੱਕ, ਫਿਰ ਤੁਰੰਤ ਬੰਦ</string>
+    <string name="cage_shock_out">ਬਾਹਰ ਹੋਣ \'ਤੇ ਝਟਕਾ</string>
+    <string name="cage_out_level">ਬਾਹਰ ਝਟਕੇ ਦਾ ਲੈਵਲ</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">ਪਿੰਜਰੇ ਅੰਦਰ ਵਾਈਬ੍ਰੇਟ</string>
+    <string name="cage_vib_out">ਪਿੰਜਰੇ ਤੋਂ ਬਾਹਰ ਵਾਈਬ੍ਰੇਟ</string>
+    <string name="cage_max_low">ਕੰਟਰੋਲ ਪੰਨੇ \'ਤੇ MAX %1$d \'ਤੇ ਸੈੱਟ ਹੈ। ਤੇਜ਼ ਝਟਕੇ ਲਈ ਉੱਥੇ ਵਧਾਓ।</string>
+    <string name="cage_out_nodev">ਪਿੰਜਰੇ ਤੋਂ ਬਾਹਰ ਇਹ ਕੀ ਕਰੇ, ਚੁਣਨ ਲਈ Coyote, YokoNex ਜਾਂ Opossum ਜੋੜੋ।</string>
+    <string name="cage_st_shock_out">⚡ ਝਟਕਾ — ਅੰਦਰ ਮੁੜਨ ਤੱਕ</string>
     <string name="cage_outside_pct">ਸਰੀਰ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਬਾਹਰ ਹੋਵੇ ਤਾਂ “ਬਾਹਰ” ਮੰਨਿਆ ਜਾਵੇ</string>
     <string name="cage_min_area">ਪਛਾਣ ਲਈ ਸਰੀਰ ਦਾ ਘੱਟੋ-ਘੱਟ ਆਕਾਰ</string>
     <string name="cage_notdet">ਪਛਾਣ ਨਹੀਂ ਹੋਈ = ਬਾਹਰ (ਬਾਕਸ ਲੌਕ ਹੋਣ ਤੋਂ ਬਾਅਦ)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">ਹਮੇਸ਼ਾ</string>
     <string name="hud_vib_inside">ਅੰਦਰ</string>
     <string name="hud_vib_outside">ਬਾਹਰ</string>
+    <string name="hud_out">ਬਾਹਰ: %1$s</string>
+    <string name="hud_out_until">ਮੁੜਨ ਤੱਕ ਝਟਕਾ</string>
+    <string name="hud_out_none">ਕੋਈ ਝਟਕਾ ਨਹੀਂ</string>
+    <string name="hud_opo_on">Opossum ਚਾਲੂ</string>
+    <string name="hud_opo_off">Opossum ਬੰਦ</string>
     <string name="hud_dance">ਡਾਂਸ ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">ਪੌਜ਼ ਹੈ</string>
     <string name="hud_locked">ਲੌਕ ਹੈ</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">ਪਹਿਲਾਂ ਆਪਣੀ ਈਮੇਲ ਤਸਦੀਕ ਕਰੋ: ਸਾਡਾ ਭੇਜਿਆ ਲਿੰਕ ਖੋਲ੍ਹੋ।</string>
     <string name="acct_err_invalid">ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚੋ ਕਿ ਤੁਸੀਂ ਕੀ ਲਿਖਿਆ ਹੈ।</string>
     <string name="acct_err_logged_out">ਲੌਗ ਆਊਟ ਹੋ ਗਏ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਲੌਗ ਇਨ ਕਰੋ।</string>
+    <string name="acct_name_optional">ਦਿਖਣ ਵਾਲਾ ਨਾਂ (ਵਿਕਲਪਿਕ)</string>
+    <string name="acct_err_handle_format">ਹੈਂਡਲ 3–20 ਅੱਖਰਾਂ ਦਾ ਹੁੰਦਾ ਹੈ: ਛੋਟੇ ਅੱਖਰ, ਅੰਕ ਅਤੇ _।</string>
+    <string name="acct_err_handle_reserved">ਇਹ ਹੈਂਡਲ ਸਾਈਟ ਲਈ ਰਾਖਵਾਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਚੁਣੋ।</string>
+    <string name="acct_handle_available">\@%1$s ਉਪਲਬਧ ਹੈ।</string>
+    <string name="acct_handle_notice">ਤੁਹਾਡਾ ਹੈਂਡਲ @%1$s ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
+    <string name="acct_handle_change">ਹੈਂਡਲ ਬਦਲੋ</string>
+    <string name="acct_verified">ਈਮੇਲ ਤਸਦੀਕ ਹੋ ਗਈ।</string>
+    <string name="acct_verify_expired">ਇਹ ਲਿੰਕ ਮਿਆਦ ਪੁੱਗ ਗਿਆ ਹੈ। ਨਵਾਂ ਭੇਜੋ।</string>
+    <string name="acct_verify_invalid">ਇਹ ਤਸਦੀਕ ਲਿੰਕ ਕੰਮ ਨਹੀਂ ਕਰਦਾ। ਨਵਾਂ ਭੇਜੋ।</string>
+    <string name="me_unverified">ਈਮੇਲ ਤਸਦੀਕ ਨਹੀਂ</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">ਸ਼ੇਅਰ ਕਰਨ ਨਾਲ ਤੁਸੀਂ “%1$s” ਅਨਲੌਕ ਕੀਤਾ। ਦੇਖਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_share_to_see">ਕੁਝ ਵੀਡੀਓ ਸਿਰਫ਼ ਅੱਪਲੋਡਰਾਂ ਲਈ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਦੇਖਣ ਲਈ ਕੋਈ ਜਨਤਕ ਵੀਡੀਓ ਸ਼ੇਅਰ ਕਰੋ।</string>
     <string name="vid_empty_feed">ਅਜੇ ਕੋਈ ਸ਼ੇਅਰ ਕੀਤਾ ਵੀਡੀਓ ਨਹੀਂ ਹੈ।</string>
+    <string name="vid_new_n">↑ ਨਵੇਂ ਵੀਡੀਓ: %1$d</string>
     <string name="vid_empty_saved">ਅਜੇ ਕੁਝ ਸੇਵ ਨਹੀਂ ਕੀਤਾ। ਕਿਸੇ ਵੀਡੀਓ ਨੂੰ ਇੱਥੇ ਰੱਖਣ ਲਈ ਉਸ \'ਤੇ ਸੇਵ ਕਰੋ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_empty_mine">ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਵੀਡੀਓ ਸ਼ੇਅਰ ਨਹੀਂ ਕੀਤਾ। ਅੱਪਲੋਡ ਕਰੋ ਟੈਪ ਕਰੋ।</string>
     <string name="vid_badge_hidden">ਲੁਕਿਆ ਹੋਇਆ</string>

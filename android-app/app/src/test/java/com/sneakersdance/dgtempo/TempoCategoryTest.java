@@ -10,6 +10,8 @@ public class TempoCategoryTest {
     @Test public void parsesAndDefaultsToVideo() {
         assertEquals(TempoCategory.CHALK_CAGE, TempoCategory.parse("chalk_cage"));
         assertEquals(TempoCategory.VIDEO, TempoCategory.parse("video"));
+        assertEquals(TempoCategory.TRIVIA, TempoCategory.parse("trivia"));
+        assertEquals(TempoCategory.VIDEO, TempoCategory.parse("TRIVIA"));
         assertEquals(TempoCategory.VIDEO, TempoCategory.parse(null));
         assertEquals(TempoCategory.VIDEO, TempoCategory.parse(""));
         assertEquals(TempoCategory.VIDEO, TempoCategory.parse("CHALK_CAGE"));
@@ -19,6 +21,7 @@ public class TempoCategoryTest {
     @Test public void readsTheCategoryOfAVideo() throws Exception {
         assertEquals(TempoCategory.CHALK_CAGE, TempoCategory.of(new JSONObject().put("category", "chalk_cage")));
         assertEquals(TempoCategory.VIDEO, TempoCategory.of(new JSONObject().put("category", "video")));
+        assertEquals(TempoCategory.TRIVIA, TempoCategory.of(new JSONObject().put("category", "trivia")));
         assertEquals(TempoCategory.VIDEO, TempoCategory.of(new JSONObject()));                       // old server
         assertEquals(TempoCategory.VIDEO, TempoCategory.of(new JSONObject().put("category", JSONObject.NULL)));
         assertEquals(TempoCategory.VIDEO, TempoCategory.of(null));
@@ -45,6 +48,7 @@ public class TempoCategoryTest {
     @Test public void buildsListAddresses() {
         assertEquals("/api/v1/tempo/feed", TempoCategory.listPath("feed", null, null));
         assertEquals("/api/v1/tempo/feed?category=chalk_cage", TempoCategory.listPath("feed", "chalk_cage", null));
+        assertEquals("/api/v1/tempo/feed?category=trivia", TempoCategory.listPath("feed", "trivia", null));
         assertEquals("/api/v1/tempo/feed?category=video&cursor=abc", TempoCategory.listPath("feed", "video", "abc"));
         assertEquals("/api/v1/tempo/feed?cursor=a%2Fb%3D%20c", TempoCategory.listPath("feed", null, "a/b= c"));
         assertEquals("/api/v1/tempo/saved?cursor=x", TempoCategory.listPath("saved", "video", "x"));    // only the feed filters

@@ -222,6 +222,17 @@
     <string name="cage_vib_always">ตลอดเวลา</string>
     <string name="cage_vib_inside">เฉพาะขณะอยู่ในกรอบ (พักเมื่ออยู่นอก)</string>
     <string name="cage_vib_outside">เฉพาะขณะอยู่นอกกรอบ</string>
+    <string name="cage_out_title">เมื่ออยู่นอกกรง</string>
+    <string name="cage_out_mode">รูปแบบการช็อต</string>
+    <string name="cage_mode_while">จนกว่าจะกลับเข้ามา แล้วหยุดทันที</string>
+    <string name="cage_shock_out">ช็อตเมื่ออยู่นอกกรง</string>
+    <string name="cage_out_level">ระดับช็อตเมื่ออยู่นอกกรง</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">สั่นเมื่ออยู่ในกรง</string>
+    <string name="cage_vib_out">สั่นเมื่ออยู่นอกกรง</string>
+    <string name="cage_max_low">MAX ในหน้าควบคุมตั้งไว้ที่ %1$d ปรับเพิ่มที่นั่นเพื่อให้ช็อตแรงขึ้น</string>
+    <string name="cage_out_nodev">จับคู่ Coyote, YokoNex หรือ Opossum เพื่อเลือกว่าจะทำอะไรเมื่ออยู่นอกกรง</string>
+    <string name="cage_st_shock_out">⚡ ช็อต — จนกว่าจะกลับเข้ามา</string>
     <string name="cage_outside_pct">สัดส่วนร่างกายที่ออกนอกกรอบจึงจะนับว่า “อยู่นอกกรอบ”</string>
     <string name="cage_min_area">ขนาดร่างกายขั้นต่ำที่นับว่าตรวจพบ</string>
     <string name="cage_notdet">ตรวจไม่พบ = อยู่นอกกรอบ (หลังล็อกกรอบแล้ว)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">ตลอด</string>
     <string name="hud_vib_inside">ในกรอบ</string>
     <string name="hud_vib_outside">นอกกรอบ</string>
+    <string name="hud_out">นอกกรง: %1$s</string>
+    <string name="hud_out_until">ช็อตจนกว่าจะกลับ</string>
+    <string name="hud_out_none">ไม่ช็อต</string>
+    <string name="hud_opo_on">Opossum เปิด</string>
+    <string name="hud_opo_off">Opossum ปิด</string>
     <string name="hud_dance">เต้น ≥%1$d%% / %2$d วิ</string>
     <string name="hud_paused">พักอยู่</string>
     <string name="hud_locked">ล็อกแล้ว</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">ยืนยันอีเมลของคุณก่อน: เปิดลิงก์ที่เราส่งให้</string>
     <string name="acct_err_invalid">โปรดตรวจสอบสิ่งที่คุณกรอก</string>
     <string name="acct_err_logged_out">ออกจากระบบแล้ว โปรดเข้าสู่ระบบอีกครั้ง</string>
+    <string name="acct_name_optional">ชื่อที่แสดง (ไม่บังคับ)</string>
+    <string name="acct_err_handle_format">แฮนเดิลมี 3–20 ตัวอักษร: ตัวพิมพ์เล็ก ตัวเลข และ _</string>
+    <string name="acct_err_handle_reserved">แฮนเดิลนี้สงวนไว้สำหรับเว็บไซต์ โปรดเลือกชื่ออื่น</string>
+    <string name="acct_handle_available">\@%1$s ใช้ได้</string>
+    <string name="acct_handle_notice">แฮนเดิลของคุณคือ @%1$s เปลี่ยนได้ในโปรไฟล์ของคุณ</string>
+    <string name="acct_handle_change">เปลี่ยนแฮนเดิล</string>
+    <string name="acct_verified">ยืนยันอีเมลแล้ว</string>
+    <string name="acct_verify_expired">ลิงก์นี้หมดอายุแล้ว ส่งลิงก์ใหม่</string>
+    <string name="acct_verify_invalid">ลิงก์ยืนยันนี้ใช้ไม่ได้ ส่งลิงก์ใหม่</string>
+    <string name="me_unverified">ยังไม่ได้ยืนยันอีเมล</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">เริ่มบันทึก</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">คุณปลดล็อก “%1$s” จากการแชร์ แตะเพื่อดู</string>
     <string name="vid_share_to_see">วิดีโอบางรายการสำหรับผู้อัปโหลดเท่านั้น แชร์วิดีโอสาธารณะเพื่อดู</string>
     <string name="vid_empty_feed">ยังไม่มีวิดีโอที่แชร์</string>
+    <string name="vid_new_n">↑ วิดีโอใหม่ %1$d รายการ</string>
     <string name="vid_empty_saved">ยังไม่ได้บันทึกอะไร แตะบันทึกบนวิดีโอเพื่อเก็บไว้ที่นี่</string>
     <string name="vid_empty_mine">คุณยังไม่ได้แชร์วิดีโอ แตะอัปโหลด</string>
     <string name="vid_badge_hidden">ซ่อนอยู่</string>

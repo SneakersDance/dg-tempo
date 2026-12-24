@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Sa lahat ng oras</string>
     <string name="cage_vib_inside">Habang nasa loob lang (naka-pause sa labas)</string>
     <string name="cage_vib_outside">Habang nasa labas lang</string>
+    <string name="cage_out_title">Kapag nasa labas ng kulungan</string>
+    <string name="cage_out_mode">Paano tatakbo ang kuryente</string>
+    <string name="cage_mode_while">Hanggang makabalik sa loob, saka titigil agad</string>
+    <string name="cage_shock_out">Kuryente kapag nasa labas</string>
+    <string name="cage_out_level">Level ng kuryente sa labas</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Mag-vibrate sa loob ng kulungan</string>
+    <string name="cage_vib_out">Mag-vibrate sa labas ng kulungan</string>
+    <string name="cage_max_low">Naka-set ang MAX sa %1$d sa pahinang Kontrol. Taasan ito roon para mas malakas ang kuryente.</string>
+    <string name="cage_out_nodev">Mag-pair ng Coyote, YokoNex o Opossum para piliin ang gagawin nito sa labas ng kulungan.</string>
+    <string name="cage_st_shock_out">⚡ KURYENTE — hanggang makabalik sa loob</string>
     <string name="cage_outside_pct">Bahagi ng katawan sa labas para mabilang na “nasa labas”</string>
     <string name="cage_min_area">Pinakamaliit na laki ng katawan para mabilang na na-detect</string>
     <string name="cage_notdet">Hindi ma-detect = nasa labas (kapag naka-lock na ang kahon)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">lagi</string>
     <string name="hud_vib_inside">sa loob</string>
     <string name="hud_vib_outside">sa labas</string>
+    <string name="hud_out">Sa labas: %1$s</string>
+    <string name="hud_out_until">kuryente hanggang makabalik</string>
+    <string name="hud_out_none">walang kuryente</string>
+    <string name="hud_opo_on">Opossum naka-on</string>
+    <string name="hud_opo_off">Opossum naka-off</string>
     <string name="hud_dance">sayaw ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">NAKA-PAUSE</string>
     <string name="hud_locked">naka-lock</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">I-verify muna ang email mo: buksan ang link na ipinadala namin sa iyo.</string>
     <string name="acct_err_invalid">Pakisuri ang inilagay mo.</string>
     <string name="acct_err_logged_out">Na-log out ka, mag-log in ulit.</string>
+    <string name="acct_name_optional">Display name (opsyonal)</string>
+    <string name="acct_err_handle_format">Ang handle ay 3–20 character: maliliit na titik, numero at _.</string>
+    <string name="acct_err_handle_reserved">Nakareserba ang handle na ito para sa site. Pumili ng iba.</string>
+    <string name="acct_handle_available">Available ang @%1$s.</string>
+    <string name="acct_handle_notice">Ang handle mo ay @%1$s. Mapapalitan mo ito sa iyong profile.</string>
+    <string name="acct_handle_change">Palitan ang handle</string>
+    <string name="acct_verified">Na-verify na ang email.</string>
+    <string name="acct_verify_expired">Nag-expire na ang link na iyon. Magpadala ng bago.</string>
+    <string name="acct_verify_invalid">Hindi gumagana ang verification link na iyon. Magpadala ng bago.</string>
+    <string name="me_unverified">Hindi pa verified ang email</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Simulan ang pag-record</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Na-unlock mo ang “%1$s” dahil sa pagbabahagi. I-tap para panoorin.</string>
     <string name="vid_share_to_see">May mga video na para sa mga uploader lang. Magbahagi ng pampublikong video para makita ang mga ito.</string>
     <string name="vid_empty_feed">Wala pang ibinahaging video.</string>
+    <string name="vid_new_n">↑ Mga bagong video: %1$d</string>
     <string name="vid_empty_saved">Wala pang naka-save. I-tap ang I-save sa isang video para itago ito rito.</string>
     <string name="vid_empty_mine">Hindi ka pa nagbabahagi ng video. I-tap ang I-upload.</string>
     <string name="vid_badge_hidden">Nakatago</string>

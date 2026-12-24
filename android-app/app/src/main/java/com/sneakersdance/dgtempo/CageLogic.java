@@ -6,13 +6,23 @@ package com.sneakersdance.dgtempo;
  */
 public final class CageLogic {
     public static final int IDLE = 0, INSIDE = 1, WARNING = 2, SHOCK = 3;
-    public static final int SHOCK_FULL = 0, SHOCK_STOP_EARLY = 1, SHOCK_UNTIL_RETURN = 2;
+    /**
+     * FULL: fixed length every time, coming back does not end it. STOP_EARLY: fixed length, ends on return.
+     * UNTIL_RETURN: at least the fixed length, and longer while still outside.
+     * WHILE_OUTSIDE (default): no length at all, shocks from the end of the warning until back inside, then stops at once.
+     */
+    public static final int SHOCK_FULL = 0, SHOCK_STOP_EARLY = 1, SHOCK_UNTIL_RETURN = 2, SHOCK_WHILE_OUTSIDE = 3;
+    /** Warning (grace period) range in seconds; stored values outside it are clamped. */
+    public static final int WARN_MIN_S = 0, WARN_MAX_S = 10, WARN_DEFAULT_S = 3;
+    public static int clampWarn(double s) { return (int) Math.max(WARN_MIN_S, Math.min(WARN_MAX_S, Math.round(s))); }
+    /** Modes with a fixed shock length (the length slider only matters for these). */
+    public static boolean fixedLength(int mode) { return mode != SHOCK_WHILE_OUTSIDE; }
     public static final int VIB_OFF = 0, VIB_ALWAYS = 1, VIB_INSIDE = 2, VIB_OUTSIDE = 3;
 
     public static final class Config {
-        public double warnS = 3, shockS = 30;
-        public int shockMode = SHOCK_FULL;
-        public int vibMode = VIB_INSIDE;
+        public double warnS = WARN_DEFAULT_S, shockS = 30;
+        public int shockMode = SHOCK_WHILE_OUTSIDE;
+        public int vibMode = VIB_INSIDE;           // only fills Out.vib; devices go by CageOutputs (per-box switches)
         public double outsideShare = 0.20;       // body share outside the box that counts as outside
         public double minArea = 0.02;            // mask area share below which nobody is detected
         public boolean notDetectedIsOutside = true;
@@ -103,7 +113,10 @@ public final class CageLogic {
         switch (state) {
             case IDLE:
             case INSIDE:
-                if (isOutside) { state = WARNING; warnStart = now; o.announce = "outside"; }
+                if (isOutside) {
+                    state = WARNING; warnStart = now; o.announce = "outside";
+                    if (c.warnS <= 0) { state = SHOCK; shockUntil = now + c.shockS; returnedInShock = false; }   // no warning: shock at once
+                }
                 else state = INSIDE;
                 break;
             case WARNING:
@@ -116,6 +129,7 @@ public final class CageLogic {
                 boolean over = now >= shockUntil;
                 if (c.shockMode == SHOCK_STOP_EARLY && !isOutside) over = true;
                 if (c.shockMode == SHOCK_UNTIL_RETURN && isOutside) over = false;
+                if (c.shockMode == SHOCK_WHILE_OUTSIDE) over = !isOutside;      // no time cap, no minimum
                 if (over) {
                     if (isOutside) { state = WARNING; warnStart = now; o.announce = "outside"; }
                     else { state = INSIDE; if (!returnedInShock) o.announce = "returned"; }
@@ -130,7 +144,7 @@ public final class CageLogic {
         o.shock = state == SHOCK;
         o.returnedDuringShock = state == SHOCK && !isOutside;
         o.warnLeft = state == WARNING ? Math.max(0, c.warnS - (now - warnStart)) : 0;
-        o.shockLeft = state == SHOCK ? Math.max(0, shockUntil - now) : 0;
+        o.shockLeft = state == SHOCK && fixedLength(c.shockMode) ? Math.max(0, shockUntil - now) : 0;
         switch (c.vibMode) {
             case VIB_ALWAYS: o.vib = true; break;
             case VIB_INSIDE: o.vib = !isOutside; break;

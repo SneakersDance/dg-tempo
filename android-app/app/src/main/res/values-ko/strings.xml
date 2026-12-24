@@ -222,6 +222,17 @@
     <string name="cage_vib_always">항상</string>
     <string name="cage_vib_inside">안에 있을 때만(밖에서는 멈춤)</string>
     <string name="cage_vib_outside">밖에 있을 때만</string>
+    <string name="cage_out_title">박스 밖에 있을 때</string>
+    <string name="cage_out_mode">전기 충격 방식</string>
+    <string name="cage_mode_while">안으로 돌아올 때까지, 돌아오면 바로 중지</string>
+    <string name="cage_shock_out">밖에 있으면 전기 충격</string>
+    <string name="cage_out_level">밖에서의 전기 충격 세기</string>
+    <string name="cage_max_n">MAX(%1$d)</string>
+    <string name="cage_vib_in">박스 안에서 진동</string>
+    <string name="cage_vib_out">박스 밖에서 진동</string>
+    <string name="cage_max_low">제어 페이지의 MAX가 %1$d(으)로 설정되어 있습니다. 더 세게 하려면 거기서 올리세요.</string>
+    <string name="cage_out_nodev">Coyote, YokoNex 또는 Opossum을 연결하면 박스 밖에서 할 동작을 고를 수 있습니다.</string>
+    <string name="cage_st_shock_out">⚡ 전기 충격 — 안으로 돌아올 때까지</string>
     <string name="cage_outside_pct">몸이 얼마나 나가야 ‘밖’으로 볼지</string>
     <string name="cage_min_area">감지로 인정되는 최소 몸 크기</string>
     <string name="cage_notdet">감지되지 않음 = 밖(상자를 고정한 뒤부터)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">항상</string>
     <string name="hud_vib_inside">안</string>
     <string name="hud_vib_outside">밖</string>
+    <string name="hud_out">밖: %1$s</string>
+    <string name="hud_out_until">돌아올 때까지 충격</string>
+    <string name="hud_out_none">충격 없음</string>
+    <string name="hud_opo_on">Opossum 켜짐</string>
+    <string name="hud_opo_off">Opossum 꺼짐</string>
     <string name="hud_dance">춤 ≥%1$d%% / %2$d초</string>
     <string name="hud_paused">일시정지됨</string>
     <string name="hud_locked">고정됨</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">먼저 이메일을 인증하세요. 보내 드린 링크를 여세요.</string>
     <string name="acct_err_invalid">입력한 내용을 확인하세요.</string>
     <string name="acct_err_logged_out">로그아웃되었습니다. 다시 로그인하세요.</string>
+    <string name="acct_name_optional">표시 이름 (선택)</string>
+    <string name="acct_err_handle_format">핸들은 3–20자의 소문자, 숫자, _ 입니다.</string>
+    <string name="acct_err_handle_reserved">이 핸들은 사이트용으로 예약되어 있습니다. 다른 핸들을 골라 주세요.</string>
+    <string name="acct_handle_available">\@%1$s 사용 가능합니다.</string>
+    <string name="acct_handle_notice">내 핸들은 @%1$s입니다. 프로필에서 바꿀 수 있습니다.</string>
+    <string name="acct_handle_change">핸들 변경</string>
+    <string name="acct_verified">이메일이 인증되었습니다.</string>
+    <string name="acct_verify_expired">링크가 만료되었습니다. 새 링크를 보내세요.</string>
+    <string name="acct_verify_invalid">이 인증 링크는 작동하지 않습니다. 새 링크를 보내세요.</string>
+    <string name="me_unverified">이메일 미인증</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">녹화 시작</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">공유 덕분에 “%1$s” 영상이 잠금 해제되었습니다. 탭해서 보세요.</string>
     <string name="vid_share_to_see">일부 영상은 업로더 전용입니다. 공개 영상을 공유하면 볼 수 있습니다.</string>
     <string name="vid_empty_feed">아직 공유된 영상이 없습니다.</string>
+    <string name="vid_new_n">↑ 새 영상 %1$d개</string>
     <string name="vid_empty_saved">아직 저장한 영상이 없습니다. 영상에서 저장을 탭하면 여기에 보관됩니다.</string>
     <string name="vid_empty_mine">아직 공유한 영상이 없습니다. 업로드를 탭하세요.</string>
     <string name="vid_badge_hidden">숨김</string>

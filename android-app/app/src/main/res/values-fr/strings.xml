@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Tout le temps</string>
     <string name="cage_vib_inside">Seulement dedans (pause dehors)</string>
     <string name="cage_vib_outside">Seulement dehors</string>
+    <string name="cage_out_title">Hors de la cage</string>
+    <string name="cage_out_mode">Déroulement de la décharge</string>
+    <string name="cage_mode_while">Jusqu’au retour, puis arrêt immédiat</string>
+    <string name="cage_shock_out">Décharge hors de la cage</string>
+    <string name="cage_out_level">Niveau de décharge hors de la cage</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibrer dans la cage</string>
+    <string name="cage_vib_out">Vibrer hors de la cage</string>
+    <string name="cage_max_low">Le MAX est réglé sur %1$d dans la page Contrôle. Augmentez-le là pour une décharge plus forte.</string>
+    <string name="cage_out_nodev">Associez un Coyote, YokoNex ou Opossum pour choisir ce qu’il fait hors de la cage.</string>
+    <string name="cage_st_shock_out">⚡ DÉCHARGE — jusqu’au retour dans le cadre</string>
     <string name="cage_outside_pct">Part du corps à l’extérieur qui compte comme « dehors »</string>
     <string name="cage_min_area">Taille minimale du corps pour être détecté</string>
     <string name="cage_notdet">Non détecté = dehors (une fois le cadre fixé)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">toujours</string>
     <string name="hud_vib_inside">dedans</string>
     <string name="hud_vib_outside">dehors</string>
+    <string name="hud_out">Dehors : %1$s</string>
+    <string name="hud_out_until">décharge jusqu’au retour</string>
+    <string name="hud_out_none">pas de décharge</string>
+    <string name="hud_opo_on">Opossum activé</string>
+    <string name="hud_opo_off">Opossum désactivé</string>
     <string name="hud_dance">danse ≥%1$d %% / %2$d s</string>
     <string name="hud_paused">EN PAUSE</string>
     <string name="hud_locked">cadre fixé</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">Vérifie d’abord ton e-mail : ouvre le lien que nous t’avons envoyé.</string>
     <string name="acct_err_invalid">Vérifie ce que tu as saisi.</string>
     <string name="acct_err_logged_out">Déconnecté, reconnecte-toi.</string>
+    <string name="acct_name_optional">Nom affiché (facultatif)</string>
+    <string name="acct_err_handle_format">Les identifiants font 3 à 20 caractères : minuscules, chiffres et _.</string>
+    <string name="acct_err_handle_reserved">Cet identifiant est réservé au site. Choisis-en un autre.</string>
+    <string name="acct_handle_available">\@%1$s est disponible.</string>
+    <string name="acct_handle_notice">Ton identifiant est @%1$s. Tu peux le changer dans ton profil.</string>
+    <string name="acct_handle_change">Changer d\'identifiant</string>
+    <string name="acct_verified">E-mail vérifié.</string>
+    <string name="acct_verify_expired">Ce lien a expiré. Demande-en un nouveau.</string>
+    <string name="acct_verify_invalid">Ce lien de vérification ne fonctionne pas. Demande-en un nouveau.</string>
+    <string name="me_unverified">E-mail non vérifié</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Lancer l’enregistrement</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Tu as débloqué « %1$s » en partageant. Touche pour la regarder.</string>
     <string name="vid_share_to_see">Certaines vidéos sont réservées aux contributeurs. Partage une vidéo publique pour les voir.</string>
     <string name="vid_empty_feed">Aucune vidéo partagée pour l’instant.</string>
+    <string name="vid_new_n">↑ Nouvelles vidéos : %1$d</string>
     <string name="vid_empty_saved">Rien d’enregistré pour l’instant. Touche Enregistrer sur une vidéo pour la garder ici.</string>
     <string name="vid_empty_mine">Tu n’as encore partagé aucune vidéo. Touche Envoyer.</string>
     <string name="vid_badge_hidden">Masquée</string>

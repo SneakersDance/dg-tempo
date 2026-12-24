@@ -38,6 +38,8 @@ import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.Executors;
@@ -136,6 +138,283 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         settings.save(this);
         if (cage != null) cage.box = new android.graphics.RectF(l, t, r, b);
     }
+
+    // ---- Multiple Choice Trivia (mode 3): docs fix-plans/5-trivia-mode.md --------------------------------
+    public boolean triviaMode() { return settings.mode == 3; }
+    /** Game rules (TriviaGame); every access holds triviaLock (the tick thread, Bluetooth presses and the screen). */
+    public final TriviaGame trivia = new TriviaGame(new java.util.Random());
+    public final Object triviaLock = new Object();
+    private TriviaBank triviaBank;
+    private List<TriviaGame.Q> triviaPool = new ArrayList<>();
+    private boolean triviaArmedSeen = false, triviaWasButtons = false;
+    private double triviaReadFallbackAt = 0;
+    private int triviaReadFor = -1;                       // the question number being read (utterance ids)
+    /** Last press for the screen: which letter lit up, when (System.nanoTime() s), and from which button. */
+    public volatile int triviaLitLetter = -1; public volatile double triviaLitAt = 0; public volatile String triviaLastPressAddr = "";
+    public volatile double triviaLastPressAt = 0;
+    /** The game ended (Stop or no questions left): the screen shows the summary once per change. */
+    public volatile int triviaEnded = 0;
+    /** The Test buttons screen: gets every press first; return true to keep it from the game. */
+    public interface PressWatch { boolean onPress(String addr, int letter); }
+    public volatile PressWatch pressWatch;
+    private android.media.MediaPlayer triviaVoice, triviaSiren;
+
+    public synchronized TriviaBank triviaBank() {
+        if (triviaBank == null) triviaBank = new TriviaBank(this);
+        triviaBank.use(TriviaStore.locale(Lang.tag(this)));
+        return triviaBank;
+    }
+
+    /** Signed in, out or as someone else: drop the old account's own questions from both language copies. */
+    public synchronized void resetTriviaAccount() {
+        TriviaBank b = triviaBank();
+        for (String loc : new String[]{"en", "zh"}) { b.use(loc); b.resetSync(); }
+        b.use(TriviaStore.locale(Lang.tag(this)));
+    }
+
+    public ButtonLetters triviaLetters() { return ButtonLetters.load(settings.triviaLetters); }
+    public void saveTriviaLetters(ButtonLetters l) { settings.triviaLetters = l.save(); settings.save(this); applyTriviaLights(); postDevices(); }
+
+    /** Connected buttons in the order of the device list (by number; simulated ones last). */
+    public List<String> connectedPawOrder() {
+        List<String> out = new ArrayList<>();
+        Map<String, PawDevice> m = paws;
+        for (PawCfg c : settings.knownPaws()) { PawDevice d = m.get(c.addr); if (d != null && d.connected) out.add(c.addr); }
+        for (PawDevice d : m.values()) if (d.connected && !out.contains(d.address())) out.add(d.address());
+        return out;
+    }
+
+    /** Three or more buttons: they answer. Fewer: the screen does. */
+    public boolean triviaButtons() { return ButtonLetters.buttons(connectedPawOrder()); }
+    /** Screen taps count: fewer than three buttons, or "Also allow tapping on screen". */
+    public boolean triviaTapsCount() { return !triviaButtons() || settings.triviaTapToo; }
+
+    /** Address of each letter now (null where none). */
+    public String[] triviaLetterAddrs() { return triviaLetters().resolve(connectedPawOrder()); }
+
+    /** Buttons light in their letter colour while Trivia is the mode; otherwise in their own. */
+    void applyTriviaLights() {
+        List<String> order = connectedPawOrder();
+        String[] map = triviaMode() && ButtonLetters.buttons(order) ? triviaLetters().resolve(order) : new String[3];
+        for (PawDevice d : paws.values()) {
+            int col = -1;
+            for (int i = 0; i < 3; i++) if (d.address().equals(map[i])) col = ButtonLetters.COLORS[i];
+            d.setLightOverride(col);
+        }
+    }
+
+    private void onPawPress(String addr, double t) {
+        main.post(() -> {
+            List<String> order = connectedPawOrder();
+            int letter = triviaLetters().letterOf(addr, order);
+            triviaLastPressAddr = addr; triviaLastPressAt = t;
+            PressWatch w = pressWatch;
+            if (w != null && w.onPress(addr, letter)) return;
+            if (!triviaMode() || letter < 0) return;
+            triviaAnswer(letter, t);
+        });
+    }
+
+    /** An on-screen A / B / C. Ignored while three buttons answer, unless "Also allow tapping on screen". */
+    public void triviaTap(int letter) {
+        if (!triviaTapsCount()) return;
+        triviaAnswer(letter, System.nanoTime() / 1e9);
+    }
+
+    private void triviaAnswer(int letter, double t) {
+        boolean took;
+        synchronized (triviaLock) { took = trivia.press(t, letter); }
+        triviaLitLetter = letter; triviaLitAt = System.nanoTime() / 1e9;
+        if (took) { log("trivia: answer " + ButtonLetters.name(letter)); triviaEvents(); }
+    }
+
+    /** Start a game: arms the session if a box is connected (the usual gates apply), then the first question. */
+    public void startTrivia() {
+        if (!triviaMode()) setMode(3);
+        TriviaBank bank = triviaBank();
+        triviaPool = TriviaStore.pool(bank.all(), settings.triviaTopicSet(), settings.triviaDifficulty);
+        if (triviaPool.isEmpty()) { log("trivia: no questions in the chosen topics"); return; }
+        boolean left = false;
+        for (TriviaGame.Q q : triviaPool) if (!bank.seen(q.id)) { left = true; break; }
+        if (!left) bank.forget(triviaPool);                          // all asked before: start over
+        startSpeech();
+        if (tone == null) try { tone = new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 90); } catch (Exception ignored) {}
+        if (!armed && devices.values().stream().anyMatch(d -> d.connected)) arm();
+        final List<TriviaGame.Q> pool = triviaPool;
+        final java.util.Random rng = new java.util.Random();
+        TriviaGame.Source src = () -> {
+            TriviaGame.Q q = TriviaStore.next(pool, bank.seenSet(), rng);
+            if (q != null) bank.markSeen(q.id);
+            return q;
+        };
+        synchronized (triviaLock) {
+            trivia.start(System.nanoTime() / 1e9, settings.triviaConfig(), src);
+            triviaArmedSeen = armed;
+            triviaWasButtons = triviaButtons();
+        }
+        log("trivia: game started, " + pool.size() + " questions (" + settings.triviaTopics + ", " + settings.triviaDifficulty + ")");
+        applyTriviaLights();
+        triviaEvents();
+    }
+
+    /** Stop: cancels a countdown, ends a shock and the reward at once, and stops the session. */
+    public void stopTrivia(String why) {
+        synchronized (triviaLock) { trivia.stop(System.nanoTime() / 1e9); }
+        stopOutput(why);
+        triviaEvents();
+    }
+
+    private void triviaTick(double now) {
+        boolean buttons = triviaButtons();
+        synchronized (triviaLock) {
+            if (trivia.running()) {
+                if (armed) triviaArmedSeen = true;
+                else if (triviaArmedSeen) { trivia.stop(now); log("trivia: stopped with the session"); }
+                trivia.config(settings.triviaConfig());
+                if (buttons != triviaWasButtons) trivia.inputChanged(now);          // a button dropped / came back: no wrong answer for it
+                if (trivia.phase() == TriviaGame.READING && triviaReadFallbackAt > 0 && now >= triviaReadFallbackAt) { triviaReadFallbackAt = 0; trivia.readingDone(now); }
+                trivia.step(now);
+            }
+        }
+        if (buttons != triviaWasButtons) { triviaWasButtons = buttons; main.post(this::applyTriviaLights); }
+        if (tickCount % 10 == 0) main.post(this::applyTriviaLights);
+        triviaEvents();
+    }
+
+    /** Sounds, speech and log for what the game just did. */
+    private void triviaEvents() {
+        List<TriviaGame.Event> evs;
+        TriviaGame.Round r;
+        int asked;
+        synchronized (triviaLock) { evs = trivia.drain(); r = trivia.round(); asked = trivia.asked(); }
+        if (evs.isEmpty()) return;
+        main.post(() -> {
+            for (TriviaGame.Event e : evs) {
+                switch (e.type) {
+                    case TriviaGame.EV_QUESTION: if (r != null) log("trivia: question " + e.n + " (" + r.q.topic + ", " + r.q.difficulty + ")"); break;
+                    case TriviaGame.EV_READ: if (r != null) readQuestion(r, asked, 0); break;
+                    case TriviaGame.EV_STOP_READING: triviaReadFor = -1; triviaReadFallbackAt = 0; try { if (tts != null) tts.stop(); } catch (Exception ignored) {} break;
+                    case TriviaGame.EV_CORRECT: triviaClip("correct"); break;
+                    case TriviaGame.EV_WRONG:
+                        triviaSiren();
+                        if (settings.triviaDelayS <= 0) triviaClip("wrong");
+                        break;
+                    case TriviaGame.EV_TIMEUP: triviaClip("timeup"); break;
+                    case TriviaGame.EV_COUNT:
+                        try { if (tone != null) tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 150); } catch (Exception ignored) {}
+                        if (e.n <= 3) triviaClip(String.valueOf(e.n));
+                        break;
+                    case TriviaGame.EV_SHOCK_START: log("trivia: shock " + settings.triviaShockS + " s at MAX"); break;
+                    case TriviaGame.EV_SHOCK_END: log("trivia: shock over"); break;
+                    case TriviaGame.EV_DONE:
+                        log("trivia: all chosen questions asked");
+                        stopOutput("trivia: game over");
+                        triviaEnded++;
+                        break;
+                    case TriviaGame.EV_STOPPED: log("trivia: stopped"); triviaEnded++; break;
+                    default: break;
+                }
+            }
+            UiListener l = ui; if (l != null) l.onState();
+        });
+    }
+
+    /** "zh" clips for the Chinese app languages, English for the others (owner decision: en / zh for now). */
+    private String triviaClipLang() { return Lang.tag(this).startsWith("zh") ? "zh" : "en"; }
+
+    private void triviaClip(String what) {
+        int res = getResources().getIdentifier("say_" + what + "_" + triviaClipLang(), "raw", getPackageName());
+        if (res == 0) return;
+        try {
+            if (triviaVoice != null) { triviaVoice.release(); triviaVoice = null; }
+            triviaVoice = speechPlayer(res);
+            if (triviaVoice != null) triviaVoice.start();
+        } catch (Exception e) { log("voice: " + e.getMessage()); }
+    }
+
+    private void triviaSiren() {
+        try {
+            if (triviaSiren != null) { triviaSiren.release(); triviaSiren = null; }
+            triviaSiren = speechPlayer(R.raw.siren);
+            if (triviaSiren != null) triviaSiren.start();
+        } catch (Exception e) { log("siren: " + e.getMessage()); }
+    }
+
+    private android.media.MediaPlayer speechPlayer(int res) {
+        android.media.MediaPlayer mp = android.media.MediaPlayer.create(this, res, new android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build(), 0);
+        if (mp == null) return null;
+        mp.setVolume(1f, 1f);
+        mp.setOnCompletionListener(p -> { p.release(); if (triviaVoice == p) triviaVoice = null; if (triviaSiren == p) triviaSiren = null; });
+        return mp;
+    }
+
+    /** What is read aloud: the question, then "A: … B: … C: …". */
+    static String readText(TriviaGame.Round r) {
+        boolean zh = "zh".equals(r.q.locale);
+        StringBuilder b = new StringBuilder(r.q.question.trim());
+        for (int i = 0; i < 3; i++) b.append(zh ? "。 " : ". ").append(ButtonLetters.name(i)).append(zh ? "： " : ": ").append(r.answer(i));
+        return b.append(zh ? "。" : ".").toString();
+    }
+
+    /** If the speech engine can't say when it is done: a rough reading time from the text length. */
+    static double readEstimateS(TriviaGame.Round r) {
+        String t = readText(r);
+        return 1.0 + t.length() / ("zh".equals(r.q.locale) ? 4.5 : 14.0);
+    }
+
+    /** Reads the question over the speaker in its own language; the answer timer starts when the engine is done. */
+    private void readQuestion(TriviaGame.Round r, int n, int tries) {
+        synchronized (triviaLock) { if (trivia.phase() != TriviaGame.READING || trivia.asked() != n) return; }
+        triviaReadFor = n;
+        android.speech.tts.TextToSpeech t = tts;
+        if ((t == null || !ttsReady) && tries < 10) { startSpeech(); main.postDelayed(() -> readQuestion(r, n, tries + 1), 300); return; }
+        boolean ok = false;
+        if (t != null && ttsReady) {
+            try {
+                java.util.Locale l = "zh".equals(r.q.locale) ? java.util.Locale.SIMPLIFIED_CHINESE : java.util.Locale.US;
+                if (t.isLanguageAvailable(l) >= android.speech.tts.TextToSpeech.LANG_AVAILABLE && t.setLanguage(l) >= android.speech.tts.TextToSpeech.LANG_AVAILABLE) {
+                    t.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                    t.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                        @Override public void onStart(String id) {}
+                        @Override public void onDone(String id) { readDone(id); }
+                        @Override public void onError(String id) { readDone(id); }
+                    });
+                    ok = t.speak(readText(r), android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "trivia-q-" + n) == android.speech.tts.TextToSpeech.SUCCESS;
+                }
+            } catch (Exception e) { log("voice: " + e.getMessage()); }
+        }
+        // no voice for the language, or the engine failed: give about the time it takes to read it on screen
+        triviaReadFallbackAt = System.nanoTime() / 1e9 + (ok ? readEstimateS(r) * 2 + 5 : readEstimateS(r));
+        if (!ok) log("trivia: no voice for " + r.q.locale + ", reading time estimated");
+    }
+
+    private void readDone(String id) {
+        if (id == null || !id.equals("trivia-q-" + triviaReadFor)) return;
+        synchronized (triviaLock) { trivia.readingDone(System.nanoTime() / 1e9); }
+        triviaReadFallbackAt = 0;
+        triviaEvents();
+    }
+
+    /** The on-screen line for an e-stim box while trivia runs. */
+    public String triviaNote(Context ui) {
+        double now = System.nanoTime() / 1e9;
+        synchronized (triviaLock) {
+            switch (trivia.phase()) {
+                case TriviaGame.SHOCKING: return String.format(java.util.Locale.ROOT, "⚡%.0fs", Math.ceil(trivia.shockLeft(now)));
+                case TriviaGame.COUNTDOWN: return String.format(java.util.Locale.ROOT, "⚠%.0fs", Math.ceil(trivia.countdownLeft(now)));
+                case TriviaGame.ANSWERING: return String.format(java.util.Locale.ROOT, "⏱%.0fs", Math.ceil(trivia.timerLeft(now)));
+                case TriviaGame.IDLE: case TriviaGame.DONE: return ui.getString(R.string.tr_idle);
+                default: return trivia.right() + "/" + trivia.answered();
+            }
+        }
+    }
+
+    private boolean triviaShockNow() { synchronized (triviaLock) { return trivia.shock(); } }
+    private boolean triviaRewardNow() { synchronized (triviaLock) { return trivia.reward(); } }
 
     private PowerManager.WakeLock screenLock;
 
@@ -254,16 +533,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         return false;
     }
 
-    private CageLogic.Config cageConfig() {
-        CageLogic.Config c = new CageLogic.Config();
-        c.warnS = settings.cageWarnS; c.shockS = settings.cageShockS; c.shockMode = settings.cageShockMode; c.vibMode = settings.cageVib;
-        c.outsideShare = settings.cageOutsidePct / 100.0; c.minArea = settings.cageMinAreaPct / 100.0;
-        c.notDetectedIsOutside = settings.cageNotDetOut; c.paused = settings.cagePaused; c.locked = settings.cageLocked;
-        c.dance = settings.cageDance; c.danceGraceS = settings.cageDanceGraceS; c.danceMoveMin = settings.cageDanceMovePct / 100.0;
-        c.follow = settings.cageFollow && poseRef != null; c.followGraceS = settings.cageFollowGraceS; c.followMaxErr = settings.cageFollowDeg;
-        if (settings.cageGest) { c.follow = true; c.followGraceS = 0; c.followMaxErr = 90; }
-        return c;
-    }
+    private CageLogic.Config cageConfig() { return CageOutputs.config(settings, poseRef != null); }
 
     // ---- follow-the-video: reference choreography + live comparison
     public volatile PoseTrack poseRef;
@@ -459,7 +729,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (s.cagePaused) return new CageLine(ui.getString(R.string.cage_st_paused), 3);
         if (!s.cageLocked) return new CageLine(ui.getString(R.string.cage_st_draw), 4);
         if (o.state == CageLogic.SHOCK)
-            return new CageLine(Lang.str(ui, R.string.cage_st_shock, o.shockLeft) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
+            return new CageLine((CageLogic.fixedLength(s.cageShockMode) ? Lang.str(ui, R.string.cage_st_shock, o.shockLeft) : ui.getString(R.string.cage_st_shock_out)) + (o.returnedDuringShock ? "  " + ui.getString(R.string.cage_st_back) : ""), o.returnedDuringShock ? 1 : 3);
         if (o.state == CageLogic.WARNING) return new CageLine(Lang.str(ui, R.string.cage_st_warn, o.warnLeft), 2);
         if (s.cageGest && gestures.shockLeft > 0)
             return new CageLine(Lang.str(ui, R.string.cage_st_shock, Math.ceil(gestures.shockLeft)) + "\n" + ui.getString(gestWarn()), 3);
@@ -510,8 +780,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         settings.mode = mode;
         settings.save(this);
         ensureSensors();
-        if (mode == 2) startCage(); else { stopCage(); setScreenHold(false); }
-        log(mode == 1 ? "gyro mode: tilt + movement drive the output" : mode == 2 ? "Chalk Cage mode" : "music mode");
+        if (mode == 2) startCage(); else { stopCage(); if (mode != 3) setScreenHold(false); }
+        if (mode != 3) { boolean was; synchronized (triviaLock) { was = trivia.running(); trivia.stop(System.nanoTime() / 1e9); } if (was) triviaEvents(); }
+        applyTriviaLights();
+        log(mode == 1 ? "gyro mode: tilt + movement drive the output" : mode == 2 ? "Chalk Cage mode" : mode == 3 ? "Multiple Choice Trivia mode" : "music mode");
         UiListener l = ui;
         if (l != null) main.post(l::onDevices);
     }
@@ -1027,7 +1299,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Notification n = buildNotification();
         int types = 0;
         if (Build.VERSION.SDK_INT >= 29) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE;
-        if (Build.VERSION.SDK_INT >= 30) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        if (Build.VERSION.SDK_INT >= 30
+                && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+            types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;   // claiming it without the permission throws
         if (withProjection && Build.VERSION.SDK_INT >= 29) types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
         if (settings != null && settings.mode == 2 && Build.VERSION.SDK_INT >= 30
                 && checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
@@ -1040,7 +1314,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             foregroundStarted = true;
         } catch (Exception e) {
             log("foreground service: " + e.getMessage());
-            if (!foregroundStarted) startForeground(NOTIF_ID, n);
+            // Never fall back to the untyped call on 29+: it claims every type in the manifest (camera
+            // included) and crashes without the camera permission. Connected device needs no runtime permission.
+            if (!foregroundStarted) {
+                if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
+                else startForeground(NOTIF_ID, n);
+                foregroundStarted = true;
+            }
         }
     }
 
@@ -1048,12 +1328,13 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (!armed) return Lang.str(this, R.string.notif_stopped) + " · " + (gyroMode() ? "gyro" : audioLabel());
         StringBuilder sb = new StringBuilder();
         if (cageMode()) sb.append("cage: ").append(cageNote(Lang.localized(this)));
+        else if (triviaMode()) sb.append("trivia: ").append(triviaNote(Lang.localized(this)));
         else if (gyroMode()) sb.append(String.format(java.util.Locale.ROOT, "tilt %.0f° move %.0f%%", motionSensors == null ? 0 : motionSensors.tiltDeg, moveF * 100));
         else sb.append(tracker.locked() ? String.format(java.util.Locale.ROOT, "%.0f BPM ●", tracker.bpm()) : "… BPM");
         for (BleDevice d : connected())
             sb.append("  ").append(d.cfg.tag()).append(':').append(Math.max(0, d.strength))
               .append(d.cfg.second && !d.cfg.link ? "/" + Math.max(0, d.strengthB) : "");
-        if (!gyroMode() && !cageMode()) sb.append("  ").append(audioLabel()).append(String.format(java.util.Locale.ROOT, " %.0f dB", detector.levelDb));
+        if (!gyroMode() && !cageMode() && !triviaMode()) sb.append("  ").append(audioLabel()).append(String.format(java.util.Locale.ROOT, " %.0f dB", detector.levelDb));
         return sb.toString();
     }
 
@@ -1421,6 +1702,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (!armed) return 0;
         if (deviceActive(d)) return 1;
         if (gyroMode()) return Math.min(0.99, drive(kind));
+        if (triviaMode()) { double now = System.nanoTime() / 1e9; synchronized (triviaLock) { return trivia.phase() == TriviaGame.COUNTDOWN ? Math.min(0.99, 1 - trivia.countdownLeft(now) / Math.max(1, settings.triviaDelayS)) : 0; } }
         if (cageMode()) return cageOut.state == CageLogic.WARNING ? Math.min(0.99, 1 - cageOut.warnLeft / Math.max(1, settings.cageWarnS)) : 0;
         if (Settings.estim(kind) && settings.coyoteTimerMode == 2 && nextRandomAt > 0) {
             double lo = Math.min(settings.coyoteRandMinS, settings.coyoteRandMaxS), hi = Math.max(settings.coyoteRandMinS, settings.coyoteRandMaxS);
@@ -1445,7 +1727,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         Settings.ChannelCfg c = d.cfg.chan(ch);
         double x;
         if (gyroMode()) x = drive(d.kind);
-        else if (cageMode()) return d.cfg.cageStrength(c, cageOut.danceShock && !cageOut.shock);
+        else if (cageMode()) return CageOutputs.level(d.cfg, c, cageOut);
+        else if (triviaMode()) return TriviaOutputs.level(d.cfg, c);
         else if (coy && settings.coyoteTimerMode == 1 && owed >= 3) x = 1;
         else if (coy && c.randomLevel) x = randLevelX(d, ch);
         else if (tracker.locked()) x = Math.max(0, Math.min(1, (tracker.bpm() - settings.bpmLo) / Math.max(1.0, settings.bpmHi - settings.bpmLo)));
@@ -1458,6 +1741,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     /** BPM, tilt or cage state, whichever drives the boxes now. */
     String liveHeadline(Context ui) {
         if (cageMode()) return cageNote(ui);
+        if (triviaMode()) return triviaNote(ui);
         MotionSensors m = motionSensors;
         if (gyroMode()) return String.format(java.util.Locale.ROOT, "%.0f°", m != null && m.running ? m.tiltDeg : 0);
         return tracker.locked() ? String.format(java.util.Locale.ROOT, "%.0f", tracker.bpm()) : tracker.bpm() > 0 ? String.format(java.util.Locale.ROOT, "~%.0f", tracker.bpm()) : "—";
@@ -1582,7 +1866,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         CageLogic.Out o = cageOut;
         if (settings.cagePaused) return ui.getString(R.string.hud_paused);
         if (!settings.cageLocked) return ui.getString(R.string.ov_draw);
-        if (o.state == CageLogic.SHOCK) return String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft);
+        if (o.state == CageLogic.SHOCK) return CageLogic.fixedLength(settings.cageShockMode) ? String.format(java.util.Locale.ROOT, "⚡%.0fs", o.shockLeft) : "⚡";
         if (settings.cageGest && gestures.shockLeft > 0) return String.format(java.util.Locale.ROOT, "⚡%.0fs", Math.ceil(gestures.shockLeft));
         if (settings.cageGest && gestures.shocking()) return "⚡";
         if (o.danceShock) return "⚡ 💃";
@@ -1598,6 +1882,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (deviceActive(d)) return "▶";
         if (gyroMode()) return String.format(java.util.Locale.ROOT, "%.0f%%", drive(kind) * 100);
         if (cageMode()) return cageNote(ui);
+        if (triviaMode()) return triviaNote(ui);
         if (Settings.estim(kind) && !delayNote.isEmpty() && musicOn) return delayNote;
         if (muted) return ui.getString(R.string.state_muted);
         if (!musicOn) return "quiet";
@@ -1641,7 +1926,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         double now = System.nanoTime() / 1e9;
         boolean testing = now < d.testUntil, estim = Settings.estim(d.kind);
         if (gyroMode() && !testing) return drive(d.kind);
-        if (cageMode() && !testing) return 1;                          // cage: absolute level set in the tick
+        if ((cageMode() || triviaMode()) && !testing) return 1;        // cage / trivia: absolute level set in the tick
         if (estim && now < maxShockUntil) return 1;                    // max shock window
         if (estim && coyoteForceMax && now < coyoteForceUntil) return 1;   // timer: 3 owed -> max
         if (estim && d.cfg.chan(ch).randomLevel) return randLevelX(d, ch); // random level per pulse
@@ -1660,10 +1945,10 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             if (now - tick > 0.3) { tick = now; nextTick = now + Protocol.FRAME_S; }
             tickCount++;
 
-            if (armed && audioRunning && !gyroMode() && !cageMode() && now - detector.lastAudio > 2.0) stopOutput("no audio for 2 s");
+            if (armed && audioRunning && !gyroMode() && !cageMode() && !triviaMode() && now - detector.lastAudio > 2.0) stopOutput("no audio for 2 s");
             soundGateTick(now);
             judgeButtons(now);
-            if (gyroMode()) motionTick(); else if (cageMode()) cageTick(now); else moveDelayTick(now);
+            if (gyroMode()) motionTick(); else if (cageMode()) cageTick(now); else if (triviaMode()) triviaTick(now); else moveDelayTick(now);
             if (tracker.checkTimeout(now)) { wasLocked = false; log("UNLOCKED: beats stopped"); }
             else if (tickCount % 10 == 0) noteTransitions();
             if (audioRunning) {
@@ -1679,7 +1964,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
             boolean anyBurst = false;
             int[] silentF = {10, 10, 10, 10}, silentI = new int[4];
-            if (!gyroMode() && !cageMode()) { timerTick(now); randLevelTick(now); } else { timerNote = ""; }
+            if (!gyroMode() && !cageMode() && !triviaMode()) { timerTick(now); randLevelTick(now); } else { timerNote = ""; }
             for (BleDevice d : devices.values()) {
                 if (!d.connected) continue;
                 DeviceCfg dc = d.cfg;
@@ -1696,7 +1981,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                     boolean chOn = en && (ch == 0 || second);
                     Settings.ChannelCfg c = dc.chan(ch);
                     double x = tempoX(d, ch);
-                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? dc.cageStrength(c, cageOut.danceShock && !cageOut.shock)
+                    int target = (x < 0 || !chOn) ? 0 : cageMode() && now >= testBurstUntil ? CageOutputs.level(dc, c, cageOut)
+                            : triviaMode() && now >= testBurstUntil ? TriviaOutputs.level(dc, c)
                             : d.targetStrength(x, "coyote".equals(d.kind) ? offset : 0, c);
                     int prev = ch == 0 ? d.strength : d.strengthB;
                     if (target != prev && d.strengthChangeAllowed()) { anySet = true; }
@@ -1708,8 +1994,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                     boolean cont = c.continuous;
                     double blen = c.burstMs / 1000.0;
                     java.util.List<double[]> use;
-                    if (cageMode()) {
-                        // cage: shock / vibration loop continuously while the rules say so
+                    if (cageMode() || triviaMode()) {
+                        // cage / trivia: shock / vibration loop continuously while the rules say so
                         use = new java.util.ArrayList<>();
                         if (chOn && active && now >= testBurstUntil) use.add(new double[]{armedAt, Double.POSITIVE_INFINITY});
                         if (testBurstUntil > tick) use.add(new double[]{testBurstUntil - blen, testBurstUntil});
@@ -1806,6 +2092,9 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public void stopOutput(String reason) {
         if (!armed) return;
         armed = false;
+        boolean tr;
+        synchronized (triviaLock) { tr = trivia.running(); trivia.stop(System.nanoTime() / 1e9); }   // Stop ends a trivia countdown / shock at once
+        if (tr) triviaEvents();
         testArmed = false;
         for (BleDevice d : devices.values()) d.testUntil = 0;
         log("!! STOP: " + reason);
@@ -1852,7 +2141,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (now < d.testUntil) return true;                    // test pulse on this box
         if (!live()) return false;                             // ... and on no other
         if (gyroMode()) return drive(kind) >= 0.05;            // gyro: tilt/movement decide, music ignored
-        if (cageMode()) return Settings.estim(kind) ? (cageOut.shock || cageOut.danceShock) : cageOut.vib;
+        if (cageMode()) return CageOutputs.on(d.cfg, cageOut);              // per-box switches: see CageOutputs / CageTest
+        if (triviaMode()) return TriviaOutputs.on(d.cfg, true, triviaShockNow(), triviaRewardNow());   // live checked above; see TriviaOutputs
         if (Settings.estim(kind) && now < maxShockUntil && musicOn) return true;      // movement-delay max shock (music playing)
         if (Settings.estim(kind) && coyoteHeld()) return false;             // movement holds the Coyote off
         if (Settings.estim(kind) && now < coyoteForceUntil) return true;   // timer pulse train in progress
@@ -2096,6 +2386,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         PawCfg c = settings.paw(address);
         PawDevice d = new PawDevice(c, dev, this);
         d.onSpike = this::onPawSpike;
+        d.onPress = this::onPawPress;
         d.name = f != null ? f.name : PawProtocol.NAME;
         setPaw(address, d);
         long others = paws.values().stream().filter(x -> x.connected || x == d).count();
@@ -2141,14 +2432,17 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             setDevice(addr, d);
             d.connect(this, settings);
         }
-        String pa = PawCfg.simAddr();
-        if (!on) { disconnect(pa); return; }
-        if (!paws.containsKey(pa)) {
-            PawCfg c = settings.paw(pa);
-            PawDevice d = new PawDevice(c, null, this);
-            d.onSpike = this::onPawSpike;
-            setPaw(pa, d);
-            d.connect(this, settings);
+        for (int i = 1; i <= 3; i++) {                              // three buttons: enough for Trivia's A, B, C
+            String pa = PawCfg.simAddr(i);
+            if (!on) { disconnect(pa); continue; }
+            if (!paws.containsKey(pa)) {
+                PawCfg c = settings.paw(pa);
+                PawDevice d = new PawDevice(c, null, this);
+                d.onSpike = this::onPawSpike;
+                d.onPress = this::onPawPress;
+                setPaw(pa, d);
+                d.connect(this, settings);
+            }
         }
     }
     public boolean simulating() { return devices.values().stream().anyMatch(BleDevice::sim) || paws.values().stream().anyMatch(BleDevice::sim); }

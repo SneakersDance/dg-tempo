@@ -1,0 +1,1365 @@
+{
+"questions": [
+{
+"id": "bundled-sci-001-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "easy",
+"question": "What gas do plants take in from the air for photosynthesis?",
+"choices": [
+"Oxygen",
+"Carbon dioxide",
+"Nitrogen"
+],
+"correct": 1,
+"explanation": "Plants use carbon dioxide, water and sunlight to make sugar and release oxygen.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-001-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "easy",
+"question": "植物进行光合作用时，从空气中吸收哪种气体？",
+"choices": [
+"氧气",
+"二氧化碳",
+"氮气"
+],
+"correct": 1,
+"explanation": "植物利用二氧化碳、水和阳光制造糖类，并释放出氧气。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-002-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "easy",
+"question": "At sea level, water boils at how many degrees Celsius?",
+"choices": [
+"100 degrees",
+"90 degrees",
+"120 degrees"
+],
+"correct": 0,
+"explanation": "At standard sea-level pressure, pure water boils at 100 degrees Celsius.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-002-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "easy",
+"question": "在海平面上，水在多少摄氏度沸腾？",
+"choices": [
+"100摄氏度",
+"90摄氏度",
+"120摄氏度"
+],
+"correct": 0,
+"explanation": "在标准大气压下，纯水的沸点是100摄氏度。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-003-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "easy",
+"question": "What is the closest star to Earth?",
+"choices": [
+"Sirius",
+"The Sun",
+"Polaris"
+],
+"correct": 1,
+"explanation": "The Sun is a star, and at about 150 million kilometers it is by far the nearest one to us.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-003-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "easy",
+"question": "离地球最近的恒星是哪一颗？",
+"choices": [
+"天狼星",
+"太阳",
+"北极星"
+],
+"correct": 1,
+"explanation": "太阳本身就是恒星，距离地球约1.5亿公里，是离我们最近的恒星。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-004-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "easy",
+"question": "How many planets are in our solar system?",
+"choices": [
+"Nine",
+"Eight",
+"Seven"
+],
+"correct": 1,
+"explanation": "Since Pluto was reclassified as a dwarf planet in 2006, the solar system has eight planets.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-004-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "easy",
+"question": "太阳系有几颗行星？",
+"choices": [
+"9颗",
+"8颗",
+"7颗"
+],
+"correct": 1,
+"explanation": "2006年冥王星被重新归为矮行星后，太阳系共有8颗行星。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-031-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "medium",
+"question": "Which part of a cell produces most of its energy?",
+"choices": [
+"The nucleus",
+"The cell wall",
+"The mitochondria"
+],
+"correct": 2,
+"explanation": "Mitochondria turn food molecules into ATP, the cell's energy currency.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-031-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "medium",
+"question": "细胞中哪个部分产生大部分能量？",
+"choices": [
+"细胞核",
+"细胞壁",
+"线粒体"
+],
+"correct": 2,
+"explanation": "线粒体把养分分子转化为ATP，ATP是细胞的“能量货币”。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-032-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "medium",
+"question": "What is the chemical symbol for sodium?",
+"choices": [
+"Na",
+"So",
+"Sd"
+],
+"correct": 0,
+"explanation": "Sodium's symbol Na comes from its Latin name, natrium.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-032-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "medium",
+"question": "钠的化学元素符号是什么？",
+"choices": [
+"Na",
+"So",
+"Sd"
+],
+"correct": 0,
+"explanation": "钠的符号Na来自它的拉丁文名称natrium。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-033-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "medium",
+"question": "Roughly how fast does light travel, in kilometers per second?",
+"choices": [
+"About 30,000",
+"About 3,000",
+"About 300,000"
+],
+"correct": 2,
+"explanation": "Light in a vacuum travels at about 300,000 kilometers per second.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-033-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "medium",
+"question": "光速大约是每秒多少公里？",
+"choices": [
+"约3万公里",
+"约3000公里",
+"约30万公里"
+],
+"correct": 2,
+"explanation": "光在真空中的速度约为每秒30万公里。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-034-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "medium",
+"question": "Which element has atomic number one?",
+"choices": [
+"Hydrogen",
+"Helium",
+"Oxygen"
+],
+"correct": 0,
+"explanation": "Hydrogen has one proton, making it the first and lightest element.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-034-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "medium",
+"question": "原子序数为1的元素是什么？",
+"choices": [
+"氢",
+"氦",
+"氧"
+],
+"correct": 0,
+"explanation": "氢原子只有一个质子，是第一号元素，也是最轻的元素。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-061-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "hard",
+"question": "Absolute zero is about how many degrees Celsius?",
+"choices": [
+"Minus 100 degrees",
+"Minus 200 degrees",
+"Minus 273 degrees"
+],
+"correct": 2,
+"explanation": "Absolute zero, the lowest possible temperature, is minus 273.15 degrees Celsius.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-061-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "hard",
+"question": "绝对零度大约是多少摄氏度？",
+"choices": [
+"零下100摄氏度",
+"零下200摄氏度",
+"零下273摄氏度"
+],
+"correct": 2,
+"explanation": "绝对零度是理论上最低的温度，等于零下273.15摄氏度。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-062-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "science",
+"difficulty": "hard",
+"question": "Avogadro's number is about 6.02 times 10 to which power?",
+"choices": [
+"The 23rd power",
+"The 8th power",
+"The 11th power"
+],
+"correct": 0,
+"explanation": "One mole contains about 6.02 times 10 to the 23rd particles.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-sci-062-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "science",
+"difficulty": "hard",
+"question": "阿伏伽德罗常数约为6.02乘以10的几次方？",
+"choices": [
+"23次方",
+"8次方",
+"11次方"
+],
+"correct": 0,
+"explanation": "1摩尔物质约含有6.02乘以10的23次方个粒子。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-001-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "easy",
+"question": "In a web address, what does W W W stand for?",
+"choices": [
+"Wireless Web World",
+"World Wide Web",
+"Web Wide Window"
+],
+"correct": 1,
+"explanation": "The World Wide Web is the system of linked pages that we browse on the internet.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-001-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "easy",
+"question": "网址中的WWW代表什么？",
+"choices": [
+"无线网络世界",
+"万维网",
+"网页广域窗口"
+],
+"correct": 1,
+"explanation": "WWW是World Wide Web的缩写，即万维网，是我们在互联网上浏览的网页系统。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-002-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "easy",
+"question": "What does CPU stand for?",
+"choices": [
+"Central Processing Unit",
+"Computer Power Unit",
+"Central Program Utility"
+],
+"correct": 0,
+"explanation": "The CPU is the chip that carries out a computer's instructions.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-002-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "easy",
+"question": "CPU的中文名称是什么？",
+"choices": [
+"中央处理器",
+"计算机电源单元",
+"中央程序工具"
+],
+"correct": 0,
+"explanation": "CPU负责执行计算机的各种指令。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-003-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "easy",
+"question": "Which company makes the iPhone?",
+"choices": [
+"Samsung",
+"Nokia",
+"Apple"
+],
+"correct": 2,
+"explanation": "Apple introduced the first iPhone in 2007.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-003-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "easy",
+"question": "iPhone是哪家公司的产品？",
+"choices": [
+"三星",
+"诺基亚",
+"苹果"
+],
+"correct": 2,
+"explanation": "苹果公司于2007年推出了第一代iPhone。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-004-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "easy",
+"question": "What does USB stand for?",
+"choices": [
+"United System Board",
+"Universal Signal Box",
+"Universal Serial Bus"
+],
+"correct": 2,
+"explanation": "USB is a standard for connecting and powering devices with one type of plug.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-004-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "easy",
+"question": "USB的中文名称是什么？",
+"choices": [
+"联合系统主板",
+"通用信号盒",
+"通用串行总线"
+],
+"correct": 2,
+"explanation": "USB是一种用统一接口连接设备并为其供电的标准。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-031-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "medium",
+"question": "In QR code, what does QR stand for?",
+"choices": [
+"Quality Rating",
+"Quiet Radio",
+"Quick Response"
+],
+"correct": 2,
+"explanation": "QR codes were invented in Japan in 1994 to be scanned quickly.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-031-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "medium",
+"question": "二维码英文QR code中的QR代表什么？",
+"choices": [
+"质量评级",
+"静音电台",
+"快速响应"
+],
+"correct": 2,
+"explanation": "QR码于1994年在日本发明，设计初衷就是能被快速扫描。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-032-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "medium",
+"question": "What does HTML stand for?",
+"choices": [
+"HyperText Markup Language",
+"High Tech Modern Language",
+"Home Tool Making Language"
+],
+"correct": 0,
+"explanation": "HTML is a markup language that describes the structure of web pages.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-032-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "medium",
+"question": "HTML的中文名称是什么？",
+"choices": [
+"超文本标记语言",
+"高科技现代语言",
+"家用工具制作语言"
+],
+"correct": 0,
+"explanation": "HTML是一种描述网页结构的标记语言。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-033-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "medium",
+"question": "What was the name of the large electronic computer finished in 1945 at the University of Pennsylvania?",
+"choices": [
+"UNIVAC",
+"ENIAC",
+"Apple I"
+],
+"correct": 1,
+"explanation": "ENIAC was one of the first general-purpose electronic computers.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-033-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "medium",
+"question": "1945年在宾夕法尼亚大学建成的大型电子计算机叫什么？",
+"choices": [
+"UNIVAC",
+"ENIAC",
+"Apple I"
+],
+"correct": 1,
+"explanation": "ENIAC是最早的通用电子计算机之一。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-034-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "medium",
+"question": "Who is often called the first computer programmer?",
+"choices": [
+"Grace Hopper",
+"Margaret Hamilton",
+"Ada Lovelace"
+],
+"correct": 2,
+"explanation": "In the 1840s Ada Lovelace published an algorithm for Charles Babbage's Analytical Engine.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-034-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "medium",
+"question": "谁常被称为世界上第一位程序员？",
+"choices": [
+"格蕾丝·霍珀",
+"玛格丽特·汉密尔顿",
+"阿达·洛夫莱斯"
+],
+"correct": 2,
+"explanation": "19世纪40年代，阿达·洛夫莱斯为巴贝奇的分析机发表了一套算法。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-061-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "hard",
+"question": "How many characters did the original ASCII code define?",
+"choices": [
+"256",
+"64",
+"128"
+],
+"correct": 2,
+"explanation": "Original ASCII used seven bits, giving 128 possible characters.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-061-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "hard",
+"question": "最初的ASCII编码定义了多少个字符？",
+"choices": [
+"256个",
+"64个",
+"128个"
+],
+"correct": 2,
+"explanation": "最初的ASCII使用7位二进制，共可表示128个字符。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-062-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "technology",
+"difficulty": "hard",
+"question": "What was the name of the early network that grew into the internet?",
+"choices": [
+"Usenet",
+"Minitel",
+"ARPANET"
+],
+"correct": 2,
+"explanation": "ARPANET, funded by the US Defense Department, sent its first message in 1969.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-tech-062-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "technology",
+"difficulty": "hard",
+"question": "后来发展成互联网的早期网络叫什么？",
+"choices": [
+"Usenet新闻组",
+"Minitel",
+"阿帕网"
+],
+"correct": 2,
+"explanation": "阿帕网由美国国防部资助，于1969年发送了第一条消息。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-001-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "What is the unit of electrical resistance?",
+"choices": [
+"The volt",
+"The ampere",
+"The ohm"
+],
+"correct": 2,
+"explanation": "Resistance is measured in ohms, named after Georg Ohm.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-001-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "电阻的单位是什么？",
+"choices": [
+"伏特",
+"安培",
+"欧姆"
+],
+"correct": 2,
+"explanation": "电阻以欧姆为单位，得名于物理学家欧姆。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-002-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "Which simple machine is a ramp?",
+"choices": [
+"A pulley",
+"A lever",
+"An inclined plane"
+],
+"correct": 2,
+"explanation": "A ramp is an inclined plane, trading a longer distance for less force.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-002-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "斜坡属于哪种简单机械？",
+"choices": [
+"滑轮",
+"杠杆",
+"斜面"
+],
+"correct": 2,
+"explanation": "斜坡就是斜面，用更长的距离换取更小的力。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-003-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "What unit measures electric current?",
+"choices": [
+"The ampere",
+"The ohm",
+"The joule"
+],
+"correct": 0,
+"explanation": "Electric current is measured in amperes, often shortened to amps.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-003-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "电流的单位是什么？",
+"choices": [
+"安培",
+"欧姆",
+"焦耳"
+],
+"correct": 0,
+"explanation": "电流以安培为单位，简称安。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-004-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "Which metal is most used for household electrical wiring?",
+"choices": [
+"Lead",
+"Iron",
+"Copper"
+],
+"correct": 2,
+"explanation": "Copper conducts electricity very well and bends easily, so it is ideal for wires.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-004-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "easy",
+"question": "家用电线最常用哪种金属？",
+"choices": [
+"铅",
+"铁",
+"铜"
+],
+"correct": 2,
+"explanation": "铜导电性好且易于弯折，非常适合做电线。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-031-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "Ohm's law says voltage equals current times what?",
+"choices": [
+"Power",
+"Resistance",
+"Time"
+],
+"correct": 1,
+"explanation": "Ohm's law is V equals I times R: voltage equals current times resistance.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-031-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "欧姆定律指出，电压等于电流乘以什么？",
+"choices": [
+"功率",
+"电阻",
+"时间"
+],
+"correct": 1,
+"explanation": "欧姆定律是U等于I乘R，即电压等于电流乘以电阻。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-032-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "Bronze is mainly made from which metal?",
+"choices": [
+"Iron",
+"Copper",
+"Aluminum"
+],
+"correct": 1,
+"explanation": "Bronze is an alloy of mostly copper with some tin.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-032-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "青铜的主要成分是哪种金属？",
+"choices": [
+"铁",
+"铜",
+"铝"
+],
+"correct": 1,
+"explanation": "青铜是以铜为主、加入锡的合金。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-033-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "Which light metal is widely used in aircraft bodies?",
+"choices": [
+"Lead",
+"Aluminum",
+"Iron"
+],
+"correct": 1,
+"explanation": "Aluminum alloys are light, strong and resist corrosion, making them ideal for aircraft.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-033-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "哪种轻金属被广泛用于飞机机身？",
+"choices": [
+"铅",
+"铝",
+"铁"
+],
+"correct": 1,
+"explanation": "铝合金重量轻、强度高又耐腐蚀，非常适合制造飞机。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-034-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "What is the SI unit of force?",
+"choices": [
+"The pascal",
+"The joule",
+"The newton"
+],
+"correct": 2,
+"explanation": "One newton accelerates one kilogram by one meter per second squared.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-034-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "medium",
+"question": "力的国际单位是什么？",
+"choices": [
+"帕斯卡",
+"焦耳",
+"牛顿"
+],
+"correct": 2,
+"explanation": "1牛顿的力能使1千克的物体产生1米每二次方秒的加速度。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-061-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "hard",
+"question": "Which engine cycle do most gasoline car engines use?",
+"choices": [
+"The Otto cycle",
+"The Diesel cycle",
+"The Rankine cycle"
+],
+"correct": 0,
+"explanation": "Spark-ignition gasoline engines follow the Otto cycle; steam plants use the Rankine cycle.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-061-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "hard",
+"question": "大多数汽油车发动机采用哪种循环？",
+"choices": [
+"奥托循环",
+"狄塞尔循环",
+"朗肯循环"
+],
+"correct": 0,
+"explanation": "火花点火的汽油机遵循奥托循环，蒸汽电厂则采用朗肯循环。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-062-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "engineering",
+"difficulty": "hard",
+"question": "What did the Space Shuttle's main engines burn?",
+"choices": [
+"Kerosene and liquid oxygen",
+"Liquid hydrogen and liquid oxygen",
+"Gasoline and air"
+],
+"correct": 1,
+"explanation": "The shuttle's three main engines burned liquid hydrogen with liquid oxygen from the external tank.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-eng-062-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "engineering",
+"difficulty": "hard",
+"question": "航天飞机的主发动机燃烧的是什么？",
+"choices": [
+"煤油和液氧",
+"液氢和液氧",
+"汽油和空气"
+],
+"correct": 1,
+"explanation": "航天飞机的三台主发动机燃烧外部燃料箱中的液氢和液氧。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-001-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "easy",
+"question": "What is 7 times 8?",
+"choices": [
+"54",
+"56",
+"64"
+],
+"correct": 1,
+"explanation": "Seven eights are fifty-six.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-001-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "easy",
+"question": "7乘以8等于多少？",
+"choices": [
+"54",
+"56",
+"64"
+],
+"correct": 1,
+"explanation": "七八五十六。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-002-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "easy",
+"question": "How many sides does a hexagon have?",
+"choices": [
+"Five",
+"Eight",
+"Six"
+],
+"correct": 2,
+"explanation": "A hexagon has six sides, like a honeycomb cell.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-002-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "easy",
+"question": "六边形有几条边？",
+"choices": [
+"5条",
+"8条",
+"6条"
+],
+"correct": 2,
+"explanation": "六边形有6条边，就像蜂巢的一个格子。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-003-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "easy",
+"question": "What is 15 plus 27?",
+"choices": [
+"32",
+"43",
+"42"
+],
+"correct": 2,
+"explanation": "15 plus 27 is 42.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-003-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "easy",
+"question": "15加27等于多少？",
+"choices": [
+"32",
+"43",
+"42"
+],
+"correct": 2,
+"explanation": "15加27等于42。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-004-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "easy",
+"question": "What is half of 90?",
+"choices": [
+"40",
+"45",
+"35"
+],
+"correct": 1,
+"explanation": "90 divided by 2 is 45.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-004-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "easy",
+"question": "90的一半是多少？",
+"choices": [
+"40",
+"45",
+"35"
+],
+"correct": 1,
+"explanation": "90除以2等于45。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-031-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "medium",
+"question": "What is 8 times 12?",
+"choices": [
+"86",
+"96",
+"108"
+],
+"correct": 1,
+"explanation": "8 times 12 is 96.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-031-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "medium",
+"question": "8乘以12等于多少？",
+"choices": [
+"86",
+"96",
+"108"
+],
+"correct": 1,
+"explanation": "8乘以12等于96。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-032-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "medium",
+"question": "What is 3 cubed?",
+"choices": [
+"27",
+"9",
+"81"
+],
+"correct": 0,
+"explanation": "3 cubed is 3 times 3 times 3, which is 27.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-032-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "medium",
+"question": "3的立方是多少？",
+"choices": [
+"27",
+"9",
+"81"
+],
+"correct": 0,
+"explanation": "3的立方是3乘3乘3，等于27。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-033-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "medium",
+"question": "What is 15 percent of 200?",
+"choices": [
+"30",
+"15",
+"20"
+],
+"correct": 0,
+"explanation": "10 percent of 200 is 20 and 5 percent is 10, making 30.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-033-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "medium",
+"question": "200的15%是多少？",
+"choices": [
+"30",
+"15",
+"20"
+],
+"correct": 0,
+"explanation": "200的10%是20，5%是10，合起来是30。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-034-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "medium",
+"question": "What is 2 to the power of 10?",
+"choices": [
+"1,024",
+"1,000",
+"512"
+],
+"correct": 0,
+"explanation": "Doubling 2 ten times gives 1,024.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-034-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "medium",
+"question": "2的10次方是多少？",
+"choices": [
+"1024",
+"1000",
+"512"
+],
+"correct": 0,
+"explanation": "把2连乘10次，得到1024。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-061-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "hard",
+"question": "What is the sum of all whole numbers from 1 to 100?",
+"choices": [
+"5,000",
+"10,100",
+"5,050"
+],
+"correct": 2,
+"explanation": "Pairing 1 with 100, 2 with 99 and so on gives 50 pairs of 101, which is 5,050.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-061-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "hard",
+"question": "从1加到100的和是多少？",
+"choices": [
+"5000",
+"10100",
+"5050"
+],
+"correct": 2,
+"explanation": "把1和100、2和99依次配对，得到50对101，共5050。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-062-en",
+"owner": "builtin",
+"locale": "en",
+"topic": "math",
+"difficulty": "hard",
+"question": "What is the derivative of x squared?",
+"choices": [
+"x",
+"x cubed",
+"2x"
+],
+"correct": 2,
+"explanation": "By the power rule, the derivative of x squared is 2 times x.",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+},
+{
+"id": "bundled-math-062-zh",
+"owner": "builtin",
+"locale": "zh",
+"topic": "math",
+"difficulty": "hard",
+"question": "x的平方的导数是什么？",
+"choices": [
+"x",
+"x的立方",
+"2x"
+],
+"correct": 2,
+"explanation": "根据幂函数求导法则，x的平方的导数是2x。",
+"updatedAt": "2026-12-24T00:00:00.000Z",
+"deleted": false
+}
+],
+"now": "2026-12-24T00:00:00.000Z"
+}

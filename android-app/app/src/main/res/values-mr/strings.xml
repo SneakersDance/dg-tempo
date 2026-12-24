@@ -222,6 +222,17 @@
     <string name="cage_vib_always">सतत</string>
     <string name="cage_vib_inside">फक्त आत असताना (बाहेर गेल्यास थांबतं)</string>
     <string name="cage_vib_outside">फक्त बाहेर असताना</string>
+    <string name="cage_out_title">पिंजऱ्याबाहेर असताना</string>
+    <string name="cage_out_mode">झटका कसा चालेल</string>
+    <string name="cage_mode_while">आत परत येईपर्यंत, मग लगेच बंद</string>
+    <string name="cage_shock_out">बाहेर असताना झटका</string>
+    <string name="cage_out_level">बाहेरच्या झटक्याची लेव्हल</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">पिंजऱ्यात व्हायब्रेट</string>
+    <string name="cage_vib_out">पिंजऱ्याबाहेर व्हायब्रेट</string>
+    <string name="cage_max_low">कंट्रोल पेजवर MAX %1$d वर सेट आहे. जास्त जोरदार झटक्यासाठी तिथे वाढवा.</string>
+    <string name="cage_out_nodev">पिंजऱ्याबाहेर काय करायचं ते निवडण्यासाठी Coyote, YokoNex किंवा Opossum जोडा.</string>
+    <string name="cage_st_shock_out">⚡ झटका — आत परत येईपर्यंत</string>
     <string name="cage_outside_pct">शरीराचा किती भाग बाहेर असल्यास “बाहेर” मानायचं</string>
     <string name="cage_min_area">ओळखलं जाण्यासाठी शरीराचा किमान आकार</string>
     <string name="cage_notdet">ओळखलं नाही = बाहेर (बॉक्स लॉक झाल्यावर)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">सतत</string>
     <string name="hud_vib_inside">आत</string>
     <string name="hud_vib_outside">बाहेर</string>
+    <string name="hud_out">बाहेर: %1$s</string>
+    <string name="hud_out_until">परत येईपर्यंत झटका</string>
+    <string name="hud_out_none">झटका नाही</string>
+    <string name="hud_opo_on">Opossum चालू</string>
+    <string name="hud_opo_off">Opossum बंद</string>
     <string name="hud_dance">डान्स ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">पॉज आहे</string>
     <string name="hud_locked">लॉक आहे</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">आधी तुमचा ईमेल सत्यापित करा: आम्ही पाठवलेली लिंक उघडा.</string>
     <string name="acct_err_invalid">कृपया तुम्ही काय भरले ते तपासा.</string>
     <string name="acct_err_logged_out">लॉग आउट झाले, कृपया पुन्हा लॉग इन करा.</string>
+    <string name="acct_name_optional">दिसणारे नाव (ऐच्छिक)</string>
+    <string name="acct_err_handle_format">हँडल 3–20 अक्षरांचे असते: लहान अक्षरे, अंक आणि _.</string>
+    <string name="acct_err_handle_reserved">हे हँडल साइटसाठी राखीव आहे. कृपया दुसरे निवडा.</string>
+    <string name="acct_handle_available">\@%1$s उपलब्ध आहे.</string>
+    <string name="acct_handle_notice">तुमचे हँडल @%1$s आहे. ते तुम्ही तुमच्या प्रोफाइलमध्ये बदलू शकता.</string>
+    <string name="acct_handle_change">हँडल बदला</string>
+    <string name="acct_verified">ईमेल सत्यापित झाला.</string>
+    <string name="acct_verify_expired">ही लिंक कालबाह्य झाली आहे. नवीन लिंक पाठवा.</string>
+    <string name="acct_verify_invalid">ही सत्यापन लिंक चालत नाही. नवीन लिंक पाठवा.</string>
+    <string name="me_unverified">ईमेल सत्यापित नाही</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">रेकॉर्डिंग सुरू करा</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">शेअर केल्यामुळे तुम्ही “%1$s” अनलॉक केले. पाहण्यासाठी टॅप करा.</string>
     <string name="vid_share_to_see">काही व्हिडिओ फक्त अपलोडरसाठी आहेत. ते पाहण्यासाठी एक सार्वजनिक व्हिडिओ शेअर करा.</string>
     <string name="vid_empty_feed">अजून कोणतेही शेअर केलेले व्हिडिओ नाहीत.</string>
+    <string name="vid_new_n">↑ नवीन व्हिडिओ: %1$d</string>
     <string name="vid_empty_saved">अजून काहीही सेव्ह केलेले नाही. व्हिडिओ इथे ठेवण्यासाठी त्यावर सेव्ह करा टॅप करा.</string>
     <string name="vid_empty_mine">तुम्ही अजून एकही व्हिडिओ शेअर केलेला नाही. अपलोड करा टॅप करा.</string>
     <string name="vid_badge_hidden">लपवलेला</string>

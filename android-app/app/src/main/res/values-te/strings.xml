@@ -222,6 +222,17 @@
     <string name="cage_vib_always">అన్ని వేళలా</string>
     <string name="cage_vib_inside">లోపల ఉన్నప్పుడు మాత్రమే (బయట ఆగుతుంది)</string>
     <string name="cage_vib_outside">బయట ఉన్నప్పుడు మాత్రమే</string>
+    <string name="cage_out_title">పంజరం బయట ఉన్నప్పుడు</string>
+    <string name="cage_out_mode">షాక్ ఎలా నడుస్తుంది</string>
+    <string name="cage_mode_while">లోపలికి వచ్చే వరకు, వచ్చిన వెంటనే ఆపాలి</string>
+    <string name="cage_shock_out">బయట ఉంటే షాక్</string>
+    <string name="cage_out_level">బయట షాక్ లెవెల్</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">పంజరం లోపల వైబ్రేట్</string>
+    <string name="cage_vib_out">పంజరం బయట వైబ్రేట్</string>
+    <string name="cage_max_low">కంట్రోల్ పేజీలో MAX %1$d గా సెట్ అయింది. బలమైన షాక్ కోసం అక్కడ పెంచండి.</string>
+    <string name="cage_out_nodev">పంజరం బయట అది ఏమి చేయాలో ఎంచుకోవడానికి Coyote, YokoNex లేదా Opossum జత చేయండి.</string>
+    <string name="cage_st_shock_out">⚡ షాక్ — లోపలికి వచ్చే వరకు</string>
     <string name="cage_outside_pct">శరీరంలో ఎంత భాగం బయట ఉంటే “బయట”గా లెక్క</string>
     <string name="cage_min_area">గుర్తించినట్లు లెక్కించడానికి కనీస శరీర పరిమాణం</string>
     <string name="cage_notdet">గుర్తించకపోతే = బయట (బాక్స్ లాక్ చేసిన తర్వాత)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">ఎప్పుడూ</string>
     <string name="hud_vib_inside">లోపల</string>
     <string name="hud_vib_outside">బయట</string>
+    <string name="hud_out">బయట: %1$s</string>
+    <string name="hud_out_until">తిరిగి వచ్చే వరకు షాక్</string>
+    <string name="hud_out_none">షాక్ లేదు</string>
+    <string name="hud_opo_on">Opossum ఆన్</string>
+    <string name="hud_opo_off">Opossum ఆఫ్</string>
     <string name="hud_dance">డ్యాన్స్ ≥%1$d%% / %2$d సె</string>
     <string name="hud_paused">పాజ్‌లో ఉంది</string>
     <string name="hud_locked">లాక్ అయింది</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">ముందుగా మీ ఇమెయిల్‌ను ధృవీకరించండి: మేము పంపిన లింక్‌ను తెరవండి.</string>
     <string name="acct_err_invalid">దయచేసి మీరు నమోదు చేసినదాన్ని తనిఖీ చేయండి.</string>
     <string name="acct_err_logged_out">లాగ్ అవుట్ అయ్యారు, దయచేసి మళ్లీ లాగిన్ అవ్వండి.</string>
+    <string name="acct_name_optional">ప్రదర్శన పేరు (ఐచ్ఛికం)</string>
+    <string name="acct_err_handle_format">హ్యాండిల్ 3–20 అక్షరాలు: చిన్న అక్షరాలు, అంకెలు మరియు _.</string>
+    <string name="acct_err_handle_reserved">ఈ హ్యాండిల్ సైట్ కోసం రిజర్వ్ చేయబడింది. దయచేసి వేరొకటి ఎంచుకోండి.</string>
+    <string name="acct_handle_available">\@%1$s అందుబాటులో ఉంది.</string>
+    <string name="acct_handle_notice">మీ హ్యాండిల్ @%1$s. దీన్ని మీ ప్రొఫైల్‌లో మార్చవచ్చు.</string>
+    <string name="acct_handle_change">హ్యాండిల్ మార్చండి</string>
+    <string name="acct_verified">ఈమెయిల్ ధృవీకరించబడింది.</string>
+    <string name="acct_verify_expired">ఆ లింక్ గడువు ముగిసింది. కొత్తది పంపండి.</string>
+    <string name="acct_verify_invalid">ఆ ధృవీకరణ లింక్ పనిచేయడం లేదు. కొత్తది పంపండి.</string>
+    <string name="me_unverified">ఈమెయిల్ ధృవీకరించబడలేదు</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">రికార్డింగ్ ప్రారంభించండి</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">షేర్ చేసినందుకు మీరు “%1$s”ను అన్‌లాక్ చేశారు. చూడటానికి ట్యాప్ చేయండి.</string>
     <string name="vid_share_to_see">కొన్ని వీడియోలు అప్‌లోడర్లకు మాత్రమే. వాటిని చూడటానికి ఒక పబ్లిక్ వీడియోను షేర్ చేయండి.</string>
     <string name="vid_empty_feed">ఇంకా షేర్ చేసిన వీడియోలు లేవు.</string>
+    <string name="vid_new_n">↑ కొత్త వీడియోలు: %1$d</string>
     <string name="vid_empty_saved">ఇంకా ఏదీ సేవ్ చేయలేదు. వీడియోను ఇక్కడ ఉంచడానికి దానిపై సేవ్ ట్యాప్ చేయండి.</string>
     <string name="vid_empty_mine">మీరు ఇంకా ఏ వీడియోనూ షేర్ చేయలేదు. అప్‌లోడ్ ట్యాప్ చేయండి.</string>
     <string name="vid_badge_hidden">దాచబడింది</string>

@@ -1,10 +1,6 @@
 package com.sneakersdance.dgtempo;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.security.keystore.KeyGenParameterSpec;
-import android.security.keystore.KeyProperties;
-import android.util.Base64;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -16,12 +12,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.security.KeyStore;
 
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.GCMParameterSpec;
 
 /**
  * One sneakersdance.com account for the website and the app (docs/dg-tempo/accounts.md in the
@@ -29,9 +20,10 @@ import javax.crypto.spec.GCMParameterSpec;
  * token encrypted with a key that never leaves the Android Keystore. Requests send no cookies, so
  * the server's browser origin check does not apply. The token is never logged.
  */
-final class Account {
+class Account {
     static final String BASE = "https://www.sneakersdance.com";
-    private static final String KEY_ALIAS = "dgtempo_account", PREFS = "account";
+    /** App sign-ups send this as better-auth's callbackURL: the email then links to /app/verify, an App Link back here. */
+    static final String APP_CALLBACK = "/app/verified";
 
     /** A failed call: `code` is the server's error code (or HTTP / NETWORK), used to pick a translated message. */
     static final class ApiError extends Exception {
@@ -53,66 +45,42 @@ final class Account {
     }
 
     private final Context ctx;
-    private String token;               // decrypted, in memory only
+    private final Session session;      // the app's one sign-in, shared by every Account
 
-    Account(Context c) { ctx = c.getApplicationContext(); token = load(); }
+    Account(Context c) { this(c == null ? null : c.getApplicationContext(), Session.get(c)); }
 
-    boolean signedIn() { return token != null; }
+    /** Tests: no Context (nothing here touches it unless push or Lang is reached). */
+    Account(Context appCtx, Session s) { ctx = appCtx; session = s; }
 
-    // ---------------------------------------------------------------- token storage
+    boolean signedIn() { return session.signedIn(); }
 
-    private SecretKey key() throws Exception {
-        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
-        ks.load(null);
-        if (ks.containsAlias(KEY_ALIAS)) return ((KeyStore.SecretKeyEntry) ks.getEntry(KEY_ALIAS, null)).getSecretKey();
-        KeyGenerator g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
-        g.init(new KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256).build());
-        return g.generateKey();
-    }
+    String token() { return session.token(); }
 
-    private SharedPreferences prefs() { return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
+    void store(String t) { session.store(t); }
 
-    private String load() {
-        String blob = prefs().getString("token", null);
-        if (blob == null) return null;
-        try {
-            byte[] all = Base64.decode(blob, Base64.NO_WRAP);
-            Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
-            c.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, all, 0, 12));
-            return new String(c.doFinal(all, 12, all.length - 12), StandardCharsets.UTF_8);
-        } catch (Exception e) {
-            prefs().edit().remove("token").apply();      // key lost (e.g. restored backup): sign in again
-            return null;
-        }
-    }
+    void clear() { session.clear(); }
 
-    private void store(String t) {
-        token = t;
-        if (t == null) { prefs().edit().remove("token").apply(); return; }
-        try {
-            Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
-            c.init(Cipher.ENCRYPT_MODE, key());
-            byte[] iv = c.getIV(), enc = c.doFinal(t.getBytes(StandardCharsets.UTF_8));
-            byte[] all = new byte[iv.length + enc.length];
-            System.arraycopy(iv, 0, all, 0, iv.length);
-            System.arraycopy(enc, 0, all, iv.length, enc.length);
-            prefs().edit().putString("token", Base64.encodeToString(all, Base64.NO_WRAP)).apply();
-        } catch (Exception e) {
-            android.util.Log.w("Account", "keystore unavailable; staying signed in for this session only");
-        }
-    }
+    Session session() { return session; }
 
     // ---------------------------------------------------------------- HTTP
 
     static final class Reply {
         final int status; final JSONObject json; final String authToken;
-        Reply(int s, JSONObject j, String t) { status = s; json = j; authToken = t; }
+        /** The answer's ETag (weak or strong, as sent), or null. */
+        final String etag;
+        Reply(int s, JSONObject j, String t) { this(s, j, t, null); }
+        Reply(int s, JSONObject j, String t, String e) { status = s; json = j; authToken = t; etag = e; }
+        boolean notModified() { return status == 304; }
     }
 
     /** Blocking JSON call. Throws ApiError with the server's code on any non-2xx answer. */
-    Reply call(String method, String path, JSONObject body) throws ApiError {
+    Reply call(String method, String path, JSONObject body) throws ApiError { return call(method, path, body, null); }
+
+    /**
+     * Like call, with If-None-Match: a 304 (no body) comes back as a Reply with status 304 and an
+     * empty json, not as an error. The app keeps its own copy, so the HTTP cache stays off.
+     */
+    Reply call(String method, String path, JSONObject body, String ifNoneMatch) throws ApiError {
         HttpURLConnection c = null;
         try {
             c = (HttpURLConnection) new URL(BASE + path).openConnection();
@@ -122,20 +90,23 @@ final class Account {
             c.setRequestProperty("User-Agent", "DGTempo");          // like the update check: no phone model
             c.setRequestProperty("Accept", "application/json");
             c.setRequestProperty("Accept-Language", Lang.tag(ctx));
+            String token = session.token();
             if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+            if (ifNoneMatch != null) c.setRequestProperty("If-None-Match", ifNoneMatch);
             if (body != null) {
                 c.setDoOutput(true);
                 c.setRequestProperty("Content-Type", "application/json");
                 try (OutputStream o = c.getOutputStream()) { o.write(body.toString().getBytes(StandardCharsets.UTF_8)); }
             }
             int st = c.getResponseCode();
+            if (st == 304) return new Reply(304, new JSONObject(), null, c.getHeaderField("ETag"));
             InputStream in = st >= 400 ? c.getErrorStream() : c.getInputStream();
             String text = in == null ? "" : read(in);
             JSONObject j;
             try { j = text.isEmpty() ? new JSONObject() : new JSONObject(text); } catch (JSONException e) { j = new JSONObject(); }
-            if (st == 401 && token != null && !path.startsWith("/api/auth/sign-in")) store(null);   // session ended
+            if (st == 401 && token != null && !path.startsWith("/api/auth/sign-in")) session.clearIf(token);   // session ended
             if (st >= 400) throw ApiError.from(st, j);
-            return new Reply(st, j, c.getHeaderField("set-auth-token"));
+            return new Reply(st, j, c.getHeaderField("set-auth-token"), c.getHeaderField("ETag"));
         } catch (IOException e) {
             throw new ApiError(0, "NETWORK", e.getMessage());
         } finally { if (c != null) c.disconnect(); }
@@ -150,26 +121,54 @@ final class Account {
 
     // ---------------------------------------------------------------- account
 
+    /**
+     * Never fails once the token is stored: the Terms step and push registration are best-effort,
+     * and a failed Terms step is retried at the next launch (retryPendingTerms). An empty name
+     * becomes the email's part before @, as the website does; the server picks the default handle.
+     */
     void signUp(String name, String email, String password) throws ApiError, JSONException {
-        Reply r = call("POST", "/api/auth/sign-up/email", new JSONObject().put("name", name).put("email", email).put("password", password));
+        String n = name == null || name.trim().isEmpty() ? defaultName(email) : name.trim();
+        Reply r = call("POST", "/api/auth/sign-up/email", new JSONObject().put("name", n).put("email", email)
+                .put("password", password).put("callbackURL", APP_CALLBACK));
         if (r.authToken == null) throw new ApiError(r.status, "NO_TOKEN", "");
+        session.setFlag(Session.TERMS_PENDING, true);                      // the form had the 18+ and Terms boxes ticked
+        session.setFlag(Session.HANDLE_NOTICE, true);
         store(r.authToken);
-        call("POST", "/api/v1/me/accept-terms", new JSONObject());     // the sign-up form had the 18+ and Terms boxes ticked
-        Push.register(ctx);
+        retryPendingTerms();
+        registerPush();
     }
 
     void signIn(String email, String password) throws ApiError, JSONException {
         Reply r = call("POST", "/api/auth/sign-in/email", new JSONObject().put("email", email).put("password", password));
         if (r.authToken == null) throw new ApiError(r.status, "NO_TOKEN", "");
         store(r.authToken);
-        Push.register(ctx);
+        registerPush();
+    }
+
+    /** Blocking. Accepts the Terms if sign-up could not; true when nothing is pending any more. */
+    boolean retryPendingTerms() {
+        if (!signedIn() || !session.flag(Session.TERMS_PENDING)) return true;
+        try { acceptTerms(); session.setFlag(Session.TERMS_PENDING, false); return true; }
+        catch (ApiError e) { return false; }
+    }
+
+    private void registerPush() {
+        try { if (ctx != null) Push.register(ctx); } catch (Throwable ignored) {}
+    }
+
+    /** "jane.doe@example.com" → "jane.doe": the display name when the member leaves it empty. */
+    static String defaultName(String email) {
+        String e = email == null ? "" : email.trim();
+        int at = e.indexOf('@');
+        String p = at >= 0 ? e.substring(0, at) : e;
+        return p.isEmpty() ? "dancer" : p;
     }
 
     /** Blocking (call off the main thread). This phone stops getting pushes first, while the session still works. */
     void signOut() {
         Push.unregister(ctx, this);
         try { call("POST", "/api/auth/sign-out", new JSONObject()); } catch (ApiError ignored) {}
-        store(null);
+        clear();
     }
 
     /** This phone's FCM token for the signed-in member (Push). */
@@ -196,8 +195,22 @@ final class Account {
     }
 
     void resendVerification(String email) throws ApiError, JSONException {
-        call("POST", "/api/auth/send-verification-email", new JSONObject().put("email", email).put("callbackURL", "/account"));
+        call("POST", "/api/auth/send-verification-email", new JSONObject().put("email", email).put("callbackURL", APP_CALLBACK));
     }
+
+    /** The token from an /app/verify link (VerifyLink). Errors: TOKEN_EXPIRED, TOKEN_INVALID. */
+    void verifyEmail(String token) throws ApiError, JSONException {
+        call("POST", "/api/v1/me/verify-email", new JSONObject().put("token", token));
+    }
+
+    /** {available, problem: null|"format"|"reserved"|"taken", suggestions?}. */
+    JSONObject handleAvailability(String handle) throws ApiError {
+        try { return call("GET", "/api/v1/handles/" + java.net.URLEncoder.encode(handle, "UTF-8"), null).json; }
+        catch (java.io.UnsupportedEncodingException e) { throw new ApiError(0, "INVALID", e.getMessage()); }
+    }
+
+    /** The site's switches and the reserved handles: {…, reservedHandles: [...]}. */
+    JSONObject features() throws ApiError { return call("GET", "/api/v1/features", null).json; }
 
     // ---------------------------------------------------------------- sharing
 
@@ -224,6 +237,11 @@ final class Account {
     /** category: "chalk_cage", "video" or null (all); only the feed filters by it. */
     JSONObject videos(String list, String category, String cursor) throws ApiError {
         return call("GET", TempoCategory.listPath(list, category, cursor), null).json;
+    }
+
+    /** Page 1 of a list with the cached copy's ETag (null: none); a 304 means the cached copy is current. */
+    Reply videosPage1(String list, String category, String etag) throws ApiError {
+        return call("GET", TempoCategory.listPath(list, category, null), null, etag);
     }
 
     JSONObject video(String id) throws ApiError { return call("GET", "/api/v1/tempo/videos/" + id, null).json; }

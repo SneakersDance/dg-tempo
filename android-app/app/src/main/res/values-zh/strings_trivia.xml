@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Multiple Choice Trivia (docs fix-plans/5-trivia-mode.md). English and Chinese only for now (owner decision 2026-12-24):
+     other languages fall back to English, so these live outside strings.xml (LanguagesTest checks that file is complete)
+     and lint's MissingTranslation is off for them. TriviaStringsTest checks the Chinese files are complete. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="tab_trivia">有罚竞猜</string>
+    <string name="cat_trivia">有罚竞猜</string>
+    <string name="tr_name">有罚竞猜</string>
+    <string name="paw_sim_press">按下</string>
+    <string name="tr_hint">STEM 知识题，每题三个选项。按 A、B 或 C 按钮作答（或点屏幕）。答对：“回答正确！”并奖励 Opossum 振动。答错或超时：倒计时后以 App 中设定的最大强度电击。</string>
+    <string name="tr_film">拍摄玩家</string>
+    <string name="tr_film_hint">使用前置相机，视频上叠加题目和选项。游戏结束后可保存，或上传到共享视频的“有罚竞猜”分类。</string>
+    <string name="tr_configs">设置</string>
+    <string name="tr_delay">电击前的倒计时</string>
+    <string name="tr_delay_hint">答错（或超时）后语音倒数这段时间，然后开始电击。0 = 立即电击。</string>
+    <string name="tr_shock_len">电击时长</string>
+    <string name="tr_answer_time">答题时间</string>
+    <string name="tr_answer_time_hint">在题目和选项朗读完之后才开始计时，朗读时间不算在内。超时算答错。</string>
+    <string name="tr_read">朗读题目和选项</string>
+    <string name="tr_reward">每答对一题的 Opossum 奖励</string>
+    <string name="tr_reward_hint">每答对一题增加的振动秒数。仍在振动时奖励会累加。0 = 关闭。</string>
+    <string name="tr_topics">题目类别</string>
+    <string name="tr_topic_science">科学</string>
+    <string name="tr_topic_technology">技术</string>
+    <string name="tr_topic_engineering">工程</string>
+    <string name="tr_topic_math">数学</string>
+    <string name="tr_topic_other">其他</string>
+    <string name="tr_topic_mine">我的题目</string>
+    <string name="tr_difficulty">难度</string>
+    <string name="tr_diff_any">不限</string>
+    <string name="tr_diff_easy">简单</string>
+    <string name="tr_diff_medium">中等</string>
+    <string name="tr_diff_hard">困难</string>
+    <string name="tr_tap_too">同时允许点屏幕作答</string>
+    <string name="tr_tap_too_hint">连接了三个按钮时用按钮作答，屏幕上的字母只会亮起。打开此项后点屏幕也算作答。</string>
+    <string name="tr_boxes">设备</string>
+    <string name="tr_no_box_known">尚未配对设备。游戏照常进行：答错只计分。</string>
+    <string name="tr_box_shock">答错时电击</string>
+    <string name="tr_box_level">电击强度</string>
+    <string name="tr_box_reward">答对时振动作为奖励</string>
+    <string name="tr_box_reward_level">使用其手动强度（%1$d）</string>
+    <string name="tr_more">按钮与题目</string>
+    <string name="tr_test_buttons">测试按钮（哪个是 A、B、C？）</string>
+    <string name="tr_my_questions">我的题目</string>
+    <string name="tr_bank_count">本机共 %1$d 道题，其中 %2$d 道是你的</string>
+    <string name="tr_pending">%1$d 项修改等待上传</string>
+    <string name="tr_need_buttons">连接 3 个 PawPrints 按钮即可用按钮作答。现在请点屏幕上的 A、B 或 C。</string>
+    <string name="tr_buttons_are">按钮：</string>
+    <string name="tr_no_shock_box">未连接电击设备：答错只计分</string>
+    <string name="tr_bank_done">所选题目已全部问完。按开始可重新来一轮。</string>
+    <string name="tr_press_start">按开始出第一题。</string>
+    <string name="tr_question_n">第 %1$d 题</string>
+    <string name="tr_reading">正在朗读题目…</string>
+    <string name="tr_shock_in">%1$d 秒后电击</string>
+    <string name="tr_shocking">⚡ 电击中 %1$d 秒</string>
+    <string name="tr_correct">回答正确！</string>
+    <string name="tr_right_was">正确答案：%1$s</string>
+    <string name="tr_timeup_told">时间到，准备电击。</string>
+    <string name="tr_banner_wrong">回答错误！</string>
+    <string name="tr_banner_timeup">时间到！</string>
+    <string name="tr_score">得分 %1$d / %2$d · 连对 %3$d</string>
+    <string name="tr_reward_line">奖励剩余 %1$s · 共获得 %2$s</string>
+    <string name="tr_start">开始</string>
+    <string name="tr_stop">停止</string>
+    <string name="tr_idle">未开始</string>
+    <string name="tr_no_questions">所选类别和难度下没有题目。</string>
+    <string name="tr_summary_title">游戏结束</string>
+    <string name="tr_summary">答对：%1$d / %2$d\n最长连对：%3$d\n共获得奖励：%4$s</string>
+    <string name="tr_test_hint">按任意 PawPrints 按钮：对应的方块会亮起，语音报出它的字母。设为 A / B / C：先点一项，再按要设定的按钮。</string>
+    <string name="tr_flash">闪烁 %1$s</string>
+    <string name="tr_set">设为 %1$s</string>
+    <string name="tr_set_press">请按要设为 %1$s 的按钮</string>
+    <string name="tr_swap">交换 %1$s</string>
+    <string name="tr_reset_letters">恢复为列表顺序</string>
+    <string name="tr_now_is">%1$s 现在是 %2$s</string>
+    <string name="tr_not_used">未使用：%1$s</string>
+    <string name="tr_pressed">%1$s：%2$s</string>
+    <string name="tr_sign_in_to_sync">登录后题目会保存到你的账户。在此之前只保存在本机。</string>
+    <string name="tr_new_question">新建题目</string>
+    <string name="tr_edit_question">编辑题目</string>
+    <string name="tr_none_yet">还没有自己的题目。</string>
+    <string name="tr_f_question">题目</string>
+    <string name="tr_f_answers">选项（互不相同）</string>
+    <string name="tr_f_answer">选项 %1$s</string>
+    <string name="tr_f_correct">哪个是正确答案？</string>
+    <string name="tr_f_topic">类别</string>
+    <string name="tr_f_difficulty">难度</string>
+    <string name="tr_f_explanation">解释（可选，作答后显示）</string>
+    <string name="tr_delete">删除</string>
+    <string name="tr_delete_confirm">删除这道题？</string>
+    <string name="tr_err_question">请填写题目（最多 300 字）。</string>
+    <string name="tr_err_choices">需要三个互不相同的选项（每个最多 120 字）。</string>
+    <string name="tr_err_explanation">解释最多 300 字。</string>
+    <string name="tr_err_limit">你已有 1000 道题，已达账户上限。</string>
+    <string name="tr_saved_offline">已保存在本机，联网后会上传到你的账户。</string>
+</resources>

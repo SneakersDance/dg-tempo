@@ -222,6 +222,17 @@
     <string name="cage_vib_always">O tempo todo</string>
     <string name="cage_vib_inside">Só enquanto dentro (pausa fora)</string>
     <string name="cage_vib_outside">Só enquanto fora</string>
+    <string name="cage_out_title">Fora da jaula</string>
+    <string name="cage_out_mode">Como o choque funciona</string>
+    <string name="cage_mode_while">Até voltar para dentro, e para na hora</string>
+    <string name="cage_shock_out">Choque quando fora</string>
+    <string name="cage_out_level">Nível do choque fora</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Vibrar dentro da jaula</string>
+    <string name="cage_vib_out">Vibrar fora da jaula</string>
+    <string name="cage_max_low">O MAX está em %1$d na página Controle. Aumente lá para um choque mais forte.</string>
+    <string name="cage_out_nodev">Pareie um Coyote, YokoNex ou Opossum para escolher o que ele faz fora da jaula.</string>
+    <string name="cage_st_shock_out">⚡ CHOQUE — até voltar para dentro</string>
     <string name="cage_outside_pct">Parte do corpo para fora que conta como “fora”</string>
     <string name="cage_min_area">Tamanho mínimo do corpo para ser detectado</string>
     <string name="cage_notdet">Não detectado = fora (com o quadro travado)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">sempre</string>
     <string name="hud_vib_inside">dentro</string>
     <string name="hud_vib_outside">fora</string>
+    <string name="hud_out">Fora: %1$s</string>
+    <string name="hud_out_until">choque até voltar</string>
+    <string name="hud_out_none">sem choque</string>
+    <string name="hud_opo_on">Opossum ligado</string>
+    <string name="hud_opo_off">Opossum desligado</string>
     <string name="hud_dance">dança ≥%1$d%% / %2$d s</string>
     <string name="hud_paused">PAUSADO</string>
     <string name="hud_locked">travado</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">Verifique primeiro o seu e-mail: abra o link que enviamos.</string>
     <string name="acct_err_invalid">Confira o que você digitou.</string>
     <string name="acct_err_logged_out">Sessão encerrada, entre de novo.</string>
+    <string name="acct_name_optional">Nome de exibição (opcional)</string>
+    <string name="acct_err_handle_format">Os nomes de usuário têm 3–20 caracteres: letras minúsculas, números e _.</string>
+    <string name="acct_err_handle_reserved">Este nome de usuário é reservado para o site. Escolha outro.</string>
+    <string name="acct_handle_available">\@%1$s está disponível.</string>
+    <string name="acct_handle_notice">Seu nome de usuário é @%1$s. Você pode mudá-lo no seu perfil.</string>
+    <string name="acct_handle_change">Mudar nome de usuário</string>
+    <string name="acct_verified">E-mail verificado.</string>
+    <string name="acct_verify_expired">Esse link expirou. Envie um novo.</string>
+    <string name="acct_verify_invalid">Esse link de verificação não funciona. Envie um novo.</string>
+    <string name="me_unverified">E-mail não verificado</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Iniciar gravação</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Você desbloqueou “%1$s” ao compartilhar. Toque para assistir.</string>
     <string name="vid_share_to_see">Alguns vídeos são só para quem envia. Compartilhe um vídeo público para vê-los.</string>
     <string name="vid_empty_feed">Ainda não há vídeos compartilhados.</string>
+    <string name="vid_new_n">↑ Vídeos novos: %1$d</string>
     <string name="vid_empty_saved">Nada salvo ainda. Toque em Salvar num vídeo para guardá-lo aqui.</string>
     <string name="vid_empty_mine">Você ainda não compartilhou nenhum vídeo. Toque em Enviar.</string>
     <string name="vid_badge_hidden">Oculto</string>

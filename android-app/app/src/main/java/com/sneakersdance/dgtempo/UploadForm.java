@@ -47,9 +47,12 @@ final class UploadForm {
     }
 
     /** A Chalk Cage recording from files/recordings. */
-    static void show(Activity a, File file, long durationMs) {
+    static void show(Activity a, File file, long durationMs) { show(a, file, durationMs, TempoCategory.CHALK_CAGE); }
+
+    /** A recording from files/recordings, of a game with its own category (Chalk Cage or Trivia). */
+    static void show(Activity a, File file, long durationMs, String category) {
         Source s = new Source();
-        s.file = file; s.size = file.length(); s.durationMs = durationMs; s.name = file.getName(); s.category = TempoCategory.CHALK_CAGE;
+        s.file = file; s.size = file.length(); s.durationMs = durationMs; s.name = file.getName(); s.category = TempoCategory.parse(category);
         show(a, s);
     }
 
@@ -95,7 +98,7 @@ final class UploadForm {
         if (!me.optBoolean("emailVerified")) note.apply(a.getString(R.string.acct_err_verify));
 
         TextView cat = new TextView(a);
-        cat.setText(a.getString(R.string.up_category, a.getString(TempoCategory.CHALK_CAGE.equals(src.category) ? R.string.cat_chalk_cage : R.string.cat_video)));
+        cat.setText(a.getString(R.string.up_category, a.getString(VideosTab.categoryName(src.category))));
         cat.setTextColor(text); cat.setTextSize(14);
         cat.setPadding(0, 0, 0, pad / 2);
         box.addView(cat);
@@ -196,7 +199,8 @@ final class UploadForm {
                         synchronized (src) {                              // the dismiss listener deletes a copy nobody took
                             gone = src.closed.get() && src.uri != null;
                             if (!gone) {
-                                UploadService.start(a, r.getString("id"), r.getString("uploadUrl"), file, title.getText().toString().trim());
+                                UploadService.start(a, r.getString("id"), r.getString("uploadUrl"), file, title.getText().toString().trim(),
+                                        UploadService.TARGET_SHARE, body.optString("visibility", null), src.category);
                                 src.handedOver = true;
                             }
                         }

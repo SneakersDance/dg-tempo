@@ -1,7 +1,6 @@
 package com.sneakersdance.dgtempo;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -61,6 +60,8 @@ final class GroupsTab {
     private final PollBackoff badgeBackoff = new PollBackoff();
     private int badgeGen = 0;
     private boolean badgeOn = false;
+    /** The next badge poll asks the server even if the shared answer is recent (something was just read). */
+    private boolean badgeNow = false;
     /** Gets unread + requests for the bottom bar; null in the Groups tab. */
     java.util.function.IntConsumer onMessageCount;
 
@@ -131,7 +132,7 @@ final class GroupsTab {
         signedOut = ui.vertical();
         signedOut.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), 0);
         ui.text(signedOut, a.getString(messages ? R.string.msg_signed_out : R.string.gr_signed_out), 14, ui.cText);
-        ui.wide(signedOut, R.string.me_login, true, v -> a.startActivity(new Intent(a, AccountActivity.class)));
+        ui.wide(signedOut, R.string.me_login, true, v -> MainActivity.openAccount(a));
         content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
     }
 
@@ -160,6 +161,21 @@ final class GroupsTab {
         if (messages) return;              // its badge is polled on its own (startBadge)
         backoff.reset();
         startPolling(0);
+    }
+
+    /**
+     * Signed in, out or as someone else (Session, via MainActivity): every screen is stale, so the
+     * stack starts again for the new account; shown now, it reloads at once.
+     */
+    void onSessionChanged() {
+        boolean was = shown;
+        onHide();
+        clear();
+        acct = new Account(a);
+        api = new GroupsApi(acct);
+        signedOut.setVisibility(acct.signedIn() ? View.GONE : View.VISIBLE);
+        showTop();
+        if (was) onShow();
     }
 
     /** The tab left the screen, or the app went to the background: stop polling. */
@@ -321,7 +337,9 @@ final class GroupsTab {
 
     /** Ask now (after reading a conversation or answering a request). */
     void refreshBadge() {
+        Badges.invalidate();
         if (!messages || !badgeOn) return;
+        badgeNow = true;
         final int gen = ++badgeGen;
         bh.removeCallbacksAndMessages(null);
         bh.post(() -> pollBadge(gen));
@@ -332,11 +350,13 @@ final class GroupsTab {
         Account now = new Account(a);
         if (!now.signedIn()) { if (onMessageCount != null) onMessageCount.accept(0); badgeOn = false; return; }
         GroupsApi api = new GroupsApi(now);
+        final long maxAge = badgeNow ? 0 : Badges.SHARE_MS;
+        badgeNow = false;
         new Thread(() -> {
             long next;
             int n = -1;
             boolean stop = false;
-            try { n = api.messageCounts().total(); next = badgeBackoff.success(); }
+            try { n = Badges.messages(api.badges(), maxAge, System.currentTimeMillis()).total(); next = badgeBackoff.success(); }
             catch (Account.ApiError e) {
                 next = badgeBackoff.failure();
                 stop = "UNAUTHORIZED".equals(e.code) || "MESSAGES_CLOSED".equals(e.code);
@@ -371,7 +391,7 @@ final class GroupsTab {
             long next;
             int n = -1;
             boolean stop = false;
-            try { n = api.unreadCount(); next = backoff.success(); }
+            try { n = Badges.notifications(api.badges(), Badges.SHARE_MS, System.currentTimeMillis()); next = backoff.success(); }
             catch (Account.ApiError e) {
                 next = backoff.failure();
                 stop = "UNAUTHORIZED".equals(e.code) || "GROUPS_CLOSED".equals(e.code);

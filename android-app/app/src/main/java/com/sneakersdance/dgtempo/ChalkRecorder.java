@@ -38,7 +38,7 @@ import java.io.File;
 final class ChalkRecorder {
     interface Done { void onDone(File file, long durationMs, String error); }
 
-    static final long MAX_MS = 10 * 60 * 1000L;           // decision 5: 10 minutes
+    static final long MAX_MS = 30 * 60 * 1000L;           // 30 minutes: as other phone videos and the server (LIMITS.maxDurationSec)
     static final long MAX_BYTES = 1024L * 1024 * 1024;    // and 1 GB
 
     private final Context ctx;
@@ -46,15 +46,23 @@ final class ChalkRecorder {
     private OverlayEffect effect;
     private VideoCapture<Recorder> capture;
     private Recording recording;
-    volatile Bitmap overlay;               // upright, covers the whole camera frame; null = camera only
+    /** Where the picture drawn over the camera frames comes from (upright, covering the whole frame; null = camera only). */
+    interface OverlaySource { Bitmap overlay(); }
+
+    private final OverlaySource source;
+    volatile Bitmap overlay;               // the default source: set by the caller (RecordController snapshots the screen)
     volatile boolean watermark = true;
     volatile long startedAt = 0;
     private final Paint bmp = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final Paint mark = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix toBuffer = new Matrix();
 
-    ChalkRecorder(Context ctx) {
+    ChalkRecorder(Context ctx) { this(ctx, null); }
+
+    /** @param source the overlay for each frame; null = whatever was last put in {@link #overlay}. Other game modes pass their own. */
+    ChalkRecorder(Context ctx, OverlaySource source) {
         this.ctx = ctx.getApplicationContext();
+        this.source = source != null ? source : () -> overlay;
         mark.setColor(0xCCFFFFFF);
         mark.setShadowLayer(3f, 0, 0, Color.BLACK);
         mark.setFakeBoldText(true);
@@ -103,7 +111,7 @@ final class ChalkRecorder {
         if (!up.invert(toBuffer)) return true;
         c.save();
         c.concat(toBuffer);
-        Bitmap o = overlay;
+        Bitmap o = source.overlay();
         if (o != null && !o.isRecycled()) c.drawBitmap(o, null, new RectF(0, 0, uw, uh), bmp);
         if (watermark) {
             mark.setTextSize(uh * 0.028f);

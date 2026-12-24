@@ -13,7 +13,11 @@ import java.net.URL;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Loads thumbnails (signed, short-lived image addresses from the API) with a small memory cache. */
+/**
+ * Loads thumbnails (signed, short-lived image addresses from the API) with a small memory cache and
+ * a ~50 MB disk cache (DiskLru in the app's cache folder), both keyed by video id, so stills survive
+ * a restart and a list read back from disk (which has no addresses) still has its pictures.
+ */
 final class Thumbs {
     private Thumbs() {}
 
@@ -22,15 +26,44 @@ final class Thumbs {
     };
     private static final ExecutorService pool = Executors.newFixedThreadPool(3);
     private static final Handler main = new Handler(Looper.getMainLooper());
+    static final long DISK_BYTES = 50L * 1024 * 1024;
+    private static volatile DiskLru disk;
 
-    /** Shows the picture for `key` (the video id; signed addresses change each time) from `url`. */
-    static void load(ImageView v, String key, String url) {
+    private static DiskLru disk(android.content.Context c) {
+        if (disk == null) synchronized (Thumbs.class) {
+            if (disk == null) disk = new DiskLru(new java.io.File(c.getApplicationContext().getCacheDir(), "thumbs"), DISK_BYTES);
+        }
+        return disk;
+    }
+
+    /** Sign-out: another member's stills don't stay on the phone. */
+    static void clear(android.content.Context c) {
+        cache.evictAll(); big.evictAll();
+        DiskLru d = disk(c);
+        pool.execute(d::clear);
+    }
+
+    /** Shows the picture for `key` (e.g. the video id; signed addresses change each time) from `url`; memory cache only. */
+    static void load(ImageView v, String key, String url) { load(v, key, url, false); }
+
+    /**
+     * Shared-video stills: also kept on disk under `key`, and shown from there even without an
+     * address (a list read back from disk has none until its refresh).
+     */
+    static void loadKept(ImageView v, String key, String url) { load(v, key, url, true); }
+
+    private static void load(ImageView v, String key, String url, boolean keep) {
         v.setTag(key);
         Bitmap b = cache.get(key);
         v.setImageBitmap(b);
-        if (b != null || url == null || url.isEmpty()) return;
+        boolean noUrl = url == null || url.isEmpty();
+        if (b != null || noUrl && !keep) return;
+        DiskLru d = keep ? disk(v.getContext()) : null;
         pool.execute(() -> {
-            Bitmap got = fetch(url);
+            byte[] bytes = d == null ? null : d.get(key);
+            if (bytes == null && !noUrl) { bytes = download(url); if (bytes != null && d != null) d.put(key, bytes); }
+            if (bytes == null && !noUrl) { bytes = download(url); if (bytes != null) d.put(key, bytes); }
+            Bitmap got = decode(bytes);
             if (got == null) return;
             cache.put(key, got);
             main.post(() -> { if (key.equals(v.getTag())) v.setImageBitmap(got); });
@@ -82,7 +115,7 @@ final class Thumbs {
         } finally { if (c != null) c.disconnect(); }
     }
 
-    private static Bitmap fetch(String url) {
+    private static byte[] download(String url) {
         HttpURLConnection c = null;
         try {
             c = (HttpURLConnection) new URL(url).openConnection();
@@ -90,12 +123,22 @@ final class Thumbs {
             c.setRequestProperty("User-Agent", "DGTempo");
             if (c.getResponseCode() != 200) return null;
             try (InputStream in = c.getInputStream()) {
-                BitmapFactory.Options o = new BitmapFactory.Options();
-                o.inPreferredConfig = Bitmap.Config.RGB_565;
-                return BitmapFactory.decodeStream(in, null, o);
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                for (int r; (r = in.read(buf)) > 0; ) o.write(buf, 0, r);
+                return o.toByteArray();
             }
         } catch (Exception e) {
             return null;
         } finally { if (c != null) c.disconnect(); }
+    }
+
+    private static Bitmap decode(byte[] bytes) {
+        if (bytes == null) return null;
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inPreferredConfig = Bitmap.Config.RGB_565;
+            return BitmapFactory.decodeByteArray(bytes, 0, bytes.length, o);
+        } catch (OutOfMemoryError e) { return null; }
     }
 }

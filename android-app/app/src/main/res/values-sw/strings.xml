@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Wakati wote</string>
     <string name="cage_vib_inside">Akiwa ndani tu (husitishwa akiwa nje)</string>
     <string name="cage_vib_outside">Akiwa nje tu</string>
+    <string name="cage_out_title">Akiwa nje ya kizimba</string>
+    <string name="cage_out_mode">Jinsi mshtuko unavyoendelea</string>
+    <string name="cage_mode_while">Hadi arudi ndani, kisha usimame mara moja</string>
+    <string name="cage_shock_out">Mshtuko akiwa nje</string>
+    <string name="cage_out_level">Kiwango cha mshtuko nje</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Tetemeka ndani ya kizimba</string>
+    <string name="cage_vib_out">Tetemeka nje ya kizimba</string>
+    <string name="cage_max_low">MAX imewekwa %1$d kwenye ukurasa wa Dhibiti. Iongeze hapo kwa mshtuko mkali zaidi.</string>
+    <string name="cage_out_nodev">Unganisha Coyote, YokoNex au Opossum ili kuchagua kinachofanya akiwa nje ya kizimba.</string>
+    <string name="cage_st_shock_out">⚡ MSHTUKO — hadi arudi ndani</string>
     <string name="cage_outside_pct">Sehemu ya mwili iliyo nje inayohesabiwa kuwa “nje”</string>
     <string name="cage_min_area">Ukubwa mdogo zaidi wa mwili ili kuhesabiwa umegunduliwa</string>
     <string name="cage_notdet">Kutogunduliwa = nje (baada ya boksi kufungwa)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">daima</string>
     <string name="hud_vib_inside">ndani</string>
     <string name="hud_vib_outside">nje</string>
+    <string name="hud_out">Nje: %1$s</string>
+    <string name="hud_out_until">mshtuko hadi arudi</string>
+    <string name="hud_out_none">hakuna mshtuko</string>
+    <string name="hud_opo_on">Opossum imewashwa</string>
+    <string name="hud_opo_off">Opossum imezimwa</string>
     <string name="hud_dance">dansi ≥%1$d%% / sek %2$d</string>
     <string name="hud_paused">IMESITISHWA</string>
     <string name="hud_locked">limefungwa</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">Thibitisha barua pepe yako kwanza: fungua kiungo tulichokutumia.</string>
     <string name="acct_err_invalid">Tafadhali kagua ulichoingiza.</string>
     <string name="acct_err_logged_out">Umetolewa, tafadhali ingia tena.</string>
+    <string name="acct_name_optional">Jina la kuonyesha (si lazima)</string>
+    <string name="acct_err_handle_format">Majina ya mtumiaji yana herufi 3–20: herufi ndogo, nambari na _.</string>
+    <string name="acct_err_handle_reserved">Jina hili la mtumiaji limehifadhiwa kwa ajili ya tovuti. Tafadhali chagua jingine.</string>
+    <string name="acct_handle_available">\@%1$s linapatikana.</string>
+    <string name="acct_handle_notice">Jina lako la mtumiaji ni @%1$s. Unaweza kulibadilisha kwenye wasifu wako.</string>
+    <string name="acct_handle_change">Badilisha jina la mtumiaji</string>
+    <string name="acct_verified">Barua pepe imethibitishwa.</string>
+    <string name="acct_verify_expired">Kiungo hicho kimeisha muda. Tuma kipya.</string>
+    <string name="acct_verify_invalid">Kiungo hicho cha uthibitisho hakifanyi kazi. Tuma kipya.</string>
+    <string name="me_unverified">Barua pepe haijathibitishwa</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Anza kurekodi</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Umefungua “%1$s” kwa kushiriki. Gusa ili kuitazama.</string>
     <string name="vid_share_to_see">Baadhi ya video ni za wapakiaji tu. Shiriki video ya umma ili uzione.</string>
     <string name="vid_empty_feed">Bado hakuna video zilizoshirikiwa.</string>
+    <string name="vid_new_n">↑ Video mpya: %1$d</string>
     <string name="vid_empty_saved">Bado hakuna kilichohifadhiwa. Gusa Hifadhi kwenye video ili iwekwe hapa.</string>
     <string name="vid_empty_mine">Bado hujashiriki video. Gusa Pakia.</string>
     <string name="vid_badge_hidden">Imefichwa</string>

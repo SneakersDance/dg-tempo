@@ -222,6 +222,17 @@
     <string name="cage_vib_always">Sepanjang waktu</string>
     <string name="cage_vib_inside">Hanya saat di dalam (jeda saat di luar)</string>
     <string name="cage_vib_outside">Hanya saat di luar</string>
+    <string name="cage_out_title">Saat di luar kandang</string>
+    <string name="cage_out_mode">Cara setruman berjalan</string>
+    <string name="cage_mode_while">Sampai kembali di dalam, lalu langsung berhenti</string>
+    <string name="cage_shock_out">Setrum saat di luar</string>
+    <string name="cage_out_level">Level setruman di luar</string>
+    <string name="cage_max_n">MAX (%1$d)</string>
+    <string name="cage_vib_in">Bergetar di dalam kandang</string>
+    <string name="cage_vib_out">Bergetar di luar kandang</string>
+    <string name="cage_max_low">MAX diatur ke %1$d di halaman Kontrol. Naikkan di sana untuk setruman lebih kuat.</string>
+    <string name="cage_out_nodev">Pasangkan Coyote, YokoNex, atau Opossum untuk memilih apa yang dilakukannya di luar kandang.</string>
+    <string name="cage_st_shock_out">⚡ SETRUM — sampai kembali di dalam</string>
     <string name="cage_outside_pct">Bagian tubuh di luar yang dihitung sebagai “di luar”</string>
     <string name="cage_min_area">Ukuran tubuh minimum agar dianggap terdeteksi</string>
     <string name="cage_notdet">Tidak terdeteksi = di luar (setelah kotak dikunci)</string>
@@ -320,6 +331,11 @@
     <string name="hud_vib_always">selalu</string>
     <string name="hud_vib_inside">di dalam</string>
     <string name="hud_vib_outside">di luar</string>
+    <string name="hud_out">Di luar: %1$s</string>
+    <string name="hud_out_until">setrum sampai kembali</string>
+    <string name="hud_out_none">tanpa setrum</string>
+    <string name="hud_opo_on">Opossum aktif</string>
+    <string name="hud_opo_off">Opossum mati</string>
     <string name="hud_dance">menari ≥%1$d%% / %2$d dtk</string>
     <string name="hud_paused">DIJEDA</string>
     <string name="hud_locked">terkunci</string>
@@ -526,6 +542,16 @@
     <string name="acct_err_verify">Verifikasi email-mu dulu: buka tautan yang kami kirim.</string>
     <string name="acct_err_invalid">Periksa lagi yang kamu masukkan.</string>
     <string name="acct_err_logged_out">Kamu telah keluar, silakan masuk lagi.</string>
+    <string name="acct_name_optional">Nama tampilan (opsional)</string>
+    <string name="acct_err_handle_format">Handle terdiri dari 3–20 karakter: huruf kecil, angka, dan _.</string>
+    <string name="acct_err_handle_reserved">Handle ini dicadangkan untuk situs. Silakan pilih yang lain.</string>
+    <string name="acct_handle_available">\@%1$s tersedia.</string>
+    <string name="acct_handle_notice">Handle kamu @%1$s. Kamu bisa mengubahnya di profil.</string>
+    <string name="acct_handle_change">Ubah handle</string>
+    <string name="acct_verified">Email terverifikasi.</string>
+    <string name="acct_verify_expired">Tautan itu sudah kedaluwarsa. Kirim yang baru.</string>
+    <string name="acct_verify_invalid">Tautan verifikasi itu tidak berfungsi. Kirim yang baru.</string>
+    <string name="me_unverified">Email belum diverifikasi</string>
     <string name="rec_record">● REC</string>
     <string name="rec_stop">■ STOP</string>
     <string name="rec_start">Mulai merekam</string>
@@ -597,6 +623,7 @@
     <string name="vid_unlocked">Kamu membuka “%1$s” dengan berbagi. Ketuk untuk menontonnya.</string>
     <string name="vid_share_to_see">Beberapa video khusus pengunggah. Bagikan video publik untuk melihatnya.</string>
     <string name="vid_empty_feed">Belum ada video yang dibagikan.</string>
+    <string name="vid_new_n">↑ Video baru: %1$d</string>
     <string name="vid_empty_saved">Belum ada yang disimpan. Ketuk Simpan pada video untuk menyimpannya di sini.</string>
     <string name="vid_empty_mine">Kamu belum membagikan video. Ketuk Unggah.</string>
     <string name="vid_badge_hidden">Disembunyikan</string>

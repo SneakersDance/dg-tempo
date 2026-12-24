@@ -98,7 +98,7 @@ final class VideoCell {
 
     void bind(JSONObject v) {
         String id = v.optString("id");
-        Thumbs.load(thumb, id, v.isNull("thumbnailUrl") ? null : v.optString("thumbnailUrl"));
+        Thumbs.loadKept(thumb, thumbKey(v), v.isNull("thumbnailUrl") ? null : v.optString("thumbnailUrl"));
         int sec = v.isNull("durationSec") ? -1 : (int) Math.round(v.optDouble("durationSec"));
         dur.setText(sec < 0 ? "" : DateUtils.formatElapsedTime(sec));
         dur.setVisibility(sec < 0 ? View.GONE : View.VISIBLE);
@@ -114,6 +114,15 @@ final class VideoCell {
         meta.setText(at <= 0 ? who : who + " · " + DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
         view.setContentDescription(v.optString("title") + ", " + c + ", " + who);
         view.setOnClickListener(x -> WatchActivity.open(a, v));
+    }
+
+    /**
+     * The still's cache key: the video id once it is ready. Before that the still may be a
+     * placeholder, so it is kept under its own key and the real one is fetched when the video is ready.
+     */
+    static String thumbKey(JSONObject v) {
+        String id = v.optString("id"), status = v.optString("status", "ready");
+        return "ready".equals(status) || status.isEmpty() ? id : id + "-" + status;
     }
 
     /** Status shown on your own videos: processing, hidden, private… */

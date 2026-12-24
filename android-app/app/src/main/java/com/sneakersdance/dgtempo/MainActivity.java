@@ -45,7 +45,10 @@ import java.util.function.IntFunction;
 
 public final class MainActivity extends AppCompatActivity implements BeatService.UiListener {
     private static final int REQ_PERMS = 1, REQ_PROJECTION = 2;
-    private BeatService svc;
+    BeatService svc;
+    private TriviaPage triviaPage;
+    private LinearLayout pageTrivia;
+    private Button tabTrivia;
     /** Pings the site while on screen or while the service drives a device (admin "Online now"). */
     private Presence presence;
     private TextView tvStatus, tvState, tvBpm, tvLog, tvSource;
@@ -91,6 +94,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private TextView fullTL, fullBL, fullBR;
     private boolean inFullCage = false;
     private static final int REQ_CAMERA = 3, REQ_VIDEO = 4;
+    /** AccountActivity from any tab: RESULT_OK after a sign-up or log-in (VideosTab and GroupsTab use it too). */
+    static final int REQ_ACCOUNT = 5;
+    private static int accountFrom = -1;                        // the tab that opened AccountActivity; -1 none
+    private boolean meUnverified = false;                       // the last /me said the email is not verified
+    private final Session.Listener sessionListener = c -> runOnUiThread(this::onSessionChanged);
+    static final int REQ_TRIVIA_CAMERA = 6;
     private TexturePlayer cageVideo;                            // one player, re-parented between the card and full screen
     private android.widget.FrameLayout cageVideoBox, fullVideoBox;
     private boolean videoUserPaused = false;
@@ -174,6 +183,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         btnCageLock = findViewById(R.id.btnCageLock);
         btnCagePause = findViewById(R.id.btnCagePause);
         tabCage.setOnClickListener(v -> openCage());
+        pageTrivia = findViewById(R.id.pageTrivia);
+        tabTrivia = findViewById(R.id.tabTrivia);
+        triviaPage = new TriviaPage(this, findViewById(R.id.llTrivia));
+        tabTrivia.setOnClickListener(v -> { if (svc != null) { svc.setMode(3); showTab(3); triviaPage.opened(); buildControls(); } });
         cageOverlay.listener = r -> { if (svc != null) svc.setCageBox(r.left, r.top, r.right, r.bottom); };
         btnCageLock.setOnClickListener(v -> {
             if (svc == null) return;
@@ -224,6 +237,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             showPage(P_SETTINGS);
         });
         setupTabs(savedInstanceState == null);
+        Session.get(this).listen(sessionListener);
+        Account boot = new Account(this);
+        new Thread(boot::retryPendingTerms, "terms-retry").start();   // sign-up could not accept the Terms last time
         Push.register(this);                    // signed in: this phone's push token to the site (nothing in a build without Firebase)
         findViewById(R.id.btnRecOptions).setOnClickListener(v -> recorder.options(null));
         cleanRecordings();
@@ -387,7 +403,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         UploadService.resume(this);              // an upload that stopped (app closed, phone restarted) carries on by itself
         super.onResume();
         refreshFeatures();
+        boolean refetch = meUnverified && tab != T_ME && new Account(this).signedIn();   // T_ME refetches in showSection
         showSection(tab);
+        if (refetch) refreshMe();
         if (messagesTab != null && findViewById(R.id.tabMessages).getVisibility() == View.VISIBLE) messagesTab.startBadge();
         refreshPipParams();
         reportSelfWindow();
@@ -513,6 +531,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_ACCOUNT) {
+            int from = accountFrom;
+            accountFrom = -1;
+            if (result != Activity.RESULT_OK) return;
+            returnTab = from < 0 ? T_ME : from;
+            showReturnTab();
+            return;
+        }
         if (req == REQ_VIDEO) {
             if (result != Activity.RESULT_OK || data == null || data.getData() == null || svc == null) return;
             android.net.Uri u = data.getData();
@@ -552,6 +578,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
         if (code == Push.REQ_PERMISSION) return;        // push notifications: nothing to start
+        if (code == REQ_TRIVIA_CAMERA) {                   // Trivia "Film the player"
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED && svc != null) triviaPage.build();
+            else note("camera permission denied: filming needs the camera");
+            return;
+        }
         if (code == REQ_CAMERA) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCage();
             else note("camera permission denied: Chalk Cage needs the camera");
@@ -573,6 +604,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     protected void onDestroy() {
         boolean exiting = isFinishing();          // back out of the app / PiP window closed (not a rotation or language change)
+        Session.get(this).unlisten(sessionListener);
         if (svc != null) { svc.setUi(null); unbindService(conn); svc = null; }
         if (exiting) startService(new Intent(this, BeatService.class).setAction(BeatService.ACTION_QUIT));
         super.onDestroy();
@@ -591,21 +623,101 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         for (int i = 0; i < TABS.length; i++) { final int t = i; findViewById(TABS[i]).setOnClickListener(v -> showSection(t)); }
         findViewById(R.id.armedStop).setOnClickListener(v -> { if (svc != null && svc.armed) svc.toggleArm(); });
         findViewById(R.id.armedOpen).setOnClickListener(v -> showSection(T_SESSION));
-        findViewById(R.id.btnMeLogin).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
-        findViewById(R.id.btnMeEdit).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
-        findViewById(R.id.meAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.btnMeLogin).setOnClickListener(v -> openAccount(this));
+        findViewById(R.id.btnMeEdit).setOnClickListener(v -> openAccount(this));
+        findViewById(R.id.meAccount).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
         findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
         findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());
         findViewById(R.id.meLogout).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setMessage(R.string.me_logout_q)
                 .setPositiveButton(R.string.me_logout, (d, w) -> new Thread(() -> {
-                    new Account(this).signOut();
-                    runOnUiThread(this::refreshMe);
+                    new Account(this).signOut();             // the session listener redraws everything
                 }).start())
                 .setNegativeButton(R.string.up_cancel, null).show());
         handleOpenCage(getIntent());
         if (fresh) handlePush(getIntent());       // not again after a rotation, which keeps the launching intent
+        if (fresh) handleVerifyLink(getIntent());
+    }
+
+    /** AccountActivity, remembering the tab to come back to after a sign-up or log-in. */
+    @SuppressWarnings("deprecation")
+    static void openAccount(Activity a) {
+        if (a instanceof MainActivity) { accountFrom = tab; a.startActivityForResult(new Intent(a, AccountActivity.class), REQ_ACCOUNT); }
+        else a.startActivity(new Intent(a, AccountActivity.class));
+    }
+
+    private int returnTab = -1;                   // after a sign-up or log-in, until its tab is switched on
+
+    /** The tab the member signed in from; Groups and Messages appear only once /me answered, so try again then. */
+    private void showReturnTab() {
+        if (returnTab < 0) return;
+        int t = returnTab;
+        boolean visible = findViewById(TABS[t]).getVisibility() == View.VISIBLE;
+        if (visible || !refreshingMe) returnTab = -1;          // else refreshMe's answer calls this again
+        showSection(visible ? t : T_ME);
+    }
+
+    /** Signed in, out or as someone else (Session): every screen shows the new account at once. */
+    private void onSessionChanged() {
+        if (isDestroyed()) return;
+        featuresAt = 0;                            // ignore the 5-minute throttle
+        meUnverified = false;
+        if (groupsTab != null) groupsTab.onSessionChanged();
+        if (messagesTab != null) messagesTab.onSessionChanged();
+        if (videosTab != null) videosTab.onSessionChanged();
+        if (svc != null) { BeatService s = svc; new Thread(s::resetTriviaAccount, "trivia-reset").start(); }
+        refreshMe();                               // Me, the tab bar and the community switches
+        applyCommunityTabs();
+    }
+
+    /** The verification email's App Link (VerifyLink): verify here, refresh /me, say how it went. */
+    private void handleVerifyLink(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction())) return;
+        VerifyLink link = VerifyLink.parse(i.getDataString());
+        if (link == null) return;
+        i.setData(null);                           // not again after a rotation
+        i.setAction(Intent.ACTION_MAIN);
+        if (link.kind == VerifyLink.Kind.VERIFIED) { verifiedNow(); return; }
+        if (link.kind == VerifyLink.Kind.ERROR) { verifyFailed(link.value); return; }
+        Account acct = new Account(this);
+        new Thread(() -> {
+            String code = null;
+            try { acct.verifyEmail(link.value); }
+            catch (Account.ApiError e) { code = e.code; }
+            catch (org.json.JSONException e) { code = "TOKEN_INVALID"; }
+            String c = code;
+            runOnUiThread(() -> { if (isDestroyed()) return; if (c == null) verifiedNow(); else verifyFailed(c); });
+        }, "verify-email").start();
+    }
+
+    private void verifiedNow() {
+        meUnverified = false;
+        featuresAt = 0;
+        refreshMe();
+        note(getString(R.string.acct_verified));
+    }
+
+    /** An expired or broken link: say so, with a button that sends a new email (signed in) or opens the Account screen. */
+    private void verifyFailed(String code) {
+        int msg = "TOKEN_EXPIRED".equals(code) ? R.string.acct_verify_expired
+                : "NETWORK".equals(code) ? R.string.acct_err_network : R.string.acct_verify_invalid;
+        Account acct = new Account(this);
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setMessage(msg)
+                .setPositiveButton(R.string.acct_resend, (d, w) -> {
+                    if (!acct.signedIn()) { openAccount(this); return; }
+                    new Thread(() -> {
+                        String err = null;
+                        try { acct.resendVerification(acct.me().optString("email")); }
+                        catch (Account.ApiError e) { err = AccountActivity.errorText(this, e); }
+                        catch (org.json.JSONException e) { err = getString(R.string.acct_err_generic); }
+                        String m = err == null ? getString(R.string.acct_resent) : err;
+                        runOnUiThread(() -> note(m));
+                    }, "verify-resend").start();
+                })
+                .setNegativeButton(R.string.up_cancel, null).show();
+        refreshMe();
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -613,6 +725,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         setIntent(intent);
         handleOpenCage(intent);
         handlePush(intent);
+        handleVerifyLink(intent);
     }
 
     /** A tapped push (PushService): its conversation, post, shared video, follower's profile or group chat, or else the notifications list. */
@@ -709,33 +822,53 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     /** Me: who is signed in; the Groups and Messages tabs appear once the site has them switched on. */
+    private boolean refreshingMe = false;
+
     private void refreshMe() {
         Account acct = new Account(this);
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; return; }
+        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; meUnverified = false; return; }
+        refreshingMe = true;
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
                 runOnUiThread(() -> {
+                    refreshingMe = false;
                     if (isDestroyed()) return;
+                    meUnverified = !me.optBoolean("emailVerified", true);
                     org.json.JSONObject u = me.optJSONObject("user"), p = me.optJSONObject("profile");
                     String name = p != null ? p.optString("name") : u != null ? u.optString("name") : "";
                     String handle = p == null || p.isNull("handle") ? null : p.optString("handle");
                     long since = WatchActivity.parseTime(p != null ? p.optString("joinedAt") : "");
                     String sub = (handle != null ? "@" + handle : getString(R.string.me_no_handle))
                             + (since > 0 ? " · " + Lang.str(this, R.string.me_since,
-                                android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "");
+                                android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "")
+                            + (meUnverified ? " · " + getString(R.string.me_unverified) : "");
                     ((TextView) findViewById(R.id.meName)).setText(name);
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");
                     setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
+                    showReturnTab();
+                    if (acct.session().flag(Session.HANDLE_NOTICE)) {      // once, right after sign-up
+                        acct.session().setFlag(Session.HANDLE_NOTICE, false);
+                        if (handle != null) showHandleNotice(handle);
+                    }
                 });
             } catch (Account.ApiError e) {
-                runOnUiThread(() -> { if (!new Account(this).signedIn()) refreshMe(); });
+                runOnUiThread(() -> { refreshingMe = false; featuresAt = 0; if (!new Account(this).signedIn()) refreshMe(); else showReturnTab(); });
             }
         }, "me").start();
+    }
+
+    /** After sign-up: the handle the site picked from the email, and where to change it. */
+    private void showHandleNotice(String handle) {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setMessage(getString(R.string.acct_handle_notice, handle))
+                .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.acct_handle_change, (d, w) -> openAccount(this))
+                .show();
     }
 
     /**
@@ -899,18 +1032,21 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         pageMusic.setVisibility(mode == 0 ? View.VISIBLE : View.GONE);
         pageMotion.setVisibility(mode == 1 ? View.VISIBLE : View.GONE);
         pageCage.setVisibility(mode == 2 ? View.VISIBLE : View.GONE);
-        Button[] tabs = {tabMusic, tabMotion, tabCage};
-        for (int i = 0; i < 3; i++) {
+        pageTrivia.setVisibility(mode == 3 ? View.VISIBLE : View.GONE);
+        if (mode != 3 && triviaPage != null) triviaPage.hidden();
+        Button[] tabs = {tabMusic, tabMotion, tabCage, tabTrivia};
+        for (int i = 0; i < tabs.length; i++) {
             tabs[i].setBackgroundResource(mode == i ? R.drawable.bg_btn_accent : R.drawable.bg_btn_ghost);
             tabs[i].setTextColor(mode == i ? C_BG : C_TEXT);
         }
         showPreview();
         // camera game: never let the screen dim or lock while this tab is active
-        if (mode == 2) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        boolean game = mode == 2 || mode == 3;               // Chalk Cage and Trivia
+        if (game) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        mainRoot.setKeepScreenOn(mode == 2);                 // view-level flag as well (survives window recreation)
+        mainRoot.setKeepScreenOn(game);                      // view-level flag as well (survives window recreation)
         cagePreview.setKeepScreenOn(mode == 2);
-        if (svc != null) svc.setScreenHold(mode == 2);        // and a screen wake lock held by the service
+        if (svc != null) svc.setScreenHold(game);             // and a screen wake lock held by the service
         refreshCageButtons();
     }
 
@@ -1158,9 +1294,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc.cage != null && svc.cage.running) { zmin = Math.round(svc.cage.zoomMin * 10); zmax = Math.round(svc.cage.zoomMax * 10); }
         addSeek(llCage, R.string.cage_zoom, 0, R.string.end_wide, R.string.end_tele, zmin, Math.max(zmin + 1, zmax),
                 Math.max(zmin, Math.min(zmax, s.cageZoomX10)), v -> String.format(java.util.Locale.ROOT, "%.1f×", v / 10.0), v -> svc.setCageZoom(v));
-        addSeek(llCage, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
-        addSeek(llCage, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, 0, 30, s.cageWarnS, v -> v + " s", v -> { s.cageWarnS = v; changed(); });
-        addChoice(llCage, R.string.cage_shock_mode, new int[]{R.string.cage_mode_full, R.string.cage_mode_early, R.string.cage_mode_until}, s.cageShockMode, v -> { s.cageShockMode = v; changed(); });
+        // always visible, never folded: these have gone missing in refactors before (CageTest guards CageSection)
+        subTitle(llCage, R.string.cage_out_title);
+        addCageItems(llCage, CageSection.outside(s, s.known()), this::buildControls);
         subTitle(llCage, R.string.cage_dance_title);
         addSwitch(llCage, R.string.cage_dance, R.string.x_cage_dance, s.cageDance, v -> { s.cageDance = v; changed(); buildControls(); });
         if (s.cageDance) {
@@ -1220,6 +1356,60 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         addSwitch(llCage, R.string.cage_notdet, 0, s.cageNotDetOut, v -> { s.cageNotDetOut = v; changed(); });
         addSeek(llCage, R.string.cage_outside_pct, 0, R.string.end_hand, R.string.end_body, 5, 80, s.cageOutsidePct, v -> v + " %", v -> { s.cageOutsidePct = v; changed(); });
         addSeek(llCage, R.string.cage_min_area, 0, R.string.end_small, R.string.end_big, 1, 30, s.cageMinAreaPct, v -> v + " %", v -> { s.cageMinAreaPct = v; changed(); });
+    }
+
+    /** Draws the "When outside the cage" controls CageSection lists (the Chalk Cage tab and the device Control page). */
+    private void addCageItems(LinearLayout p, List<CageSection.Item> items, Runnable rebuild) {
+        Settings s = svc.settings;
+        for (CageSection.Item it : items) {
+            DeviceCfg d = it.dev;
+            switch (it.type) {
+                case CageSection.MODE: {
+                    int[] names = new int[CageSection.MODES.length];
+                    for (int i = 0; i < names.length; i++) {
+                        int m = CageSection.MODES[i];
+                        names[i] = m == CageLogic.SHOCK_WHILE_OUTSIDE ? R.string.cage_mode_while : m == CageLogic.SHOCK_FULL ? R.string.cage_mode_full
+                                : m == CageLogic.SHOCK_STOP_EARLY ? R.string.cage_mode_early : R.string.cage_mode_until;
+                    }
+                    addChoice(p, R.string.cage_out_mode, names, CageSection.modeIndex(s.cageShockMode), v -> { s.cageShockMode = CageSection.MODES[v]; changed(); rebuild.run(); });
+                    break;
+                }
+                case CageSection.WARN:
+                    addSeek(p, R.string.cage_warn_s, 0, R.string.end_sooner, R.string.end_rarer, CageLogic.WARN_MIN_S, CageLogic.WARN_MAX_S, CageLogic.clampWarn(s.cageWarnS),
+                            v -> v + " s", v -> { s.cageWarnS = CageLogic.clampWarn(v); changed(); });
+                    break;
+                case CageSection.LENGTH:
+                    addSeek(p, R.string.cage_shock_s, 0, R.string.end_short, R.string.end_long, 1, 120, s.cageShockS, v -> v + " s", v -> { s.cageShockS = v; changed(); }, C_POWER_COYOTE);
+                    break;
+                case CageSection.NO_DEVICE: hint(p, R.string.cage_out_nodev); break;
+                case CageSection.DEVICE: {
+                    TextView t = new TextView(this);
+                    t.setText(d.title());
+                    t.setTextColor(color(d.kind)); t.setTextSize(14); t.setTypeface(null, android.graphics.Typeface.BOLD);
+                    t.setPadding(0, dp(12), 0, 0);
+                    p.addView(t);
+                    break;
+                }
+                case CageSection.SHOCK_OUT:
+                    addSwitch(p, R.string.cage_shock_out, d.cageShockOut, v -> { d.cageShockOut = v; changed(); rebuild.run(); });
+                    break;
+                case CageSection.LEVEL:
+                    addSeek(p, R.string.cage_out_level, 0, R.string.end_gentle, R.string.end_hard, 0, d.scale(), Math.max(0, d.cageLevel),
+                            v -> v == 0 ? Lang.str(this, R.string.cage_max_n, CageOutputs.maxLevel(d.a)) : String.valueOf(Math.min(v, CageOutputs.maxLevel(d.a))),
+                            v -> { d.cageLevel = v == 0 ? -1 : v; changed(); }, power(d.kind));
+                    break;
+                case CageSection.MAX_HINT: {
+                    TextView t = new TextView(this);
+                    t.setText(Lang.str(this, R.string.cage_max_low, CageOutputs.maxLevel(d.a)));
+                    t.setTextColor(0xFFFFB300); t.setTextSize(12); t.setPadding(0, dp(4), 0, dp(4));
+                    p.addView(t);
+                    break;
+                }
+                case CageSection.VIB_IN: addSwitch(p, R.string.cage_vib_in, d.cageVibIn, v -> { d.cageVibIn = v; changed(); }); break;
+                case CageSection.VIB_OUT: addSwitch(p, R.string.cage_vib_out, d.cageVibOut, v -> { d.cageVibOut = v; changed(); }); break;
+                default: break;
+            }
+        }
     }
 
     // ---- gesture library -------------------------------------------------------------------------------
@@ -1319,7 +1509,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         return card;
     }
 
-    private void addChoice(LinearLayout parent, int labelRes, int[] optionRes, int current, IntConsumer onPick) {
+    void addChoice(LinearLayout parent, int labelRes, int[] optionRes, int current, IntConsumer onPick) {
         TextView tv = new TextView(this);
         tv.setTextColor(C_TEXT); tv.setTextSize(14); tv.setPadding(0, dp(10), 0, 0);
         tv.setText(labelRes);
@@ -1390,17 +1580,22 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             // corner HUD: top-left = status; bottom-left = devices + rules; bottom-right = timers + flags
             fullTL.setText(txt); fullTL.setTextColor(col);
             StringBuilder lv = new StringBuilder(), caps = new StringBuilder();
+            boolean anyShock = false, anyOpo = false, opoOut = false;
             for (BleDevice d : svc.connected()) {
                 lv.append(lv.length() == 0 ? "" : "  ").append(d.cfg.tag()).append(' ').append(Math.max(0, d.strength)).append(d.strength > 0 && Settings.estim(d.kind) ? "⚡" : "");
-                if (Settings.estim(d.kind)) caps.append(caps.length() == 0 ? "" : "/").append(d.cfg.cageStrength(d.cfg.a, false));
+                if (Settings.estim(d.kind)) {
+                    if (d.cfg.cageShockOut) { anyShock = true; caps.append(caps.length() == 0 ? "" : "/").append(CageOutputs.shockLevel(d.cfg, d.cfg.a)); }
+                } else { anyOpo = true; opoOut |= d.cfg.cageVibOut; }
             }
-            int[] vib = {R.string.off, R.string.hud_vib_always, R.string.hud_vib_inside, R.string.hud_vib_outside};
-            fullBL.setText(String.format(java.util.Locale.ROOT, "%s\n%s\n%s\n%s%s",
+            boolean fixed = CageLogic.fixedLength(s.cageShockMode);
+            String outShock = !anyShock ? getString(R.string.hud_out_none)
+                    : fixed ? Lang.str(this, R.string.hud_shock, caps.toString(), s.cageShockS) : getString(R.string.hud_out_until) + " ⚡" + caps;
+            String outLine = Lang.str(this, R.string.hud_out, outShock) + (anyOpo ? " · " + getString(opoOut ? R.string.hud_opo_on : R.string.hud_opo_off) : "");
+            fullBL.setText(String.format(java.util.Locale.ROOT, "%s\n%s\n%s%s",
                     lv.length() == 0 ? "--" : lv,
-                    Lang.str(this, R.string.hud_shock, caps.length() == 0 ? "--" : caps.toString(), s.cageShockS), Lang.str(this, R.string.hud_warn, s.cageWarnS),
-                    Lang.str(this, R.string.hud_vib, getString(vib[Math.max(0, Math.min(3, s.cageVib))])),
+                    outLine, Lang.str(this, R.string.hud_warn, CageLogic.clampWarn(s.cageWarnS)),
                     s.cageDance ? "\n" + Lang.str(this, R.string.hud_dance, s.pawCage ? s.pawSensPct : s.cageDanceMovePct, s.cageDanceGraceS) + (s.pawCage ? " 🐾" : "") : ""));
-            String timers = o.state == CageLogic.SHOCK ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft)
+            String timers = o.state == CageLogic.SHOCK ? (fixed ? String.format(java.util.Locale.ROOT, "⚡ %.0f s", o.shockLeft) : "⚡")
                     : o.state == CageLogic.WARNING ? String.format(java.util.Locale.ROOT, "⚠ %.0f s", o.warnLeft)
                     : s.cageFollow && o.offS > 0.3 ? String.format(java.util.Locale.ROOT, "🎯 %.0f / %d s", o.offS, s.cageFollowGraceS)
                     : s.cageDance && o.stillS > 0.5 ? String.format(java.util.Locale.ROOT, "💃 %.0f / %d s", o.stillS, s.cageDanceGraceS) : "";
@@ -1418,6 +1613,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         showTab(s.mode);
         buildMotionControls(s);
         buildCageControls(s);
+        triviaPage.build();
         buildPawControls();
         // source: music
         addSwitch(llAudio, R.string.mic_fallback, R.string.x_mic_fallback, s.micFallback, v -> { s.micFallback = v; changed(); });
@@ -1546,8 +1742,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     // ---- control page: one box at a time -------------------------------------------------------------
 
-    private static int color(String kind) { return "coyote".equals(kind) ? C_COYOTE : "yokonex".equals(kind) ? C_YOKONEX : C_OPOSSUM; }
-    private static int power(String kind) { return "coyote".equals(kind) ? C_POWER_COYOTE : "yokonex".equals(kind) ? C_POWER_YOKONEX : C_POWER_OPOSSUM; }
+    static int color(String kind) { return "coyote".equals(kind) ? C_COYOTE : "yokonex".equals(kind) ? C_YOKONEX : C_OPOSSUM; }
+    static int power(String kind) { return "coyote".equals(kind) ? C_POWER_COYOTE : "yokonex".equals(kind) ? C_POWER_YOKONEX : C_POWER_OPOSSUM; }
 
     private void pickKind(String kind) { selKind = kind; if (svc != null) buildControl(); }
 
@@ -1671,17 +1867,18 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.a, split ? R.string.chan_a : one);
             if (split) addGyroWave(p, vib ? Waveforms.OPOSSUM : Waveforms.COYOTE, c.b, R.string.chan_b);
         }
-        if (s.mode != 2 || vib) hint(p, vib ? R.string.rules_vib : R.string.rules_estim);
+        if (s.mode != 2) hint(p, vib ? R.string.rules_vib : R.string.rules_estim);
         if (s.mode == 0) { if (vib) musicRulesVib(p, s); else musicRulesEstim(p, s); }
         else if (s.mode == 1) gyroRules(p, s, vib);
-        else if (vib) addChoice(p, R.string.cage_vib, new int[]{R.string.cage_vib_off, R.string.cage_vib_always, R.string.cage_vib_inside, R.string.cage_vib_outside}, s.cageVib, v -> { s.cageVib = v; changed(); });
         else {
-            boolean yk = "yokonex".equals(c.kind);
-            addSeek(p, yk ? R.string.yk_cage_level : R.string.cage_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.cageLevel),
-                    v -> v == 0 ? "MAX" : String.valueOf(v), v -> { c.cageLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
-            if (s.cageDance || s.cageFollow || s.cageGest)
+            // Chalk Cage: the same per-box controls (same prefs) as the cage tab's "When outside the cage"
+            subTitle(p, R.string.cage_out_title);
+            addCageItems(p, CageSection.forDevice(c), this::buildControl);
+            if (!vib && (s.cageDance || s.cageFollow || s.cageGest)) {
+                boolean yk = "yokonex".equals(c.kind);
                 addSeek(p, yk ? R.string.yk_dance_level : R.string.cage_dance_level, 0, R.string.end_gentle, R.string.end_hard, 0, c.scale(), Math.max(0, c.danceLevel),
                         v -> v == 0 ? getString(R.string.cage_same_level) : String.valueOf(v), v -> { c.danceLevel = v == 0 ? -1 : v; changed(); }, power(c.kind));
+            }
         }
     }
 
@@ -2081,6 +2278,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     @Override public void onStopTrackingTouch(SeekBar b) {}
                 });
                 box.addView(sb);
+                Button press = ghostButton(R.string.paw_sim_press);         // a button press, for Multiple Choice Trivia
+                press.setOnClickListener(v -> d.simPress());
+                box.addView(press);
             }
         }
         LinearLayout row = new LinearLayout(this);
@@ -2293,7 +2493,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     // ---- small view factories (design system) -------------------------------------------------------
 
-    private Button ghostButton(int textRes) {
+    Button ghostButton(int textRes) {
         Button b = new Button(new android.view.ContextThemeWrapper(this, R.style.BtnGhost), null, 0);
         b.setBackgroundResource(R.drawable.bg_btn_ghost);
         b.setTextColor(C_TEXT);
@@ -2306,7 +2506,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         return b;
     }
 
-    private void subTitle(LinearLayout parent, int textRes) {
+    void subTitle(LinearLayout parent, int textRes) {
         TextView t = new TextView(this);
         t.setText(textRes);
         t.setTextColor(C_MUTED);
@@ -2318,7 +2518,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         parent.addView(t);
     }
 
-    private void hint(LinearLayout parent, int textRes) {
+    void hint(LinearLayout parent, int textRes) {
         TextView t = new TextView(this);
         t.setText(textRes);
         t.setTextColor(C_MUTED);
@@ -2341,7 +2541,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         return tv;
     }
 
-    private void changed() { if (svc != null) svc.settingsChanged(); }
+    void changed() { if (svc != null) svc.settingsChanged(); }
 
     /** e.g. "C: go 110-180 BPM" - which tempo range triggers this device, and whether it fires right now. */
     private String fireLine(BleDevice d) {
@@ -2395,7 +2595,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         parent.addView(sp);
     }
 
-    private void addSeek(LinearLayout parent, int labelRes, int min, int max, int value, IntFunction<String> fmt, IntConsumer onChange) {
+    void addSeek(LinearLayout parent, int labelRes, int min, int max, int value, IntFunction<String> fmt, IntConsumer onChange) {
         addSeek(parent, labelRes, 0, 0, 0, min, max, value, fmt, onChange);
     }
 
@@ -2403,7 +2603,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
      * Slider row: label + value (tap the value to type), an optional ⓘ explainer, −/+ steppers, and small
      * end labels under the track saying what each direction means (so nobody has to remember a sentence).
      */
-    private void addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
+    void addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
                          int min, int max, int value, IntFunction<String> fmt, IntConsumer onChange) {
         addSeek(parent, labelRes, hintRes, endLeftRes, endRightRes, min, max, value, fmt, onChange, 0);
     }
@@ -2411,7 +2611,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private static final int C_POWER_COYOTE = 0xFFFF2A4A, C_POWER_OPOSSUM = 0xFF39FF7A, C_POWER_YOKONEX = 0xFFA070FF;
 
     /** accent != 0: a POWER slider: track, thumb, value and steppers glow in the device colour so it stands out. */
-    private SeekBar addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
+    SeekBar addSeek(LinearLayout parent, int labelRes, int hintRes, int endLeftRes, int endRightRes,
                          int min, int max, int value, IntFunction<String> fmt, IntConsumer onChange, int accent) {
         String label = getString(labelRes);
         LinearLayout head = new LinearLayout(this);
@@ -2564,14 +2764,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         return b;
     }
 
-    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+    int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
-    private void addSwitch(LinearLayout parent, int labelRes, boolean value, java.util.function.Consumer<Boolean> onChange) {
+    void addSwitch(LinearLayout parent, int labelRes, boolean value, java.util.function.Consumer<Boolean> onChange) {
         addSwitch(parent, labelRes, 0, value, onChange);
     }
 
     /** Switch row with an optional ⓘ explainer that expands under it. */
-    private void addSwitch(LinearLayout parent, int labelRes, int hintRes, boolean value, java.util.function.Consumer<Boolean> onChange) {
+    void addSwitch(LinearLayout parent, int labelRes, int hintRes, boolean value, java.util.function.Consumer<Boolean> onChange) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -2754,7 +2954,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             devs.append(' ');
             lines.append(lines.length() == 0 ? "\n" : "   ").append(fireLine(d));
         }
-        tvState.setText(state + " · " + getString(svc.cageMode() ? R.string.sec_cage : svc.gyroMode() ? R.string.sec_motion
+        if (svc.triviaMode()) triviaPage.refresh();
+        tvState.setText(state + " · " + getString(svc.cageMode() ? R.string.sec_cage : svc.triviaMode() ? R.string.tr_name : svc.gyroMode() ? R.string.sec_motion
                 : "phone".equals(svc.audioSource) ? R.string.src_now_phone : "mic".equals(svc.audioSource) ? R.string.src_now_mic : R.string.src_now_none));
         updateChips(on);
         String bar = tr.barKnown() ? Lang.str(this, R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);

@@ -130,7 +130,7 @@ public final class Settings {
     /** E-stim devices (Coyote, YokoNex) share every trigger setting; the Opossum has its own. */
     public static boolean estim(String kind) { return !"opossum".equals(kind); }
 
-    // ---- input mode: 0 = music / ambient sound, 1 = gyroscope (tilt + movement)
+    // ---- input mode: 0 = music / ambient sound, 1 = gyroscope (tilt + movement), 2 = Chalk Cage, 3 = Multiple Choice Trivia
     public int mode = 0;
     public int tiltDeadDeg = 8, tiltMaxDeg = 60;          // tilt below dead = level (no tilt drive); at max = full
     public int moveFullX10 = 30;                            // linear acceleration (m/s^2 x10) that counts as full movement
@@ -155,7 +155,10 @@ public final class Settings {
     // ---- Chalk Cage (mode 2): camera box
     public float cageL = 0.2f, cageT = 0.1f, cageR = 0.8f, cageB = 0.9f;
     public boolean cageLocked = false, cageFront = false, cagePaused = false, cageVoice = true, cageNotDetOut = true;
-    public int cageShockS = 30, cageWarnS = 3, cageShockMode = CageLogic.SHOCK_FULL, cageVib = CageLogic.VIB_INSIDE;
+    public int cageShockS = 30, cageWarnS = CageLogic.WARN_DEFAULT_S, cageShockMode = CageLogic.SHOCK_WHILE_OUTSIDE;
+    // Opossum inside / outside and e-stim "shock when outside" are per box: DeviceCfg.cageVibIn / cageVibOut / cageShockOut.
+    /** Chalk Cage settings version. 1 = shock while outside by default, per-box Opossum switches, warning 0-10 s. */
+    static final int CAGE_VER = 1;
     public int cageOutsidePct = 20, cageMinAreaPct = 2;
     public int cageZoomX10 = 10;
     public boolean cageDebug = false;                       // show the detected body mask on the preview
@@ -169,6 +172,26 @@ public final class Settings {
     public boolean cageGest = false;                        // follow-the-gestures (instead of follow-the-video)
     public String gestPicked = GestureLib.defaults(), gestMine = "";   // chosen ids; gestures made on this phone
     public int gestLimitS = 3, gestPauseS = 2, gestShockS = 5, gestHoldS = 3, gestRule = GestureGame.TIMED, gestSkipS = GestureGame.SKIP_AFTER_S, gestDeg = (int) GestureLib.SAME;
+    // ---- Multiple Choice Trivia (mode 3): docs fix-plans/5-trivia-mode.md. Per box: DeviceCfg.triviaShock / triviaLevel / triviaReward.
+    public int triviaDelayS = TriviaGame.DELAY_DEFAULT, triviaShockS = TriviaGame.SHOCK_DEFAULT, triviaAnswerS = TriviaGame.ANSWER_DEFAULT,
+            triviaRewardS = TriviaGame.REWARD_DEFAULT;
+    public boolean triviaRead = true, triviaTapToo = false, triviaFilm = false;
+    public String triviaTopics = "science,technology,engineering,math,mine", triviaDifficulty = TriviaStore.ANY;
+    public String triviaLetters = "";                      // ButtonLetters.save(): which button is A, B, C
+    public java.util.Set<String> triviaTopicSet() {
+        java.util.Set<String> t = new java.util.LinkedHashSet<>();
+        for (String x : triviaTopics.split(",")) if (!x.trim().isEmpty()) t.add(x.trim());
+        return t;
+    }
+    public TriviaGame.Config triviaConfig() {
+        TriviaGame.Config c = new TriviaGame.Config();
+        c.delayS = TriviaGame.clamp(triviaDelayS, TriviaGame.DELAY_MIN, TriviaGame.DELAY_MAX);
+        c.shockS = TriviaGame.clamp(triviaShockS, TriviaGame.SHOCK_MIN, TriviaGame.SHOCK_MAX);
+        c.answerS = TriviaGame.clamp(triviaAnswerS, TriviaGame.ANSWER_MIN, TriviaGame.ANSWER_MAX);
+        c.rewardS = TriviaGame.clamp(triviaRewardS, TriviaGame.REWARD_MIN, TriviaGame.REWARD_MAX);
+        c.readAloud = triviaRead;
+        return c;
+    }
     public int tiltRel(String kind) { return estim(kind) ? coyoteTiltRel : vibTiltRel; }
     public int moveRel(String kind) { return estim(kind) ? coyoteMoveRel : vibMoveRel; }
 
@@ -210,6 +233,22 @@ public final class Settings {
         d.link = p.getBoolean(linkKey, true); d.second = p.getBoolean(secondKey, true);
         d.enabled = p.getBoolean(enabledKey, true); d.follow = p.getBoolean(followKey, true);
         d.cageLevel = p.getInt(cageKey, -1); d.danceLevel = p.getInt(danceKey, -1);
+    }
+
+    /**
+     * Chalk Cage before version 1: the old default "full punishment" (30 s, then another warning) becomes "shock while
+     * outside", once; members who picked stop-early or until-return keep it. The one shared Opossum choice
+     * (off / always / inside / outside) becomes each Opossum's two switches.
+     */
+    void migrateCage1(SharedPreferences p) {
+        if (cageShockMode == CageLogic.SHOCK_FULL) cageShockMode = CageLogic.SHOCK_WHILE_OUTSIDE;
+        int vib = p.getInt("cageVib", CageLogic.VIB_INSIDE);
+        synchronized (devs) {
+            for (DeviceCfg d : devs.values()) if (!estim(d.kind)) {
+                d.cageVibIn = vib == CageLogic.VIB_ALWAYS || vib == CageLogic.VIB_INSIDE;
+                d.cageVibOut = vib == CageLogic.VIB_ALWAYS || vib == CageLogic.VIB_OUTSIDE;
+            }
+        }
     }
 
     /** Wipe everything back to the built-in defaults. */
@@ -277,8 +316,9 @@ public final class Settings {
         s.cageL = p.getFloat("cageL", 0.2f); s.cageT = p.getFloat("cageT", 0.1f); s.cageR = p.getFloat("cageR", 0.8f); s.cageB = p.getFloat("cageB", 0.9f);
         s.cageLocked = p.getBoolean("cageLocked", false); s.cageFront = p.getBoolean("cageFront", false);
         s.cageVoice = p.getBoolean("cageVoice", true); s.cageNotDetOut = p.getBoolean("cageNotDetOut", true);
-        s.cageShockS = p.getInt("cageShockS", 30); s.cageWarnS = p.getInt("cageWarnS", 3);
-        s.cageShockMode = p.getInt("cageShockMode", CageLogic.SHOCK_FULL); s.cageVib = p.getInt("cageVib", CageLogic.VIB_INSIDE);
+        s.cageShockS = p.getInt("cageShockS", 30); s.cageWarnS = CageLogic.clampWarn(p.getInt("cageWarnS", CageLogic.WARN_DEFAULT_S));
+        s.cageShockMode = p.getInt("cageShockMode", CageLogic.SHOCK_WHILE_OUTSIDE);
+        if (p.getInt("cageVer", 0) < 1) s.migrateCage1(p);
         s.cageOutsidePct = p.getInt("cageOutsidePct", 20); s.cageMinAreaPct = p.getInt("cageMinAreaPct", 2);
         s.cageZoomX10 = p.getInt("cageZoomX10", 10);
         s.cageDebug = p.getBoolean("cageDebug", false);
@@ -290,6 +330,13 @@ public final class Settings {
         s.gestLimitS = p.getInt("gestLimitS", s.gestLimitS); s.gestPauseS = p.getInt("gestPauseS", s.gestPauseS); s.gestShockS = p.getInt("gestShockS", s.gestShockS);
         s.gestHoldS = p.getInt("gestHoldS", s.gestHoldS); s.gestRule = p.getInt("gestRule", s.gestRule);
         s.gestSkipS = Math.max(GestureGame.SKIP_MIN_S, Math.min(GestureGame.SKIP_MAX_S, p.getInt("gestSkipS", s.gestSkipS))); s.gestDeg = p.getInt("gestDeg", s.gestDeg);
+        s.triviaDelayS = TriviaGame.clamp(p.getInt("triviaDelayS", s.triviaDelayS), TriviaGame.DELAY_MIN, TriviaGame.DELAY_MAX);
+        s.triviaShockS = TriviaGame.clamp(p.getInt("triviaShockS", s.triviaShockS), TriviaGame.SHOCK_MIN, TriviaGame.SHOCK_MAX);
+        s.triviaAnswerS = TriviaGame.clamp(p.getInt("triviaAnswerS", s.triviaAnswerS), TriviaGame.ANSWER_MIN, TriviaGame.ANSWER_MAX);
+        s.triviaRewardS = TriviaGame.clamp(p.getInt("triviaRewardS", s.triviaRewardS), TriviaGame.REWARD_MIN, TriviaGame.REWARD_MAX);
+        s.triviaRead = p.getBoolean("triviaRead", true); s.triviaTapToo = p.getBoolean("triviaTapToo", false); s.triviaFilm = p.getBoolean("triviaFilm", false);
+        s.triviaTopics = p.getString("triviaTopics", s.triviaTopics); s.triviaDifficulty = p.getString("triviaDifficulty", s.triviaDifficulty);
+        s.triviaLetters = p.getString("triviaLetters", "");
         s.cageVideoW = p.getFloat("cageVideoW", 0.45f); s.cageVideoX = p.getFloat("cageVideoX", 0.53f); s.cageVideoY = p.getFloat("cageVideoY", 0.08f);
 
         s.bpmLo = p.getFloat("bpmLo", (float) s.bpmLo);
@@ -369,11 +416,14 @@ public final class Settings {
                 .putFloat("cageL", cageL).putFloat("cageT", cageT).putFloat("cageR", cageR).putFloat("cageB", cageB)
                 .putBoolean("cageLocked", cageLocked).putBoolean("cageFront", cageFront).putBoolean("cageVoice", cageVoice).putBoolean("cageNotDetOut", cageNotDetOut)
                 .putInt("cageShockS", cageShockS).putInt("cageWarnS", cageWarnS)
-                .putInt("cageShockMode", cageShockMode).putInt("cageVib", cageVib).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
+                .putInt("cageShockMode", cageShockMode).putInt("cageVer", CAGE_VER).putInt("cageOutsidePct", cageOutsidePct).putInt("cageMinAreaPct", cageMinAreaPct).putInt("cageZoomX10", cageZoomX10).putBoolean("cageDebug", cageDebug)
                 .putBoolean("cageDance", cageDance).putInt("cageDanceGraceS", cageDanceGraceS).putInt("cageDanceMovePct", cageDanceMovePct)
                 .putBoolean("cageGest", cageGest).putString("gestPicked", gestPicked).putString("gestMine", gestMine)
                 .putInt("gestLimitS", gestLimitS).putInt("gestPauseS", gestPauseS).putInt("gestShockS", gestShockS).putInt("gestHoldS", gestHoldS).putInt("gestRule", gestRule).putInt("gestSkipS", gestSkipS).putInt("gestDeg", gestDeg)
                 .putBoolean("cageFollow", cageFollow).putBoolean("cageFollowMirror", cageFollowMirror).putString("cageVideoUri", cageVideoUri).putString("cageVideoLocal", cageVideoLocal).putInt("cageFollowDeg", cageFollowDeg).putInt("cageFollowGraceS", cageFollowGraceS).putFloat("cageVideoW", cageVideoW).putFloat("cageVideoX", cageVideoX).putFloat("cageVideoY", cageVideoY)
+                .putInt("triviaDelayS", triviaDelayS).putInt("triviaShockS", triviaShockS).putInt("triviaAnswerS", triviaAnswerS).putInt("triviaRewardS", triviaRewardS)
+                .putBoolean("triviaRead", triviaRead).putBoolean("triviaTapToo", triviaTapToo).putBoolean("triviaFilm", triviaFilm)
+                .putString("triviaTopics", triviaTopics).putString("triviaDifficulty", triviaDifficulty).putString("triviaLetters", triviaLetters)
                 .putFloat("bpmLo", (float) bpmLo).putFloat("bpmHi", (float) bpmHi)
                 .putInt("latencyMs", latencyMs).putBoolean("everyBeat", everyBeat)
                 .putFloat("sensitivity", (float) sensitivity)
