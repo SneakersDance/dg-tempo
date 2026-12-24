@@ -1316,10 +1316,15 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             log("foreground service: " + e.getMessage());
             // Never fall back to the untyped call on 29+: it claims every type in the manifest (camera
             // included) and crashes without the camera permission. Connected device needs no runtime permission.
+            // On 34+ it needs CHANGE_NETWORK_STATE (manifest, granted at install) or a Bluetooth permission.
             if (!foregroundStarted) {
-                if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
-                else startForeground(NOTIF_ID, n);
-                foregroundStarted = true;
+                try {
+                    if (Build.VERSION.SDK_INT >= 29) startForeground(NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
+                    else startForeground(NOTIF_ID, n);
+                    foregroundStarted = true;
+                } catch (Exception e2) {
+                    log("foreground service fallback: " + e2.getMessage());   // never crash the app over the notification
+                }
             }
         }
     }
