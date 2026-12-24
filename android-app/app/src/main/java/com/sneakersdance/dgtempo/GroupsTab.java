@@ -1,7 +1,6 @@
 package com.sneakersdance.dgtempo;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -131,7 +130,7 @@ final class GroupsTab {
         signedOut = ui.vertical();
         signedOut.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), 0);
         ui.text(signedOut, a.getString(messages ? R.string.msg_signed_out : R.string.gr_signed_out), 14, ui.cText);
-        ui.wide(signedOut, R.string.me_login, true, v -> a.startActivity(new Intent(a, AccountActivity.class)));
+        ui.wide(signedOut, R.string.me_login, true, v -> MainActivity.openAccount(a));
         content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
     }
 
@@ -160,6 +159,21 @@ final class GroupsTab {
         if (messages) return;              // its badge is polled on its own (startBadge)
         backoff.reset();
         startPolling(0);
+    }
+
+    /**
+     * Signed in, out or as someone else (Session, via MainActivity): every screen is stale, so the
+     * stack starts again for the new account; shown now, it reloads at once.
+     */
+    void onSessionChanged() {
+        boolean was = shown;
+        onHide();
+        clear();
+        acct = new Account(a);
+        api = new GroupsApi(acct);
+        signedOut.setVisibility(acct.signedIn() ? View.GONE : View.VISIBLE);
+        showTop();
+        if (was) onShow();
     }
 
     /** The tab left the screen, or the app went to the background: stop polling. */

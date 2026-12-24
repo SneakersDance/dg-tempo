@@ -91,6 +91,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private TextView fullTL, fullBL, fullBR;
     private boolean inFullCage = false;
     private static final int REQ_CAMERA = 3, REQ_VIDEO = 4;
+    /** AccountActivity from any tab: RESULT_OK after a sign-up or log-in (VideosTab and GroupsTab use it too). */
+    static final int REQ_ACCOUNT = 5;
+    private static int accountFrom = -1;                        // the tab that opened AccountActivity; -1 none
+    private boolean meUnverified = false;                       // the last /me said the email is not verified
+    private final Session.Listener sessionListener = c -> runOnUiThread(this::onSessionChanged);
     private TexturePlayer cageVideo;                            // one player, re-parented between the card and full screen
     private android.widget.FrameLayout cageVideoBox, fullVideoBox;
     private boolean videoUserPaused = false;
@@ -224,6 +229,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             showPage(P_SETTINGS);
         });
         setupTabs(savedInstanceState == null);
+        Session.get(this).listen(sessionListener);
+        Account boot = new Account(this);
+        new Thread(boot::retryPendingTerms, "terms-retry").start();   // sign-up could not accept the Terms last time
         Push.register(this);                    // signed in: this phone's push token to the site (nothing in a build without Firebase)
         findViewById(R.id.btnRecOptions).setOnClickListener(v -> recorder.options(null));
         cleanRecordings();
@@ -387,7 +395,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         UploadService.resume(this);              // an upload that stopped (app closed, phone restarted) carries on by itself
         super.onResume();
         refreshFeatures();
+        boolean refetch = meUnverified && tab != T_ME && new Account(this).signedIn();   // T_ME refetches in showSection
         showSection(tab);
+        if (refetch) refreshMe();
         if (messagesTab != null && findViewById(R.id.tabMessages).getVisibility() == View.VISIBLE) messagesTab.startBadge();
         refreshPipParams();
         reportSelfWindow();
@@ -513,6 +523,14 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_ACCOUNT) {
+            int from = accountFrom;
+            accountFrom = -1;
+            if (result != Activity.RESULT_OK) return;
+            returnTab = from < 0 ? T_ME : from;
+            showReturnTab();
+            return;
+        }
         if (req == REQ_VIDEO) {
             if (result != Activity.RESULT_OK || data == null || data.getData() == null || svc == null) return;
             android.net.Uri u = data.getData();
@@ -573,6 +591,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     protected void onDestroy() {
         boolean exiting = isFinishing();          // back out of the app / PiP window closed (not a rotation or language change)
+        Session.get(this).unlisten(sessionListener);
         if (svc != null) { svc.setUi(null); unbindService(conn); svc = null; }
         if (exiting) startService(new Intent(this, BeatService.class).setAction(BeatService.ACTION_QUIT));
         super.onDestroy();
@@ -591,21 +610,100 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         for (int i = 0; i < TABS.length; i++) { final int t = i; findViewById(TABS[i]).setOnClickListener(v -> showSection(t)); }
         findViewById(R.id.armedStop).setOnClickListener(v -> { if (svc != null && svc.armed) svc.toggleArm(); });
         findViewById(R.id.armedOpen).setOnClickListener(v -> showSection(T_SESSION));
-        findViewById(R.id.btnMeLogin).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
-        findViewById(R.id.btnMeEdit).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
-        findViewById(R.id.meAccount).setOnClickListener(v -> startActivity(new Intent(this, AccountActivity.class)));
+        findViewById(R.id.btnMeLogin).setOnClickListener(v -> openAccount(this));
+        findViewById(R.id.btnMeEdit).setOnClickListener(v -> openAccount(this));
+        findViewById(R.id.meAccount).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
         findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
         findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());
         findViewById(R.id.meLogout).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setMessage(R.string.me_logout_q)
                 .setPositiveButton(R.string.me_logout, (d, w) -> new Thread(() -> {
-                    new Account(this).signOut();
-                    runOnUiThread(this::refreshMe);
+                    new Account(this).signOut();             // the session listener redraws everything
                 }).start())
                 .setNegativeButton(R.string.up_cancel, null).show());
         handleOpenCage(getIntent());
         if (fresh) handlePush(getIntent());       // not again after a rotation, which keeps the launching intent
+        if (fresh) handleVerifyLink(getIntent());
+    }
+
+    /** AccountActivity, remembering the tab to come back to after a sign-up or log-in. */
+    @SuppressWarnings("deprecation")
+    static void openAccount(Activity a) {
+        if (a instanceof MainActivity) { accountFrom = tab; a.startActivityForResult(new Intent(a, AccountActivity.class), REQ_ACCOUNT); }
+        else a.startActivity(new Intent(a, AccountActivity.class));
+    }
+
+    private int returnTab = -1;                   // after a sign-up or log-in, until its tab is switched on
+
+    /** The tab the member signed in from; Groups and Messages appear only once /me answered, so try again then. */
+    private void showReturnTab() {
+        if (returnTab < 0) return;
+        int t = returnTab;
+        boolean visible = findViewById(TABS[t]).getVisibility() == View.VISIBLE;
+        if (visible || !refreshingMe) returnTab = -1;          // else refreshMe's answer calls this again
+        showSection(visible ? t : T_ME);
+    }
+
+    /** Signed in, out or as someone else (Session): every screen shows the new account at once. */
+    private void onSessionChanged() {
+        if (isDestroyed()) return;
+        featuresAt = 0;                            // ignore the 5-minute throttle
+        meUnverified = false;
+        if (groupsTab != null) groupsTab.onSessionChanged();
+        if (messagesTab != null) messagesTab.onSessionChanged();
+        if (videosTab != null) videosTab.onSessionChanged();
+        refreshMe();                               // Me, the tab bar and the community switches
+        applyCommunityTabs();
+    }
+
+    /** The verification email's App Link (VerifyLink): verify here, refresh /me, say how it went. */
+    private void handleVerifyLink(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction())) return;
+        VerifyLink link = VerifyLink.parse(i.getDataString());
+        if (link == null) return;
+        i.setData(null);                           // not again after a rotation
+        i.setAction(Intent.ACTION_MAIN);
+        if (link.kind == VerifyLink.Kind.VERIFIED) { verifiedNow(); return; }
+        if (link.kind == VerifyLink.Kind.ERROR) { verifyFailed(link.value); return; }
+        Account acct = new Account(this);
+        new Thread(() -> {
+            String code = null;
+            try { acct.verifyEmail(link.value); }
+            catch (Account.ApiError e) { code = e.code; }
+            catch (org.json.JSONException e) { code = "TOKEN_INVALID"; }
+            String c = code;
+            runOnUiThread(() -> { if (isDestroyed()) return; if (c == null) verifiedNow(); else verifyFailed(c); });
+        }, "verify-email").start();
+    }
+
+    private void verifiedNow() {
+        meUnverified = false;
+        featuresAt = 0;
+        refreshMe();
+        note(getString(R.string.acct_verified));
+    }
+
+    /** An expired or broken link: say so, with a button that sends a new email (signed in) or opens the Account screen. */
+    private void verifyFailed(String code) {
+        int msg = "TOKEN_EXPIRED".equals(code) ? R.string.acct_verify_expired
+                : "NETWORK".equals(code) ? R.string.acct_err_network : R.string.acct_verify_invalid;
+        Account acct = new Account(this);
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setMessage(msg)
+                .setPositiveButton(R.string.acct_resend, (d, w) -> {
+                    if (!acct.signedIn()) { openAccount(this); return; }
+                    new Thread(() -> {
+                        String err = null;
+                        try { acct.resendVerification(acct.me().optString("email")); }
+                        catch (Account.ApiError e) { err = AccountActivity.errorText(this, e); }
+                        catch (org.json.JSONException e) { err = getString(R.string.acct_err_generic); }
+                        String m = err == null ? getString(R.string.acct_resent) : err;
+                        runOnUiThread(() -> note(m));
+                    }, "verify-resend").start();
+                })
+                .setNegativeButton(R.string.up_cancel, null).show();
+        refreshMe();
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -613,6 +711,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         setIntent(intent);
         handleOpenCage(intent);
         handlePush(intent);
+        handleVerifyLink(intent);
     }
 
     /** A tapped push (PushService): its conversation, post, shared video, follower's profile or group chat, or else the notifications list. */
@@ -709,33 +808,53 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     /** Me: who is signed in; the Groups and Messages tabs appear once the site has them switched on. */
+    private boolean refreshingMe = false;
+
     private void refreshMe() {
         Account acct = new Account(this);
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; return; }
+        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; meUnverified = false; return; }
+        refreshingMe = true;
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
                 runOnUiThread(() -> {
+                    refreshingMe = false;
                     if (isDestroyed()) return;
+                    meUnverified = !me.optBoolean("emailVerified", true);
                     org.json.JSONObject u = me.optJSONObject("user"), p = me.optJSONObject("profile");
                     String name = p != null ? p.optString("name") : u != null ? u.optString("name") : "";
                     String handle = p == null || p.isNull("handle") ? null : p.optString("handle");
                     long since = WatchActivity.parseTime(p != null ? p.optString("joinedAt") : "");
                     String sub = (handle != null ? "@" + handle : getString(R.string.me_no_handle))
                             + (since > 0 ? " · " + Lang.str(this, R.string.me_since,
-                                android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "");
+                                android.text.format.DateUtils.formatDateTime(this, since, android.text.format.DateUtils.FORMAT_SHOW_YEAR | android.text.format.DateUtils.FORMAT_NO_MONTH_DAY)) : "")
+                            + (meUnverified ? " · " + getString(R.string.me_unverified) : "");
                     ((TextView) findViewById(R.id.meName)).setText(name);
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");
                     setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
+                    showReturnTab();
+                    if (acct.session().flag(Session.HANDLE_NOTICE)) {      // once, right after sign-up
+                        acct.session().setFlag(Session.HANDLE_NOTICE, false);
+                        if (handle != null) showHandleNotice(handle);
+                    }
                 });
             } catch (Account.ApiError e) {
-                runOnUiThread(() -> { if (!new Account(this).signedIn()) refreshMe(); });
+                runOnUiThread(() -> { refreshingMe = false; featuresAt = 0; if (!new Account(this).signedIn()) refreshMe(); else showReturnTab(); });
             }
         }, "me").start();
+    }
+
+    /** After sign-up: the handle the site picked from the email, and where to change it. */
+    private void showHandleNotice(String handle) {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setMessage(getString(R.string.acct_handle_notice, handle))
+                .setPositiveButton(android.R.string.ok, null)
+                .setNeutralButton(R.string.acct_handle_change, (d, w) -> openAccount(this))
+                .show();
     }
 
     /**

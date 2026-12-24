@@ -32,7 +32,7 @@ final class VideosTab implements UploadService.Listener {
     static final String FEED = "feed", SAVED = "saved", MINE = "mine";
 
     private final Activity a;
-    private final Account acct;
+    private Account acct;                              // reads the app's one Session; renewed on a change anyway
     private final LinearLayout signedOut, signedIn;
     private final TextView notice, uploadNote, empty;
     private final Button[] lists = new Button[3];
@@ -140,7 +140,7 @@ final class VideosTab implements UploadService.Listener {
         signedOut.addView(why);
         Button login = new Button(a, null, 0, R.style.BtnAccent);
         login.setText(R.string.me_login);
-        login.setOnClickListener(v -> a.startActivity(new Intent(a, AccountActivity.class)));
+        login.setOnClickListener(v -> MainActivity.openAccount(a));
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, dp(48));
         llp.topMargin = dp(12);
         signedOut.addView(login, llp);
@@ -172,6 +172,7 @@ final class VideosTab implements UploadService.Listener {
 
     /** Called when the tab becomes visible (and on return to the app). */
     void onShow() {
+        shown = true;
         boolean in = acct.signedIn();
         signedIn.setVisibility(in ? View.VISIBLE : View.GONE);
         signedOut.setVisibility(in ? View.GONE : View.VISIBLE);
@@ -180,7 +181,23 @@ final class VideosTab implements UploadService.Listener {
         if (in) show(list);
     }
 
-    void onHide() { UploadService.unlisten(this); }
+    void onHide() { shown = false; UploadService.unlisten(this); }
+
+    private boolean shown = false;
+
+    /**
+     * Signed in, out or as someone else (Session, via MainActivity): what is on screen belonged to
+     * the old account. Drops it and loads again if the tab is showing (otherwise onShow will).
+     */
+    void onSessionChanged() {
+        acct = new Account(a);
+        generation++;
+        loading = false; cursor = null; more = true;
+        adapter.items.clear(); adapter.notifyDataSetChanged();
+        notice.setVisibility(View.GONE); empty.setVisibility(View.GONE);
+        if (!acct.signedIn()) list = FEED;
+        if (shown) onShow();
+    }
 
     /** Picks the list the tab opens with next (Me → My videos / Saved). */
     void preselect(String which) { list = which; }

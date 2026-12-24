@@ -55,6 +55,17 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- the verification email's link (VerifyLink); the site serves /.well-known/assetlinks.json -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="www.sneakersdance.com" />
+                <data android:host="sneakersdance.com" />
+                <data android:path="/app/verify" />
+                <data android:path="/app/verified" />
+            </intent-filter>
         </activity>
 
         <service
