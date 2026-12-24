@@ -599,6 +599,7 @@
     <string name="vid_unlocked">You unlocked “%1$s” for sharing. Tap to watch it.</string>
     <string name="vid_share_to_see">Some videos are for uploaders only. Share a public video to see them.</string>
     <string name="vid_empty_feed">No shared videos yet.</string>
+    <string name="vid_new_n">↑ New videos: %1$d</string>
     <string name="vid_empty_saved">Nothing saved yet. Tap Save on a video to keep it here.</string>
     <string name="vid_empty_mine">You have not shared a video yet. Tap Upload.</string>
     <string name="vid_badge_hidden">Hidden</string>

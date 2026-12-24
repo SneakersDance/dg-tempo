@@ -597,6 +597,7 @@
     <string name="vid_unlocked">«%1$s» با اشتراک‌گذاری برایتان باز شد. برای تماشا ضربه بزنید.</string>
     <string name="vid_share_to_see">برخی ویدیوها فقط برای بارگذارهاست. برای دیدن آن‌ها یک ویدیوی عمومی به اشتراک بگذارید.</string>
     <string name="vid_empty_feed">هنوز ویدیویی به اشتراک گذاشته نشده.</string>
+    <string name="vid_new_n">↑ ویدیوهای جدید: %1$d</string>
     <string name="vid_empty_saved">هنوز چیزی ذخیره نشده. روی «ذخیره» در یک ویدیو ضربه بزنید تا اینجا بماند.</string>
     <string name="vid_empty_mine">هنوز ویدیویی به اشتراک نگذاشته‌اید. روی «بارگذاری» ضربه بزنید.</string>
     <string name="vid_badge_hidden">پنهان</string>

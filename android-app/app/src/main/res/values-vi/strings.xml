@@ -597,6 +597,7 @@
     <string name="vid_unlocked">Bạn đã mở khóa “%1$s” nhờ chia sẻ. Chạm để xem.</string>
     <string name="vid_share_to_see">Một số video chỉ dành cho người đăng. Hãy chia sẻ một video công khai để xem.</string>
     <string name="vid_empty_feed">Chưa có video nào được chia sẻ.</string>
+    <string name="vid_new_n">↑ Video mới: %1$d</string>
     <string name="vid_empty_saved">Chưa lưu gì. Chạm Lưu trên một video để giữ nó ở đây.</string>
     <string name="vid_empty_mine">Bạn chưa chia sẻ video nào. Chạm Tải lên.</string>
     <string name="vid_badge_hidden">Đã ẩn</string>

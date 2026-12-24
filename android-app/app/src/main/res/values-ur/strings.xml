@@ -597,6 +597,7 @@
     <string name="vid_unlocked">شیئر کرنے پر آپ کے لیے “%1$s” کھل گئی۔ دیکھنے کے لیے ٹیپ کریں۔</string>
     <string name="vid_share_to_see">کچھ ویڈیوز صرف اپ لوڈرز کے لیے ہیں۔ انہیں دیکھنے کے لیے کوئی عوامی ویڈیو شیئر کریں۔</string>
     <string name="vid_empty_feed">ابھی کوئی شیئر کی گئی ویڈیو نہیں۔</string>
+    <string name="vid_new_n">↑ نئی ویڈیوز: %1$d</string>
     <string name="vid_empty_saved">ابھی کچھ محفوظ نہیں۔ کسی ویڈیو کو یہاں رکھنے کے لیے اس پر “محفوظ کریں” ٹیپ کریں۔</string>
     <string name="vid_empty_mine">آپ نے ابھی تک کوئی ویڈیو شیئر نہیں کی۔ “اپ لوڈ” ٹیپ کریں۔</string>
     <string name="vid_badge_hidden">چھپی ہوئی</string>

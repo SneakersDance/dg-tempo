@@ -597,6 +597,7 @@
     <string name="vid_unlocked">Kamu membuka “%1$s” dengan berbagi. Ketuk untuk menontonnya.</string>
     <string name="vid_share_to_see">Beberapa video khusus pengunggah. Bagikan video publik untuk melihatnya.</string>
     <string name="vid_empty_feed">Belum ada video yang dibagikan.</string>
+    <string name="vid_new_n">↑ Video baru: %1$d</string>
     <string name="vid_empty_saved">Belum ada yang disimpan. Ketuk Simpan pada video untuk menyimpannya di sini.</string>
     <string name="vid_empty_mine">Kamu belum membagikan video. Ketuk Unggah.</string>
     <string name="vid_badge_hidden">Disembunyikan</string>

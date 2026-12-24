@@ -597,6 +597,7 @@
     <string name="vid_unlocked">শেয়ার করে আপনি “%1$s” আনলক করেছেন। দেখতে ট্যাপ করুন।</string>
     <string name="vid_share_to_see">কিছু ভিডিও শুধু আপলোডকারীদের জন্য। সেগুলো দেখতে একটি সর্বজনীন ভিডিও শেয়ার করুন।</string>
     <string name="vid_empty_feed">এখনো কোনো শেয়ার করা ভিডিও নেই।</string>
+    <string name="vid_new_n">↑ নতুন ভিডিও: %1$d</string>
     <string name="vid_empty_saved">এখনো কিছু সেভ করা হয়নি। কোনো ভিডিও এখানে রাখতে তাতে সেভ ট্যাপ করুন।</string>
     <string name="vid_empty_mine">আপনি এখনো কোনো ভিডিও শেয়ার করেননি। আপলোড ট্যাপ করুন।</string>
     <string name="vid_badge_hidden">লুকানো</string>

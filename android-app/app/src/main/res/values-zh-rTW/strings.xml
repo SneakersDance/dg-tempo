@@ -597,6 +597,7 @@
     <string name="vid_unlocked">你透過分享解鎖了「%1$s」。輕觸即可觀看。</string>
     <string name="vid_share_to_see">部分影片僅限上傳者觀看。分享一部公開影片就能看到。</string>
     <string name="vid_empty_feed">還沒有分享的影片。</string>
+    <string name="vid_new_n">↑ %1$d 部新影片</string>
     <string name="vid_empty_saved">還沒有收藏。在影片上點「收藏」，它就會出現在這裡。</string>
     <string name="vid_empty_mine">你還沒有分享過影片。點「上傳」。</string>
     <string name="vid_badge_hidden">已隱藏</string>

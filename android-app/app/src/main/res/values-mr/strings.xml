@@ -597,6 +597,7 @@
     <string name="vid_unlocked">शेअर केल्यामुळे तुम्ही “%1$s” अनलॉक केले. पाहण्यासाठी टॅप करा.</string>
     <string name="vid_share_to_see">काही व्हिडिओ फक्त अपलोडरसाठी आहेत. ते पाहण्यासाठी एक सार्वजनिक व्हिडिओ शेअर करा.</string>
     <string name="vid_empty_feed">अजून कोणतेही शेअर केलेले व्हिडिओ नाहीत.</string>
+    <string name="vid_new_n">↑ नवीन व्हिडिओ: %1$d</string>
     <string name="vid_empty_saved">अजून काहीही सेव्ह केलेले नाही. व्हिडिओ इथे ठेवण्यासाठी त्यावर सेव्ह करा टॅप करा.</string>
     <string name="vid_empty_mine">तुम्ही अजून एकही व्हिडिओ शेअर केलेला नाही. अपलोड करा टॅप करा.</string>
     <string name="vid_badge_hidden">लपवलेला</string>

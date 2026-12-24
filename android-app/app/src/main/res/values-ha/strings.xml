@@ -597,6 +597,7 @@
     <string name="vid_unlocked">Ka buɗe “%1$s” ta hanyar rabawa. Taɓa don kallo.</string>
     <string name="vid_share_to_see">Wasu bidiyoyi na masu ɗorawa ne kaɗai. Raba bidiyo na jama\'a don ganinsu.</string>
     <string name="vid_empty_feed">Babu bidiyon da aka raba tukuna.</string>
+    <string name="vid_new_n">↑ Sabbin bidiyoyi: %1$d</string>
     <string name="vid_empty_saved">Ba a ajiye komai ba tukuna. Taɓa Ajiye a kan bidiyo don ajiye shi a nan.</string>
     <string name="vid_empty_mine">Ba ka raba bidiyo ba tukuna. Taɓa Ɗora.</string>
     <string name="vid_badge_hidden">An ɓoye</string>
