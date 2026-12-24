@@ -64,6 +64,8 @@ public final class UploadService extends Service {
         String id, url, file, title, state = UploadProgress.QUEUED, error;
         /** "share" (a shared recording, id = video id) or "media" (a community video, id = media id). */
         String target = TARGET_SHARE;
+        /** For the Videos tab's placeholder once it is uploaded: "public", "uploaders" or "private"; "chalk_cage" or "video". */
+        String visibility, category;
         long size, confirmed, sent;            // sent = confirmed + bytes of the chunk now in flight
         boolean restarted;
 
@@ -73,7 +75,9 @@ public final class UploadService extends Service {
         JSONObject json() throws JSONException {
             return new JSONObject().put("id", id).put("url", url).put("file", file).put("title", title)
                     .put("state", state).put("error", error == null ? JSONObject.NULL : error)
-                    .put("size", size).put("confirmed", confirmed).put("restarted", restarted).put("target", target);
+                    .put("size", size).put("confirmed", confirmed).put("restarted", restarted).put("target", target)
+                    .put("visibility", visibility == null ? JSONObject.NULL : visibility)
+                    .put("category", category == null ? JSONObject.NULL : category);
         }
 
         static Job of(JSONObject o) {
@@ -83,6 +87,8 @@ public final class UploadService extends Service {
             j.size = o.optLong("size"); j.confirmed = o.optLong("confirmed"); j.sent = j.confirmed;
             j.restarted = o.optBoolean("restarted");
             j.target = o.optString("target", TARGET_SHARE);
+            j.visibility = o.isNull("visibility") ? null : o.optString("visibility", null);
+            j.category = o.isNull("category") ? null : o.optString("category", null);
             return j;
         }
     }
@@ -197,8 +203,15 @@ public final class UploadService extends Service {
 
     /** target: TARGET_SHARE or TARGET_MEDIA (a community video; id is then its media id). */
     static void start(Context c, String id, String uploadUrl, File file, String title, String target) {
+        start(c, id, uploadUrl, file, title, target, null, null);
+    }
+
+    /** A shared recording with its visibility and category, so the Videos tab can show it as soon as it is uploaded. */
+    static void start(Context c, String id, String uploadUrl, File file, String title, String target, String visibility, String category) {
         Job j = new Job();
         j.id = id; j.url = uploadUrl; j.file = file.getAbsolutePath(); j.title = title; j.size = file.length(); j.target = target;
+        j.visibility = visibility; j.category = category;
+        if (!j.media()) VideoCache.markStale(VideoCache.MINE);          // the server lists it as "uploading" already
         synchronized (lock) { List<Job> js = jobs(c); js.add(j); save(c, js); }
         resume(c);
     }
@@ -229,6 +242,7 @@ public final class UploadService extends Service {
         Job j = job(c, id);
         boolean media = j != null && j.media();
         if (!running) { remove(app, id); cancelled.remove(id); if (j != null) dropCopy(j); }
+        if (!media) VideoCache.remove(id);                                // its card (placeholder or "uploading") goes at once
         // A community video that is never attached is purged by the server after 24 hours.
         if (!media) new Thread(() -> { try { new Account(app).deleteVideo(id); } catch (Account.ApiError ignored) {} }, "upload-cancel").start();
         nudge(c);
@@ -348,6 +362,8 @@ public final class UploadService extends Service {
         remove(this, j.id);
         dropCopy(j);
         if (j.media() && UploadProgress.FAILED.equals(j.state)) markMediaFailed(this, j.id);
+        if (!j.media() && UploadProgress.PROCESSING.equals(j.state))      // on top of Mine (and the feed if public) at once
+            VideoCache.uploaded(VideoCache.placeholder(j.id, j.title, j.visibility, j.category, System.currentTimeMillis()));
         setLast(this, j);
         getSystemService(NotificationManager.class).notify(NOTE + 1, note(j, false));
     }

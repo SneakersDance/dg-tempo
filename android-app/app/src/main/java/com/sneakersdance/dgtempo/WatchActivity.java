@@ -160,14 +160,14 @@ public final class WatchActivity extends AppCompatActivity {
             showSaved();
             action(actions, R.string.vid_report, x -> openSite(this, "/tempo/" + id));
         } else {
-            action(actions, R.string.vid_edit_site, x -> openSite(this, "/tempo/" + id));
+            action(actions, R.string.vid_edit_site, x -> { editedOnSite(); openSite(this, "/tempo/" + id); });
             action(actions, R.string.vid_delete, x -> confirmDelete(id));
         }
         body.addView(actions);
         if (mine && v.optBoolean("canAppeal")) {
             Button ap = new Button(this, null, 0, R.style.BtnGhost);
             ap.setText(R.string.vid_appeal);
-            ap.setOnClickListener(x -> openSite(this, "/tempo/" + id));
+            ap.setOnClickListener(x -> { editedOnSite(); openSite(this, "/tempo/" + id); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(48));
             lp.topMargin = dp(8);
             body.addView(ap, lp);
@@ -187,14 +187,25 @@ public final class WatchActivity extends AppCompatActivity {
 
     private void showSaved() { if (save != null) save.setText(saved ? R.string.vid_saved_on : R.string.vid_save); }
 
+    /** Title, visibility and the rest are changed on the website: the app's copies of Mine and the feed are refreshed on next show. */
+    private static void editedOnSite() { VideoCache.markStale(VideoCache.MINE); VideoCache.markStale(VideoCache.FEED); }
+
+    /** Optimistic: the button and every kept list (Saved, the flag elsewhere) change at once; a refusal undoes both. */
     private void toggleSave(String id) {
         boolean want = !saved;
         saved = want; showSaved();
+        try { v.put("saved", want); } catch (JSONException ignored) {}
+        VideoCache.Undo undo = VideoCache.setSaved(v, want);
         new Thread(() -> {
             try { acct.setSaved(id, want); }
             catch (Account.ApiError e) {
                 String msg = AccountActivity.errorText(this, e);
-                runOnUiThread(() -> { saved = !want; showSaved(); Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); });
+                runOnUiThread(() -> {
+                    undo.undo();
+                    saved = !want; showSaved();
+                    try { v.put("saved", !want); } catch (JSONException ignored) {}
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                });
             }
         }).start();
     }
@@ -203,13 +214,18 @@ public final class WatchActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.vid_delete)
                 .setMessage(R.string.vid_delete_msg)
-                .setPositiveButton(R.string.vid_delete, (d, w) -> new Thread(() -> {
-                    try { acct.deleteVideo(id); runOnUiThread(this::finish); }
-                    catch (Account.ApiError e) {
-                        String msg = AccountActivity.errorText(this, e);
-                        runOnUiThread(() -> Toast.makeText(this, msg, Toast.LENGTH_LONG).show());
-                    }
-                }).start())
+                .setPositiveButton(R.string.vid_delete, (d, w) -> {
+                    // Optimistic: gone from Mine and the feed at once; put back if the server says no.
+                    VideoCache.Undo undo = VideoCache.remove(id);
+                    android.content.Context app = getApplicationContext();
+                    new Thread(() -> {
+                        try { acct.deleteVideo(id); runOnUiThread(this::finish); }
+                        catch (Account.ApiError e) {
+                            String msg = AccountActivity.errorText(this, e);
+                            runOnUiThread(() -> { undo.undo(); Toast.makeText(app, msg, Toast.LENGTH_LONG).show(); });
+                        }
+                    }).start();
+                })
                 .setNegativeButton(R.string.up_cancel, null)
                 .show();
     }
