@@ -598,6 +598,10 @@ final class GroupsApi {
 
     static final class Notification {
         String id, kind, groupSlug, groupName, postId, commentId, conversationId, tempoVideoId, detail, createdAt;
+        /** Likes, comments and moments (docs/social/api.md): `target` {kind: tempo | moments, id}. */
+        String targetKind, targetId;
+        /** Grouped likes: how many members liked it ("Ann and 4 others"); 1 otherwise. */
+        int actorCount = 1;
         Profile actor;
         boolean read;
         static Notification from(JSONObject o) {
@@ -607,6 +611,10 @@ final class GroupsApi {
             if (g != null) { n.groupSlug = str(g, "slug"); n.groupName = g.optString("name", ""); }
             n.postId = str(o, "postId"); n.commentId = str(o, "commentId"); n.conversationId = str(o, "conversationId"); n.detail = str(o, "detail");
             n.tempoVideoId = str(o, "tempoVideoId");
+            JSONObject t = o.optJSONObject("target");
+            if (t != null) { n.targetKind = str(t, "kind"); n.targetId = str(t, "id"); }
+            n.actorCount = Math.max(1, o.optInt("actorCount", 1));
+            if ("tempo".equals(n.targetKind) && n.tempoVideoId == null) n.tempoVideoId = n.targetId;
             n.read = o.optBoolean("read"); n.createdAt = str(o, "createdAt");
             return n;
         }

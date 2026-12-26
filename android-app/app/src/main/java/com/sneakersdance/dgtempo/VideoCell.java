@@ -24,7 +24,7 @@ final class VideoCell {
     final LinearLayout view;
     private final Activity a;
     private final ImageView thumb;
-    private final TextView dur, badge, cat, title, meta;
+    private final TextView dur, badge, cat, title, meta, counts;
     private final int cText, cMuted;
     /** The VideoCache list this cell is drawn in (Watch then swipes through it), or null. */
     String listKey;
@@ -47,6 +47,8 @@ final class VideoCell {
         box.addView(dur, dur.getLayoutParams());
         badge = tag(Gravity.TOP | Gravity.START);
         box.addView(badge, badge.getLayoutParams());
+        counts = tag(Gravity.TOP | Gravity.END);
+        box.addView(counts, counts.getLayoutParams());
         title = new TextView(a);
         title.setTextColor(cText); title.setTextSize(row ? 15 : 14); title.setMaxLines(2); title.setEllipsize(TextUtils.TruncateAt.END);
         meta = new TextView(a);
@@ -107,6 +109,9 @@ final class VideoCell {
         String b = badge(v);
         badge.setText(b);
         badge.setVisibility(b == null ? View.GONE : View.VISIBLE);
+        String n = countsLine(v);
+        counts.setText(n);
+        counts.setVisibility(n == null ? View.GONE : View.VISIBLE);
         String c = a.getString(VideosTab.categoryName(v));
         cat.setText(c);
         title.setText(v.optString("title"));
@@ -116,6 +121,13 @@ final class VideoCell {
         meta.setText(at <= 0 ? who : who + " · " + DateUtils.getRelativeTimeSpanString(at, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS));
         view.setContentDescription(v.optString("title") + ", " + c + ", " + who);
         view.setOnClickListener(x -> WatchActivity.open(a, v, listKey));
+    }
+
+    /** "♥ 12  👁 1.2K" on the still, or null when the server sent no counts. */
+    static String countsLine(JSONObject v) {
+        if (!SocialApi.Engagement.present(v)) return null;
+        SocialApi.Engagement e = SocialApi.Engagement.of(v);
+        return "♥ " + Counts.brief(e.likes) + "  👁 " + Counts.brief(e.views);
     }
 
     /**

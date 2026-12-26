@@ -29,6 +29,7 @@ final class GroupsNotifications extends GroupsScreen {
         LinearLayout c = ui.tapCard(list, v -> {
             if ("message_request".equals(n.kind) && n.conversationId != null) open(new MessagesConversation(tab, n.conversationId));
             else if (PushText.chatFor(n.kind, n.groupSlug) != null) open(new GroupsChat(tab, n.groupSlug, n.groupName));
+            else if (PushText.isSocial(n.kind) && "tempo".equals(n.targetKind) && n.targetId != null) WatchActivity.open(a, n.targetId, PushText.opensComments(n.kind));
             else if (n.postId != null) open(new GroupsPost(tab, n.postId));
             else if (n.tempoVideoId != null) WatchActivity.open(a, n.tempoVideoId);
             else if (PushText.profileFor(n.kind, n.actor == null ? null : n.actor.handle) != null) open(new GroupsMemberProfile(tab, n.actor.handle));
@@ -44,6 +45,6 @@ final class GroupsNotifications extends GroupsScreen {
     /** The same sentences as a push (PushText). */
     private String text(GroupsApi.Notification n) {
         String grp = n.groupName != null ? n.groupName : a.getString(R.string.gr_a_group);
-        return PushText.notificationText(n.kind, ui.who(n.actor), grp, a::getString);
+        return PushText.notificationText(n.kind, ui.who(n.actor), grp, n.actorCount, a::getString);
     }
 }

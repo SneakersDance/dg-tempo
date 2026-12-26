@@ -738,10 +738,13 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         String conv = i.getStringExtra(PushText.X_CONVERSATION), post = i.getStringExtra(PushText.X_POST);
         String video = i.getStringExtra(PushText.X_VIDEO), profile = i.getStringExtra(PushText.X_PROFILE);
         String chat = i.getStringExtra(PushText.X_CHAT), chatName = i.getStringExtra(PushText.X_CHAT_NAME);
+        String moment = i.getStringExtra(PushText.X_MOMENT);
+        boolean comments = i.getStringExtra(PushText.X_COMMENTS) != null;
+        i.removeExtra(PushText.X_MOMENT); i.removeExtra(PushText.X_COMMENTS);
         i.removeExtra(PushText.X_PUSH); i.removeExtra(PushText.X_CONVERSATION); i.removeExtra(PushText.X_POST);
         i.removeExtra(PushText.X_VIDEO); i.removeExtra(PushText.X_PROFILE);
         i.removeExtra(PushText.X_CHAT); i.removeExtra(PushText.X_CHAT_NAME);
-        switch (PushText.route(conv, post, video, profile, chat)) {
+        switch (PushText.route(conv, post, video, profile, chat, moment)) {
             case CONVERSATION:
                 showSection(T_MESSAGES);
                 if (tab == T_MESSAGES) { messagesTab.openFromPush(new MessagesConversation(messagesTab, conv)); return; }
@@ -752,8 +755,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsPost(groupsTab, post));
                 return;
-            case VIDEO:                           // someone I follow shared a video
-                if (new Account(this).signedIn()) WatchActivity.open(this, video);
+            case VIDEO:                           // someone I follow shared a video, or a like or comment on mine
+                if (new Account(this).signedIn()) WatchActivity.open(this, video, comments);
                 return;
             case CHAT:                            // mentioned in a group chat, or a message of mine removed there
                 showSection(T_GROUPS);
@@ -763,6 +766,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsMemberProfile(groupsTab, profile));
                 return;
+            case MOMENT:                          // the bell's list until the app has Moments
             default:
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
