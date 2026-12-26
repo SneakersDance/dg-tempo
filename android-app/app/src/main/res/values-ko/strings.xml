@@ -1325,4 +1325,8 @@
     <string name="so_seen">%1$s 접속</string>
     <string name="so_more">더보기</string>
     <string name="vid_creator_profile">%1$s님의 프로필</string>
+    <string name="launch_agree_title">성인 전용</string>
+    <string name="launch_agree_body">DG Tempo에는 성인용 콘텐츠가 포함될 수 있으며 성인 전용입니다. 계속하면 만 18세 이상임을 확인하고, 앱 이용 방식에 대한 분석(Google Analytics)을 포함한 &lt;a href="%1$s"&gt;이용약관&lt;/a&gt; 및 &lt;a href="%2$s"&gt;개인정보 처리방침&lt;/a&gt;에 동의하게 됩니다.</string>
+    <string name="launch_agree_enter">18세 이상입니다 — 계속</string>
+    <string name="launch_agree_leave">나가기</string>
 </resources>

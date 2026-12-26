@@ -1335,4 +1335,8 @@
     <string name="so_seen">vu %1$s</string>
     <string name="so_more">Plus</string>
     <string name="vid_creator_profile">Profil de %1$s</string>
+    <string name="launch_agree_title">Réservé aux adultes</string>
+    <string name="launch_agree_body">DG Tempo peut contenir du contenu pour adultes et est réservé aux adultes. En continuant, vous confirmez avoir au moins 18 ans et acceptez les &lt;a href="%1$s"&gt;Conditions&lt;/a&gt; et la &lt;a href="%2$s"&gt;Politique de confidentialité&lt;/a&gt;, y compris la mesure d’audience (Google Analytics) de votre utilisation de l’app.</string>
+    <string name="launch_agree_enter">J’ai 18 ans ou plus — Continuer</string>
+    <string name="launch_agree_leave">Quitter</string>
 </resources>

@@ -64,8 +64,14 @@ public class NotifTapsTest {
         assertEquals(NotifTaps.Open.NONE, NotifTaps.others(f));
         assertTrue(NotifTaps.followBack(f));
         GroupsApi.Notification noHandle = n("{\"id\":\"n2\",\"kind\":\"followed\",\"actor\":{\"id\":\"u1\",\"name\":\"Ann\"}}");
-        assertEquals(NotifTaps.Open.NONE, NotifTaps.row(noHandle));
-        assertFalse(NotifTaps.followBack(noHandle));
+        // an older account without a handle opens by user id ("adj started following you")
+        assertEquals(NotifTaps.Open.PROFILE, NotifTaps.row(noHandle));
+        assertEquals(NotifTaps.Open.PROFILE, NotifTaps.avatars(noHandle));
+        assertEquals("u1", NotifTaps.actorHandle(noHandle));
+        assertTrue(NotifTaps.followBack(noHandle));
+        GroupsApi.Notification nobody = n("{\"id\":\"n3\",\"kind\":\"followed\"}");
+        assertEquals(NotifTaps.Open.NONE, NotifTaps.row(nobody));
+        assertFalse(NotifTaps.followBack(nobody));
     }
 
     @Test public void groupedLikeOpensTheLikers() throws Exception {

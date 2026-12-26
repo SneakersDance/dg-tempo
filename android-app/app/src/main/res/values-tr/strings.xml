@@ -1330,4 +1330,8 @@
     <string name="so_seen">son görülme %1$s</string>
     <string name="so_more">Daha fazla</string>
     <string name="vid_creator_profile">%1$s profili</string>
+    <string name="launch_agree_title">Yalnızca yetişkinler</string>
+    <string name="launch_agree_body">DG Tempo yetişkinlere yönelik içerik barındırabilir ve yalnızca yetişkinler içindir. Devam ederek en az 18 yaşında olduğunuzu onaylar, uygulamayı nasıl kullandığınızın analizi (Google Analytics) dahil &lt;a href="%1$s"&gt;Koşulları&lt;/a&gt; ve &lt;a href="%2$s"&gt;Gizlilik Politikasını&lt;/a&gt; kabul edersiniz.</string>
+    <string name="launch_agree_enter">18 yaşında veya daha büyüğüm — Devam</string>
+    <string name="launch_agree_leave">Çık</string>
 </resources>

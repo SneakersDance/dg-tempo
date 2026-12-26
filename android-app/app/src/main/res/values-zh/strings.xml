@@ -1325,4 +1325,8 @@
     <string name="so_seen">%1$s在线</string>
     <string name="so_more">更多</string>
     <string name="vid_creator_profile">%1$s 的主页</string>
+    <string name="launch_agree_title">仅限成年人</string>
+    <string name="launch_agree_body">DG Tempo 可能含有成人内容，仅供成年人使用。继续即表示你确认已年满 18 岁，并同意&lt;a href="%1$s"&gt;条款&lt;/a&gt;和&lt;a href="%2$s"&gt;隐私政策&lt;/a&gt;，包括对你使用本应用情况的分析（Google Analytics）。</string>
+    <string name="launch_agree_enter">我已年满 18 岁 — 继续</string>
+    <string name="launch_agree_leave">离开</string>
 </resources>

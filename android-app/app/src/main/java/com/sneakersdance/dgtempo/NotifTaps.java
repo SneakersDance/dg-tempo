@@ -21,8 +21,11 @@ final class NotifTaps {
         return null;
     }
 
+    /** The actor's profile key: their handle, or their user id when they have none (older accounts). */
     static String actorHandle(GroupsApi.Notification n) {
-        return n.actor == null || n.actor.handle == null || n.actor.handle.trim().isEmpty() ? null : n.actor.handle;
+        if (n.actor == null) return null;
+        String k = n.actor.key();
+        return k == null || k.trim().isEmpty() ? null : k;
     }
 
     /** The row, outside the avatars and the name. A follow opens the follower, before anything else can catch it. */

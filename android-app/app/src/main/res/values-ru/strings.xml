@@ -1340,4 +1340,8 @@
     <string name="so_seen">был(а) %1$s</string>
     <string name="so_more">Ещё</string>
     <string name="vid_creator_profile">Профиль %1$s</string>
+    <string name="launch_agree_title">Только для взрослых</string>
+    <string name="launch_agree_body">DG Tempo может содержать материалы для взрослых и предназначено только для взрослых. Продолжая, вы подтверждаете, что вам не менее 18 лет, и принимаете &lt;a href="%1$s"&gt;Условия&lt;/a&gt; и &lt;a href="%2$s"&gt;Политику конфиденциальности&lt;/a&gt;, включая аналитику (Google Analytics) того, как вы пользуетесь приложением.</string>
+    <string name="launch_agree_enter">Мне 18 или больше — Продолжить</string>
+    <string name="launch_agree_leave">Выйти</string>
 </resources>

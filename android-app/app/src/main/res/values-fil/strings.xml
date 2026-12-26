@@ -1330,4 +1330,8 @@
     <string name="so_seen">nakita %1$s</string>
     <string name="so_more">Iba pa</string>
     <string name="vid_creator_profile">Profile ni %1$s</string>
+    <string name="launch_agree_title">Para sa matatanda lamang</string>
+    <string name="launch_agree_body">Maaaring may pang-adultong nilalaman ang DG Tempo at para lamang ito sa matatanda. Sa pagpapatuloy, kinukumpirma mong ikaw ay hindi bababa sa 18 taong gulang at sumasang-ayon ka sa &lt;a href="%1$s"&gt;Mga Tuntunin&lt;/a&gt; at sa &lt;a href="%2$s"&gt;Patakaran sa Privacy&lt;/a&gt;, kasama ang analytics (Google Analytics) kung paano mo ginagamit ang app.</string>
+    <string name="launch_agree_enter">18 taong gulang o higit pa ako — Magpatuloy</string>
+    <string name="launch_agree_leave">Umalis</string>
 </resources>

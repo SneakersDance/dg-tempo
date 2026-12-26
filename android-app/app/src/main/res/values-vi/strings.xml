@@ -1325,4 +1325,8 @@
     <string name="so_seen">hoạt động %1$s</string>
     <string name="so_more">Thêm</string>
     <string name="vid_creator_profile">Hồ sơ của %1$s</string>
+    <string name="launch_agree_title">Chỉ dành cho người lớn</string>
+    <string name="launch_agree_body">DG Tempo có thể chứa nội dung người lớn và chỉ dành cho người lớn. Khi tiếp tục, bạn xác nhận mình từ 18 tuổi trở lên và đồng ý với &lt;a href="%1$s"&gt;Điều khoản&lt;/a&gt; và &lt;a href="%2$s"&gt;Chính sách quyền riêng tư&lt;/a&gt;, bao gồm phân tích (Google Analytics) cách bạn sử dụng ứng dụng.</string>
+    <string name="launch_agree_enter">Tôi từ 18 tuổi trở lên — Tiếp tục</string>
+    <string name="launch_agree_leave">Rời đi</string>
 </resources>
