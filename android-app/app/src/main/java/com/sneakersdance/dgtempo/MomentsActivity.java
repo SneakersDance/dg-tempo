@@ -32,6 +32,15 @@ public final class MomentsActivity extends AppCompatActivity {
         a.startActivity(new Intent(a, MomentsActivity.class).putExtra("profile", handle));
     }
 
+    /** Me tab: a screen of its own, without the Moments feed below it (back closes it). */
+    static final String FOLLOWING = "following", MY_PROFILE = "me", EDIT_PROFILE = "edit";
+
+    /** `which`: FOLLOWING, EDIT_PROFILE, or MY_PROFILE with my handle (or user id) in `key`. */
+    static void openStart(Activity a, String which, String key) {
+        if (MY_PROFILE.equals(which) && (key == null || key.isEmpty())) return;
+        a.startActivity(new Intent(a, MomentsActivity.class).putExtra("start", which).putExtra("key", key));
+    }
+
     /** Who liked a video or moment (the ♥ count on a video's rail). `kind`: SocialApi.TEMPO or MOMENTS. */
     static void openLikers(Activity a, String kind, String id) {
         if (id == null || !id.matches("[A-Za-z0-9_-]{1,64}")) return;
@@ -45,6 +54,10 @@ public final class MomentsActivity extends AppCompatActivity {
         setContentView(host);
         Ime.fit(getWindow(), host);                   // system bars, and the keyboard below the composer
         tab = new GroupsTab(this, host, false, true);
+        String start = getIntent().getStringExtra("start"), key = getIntent().getStringExtra("key");
+        if (FOLLOWING.equals(start)) tab.start = FollowingFeed::new;
+        else if (EDIT_PROFILE.equals(start)) tab.start = ProfileEdit::new;
+        else if (MY_PROFILE.equals(start) && key != null) tab.start = t -> { GroupsMemberProfile m = new GroupsMemberProfile(t, key); m.own = true; return m; };
         openMoment = getIntent().getStringExtra("moment");
         openProfile = getIntent().getStringExtra("profile");
         openLikers = getIntent().getStringExtra("likers");

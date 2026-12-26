@@ -630,7 +630,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.armedStop).setOnClickListener(v -> { if (svc != null && svc.armed) svc.toggleArm(); });
         findViewById(R.id.armedOpen).setOnClickListener(v -> showSection(T_SESSION));
         findViewById(R.id.btnMeLogin).setOnClickListener(v -> openAccount(this));
-        findViewById(R.id.btnMeEdit).setOnClickListener(v -> openAccount(this));
+        findViewById(R.id.btnMeEdit).setOnClickListener(v -> MomentsActivity.openStart(this, MomentsActivity.EDIT_PROFILE, null));
+        findViewById(R.id.meFollowing).setOnClickListener(v -> MomentsActivity.openStart(this, MomentsActivity.FOLLOWING, null));
+        findViewById(R.id.meProfile).setOnClickListener(v -> openMyProfile());
         findViewById(R.id.meAccount).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
         findViewById(R.id.meMoments).setOnClickListener(v -> MomentsActivity.open(this));
@@ -843,13 +845,31 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     /** Me: who is signed in; the Groups and Messages tabs appear once the site has them switched on. */
     private boolean refreshingMe = false;
+    /** My handle, or my user id without one: what My profile opens (GET /api/v1/users/{key}). */
+    private String meKey;
+
+    /** Me → My profile: my own member profile (photos, details, Moments | Videos). */
+    private void openMyProfile() {
+        if (meKey != null) { MomentsActivity.openStart(this, MomentsActivity.MY_PROFILE, meKey); return; }
+        Account acct = new Account(this);
+        new Thread(() -> {
+            try {
+                org.json.JSONObject p = acct.me().optJSONObject("profile");
+                String key = GroupsApi.Profile.from(p) == null ? null : GroupsApi.Profile.from(p).key();
+                runOnUiThread(() -> { if (isDestroyed() || key == null) return; meKey = key; MomentsActivity.openStart(this, MomentsActivity.MY_PROFILE, key); });
+            } catch (Account.ApiError e) {
+                String msg = AccountActivity.errorText(this, e);
+                runOnUiThread(() -> android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_LONG).show());
+            }
+        }, "my-profile").start();
+    }
 
     private void refreshMe() {
         Account acct = new Account(this);
         boolean in = acct.signedIn();
         findViewById(R.id.meSignedIn).setVisibility(in ? View.VISIBLE : View.GONE);
         findViewById(R.id.meSignedOut).setVisibility(in ? View.GONE : View.VISIBLE);
-        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; meUnverified = false; return; }
+        if (!in) { setCommunityTabs(false, false, false); featuresAt = 0; meUnverified = false; meKey = null; return; }
         refreshingMe = true;
         new Thread(() -> {
             try {
@@ -862,6 +882,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     org.json.JSONObject u = me.optJSONObject("user"), p = me.optJSONObject("profile");
                     String name = p != null ? p.optString("name") : u != null ? u.optString("name") : "";
                     String handle = p == null || p.isNull("handle") ? null : p.optString("handle");
+                    GroupsApi.Profile mine = GroupsApi.Profile.from(p);
+                    meKey = mine == null ? null : mine.key();
                     long since = WatchActivity.parseTime(p != null ? p.optString("joinedAt") : "");
                     String sub = (handle != null ? "@" + handle : getString(R.string.me_no_handle))
                             + (since > 0 ? " · " + Lang.str(this, R.string.me_since,
