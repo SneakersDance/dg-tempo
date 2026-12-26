@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">برای دیدن اعضای نزدیک خود، «اشتراک‌گذاری موقعیت من» را روشن کنید. آن‌ها هم شما را می‌بینند.</string>
     <string name="so_seen">دیده‌شده %1$s</string>
     <string name="so_more">بیشتر</string>
+    <string name="vid_creator_profile">نمایهٔ %1$s</string>
 </resources>

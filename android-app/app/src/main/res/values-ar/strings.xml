@@ -1349,4 +1349,5 @@
     <string name="so_nearby_off">فعّل «مشاركة موقعي» لرؤية الأعضاء القريبين منك. وهم يرونك أيضًا.</string>
     <string name="so_seen">آخر ظهور %1$s</string>
     <string name="so_more">المزيد</string>
+    <string name="vid_creator_profile">الملف الشخصي لـ %1$s</string>
 </resources>

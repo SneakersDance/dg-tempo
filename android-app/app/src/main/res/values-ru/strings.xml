@@ -1339,4 +1339,5 @@
     <string name="so_nearby_off">Включите «Делиться местоположением», чтобы видеть участников рядом с вами. Они тоже будут видеть вас.</string>
     <string name="so_seen">был(а) %1$s</string>
     <string name="so_more">Ещё</string>
+    <string name="vid_creator_profile">Профиль %1$s</string>
 </resources>

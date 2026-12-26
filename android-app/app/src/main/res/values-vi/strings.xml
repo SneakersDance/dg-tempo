@@ -1324,4 +1324,5 @@
     <string name="so_nearby_off">Bật Chia sẻ vị trí của tôi để xem các thành viên gần bạn. Họ cũng sẽ thấy bạn.</string>
     <string name="so_seen">hoạt động %1$s</string>
     <string name="so_more">Thêm</string>
+    <string name="vid_creator_profile">Hồ sơ của %1$s</string>
 </resources>

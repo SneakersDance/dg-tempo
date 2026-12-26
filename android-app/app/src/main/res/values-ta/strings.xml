@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">உங்களுக்கு அருகிலுள்ள உறுப்பினர்களைப் பார்க்க என் இருப்பிடத்தைப் பகிர் என்பதை இயக்கவும். அவர்களும் உங்களைப் பார்ப்பார்கள்.</string>
     <string name="so_seen">கடைசியாக %1$s காணப்பட்டார்</string>
     <string name="so_more">மேலும்</string>
+    <string name="vid_creator_profile">%1$s சுயவிவரம்</string>
 </resources>

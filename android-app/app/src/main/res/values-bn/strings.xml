@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">আপনার কাছাকাছি সদস্যদের দেখতে আমার অবস্থান শেয়ার করুন চালু করুন। তাঁরাও আপনাকে দেখতে পাবেন।</string>
     <string name="so_seen">দেখা গেছে %1$s</string>
     <string name="so_more">আরও</string>
+    <string name="vid_creator_profile">%1$s-এর প্রোফাইল</string>
 </resources>

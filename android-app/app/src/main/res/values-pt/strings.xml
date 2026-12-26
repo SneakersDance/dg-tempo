@@ -1334,4 +1334,5 @@
     <string name="so_nearby_off">Ative Compartilhar minha localização para ver membros perto de você. Eles também veem você.</string>
     <string name="so_seen">visto %1$s</string>
     <string name="so_more">Mais</string>
+    <string name="vid_creator_profile">Perfil de %1$s</string>
 </resources>

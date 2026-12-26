@@ -1324,4 +1324,5 @@
     <string name="so_nearby_off">「位置情報を共有」をオンにすると近くのメンバーが表示されます。相手にもあなたが表示されます。</string>
     <string name="so_seen">%1$sにアクティブ</string>
     <string name="so_more">その他</string>
+    <string name="vid_creator_profile">%1$sさんのプロフィール</string>
 </resources>

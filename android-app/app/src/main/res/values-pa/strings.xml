@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">ਆਪਣੇ ਨੇੜੇ ਦੇ ਮੈਂਬਰ ਵੇਖਣ ਲਈ ਮੇਰਾ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰੋ ਚਾਲੂ ਕਰੋ। ਉਹ ਵੀ ਤੁਹਾਨੂੰ ਵੇਖਦੇ ਹਨ।</string>
     <string name="so_seen">%1$s ਵੇਖਿਆ ਗਿਆ</string>
     <string name="so_more">ਹੋਰ</string>
+    <string name="vid_creator_profile">%1$s ਦੀ ਪ੍ਰੋਫਾਈਲ</string>
 </resources>
