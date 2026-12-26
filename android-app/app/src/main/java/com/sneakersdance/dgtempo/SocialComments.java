@@ -12,6 +12,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -340,15 +341,27 @@ final class SocialComments {
         sv.addView(sc.list);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(sc.composer);
-        d.setContentView(root);
+        root.setClickable(true);
+        // A full-screen window with the sheet at the bottom: 70 % of the screen, or all the room
+        // above the keyboard when that is less, so the composer always sits just above it.
+        FrameLayout.LayoutParams sheetLp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        FrameLayout outer = new FrameLayout(a) {
+            @Override protected void onMeasure(int ws, int hs) {
+                int full = MeasureSpec.getSize(hs);
+                sheetLp.height = Math.max(0, Math.min(Math.round(full * 0.7f), full - getPaddingTop() - getPaddingBottom()));
+                super.onMeasure(ws, hs);
+            }
+        };
+        outer.setOnClickListener(v -> d.dismiss());
+        outer.addView(root, sheetLp);
+        d.setContentView(outer);
         Window w = d.getWindow();
         if (w != null) {
-            int h = Math.round(a.getResources().getDisplayMetrics().heightPixels * 0.7f);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, h);
-            w.setGravity(Gravity.BOTTOM);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             w.setBackgroundDrawable(new ColorDrawable(0));
             w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             w.getAttributes().windowAnimations = android.R.style.Animation_InputMethod;
+            Ime.fit(w, outer);
         }
         d.setOnDismissListener(v -> { sc.close(); if (onDismiss != null) onDismiss.run(); });
         d.show();

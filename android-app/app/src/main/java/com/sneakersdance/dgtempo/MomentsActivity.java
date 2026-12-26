@@ -42,8 +42,8 @@ public final class MomentsActivity extends AppCompatActivity {
         super.onCreate(b);
         FrameLayout host = new FrameLayout(this);
         host.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.bg));
-        host.setFitsSystemWindows(true);
         setContentView(host);
+        Ime.fit(getWindow(), host);                   // system bars, and the keyboard below the composer
         tab = new GroupsTab(this, host, false, true);
         openMoment = getIntent().getStringExtra("moment");
         openProfile = getIntent().getStringExtra("profile");
