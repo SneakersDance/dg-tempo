@@ -46,7 +46,7 @@
 
 <LinearLayout android:id="@+id/mainRoot"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:fitsSystemWindows="true" android:focusableInTouchMode="true">
+    android:orientation="vertical" android:focusableInTouchMode="true">
 
 <!-- SESSION tab: the device / beat / game screens (docs/dg-tempo/app-navigation.md) -->
 <LinearLayout android:id="@+id/sessionRoot" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
