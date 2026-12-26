@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s님이 내 모먼트를 좋아합니다.</string>
     <string name="so_n_moment_like_one">%1$s님 외 1명이 내 모먼트를 좋아합니다.</string>
     <string name="so_n_moment_like_more">%1$s님 외 %2$d명이 내 모먼트를 좋아합니다.</string>
+    <string name="fo_follow_back">맞팔로우</string>
+    <string name="so_likers">좋아요</string>
+    <string name="so_likers_empty">아직 좋아요가 없습니다.</string>
+    <string name="so_see_likers">좋아요한 사람 보기</string>
     <string name="so_n_followed_moment">%1$s님이 새 모먼트를 올렸습니다.</string>
     <string name="so_moments_row">모먼트 · 动态</string>
     <string name="so_moments">모먼트</string>

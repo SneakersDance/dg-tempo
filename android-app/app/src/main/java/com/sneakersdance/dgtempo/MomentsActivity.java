@@ -11,11 +11,11 @@ import androidx.appcompat.app.AppCompatActivity;
 /**
  * Moments / 动态 as its own screen (opened from the Me tab, a notification or a push): a GroupsTab
  * stack that starts at the feed, so a moment, a profile, the composer and the comments open on top
- * of it like the Groups screens. Back closes the top screen, then this one.
+ * of it like the Groups screens (also who liked a video, from the ♥ count on its rail). Back closes the top screen, then this one.
  */
 public final class MomentsActivity extends AppCompatActivity {
     private GroupsTab tab;
-    private String openMoment, openProfile;
+    private String openMoment, openProfile, openLikers, likersKind;
     private boolean openComments;
 
     static void open(Activity a) { a.startActivity(new Intent(a, MomentsActivity.class)); }
@@ -32,6 +32,12 @@ public final class MomentsActivity extends AppCompatActivity {
         a.startActivity(new Intent(a, MomentsActivity.class).putExtra("profile", handle));
     }
 
+    /** Who liked a video or moment (the ♥ count on a video's rail). `kind`: SocialApi.TEMPO or MOMENTS. */
+    static void openLikers(Activity a, String kind, String id) {
+        if (id == null || !id.matches("[A-Za-z0-9_-]{1,64}")) return;
+        a.startActivity(new Intent(a, MomentsActivity.class).putExtra("likersKind", kind).putExtra("likers", id));
+    }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         FrameLayout host = new FrameLayout(this);
@@ -41,6 +47,8 @@ public final class MomentsActivity extends AppCompatActivity {
         tab = new GroupsTab(this, host, false, true);
         openMoment = getIntent().getStringExtra("moment");
         openProfile = getIntent().getStringExtra("profile");
+        openLikers = getIntent().getStringExtra("likers");
+        likersKind = SocialApi.MOMENTS.equals(getIntent().getStringExtra("likersKind")) ? SocialApi.MOMENTS : SocialApi.TEMPO;
         openComments = getIntent().getBooleanExtra("comments", false);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { if (!tab.back()) finish(); }
@@ -52,6 +60,7 @@ public final class MomentsActivity extends AppCompatActivity {
         tab.onShow();
         if (openMoment != null) { tab.openFromPush(new MomentDetail(tab, openMoment, openComments)); openMoment = null; }
         if (openProfile != null) { tab.openFromPush(new GroupsMemberProfile(tab, openProfile)); openProfile = null; }
+        if (openLikers != null) { tab.openFromPush(new GroupsLikers(tab, likersKind, openLikers)); openLikers = null; }
     }
 
     @Override protected void onPause() {

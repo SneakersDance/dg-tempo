@@ -125,6 +125,33 @@ final class SocialUi {
         return t;
     }
 
+    /**
+     * ♥ as two taps: the heart likes or unlikes, the count beside it opens who liked it. Returns
+     * {heart, count}; setHeart redraws them.
+     */
+    static TextView[] heart(GroupsUi ui, ViewGroup row, int count, boolean on, View.OnClickListener toggle, View.OnClickListener likers) {
+        TextView h = new TextView(ui.a), n = new TextView(ui.a);
+        h.setTextSize(14); n.setTextSize(14);
+        h.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
+        n.setPadding(ui.dp(4), ui.dp(8), ui.dp(16), ui.dp(8));
+        h.setBackgroundResource(android.R.drawable.list_selector_background);
+        n.setBackgroundResource(android.R.drawable.list_selector_background);
+        h.setOnClickListener(toggle); n.setOnClickListener(likers);
+        row.addView(h); row.addView(n);
+        TextView[] t = {h, n};
+        setHeart(ui, t, count, on);
+        return t;
+    }
+
+    static void setHeart(GroupsUi ui, TextView[] t, int count, boolean on) {
+        t[0].setText("♥");
+        t[0].setTextColor(on ? RED : ui.cMuted);
+        t[0].setContentDescription(ui.s(on ? R.string.so_rail_liked : R.string.so_rail_like, Counts.brief(count)));
+        t[1].setText(Counts.brief(count));
+        t[1].setTextColor(on ? RED : ui.cMuted);
+        t[1].setContentDescription(ui.a.getString(R.string.so_see_likers));
+    }
+
     static void set(GroupsUi ui, TextView t, String icon, int count, boolean on, int descRes) {
         t.setText(icon + " " + Counts.brief(count));
         t.setTextColor(on ? RED : ui.cMuted);

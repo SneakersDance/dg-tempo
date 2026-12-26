@@ -1293,6 +1293,10 @@
     <string name="so_n_moment_like">%1$s curtiu seu momento.</string>
     <string name="so_n_moment_like_one">%1$s e mais 1 pessoa curtiram seu momento.</string>
     <string name="so_n_moment_like_more">%1$s e mais %2$d curtiram seu momento.</string>
+    <string name="fo_follow_back">Seguir de volta</string>
+    <string name="so_likers">Curtidas</string>
+    <string name="so_likers_empty">Ainda sem curtidas.</string>
+    <string name="so_see_likers">Ver quem curtiu</string>
     <string name="so_n_followed_moment">%1$s publicou um novo momento.</string>
     <string name="so_moments_row">Momentos · 动态</string>
     <string name="so_moments">Momentos</string>

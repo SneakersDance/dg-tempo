@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s ਨੇ ਤੁਹਾਡਾ ਮੋਮੈਂਟ ਪਸੰਦ ਕੀਤਾ।</string>
     <string name="so_n_moment_like_one">%1$s ਅਤੇ 1 ਹੋਰ ਨੇ ਤੁਹਾਡਾ ਮੋਮੈਂਟ ਪਸੰਦ ਕੀਤਾ।</string>
     <string name="so_n_moment_like_more">%1$s ਅਤੇ %2$d ਹੋਰਾਂ ਨੇ ਤੁਹਾਡਾ ਮੋਮੈਂਟ ਪਸੰਦ ਕੀਤਾ।</string>
+    <string name="fo_follow_back">ਵਾਪਸ ਫ਼ਾਲੋ ਕਰੋ</string>
+    <string name="so_likers">ਲਾਈਕ</string>
+    <string name="so_likers_empty">ਹਾਲੇ ਕੋਈ ਲਾਈਕ ਨਹੀਂ।</string>
+    <string name="so_see_likers">ਦੇਖੋ ਕਿਸ ਨੇ ਲਾਈਕ ਕੀਤਾ</string>
     <string name="so_n_followed_moment">%1$s ਨੇ ਨਵਾਂ ਮੋਮੈਂਟ ਪੋਸਟ ਕੀਤਾ।</string>
     <string name="so_moments_row">ਮੋਮੈਂਟਸ · 动态</string>
     <string name="so_moments">ਮੋਮੈਂਟਸ</string>

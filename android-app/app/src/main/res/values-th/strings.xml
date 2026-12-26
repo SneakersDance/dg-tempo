@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s ถูกใจโมเมนต์ของคุณ</string>
     <string name="so_n_moment_like_one">%1$s และอีก 1 คนถูกใจโมเมนต์ของคุณ</string>
     <string name="so_n_moment_like_more">%1$s และอีก %2$d คนถูกใจโมเมนต์ของคุณ</string>
+    <string name="fo_follow_back">ติดตามกลับ</string>
+    <string name="so_likers">ถูกใจ</string>
+    <string name="so_likers_empty">ยังไม่มีใครถูกใจ</string>
+    <string name="so_see_likers">ดูว่าใครถูกใจ</string>
     <string name="so_n_followed_moment">%1$s โพสต์โมเมนต์ใหม่</string>
     <string name="so_moments_row">โมเมนต์ · 动态</string>
     <string name="so_moments">โมเมนต์</string>

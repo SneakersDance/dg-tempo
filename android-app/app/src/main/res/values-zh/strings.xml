@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s 赞了你的动态。</string>
     <string name="so_n_moment_like_one">%1$s 和另外 1 人赞了你的动态。</string>
     <string name="so_n_moment_like_more">%1$s 和另外 %2$d 人赞了你的动态。</string>
+    <string name="fo_follow_back">回关</string>
+    <string name="so_likers">点赞</string>
+    <string name="so_likers_empty">还没有人点赞。</string>
+    <string name="so_see_likers">查看谁点了赞</string>
     <string name="so_n_followed_moment">%1$s 发布了新动态。</string>
     <string name="so_moments_row">动态</string>
     <string name="so_moments">动态</string>

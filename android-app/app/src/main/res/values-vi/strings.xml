@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s đã thích khoảnh khắc của bạn.</string>
     <string name="so_n_moment_like_one">%1$s và 1 người khác đã thích khoảnh khắc của bạn.</string>
     <string name="so_n_moment_like_more">%1$s và %2$d người khác đã thích khoảnh khắc của bạn.</string>
+    <string name="fo_follow_back">Theo dõi lại</string>
+    <string name="so_likers">Lượt thích</string>
+    <string name="so_likers_empty">Chưa có lượt thích nào.</string>
+    <string name="so_see_likers">Xem ai đã thích</string>
     <string name="so_n_followed_moment">%1$s đã đăng một khoảnh khắc mới.</string>
     <string name="so_moments_row">Khoảnh khắc · 动态</string>
     <string name="so_moments">Khoảnh khắc</string>

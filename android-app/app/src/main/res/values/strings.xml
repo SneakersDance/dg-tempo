@@ -1291,6 +1291,10 @@
     <string name="so_n_moment_like">%1$s liked your moment.</string>
     <string name="so_n_moment_like_one">%1$s and 1 other liked your moment.</string>
     <string name="so_n_moment_like_more">%1$s and %2$d others liked your moment.</string>
+    <string name="fo_follow_back">Follow back</string>
+    <string name="so_likers">Likes</string>
+    <string name="so_likers_empty">No likes yet.</string>
+    <string name="so_see_likers">See who liked it</string>
     <string name="so_n_followed_moment">%1$s posted a new moment.</string>
     <string name="so_moments_row">Moments · 动态</string>
     <string name="so_moments">Moments</string>

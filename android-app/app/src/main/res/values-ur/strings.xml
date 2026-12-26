@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s نے آپ کا لمحہ پسند کیا۔</string>
     <string name="so_n_moment_like_one">%1$s اور 1 دیگر نے آپ کا لمحہ پسند کیا۔</string>
     <string name="so_n_moment_like_more">%1$s اور %2$d دیگر نے آپ کا لمحہ پسند کیا۔</string>
+    <string name="fo_follow_back">واپس فالو کریں</string>
+    <string name="so_likers">پسندیدگیاں</string>
+    <string name="so_likers_empty">ابھی تک کوئی پسندیدگی نہیں۔</string>
+    <string name="so_see_likers">دیکھیں کس نے پسند کیا</string>
     <string name="so_n_followed_moment">%1$s نے ایک نیا لمحہ پوسٹ کیا۔</string>
     <string name="so_moments_row">لمحات · 动态</string>
     <string name="so_moments">لمحات</string>

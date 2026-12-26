@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">Ni-like ni %1$s ang moment mo.</string>
     <string name="so_n_moment_like_one">Ni-like ni %1$s at ng 1 pa ang moment mo.</string>
     <string name="so_n_moment_like_more">Ni-like ni %1$s at ng %2$d pa ang moment mo.</string>
+    <string name="fo_follow_back">I-follow pabalik</string>
+    <string name="so_likers">Mga like</string>
+    <string name="so_likers_empty">Wala pang like.</string>
+    <string name="so_see_likers">Tingnan kung sino ang nag-like</string>
     <string name="so_n_followed_moment">Nag-post si %1$s ng bagong moment.</string>
     <string name="so_moments_row">Moments · 动态</string>
     <string name="so_moments">Moments</string>

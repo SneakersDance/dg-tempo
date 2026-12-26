@@ -1293,6 +1293,10 @@
     <string name="so_n_moment_like">A %1$s piace il tuo momento.</string>
     <string name="so_n_moment_like_one">A %1$s e a un\'altra persona piace il tuo momento.</string>
     <string name="so_n_moment_like_more">A %1$s e ad altri %2$d piace il tuo momento.</string>
+    <string name="fo_follow_back">Segui anche tu</string>
+    <string name="so_likers">Mi piace</string>
+    <string name="so_likers_empty">Ancora nessun Mi piace.</string>
+    <string name="so_see_likers">Vedi a chi piace</string>
     <string name="so_n_followed_moment">%1$s ha pubblicato un nuovo momento.</string>
     <string name="so_moments_row">Momenti · 动态</string>
     <string name="so_moments">Momenti</string>

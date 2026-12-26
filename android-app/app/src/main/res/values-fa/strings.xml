@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s لحظهٔ شما را پسندید.</string>
     <string name="so_n_moment_like_one">%1$s و ۱ نفر دیگر لحظهٔ شما را پسندیدند.</string>
     <string name="so_n_moment_like_more">%1$s و %2$d نفر دیگر لحظهٔ شما را پسندیدند.</string>
+    <string name="fo_follow_back">دنبال کردن متقابل</string>
+    <string name="so_likers">پسندها</string>
+    <string name="so_likers_empty">هنوز پسندی نیست.</string>
+    <string name="so_see_likers">ببینید چه کسی پسندیده</string>
     <string name="so_n_followed_moment">%1$s یک لحظهٔ جدید منتشر کرد.</string>
     <string name="so_moments_row">لحظه‌ها · 动态</string>
     <string name="so_moments">لحظه‌ها</string>

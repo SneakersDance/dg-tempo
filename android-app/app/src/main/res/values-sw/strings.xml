@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s amependa tukio lako.</string>
     <string name="so_n_moment_like_one">%1$s na mwingine 1 wamependa tukio lako.</string>
     <string name="so_n_moment_like_more">%1$s na wengine %2$d wamependa tukio lako.</string>
+    <string name="fo_follow_back">Mfuate pia</string>
+    <string name="so_likers">Wanaopenda</string>
+    <string name="so_likers_empty">Bado hakuna aliyependa.</string>
+    <string name="so_see_likers">Ona waliopenda</string>
     <string name="so_n_followed_moment">%1$s amechapisha tukio jipya.</string>
     <string name="so_moments_row">Matukio · 动态</string>
     <string name="so_moments">Matukio</string>
