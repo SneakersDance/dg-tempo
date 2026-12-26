@@ -34,7 +34,7 @@ final class GroupsNotifications extends GroupsScreen {
         pages(list, api::notifications, this::row, first -> {
             boolean anyUnread = false;
             for (GroupsApi.Notification n : first.items) anyUnread |= !n.read;
-            if (anyUnread) run(() -> { api.markAllRead(); return Boolean.TRUE; }, x -> tab.setUnread(0), e -> {});
+            if (anyUnread) run(() -> { api.markAllRead(); return Boolean.TRUE; }, x -> { tab.setUnread(0); tab.refreshMessageBadge(); }, e -> {});
             else tab.setUnread(0);
         }, R.string.gr_no_notifications);
     }

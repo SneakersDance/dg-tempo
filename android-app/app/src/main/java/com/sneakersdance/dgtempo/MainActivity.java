@@ -767,14 +767,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsChat(groupsTab, chat, chatName));
                 return;
-            case PROFILE:                         // someone followed me
-                showSection(T_GROUPS);
-                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsMemberProfile(groupsTab, profile));
+            case PROFILE:                         // someone followed me: their profile, whichever tabs are on
+                if (new Account(this).signedIn()) MomentsActivity.openProfile(this, profile);
                 return;
             case MOMENT:                          // a like, comment or reply on a moment, or a new one from someone I follow
                 if (new Account(this).signedIn()) MomentsActivity.openMoment(this, moment, comments);
                 return;
-            default:
+            default:                              // the bell: in Messages, or in Groups when Messages is off
+                if (messagesTab != null && messagesTab.hasBell()) {
+                    showSection(T_MESSAGES);
+                    if (tab == T_MESSAGES) { messagesTab.openFromPush(new GroupsNotifications(messagesTab)); return; }
+                }
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
         }
@@ -907,6 +910,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean messages = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_messages", false);
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
+        // The bell lives in Messages (likes, follows, comments, requests); in Groups only when Messages is off.
+        if (messagesTab != null) messagesTab.setBell(messages);
+        if (groupsTab != null) groupsTab.setBell(!messages);
         GroupsTab.mediaOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_media", false);
         GroupsTab.momentsOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_moments", false);
         GroupsTab.nearbyOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_nearby", false);
