@@ -17,15 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Groups tab (docs/groups/app.md, phase 1): a header with the notification bell, and a stack of
+ * The Groups tab (docs/groups/app.md, phase 1): a header (search; the notification bell only while
+ * Messages is off, else it lives in the Messages tab), and a stack of
  * screens below it (home, a group, a post, members, settings, notifications). The tab only exists
  * when /api/v1/me says `features.groups` (MainActivity). The bell's count is polled every 30 s while
  * the tab is on screen and the app in the foreground, never in the background; pushes (PushService)
  * cover the rest.
  *
- * The same class is the Messages tab (phase 2, `messages` true): the header's button opens the
- * message settings instead of the bell, the stack starts at the conversation lists, and the bottom
- * bar's badge (unread + requests) is polled every 30 s while the app is in the foreground.
+ * The same class is the Messages tab (phase 2, `messages` true): the header has the bell (likes,
+ * follows, comments, requests: since 2026-12-27) and the message-settings gear, the stack starts at
+ * the conversation lists, and the bottom bar's badge (unread messages + requests + unread
+ * notifications) is polled every 30 s while the app is in the foreground.
  */
 final class GroupsTab {
     /** Whether the site has messages switched on (MainActivity sets it from /api/v1/me): shows "Message" on listings. */
@@ -45,6 +47,9 @@ final class GroupsTab {
     private final FrameLayout content;
     private final ImageButton back;
     private final TextView title, badge;
+    /** The bell (with its badge): in the Messages tab, or here in Groups when Messages is off (MainActivity.applyCommunityTabs). */
+    private final View bellView;
+    private boolean bellOn;
     private final LinearLayout signedOut;
     private final List<GroupsScreen> stack = new ArrayList<>();
     private boolean shown = false;
@@ -113,10 +118,10 @@ final class GroupsTab {
 
         FrameLayout bell = new FrameLayout(a);
         ImageButton bellBtn = new ImageButton(a);
-        bellBtn.setImageResource(messages ? R.drawable.ic_gear : R.drawable.ic_bell);
+        bellBtn.setImageResource(R.drawable.ic_bell);
         bellBtn.setColorFilter(ui.cText);
         bellBtn.setBackgroundResource(R.drawable.bg_btn_ghost);
-        bellBtn.setOnClickListener(v -> { if (messages) openMessageSettings(); else openNotifications(); });
+        bellBtn.setOnClickListener(v -> openNotifications());
         bell.addView(bellBtn, new FrameLayout.LayoutParams(ui.dp(44), ui.dp(44), Gravity.CENTER));
         badge = new TextView(a);
         badge.setTextSize(10); badge.setTypeface(null, Typeface.BOLD); badge.setTextColor(ui.cBg);
@@ -130,7 +135,19 @@ final class GroupsTab {
         badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         bell.addView(badge, new FrameLayout.LayoutParams(-2, ui.dp(18), Gravity.TOP | Gravity.END));
         head.addView(bell, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(48)));
-        bellBtn.setContentDescription(a.getString(messages ? R.string.msg_settings : R.string.gr_notifications));
+        bellBtn.setContentDescription(a.getString(R.string.gr_notifications));
+        bellView = bell;
+        bellOn = messages;                 // MainActivity moves it to Groups when Messages is off
+        bell.setVisibility(bellOn ? View.VISIBLE : View.GONE);
+        if (messages) {                    // message settings: the gear beside the bell
+            ImageButton gear = new ImageButton(a);
+            gear.setImageResource(R.drawable.ic_gear);
+            gear.setColorFilter(ui.cText);
+            gear.setBackgroundResource(R.drawable.bg_btn_ghost);
+            gear.setContentDescription(a.getString(R.string.msg_settings));
+            gear.setOnClickListener(v -> openMessageSettings());
+            head.addView(gear, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        }
         root.addView(head);
 
         content = new FrameLayout(a);
@@ -165,10 +182,21 @@ final class GroupsTab {
             } catch (Account.ApiError ignored) {}
         }, "groups-me").start();
         if (showing != null) showing.onForeground();
-        if (messages) return;              // its badge is polled on its own (startBadge)
+        if (!bellOn) return;               // the Messages badge is polled on its own (startBadge)
         backoff.reset();
         startPolling(0);
     }
+
+    /** Shows or hides the bell here (it lives in Messages; in Groups only when Messages is off). */
+    void setBell(boolean on) {
+        if (on == bellOn) return;
+        bellOn = on;
+        bellView.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (on && shown) { backoff.reset(); startPolling(0); }
+        else if (!on) { pollGen++; h.removeCallbacksAndMessages(null); }
+    }
+
+    boolean hasBell() { return bellOn; }
 
     /**
      * Signed in, out or as someone else (Session, via MainActivity): every screen is stale, so the
@@ -363,7 +391,13 @@ final class GroupsTab {
             long next;
             int n = -1;
             boolean stop = false;
-            try { n = Badges.messages(api.badges(), maxAge, System.currentTimeMillis()).total(); next = badgeBackoff.success(); }
+            try {
+                long at = System.currentTimeMillis();
+                n = Badges.messages(api.badges(), maxAge, at).total();
+                // The bell is in this tab: its unread count joins the tab's badge (same shared answer, no extra request).
+                try { n += Math.max(0, Badges.notifications(api.badges(), Badges.SHARE_MS, at)); } catch (Account.ApiError ignored) {}
+                next = badgeBackoff.success();
+            }
             catch (Account.ApiError e) {
                 next = badgeBackoff.failure();
                 stop = "UNAUTHORIZED".equals(e.code) || "MESSAGES_CLOSED".equals(e.code);

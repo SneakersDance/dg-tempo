@@ -73,6 +73,7 @@ dependencies {
     implementation 'com.google.zxing:core:3.5.3'      // QR code for the second screen's address
     implementation platform('com.google.firebase:firebase-bom:35.3.0')   // push notifications (PushService)
     implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-analytics'                // GA4 app stream (Analytics.java), only while signed in
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'      // real org.json for the Groups DTO tests (android.jar only has stubs)
 }

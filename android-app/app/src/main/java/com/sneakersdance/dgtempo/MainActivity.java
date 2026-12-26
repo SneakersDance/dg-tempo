@@ -131,6 +131,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LocationShare.register(getApplication());     // "Share my location" pings while the app is open (never in the background)
+        Analytics.apply(this);                        // GA4 app stream: only while signed in (Terms §3)
         setContentView(R.layout.activity_main);
         tvStatus = findViewById(R.id.tvStatus);
         tvState = findViewById(R.id.tvState);
@@ -668,6 +669,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         featuresAt = 0;                            // ignore the 5-minute throttle
         meUnverified = false;
         LocationShare.setOn(this, false);          // until /me says how the new account has it
+        Analytics.apply(this);                     // signed out: analytics off; signed in: on
         if (groupsTab != null) groupsTab.onSessionChanged();
         if (messagesTab != null) messagesTab.onSessionChanged();
         if (videosTab != null) videosTab.onSessionChanged();
@@ -765,14 +767,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsChat(groupsTab, chat, chatName));
                 return;
-            case PROFILE:                         // someone followed me
-                showSection(T_GROUPS);
-                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsMemberProfile(groupsTab, profile));
+            case PROFILE:                         // someone followed me: their profile, whichever tabs are on
+                if (new Account(this).signedIn()) MomentsActivity.openProfile(this, profile);
                 return;
             case MOMENT:                          // a like, comment or reply on a moment, or a new one from someone I follow
                 if (new Account(this).signedIn()) MomentsActivity.openMoment(this, moment, comments);
                 return;
-            default:
+            default:                              // the bell: in Messages, or in Groups when Messages is off
+                if (messagesTab != null && messagesTab.hasBell()) {
+                    showSection(T_MESSAGES);
+                    if (tab == T_MESSAGES) { messagesTab.openFromPush(new GroupsNotifications(messagesTab)); return; }
+                }
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
         }
@@ -905,6 +910,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         boolean messages = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_messages", false);
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
+        // The bell lives in Messages (likes, follows, comments, requests); in Groups only when Messages is off.
+        if (messagesTab != null) messagesTab.setBell(messages);
+        if (groupsTab != null) groupsTab.setBell(!messages);
         GroupsTab.mediaOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_media", false);
         GroupsTab.momentsOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_moments", false);
         GroupsTab.nearbyOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_nearby", false);
