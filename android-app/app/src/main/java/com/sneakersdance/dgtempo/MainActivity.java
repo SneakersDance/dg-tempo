@@ -131,6 +131,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LocationShare.register(getApplication());     // "Share my location" pings while the app is open (never in the background)
+        Analytics.apply(this);                        // GA4 app stream: only while signed in (Terms §3)
         setContentView(R.layout.activity_main);
         tvStatus = findViewById(R.id.tvStatus);
         tvState = findViewById(R.id.tvState);
@@ -668,6 +669,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         featuresAt = 0;                            // ignore the 5-minute throttle
         meUnverified = false;
         LocationShare.setOn(this, false);          // until /me says how the new account has it
+        Analytics.apply(this);                     // signed out: analytics off; signed in: on
         if (groupsTab != null) groupsTab.onSessionChanged();
         if (messagesTab != null) messagesTab.onSessionChanged();
         if (videosTab != null) videosTab.onSessionChanged();
