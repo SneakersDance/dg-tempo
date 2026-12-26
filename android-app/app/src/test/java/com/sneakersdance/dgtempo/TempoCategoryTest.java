@@ -28,18 +28,20 @@ public class TempoCategoryTest {
     }
 
     @Test public void limitsMatchTheServer() {
-        long min = 60_000, mb = 1024 * 1024;
-        assertNull(TempoCategory.limitBroken(30 * min, 1024 * mb));                // exactly at the limits
-        assertNull(TempoCategory.limitBroken(0, 5 * mb));                           // unknown length: the server decides
-        assertEquals("duration", TempoCategory.limitBroken(30 * min + 1, 5 * mb));
-        assertEquals("size", TempoCategory.limitBroken(min, 1024 * mb + 1));
-        assertEquals("duration", TempoCategory.limitBroken(31 * min, 2048 * mb));   // the server checks length first too
+        long min = 60_000, hour = 60 * min, gb = 1024L * 1024 * 1024;
+        assertNull(TempoCategory.limitBroken(2 * hour, 5 * gb));                     // long, big videos are fine now
+        assertNull(TempoCategory.limitBroken(6 * hour, 30 * gb));                    // exactly at Cloudflare's ceilings
+        assertNull(TempoCategory.limitBroken(0, 5 * gb));                            // unknown length: the server decides
+        assertEquals("duration", TempoCategory.limitBroken(6 * hour + 1, gb));
+        assertEquals("size", TempoCategory.limitBroken(min, 30 * gb + 1));
+        assertEquals("duration", TempoCategory.limitBroken(7 * hour, 31 * gb));      // the server checks length first too
     }
 
     @Test public void labelsSizes() {
         long mb = 1024 * 1024;
-        assertEquals("1 GB", TempoCategory.sizeLabel(TempoCategory.MAX_BYTES));
-        assertEquals("1.1 GB", TempoCategory.sizeLabel(TempoCategory.MAX_BYTES + 1));   // over the limit never reads as "1 GB"
+        assertEquals("30 GB", TempoCategory.sizeLabel(TempoCategory.MAX_BYTES));
+        assertEquals("1 GB", TempoCategory.sizeLabel(1024L * 1024 * 1024));
+        assertEquals("1.1 GB", TempoCategory.sizeLabel(1024L * 1024 * 1024 + 1));   // just over never reads as "1 GB"
         assertEquals("1.4 GB", TempoCategory.sizeLabel(1400 * mb));
         assertEquals("350 MB", TempoCategory.sizeLabel(350 * mb));
         assertEquals("1 MB", TempoCategory.sizeLabel(10));

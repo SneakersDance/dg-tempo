@@ -10,18 +10,19 @@ import org.junit.Test;
 
 /** The share form's Upload button while the video, account and statements load (UploadGate), and with several videos (UploadBatch). */
 public class UploadGateTest {
-    private static final long MIN = 60_000, MB = 1024 * 1024;
+    private static final long MIN = 60_000, MB = 1024 * 1024, GB = 1024 * MB;
 
     @Test public void theVideoIsCheckedUntilItsLengthIsRead() {
         assertEquals(UploadGate.CHECKING, UploadGate.video(false, 0, -1));
         assertEquals(UploadGate.CHECKING, UploadGate.video(false, 0, 5 * MB));
-        assertEquals(UploadGate.SIZE, UploadGate.video(false, 0, 2048 * MB));    // too big shows before the length is known
+        assertEquals(UploadGate.SIZE, UploadGate.video(false, 0, 31 * GB));      // too big shows before the length is known
         assertEquals(UploadGate.OK, UploadGate.video(true, MIN, 5 * MB));
-        assertEquals(UploadGate.DURATION, UploadGate.video(true, 31 * MIN, 5 * MB));
-        assertEquals(UploadGate.SIZE, UploadGate.video(true, MIN, 1024 * MB + 1));
+        assertEquals(UploadGate.DURATION, UploadGate.video(true, 361 * MIN, 5 * MB));
+        assertEquals(UploadGate.SIZE, UploadGate.video(true, MIN, 30 * GB + 1));
         assertEquals(UploadGate.UNREADABLE, UploadGate.video(true, 0, 5 * MB));
         assertEquals(UploadGate.UNREADABLE, UploadGate.video(true, MIN, -1));
-        assertEquals(UploadGate.OK, UploadGate.video(true, 30 * MIN, 1024 * MB)); // exactly at the limits
+        assertEquals(UploadGate.OK, UploadGate.video(true, 360 * MIN, 30 * GB)); // exactly at the limits
+        assertEquals(UploadGate.OK, UploadGate.video(true, 45 * MIN, 2 * GB));   // over the old 30 min / 1 GB: fine now
     }
 
     @Test public void uploadNeedsEverythingKnownAndTicked() {

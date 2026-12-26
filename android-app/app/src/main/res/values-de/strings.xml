@@ -590,7 +590,8 @@
     <string name="up_started">Wird im Hintergrund hochgeladen. Du kannst die App weiter benutzen.</string>
     <string name="up_err_closed">Teilen ist noch nicht freigeschaltet.</string>
     <string name="up_err_blocked">Hochladen ist für dieses Konto gesperrt.</string>
-    <string name="up_err_limit">Upload-Limit erreicht (30 Minuten, 1 GB, 10 pro Tag, 100 Videos).</string>
+    <string name="up_err_limit">Dieses Video ist zu lang oder zu groß zum Teilen (höchstens 6 Stunden oder 30 GB).</string>
+    <string name="up_err_rate">Du hast in kurzer Zeit viele Uploads gestartet. Warte ein paar Minuten und versuche es erneut.</string>
     <string name="up_err_consent">Hake alle drei Erklärungen an.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Nur über WLAN hochladen</string>

@@ -590,7 +590,8 @@
     <string name="up_started">பின்னணியில் பதிவேற்றுகிறது. நீங்கள் ஆப்பைத் தொடர்ந்து பயன்படுத்தலாம்.</string>
     <string name="up_err_closed">பகிர்வு இன்னும் திறக்கப்படவில்லை.</string>
     <string name="up_err_blocked">இந்தக் கணக்கில் பதிவேற்றம் தடுக்கப்பட்டுள்ளது.</string>
-    <string name="up_err_limit">பதிவேற்ற வரம்பை எட்டிவிட்டீர்கள் (30 நிமிடங்கள், 1 GB, நாளுக்கு 10, மொத்தம் 100 வீடியோக்கள்).</string>
+    <string name="up_err_limit">இந்த வீடியோ பகிர மிக நீளமானது அல்லது பெரியது (அதிகபட்சம் 6 மணிநேரம் அல்லது 30 GB).</string>
+    <string name="up_err_rate">குறுகிய நேரத்தில் பல பதிவேற்றங்களைத் தொடங்கினீர்கள். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயலவும்.</string>
     <string name="up_err_consent">மூன்று அறிக்கைகளையும் டிக் செய்யுங்கள்.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Wi-Fi-இல் மட்டும் பதிவேற்று</string>

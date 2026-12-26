@@ -15,9 +15,12 @@ final class TempoCategory {
 
     static final String CHALK_CAGE = "chalk_cage", TRIVIA = "trivia", VIDEO = "video";
 
-    /** LIMITS on the website: 10 minutes, 1 GiB. The server checks too; this only warns first. */
-    static final long MAX_DURATION_MS = 30 * 60 * 1000L;
-    static final long MAX_BYTES = 1024L * 1024 * 1024;
+    /**
+     * LIMITS on the website: no count limits (2026-12-26), only Cloudflare Stream's ceilings of 6 hours
+     * and 30 GiB per video. The server checks too; this only warns first.
+     */
+    static final long MAX_DURATION_MS = 6 * 3600 * 1000L;
+    static final long MAX_BYTES = 30L * 1024 * 1024 * 1024;
 
     /** "chalk_cage", "trivia" or "video"; anything else (missing, unknown, old server) counts as "video". */
     static String parse(String s) { return CHALK_CAGE.equals(s) ? CHALK_CAGE : TRIVIA.equals(s) ? TRIVIA : VIDEO; }

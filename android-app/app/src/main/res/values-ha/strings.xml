@@ -590,7 +590,8 @@
     <string name="up_started">Ana ɗorawa a bayan fage. Za ka iya ci gaba da amfani da manhajar.</string>
     <string name="up_err_closed">Ba a buɗe rabawa ba tukuna.</string>
     <string name="up_err_blocked">An toshe ɗorawa a wannan asusun.</string>
-    <string name="up_err_limit">An kai iyakar ɗorawa (minti 30, 1 GB, 10 a rana, bidiyo 100).</string>
+    <string name="up_err_limit">Wannan bidiyon ya yi tsawo ko girma da yawa don rabawa (awa 6 ko 30 GB a mafi yawa).</string>
+    <string name="up_err_rate">Ka fara lodawa da yawa cikin ɗan lokaci. Jira ’yan mintuna sannan ka sake gwadawa.</string>
     <string name="up_err_consent">Yi alama a dukkan bayanai ukun.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Ɗora ta Wi-Fi kaɗai</string>

@@ -590,7 +590,8 @@
     <string name="up_started">بارگذاری در پس‌زمینه انجام می‌شود. می‌توانید به استفاده از برنامه ادامه دهید.</string>
     <string name="up_err_closed">اشتراک‌گذاری هنوز باز نشده است.</string>
     <string name="up_err_blocked">بارگذاری برای این حساب مسدود است.</string>
-    <string name="up_err_limit">به سقف بارگذاری رسیدید (۳۰ دقیقه، 1 GB، ۱۰ ویدیو در روز، ۱۰۰ ویدیو).</string>
+    <string name="up_err_limit">این ویدیو برای اشتراک‌گذاری خیلی طولانی یا بزرگ است (حداکثر ۶ ساعت یا 30 GB).</string>
+    <string name="up_err_rate">در زمان کوتاهی بارگذاری‌های زیادی شروع کرده‌اید. چند دقیقه صبر کنید و دوباره تلاش کنید.</string>
     <string name="up_err_consent">هر سه اظهار را علامت بزنید.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">بارگذاری فقط با Wi-Fi</string>

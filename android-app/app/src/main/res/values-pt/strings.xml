@@ -590,7 +590,8 @@
     <string name="up_started">Enviando em segundo plano. Você pode continuar usando o app.</string>
     <string name="up_err_closed">O compartilhamento ainda não está aberto.</string>
     <string name="up_err_blocked">O envio está bloqueado nesta conta.</string>
-    <string name="up_err_limit">Limite de envio atingido (30 minutos, 1 GB, 10 por dia, 100 vídeos).</string>
+    <string name="up_err_limit">Este vídeo é longo ou grande demais para compartilhar (no máximo 6 horas ou 30 GB).</string>
+    <string name="up_err_rate">Você iniciou muitos envios em pouco tempo. Aguarde alguns minutos e tente de novo.</string>
     <string name="up_err_consent">Marque as três declarações.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Enviar só no Wi-Fi</string>

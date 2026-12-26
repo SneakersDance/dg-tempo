@@ -590,7 +590,8 @@
     <string name="up_started">ব্যাকগ্রাউন্ডে আপলোড হচ্ছে। আপনি অ্যাপ ব্যবহার করে যেতে পারেন।</string>
     <string name="up_err_closed">শেয়ারিং এখনও চালু হয়নি।</string>
     <string name="up_err_blocked">এই অ্যাকাউন্টে আপলোড বন্ধ করা আছে।</string>
-    <string name="up_err_limit">আপলোডের সীমা পূর্ণ হয়েছে (30 মিনিট, 1 GB, দিনে 10টি, মোট 100টি ভিডিও)।</string>
+    <string name="up_err_limit">এই ভিডিওটি শেয়ার করার জন্য খুব লম্বা বা খুব বড় (সর্বোচ্চ ৬ ঘণ্টা বা 30 GB)।</string>
+    <string name="up_err_rate">আপনি অল্প সময়ে অনেক আপলোড শুরু করেছেন। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="up_err_consent">তিনটি বিবৃতিতেই টিক দিন।</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">শুধু Wi-Fi-তে আপলোড করুন</string>

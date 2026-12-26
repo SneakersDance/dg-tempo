@@ -590,7 +590,8 @@
     <string name="up_started">Загрузка идёт в фоне. Можно продолжать пользоваться приложением.</string>
     <string name="up_err_closed">Публикация пока не открыта.</string>
     <string name="up_err_blocked">Загрузка для этого аккаунта заблокирована.</string>
-    <string name="up_err_limit">Достигнут лимит загрузки (30 минут, 1 GB, 10 в день, 100 видео).</string>
+    <string name="up_err_limit">Это видео слишком длинное или слишком большое (не более 6 часов или 30 ГБ).</string>
+    <string name="up_err_rate">Вы начали слишком много загрузок за короткое время. Подождите несколько минут и попробуйте снова.</string>
     <string name="up_err_consent">Отметьте все три заявления.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Загружать только по Wi-Fi</string>
