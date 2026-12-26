@@ -1330,4 +1330,8 @@
     <string name="so_seen">دیده‌شده %1$s</string>
     <string name="so_more">بیشتر</string>
     <string name="vid_creator_profile">نمایهٔ %1$s</string>
+    <string name="launch_agree_title">فقط بزرگسالان</string>
+    <string name="launch_agree_body">DG Tempo ممکن است محتوای بزرگسالانه داشته باشد و فقط برای بزرگسالان است. با ادامه، تأیید می‌کنید که دست‌کم ۱۸ سال دارید و با &lt;a href="%1$s"&gt;شرایط&lt;/a&gt; و &lt;a href="%2$s"&gt;سیاست حریم خصوصی&lt;/a&gt; موافقید، از جمله تحلیل (Google Analytics) نحوهٔ استفادهٔ شما از برنامه.</string>
+    <string name="launch_agree_enter">۱۸ سال یا بیشتر دارم — ادامه</string>
+    <string name="launch_agree_leave">خروج</string>
 </resources>

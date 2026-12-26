@@ -1330,4 +1330,8 @@
     <string name="so_seen">দেখা গেছে %1$s</string>
     <string name="so_more">আরও</string>
     <string name="vid_creator_profile">%1$s-এর প্রোফাইল</string>
+    <string name="launch_agree_title">শুধু প্রাপ্তবয়স্কদের জন্য</string>
+    <string name="launch_agree_body">DG Tempo-তে প্রাপ্তবয়স্ক বিষয়বস্তু থাকতে পারে এবং এটি শুধু প্রাপ্তবয়স্কদের জন্য। চালিয়ে গিয়ে আপনি নিশ্চিত করছেন যে আপনার বয়স অন্তত ১৮ বছর এবং আপনি &lt;a href="%1$s"&gt;শর্তাবলি&lt;/a&gt; ও &lt;a href="%2$s"&gt;গোপনীয়তা নীতিতে&lt;/a&gt; সম্মত, যার মধ্যে আপনি অ্যাপটি কীভাবে ব্যবহার করেন তার বিশ্লেষণ (Google Analytics) রয়েছে।</string>
+    <string name="launch_agree_enter">আমার বয়স ১৮ বা তার বেশি — চালিয়ে যান</string>
+    <string name="launch_agree_leave">বেরিয়ে যান</string>
 </resources>

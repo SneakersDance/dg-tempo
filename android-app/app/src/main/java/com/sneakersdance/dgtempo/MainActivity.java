@@ -131,7 +131,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         LocationShare.register(getApplication());     // "Share my location" pings while the app is open (never in the background)
-        Analytics.apply(this);                        // GA4 app stream: only while signed in (Terms §3)
+        Analytics.apply(this);                        // GA4 app stream: everyone who agreed at first launch
         setContentView(R.layout.activity_main);
         tvStatus = findViewById(R.id.tvStatus);
         tvState = findViewById(R.id.tvState);
@@ -314,7 +314,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             ((TextView) findViewById(R.id.tvVersion)).setText(Lang.str(this, R.string.version_fmt, myVersion));
         } catch (Exception ignored) {}
         showPage(page);
-        requestPermissionsThenStart();
+        // The 18+ / Terms screen first, then the microphone prompt (so the two never stack).
+        LaunchAgreement.ask(this, () -> { Analytics.apply(this); requestPermissionsThenStart(); });
     }
 
     private void setupLanguageSpinner() {
@@ -669,7 +670,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         featuresAt = 0;                            // ignore the 5-minute throttle
         meUnverified = false;
         LocationShare.setOn(this, false);          // until /me says how the new account has it
-        Analytics.apply(this);                     // signed out: analytics off; signed in: on
+        Analytics.apply(this);                     // signed in, or agreed at first launch: on
         if (groupsTab != null) groupsTab.onSessionChanged();
         if (messagesTab != null) messagesTab.onSessionChanged();
         if (videosTab != null) videosTab.onSessionChanged();

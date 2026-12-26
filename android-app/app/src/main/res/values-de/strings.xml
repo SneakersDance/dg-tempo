@@ -1330,4 +1330,8 @@
     <string name="so_seen">gesehen %1$s</string>
     <string name="so_more">Mehr</string>
     <string name="vid_creator_profile">Profil von %1$s</string>
+    <string name="launch_agree_title">Nur für Erwachsene</string>
+    <string name="launch_agree_body">DG Tempo kann nicht jugendfreie Inhalte enthalten und ist nur für Erwachsene. Wenn du fortfährst, bestätigst du, dass du mindestens 18 Jahre alt bist, und stimmst den &lt;a href="%1$s"&gt;Nutzungsbedingungen&lt;/a&gt; und der &lt;a href="%2$s"&gt;Datenschutzerklärung&lt;/a&gt; zu, einschließlich der Analyse (Google Analytics), wie du die App nutzt.</string>
+    <string name="launch_agree_enter">Ich bin 18 oder älter – Weiter</string>
+    <string name="launch_agree_leave">Verlassen</string>
 </resources>

@@ -1333,4 +1333,8 @@
     <string name="so_seen">seen %1$s</string>
     <string name="so_more">More</string>
     <string name="vid_creator_profile">%1$s’s profile</string>
+    <string name="launch_agree_title">Adults only</string>
+    <string name="launch_agree_body">DG Tempo may contain mature content and is for adults only. By continuing, you confirm that you are at least 18 years old and agree to the &lt;a href="%1$s"&gt;Terms&lt;/a&gt; and the &lt;a href="%2$s"&gt;Privacy Policy&lt;/a&gt;, including analytics (Google Analytics) of how you use the app.</string>
+    <string name="launch_agree_enter">I am 18 or older — Continue</string>
+    <string name="launch_agree_leave">Leave</string>
 </resources>

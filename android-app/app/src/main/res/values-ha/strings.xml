@@ -1330,4 +1330,8 @@
     <string name="so_seen">an gani %1$s</string>
     <string name="so_more">Ƙari</string>
     <string name="vid_creator_profile">Bayanan %1$s</string>
+    <string name="launch_agree_title">Na manya kawai</string>
+    <string name="launch_agree_body">DG Tempo na iya ƙunsar abubuwan manya kuma na manya ne kawai. Ta ci gaba, kun tabbatar cewa shekarunku sun kai aƙalla 18 kuma kun amince da &lt;a href="%1$s"&gt;Sharuɗɗa&lt;/a&gt; da &lt;a href="%2$s"&gt;Manufar Sirri&lt;/a&gt;, har da nazari (Google Analytics) na yadda kuke amfani da manhajar.</string>
+    <string name="launch_agree_enter">Shekaruna 18 ko fiye — Ci gaba</string>
+    <string name="launch_agree_leave">Fita</string>
 </resources>

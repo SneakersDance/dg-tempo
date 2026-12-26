@@ -1330,4 +1330,8 @@
     <string name="so_seen">alionekana %1$s</string>
     <string name="so_more">Zaidi</string>
     <string name="vid_creator_profile">Wasifu wa %1$s</string>
+    <string name="launch_agree_title">Watu wazima pekee</string>
+    <string name="launch_agree_body">DG Tempo inaweza kuwa na maudhui ya watu wazima na ni ya watu wazima pekee. Kwa kuendelea, unathibitisha kuwa una umri wa angalau miaka 18 na unakubali &lt;a href="%1$s"&gt;Masharti&lt;/a&gt; na &lt;a href="%2$s"&gt;Sera ya Faragha&lt;/a&gt;, ikiwemo uchanganuzi (Google Analytics) wa jinsi unavyotumia programu.</string>
+    <string name="launch_agree_enter">Nina miaka 18 au zaidi — Endelea</string>
+    <string name="launch_agree_leave">Ondoka</string>
 </resources>

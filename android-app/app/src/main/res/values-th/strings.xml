@@ -1325,4 +1325,8 @@
     <string name="so_seen">เห็นล่าสุด %1$s</string>
     <string name="so_more">เพิ่มเติม</string>
     <string name="vid_creator_profile">โปรไฟล์ของ %1$s</string>
+    <string name="launch_agree_title">สำหรับผู้ใหญ่เท่านั้น</string>
+    <string name="launch_agree_body">DG Tempo อาจมีเนื้อหาสำหรับผู้ใหญ่และสำหรับผู้ใหญ่เท่านั้น เมื่อดำเนินการต่อ คุณยืนยันว่ามีอายุอย่างน้อย 18 ปี และยอมรับ&lt;a href="%1$s"&gt;ข้อกำหนด&lt;/a&gt;และ&lt;a href="%2$s"&gt;นโยบายความเป็นส่วนตัว&lt;/a&gt; รวมถึงการวิเคราะห์ (Google Analytics) วิธีที่คุณใช้แอป</string>
+    <string name="launch_agree_enter">ฉันอายุ 18 ปีขึ้นไป — ดำเนินการต่อ</string>
+    <string name="launch_agree_leave">ออก</string>
 </resources>

@@ -1325,4 +1325,8 @@
     <string name="so_seen">%1$sにアクティブ</string>
     <string name="so_more">その他</string>
     <string name="vid_creator_profile">%1$sさんのプロフィール</string>
+    <string name="launch_agree_title">成人向け</string>
+    <string name="launch_agree_body">DG Tempo には成人向けの内容が含まれる場合があり、成人専用です。続行すると、18 歳以上であることを確認し、&lt;a href="%1$s"&gt;利用規約&lt;/a&gt;と&lt;a href="%2$s"&gt;プライバシーポリシー&lt;/a&gt;（アプリの利用状況の分析〔Google Analytics〕を含む）に同意したことになります。</string>
+    <string name="launch_agree_enter">18 歳以上です — 続行</string>
+    <string name="launch_agree_leave">終了</string>
 </resources>

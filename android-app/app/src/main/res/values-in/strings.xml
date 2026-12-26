@@ -1325,4 +1325,8 @@
     <string name="so_seen">terlihat %1$s</string>
     <string name="so_more">Lainnya</string>
     <string name="vid_creator_profile">Profil %1$s</string>
+    <string name="launch_agree_title">Khusus dewasa</string>
+    <string name="launch_agree_body">DG Tempo mungkin berisi konten dewasa dan hanya untuk orang dewasa. Dengan melanjutkan, Anda menyatakan berusia minimal 18 tahun dan menyetujui &lt;a href="%1$s"&gt;Ketentuan&lt;/a&gt; serta &lt;a href="%2$s"&gt;Kebijakan Privasi&lt;/a&gt;, termasuk analitik (Google Analytics) tentang cara Anda menggunakan aplikasi.</string>
+    <string name="launch_agree_enter">Saya berusia 18 tahun ke atas — Lanjutkan</string>
+    <string name="launch_agree_leave">Keluar</string>
 </resources>

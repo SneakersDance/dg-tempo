@@ -1325,4 +1325,8 @@
     <string name="so_seen">%1$s上線</string>
     <string name="so_more">更多</string>
     <string name="vid_creator_profile">%1$s 的個人檔案</string>
+    <string name="launch_agree_title">僅限成年人</string>
+    <string name="launch_agree_body">DG Tempo 可能含有成人內容，僅供成年人使用。繼續即表示你確認已年滿 18 歲，並同意&lt;a href="%1$s"&gt;條款&lt;/a&gt;與&lt;a href="%2$s"&gt;隱私權政策&lt;/a&gt;，包括對你使用本 App 情況的分析（Google Analytics）。</string>
+    <string name="launch_agree_enter">我已年滿 18 歲 — 繼續</string>
+    <string name="launch_agree_leave">離開</string>
 </resources>
