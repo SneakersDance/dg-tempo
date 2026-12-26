@@ -46,6 +46,7 @@ final class MessagesHome extends GroupsScreen {
         }, e -> {});
 
         if (!requests) ui.wide(body, R.string.msg_new, true, v -> MessagesConversation.compose(this, null, null, null));
+        if (!requests && GroupsTab.nearbyOn) ui.wide(body, R.string.so_nearby, false, v -> open(new NearbyScreen(tab)));
         else ui.muted(body, a.getString(R.string.msg_requests_help));
         LinearLayout list = ui.vertical();
         list.setPadding(0, ui.dp(8), 0, 0);

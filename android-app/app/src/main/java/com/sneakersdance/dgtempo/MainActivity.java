@@ -130,6 +130,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        LocationShare.register(getApplication());     // "Share my location" pings while the app is open (never in the background)
         setContentView(R.layout.activity_main);
         tvStatus = findViewById(R.id.tvStatus);
         tvState = findViewById(R.id.tvState);
@@ -666,6 +667,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (isDestroyed()) return;
         featuresAt = 0;                            // ignore the 5-minute throttle
         meUnverified = false;
+        LocationShare.setOn(this, false);          // until /me says how the new account has it
         if (groupsTab != null) groupsTab.onSessionChanged();
         if (messagesTab != null) messagesTab.onSessionChanged();
         if (videosTab != null) videosTab.onSessionChanged();
