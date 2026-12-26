@@ -1329,4 +1329,5 @@
     <string name="so_nearby_empty">Personne d\'autre ne partage sa position pour l\'instant.</string>
     <string name="so_nearby_off">Activez Partager ma position pour voir les membres près de vous. Ils vous voient aussi.</string>
     <string name="so_seen">vu %1$s</string>
+    <string name="so_more">Plus</string>
 </resources>

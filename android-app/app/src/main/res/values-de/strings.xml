@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">Noch teilt niemand sonst seinen Standort.</string>
     <string name="so_nearby_off">Schalte „Meinen Standort teilen“ ein, um Mitglieder in deiner Nähe zu sehen. Sie sehen dich auch.</string>
     <string name="so_seen">gesehen %1$s</string>
+    <string name="so_more">Mehr</string>
 </resources>

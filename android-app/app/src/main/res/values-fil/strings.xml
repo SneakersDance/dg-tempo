@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">Wala pang ibang nagbabahagi ng kanilang lokasyon.</string>
     <string name="so_nearby_off">I-on ang Ibahagi ang lokasyon ko para makita ang mga miyembrong malapit sa iyo. Makikita ka rin nila.</string>
     <string name="so_seen">nakita %1$s</string>
+    <string name="so_more">Iba pa</string>
 </resources>

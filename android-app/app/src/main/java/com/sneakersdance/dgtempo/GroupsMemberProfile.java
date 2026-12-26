@@ -3,6 +3,7 @@ package com.sneakersdance.dgtempo;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
@@ -14,8 +15,12 @@ import android.widget.TextView;
 final class GroupsMemberProfile extends GroupsScreen {
     private final String handle;
     private GroupsApi.MemberProfile member;
+    private final MomentCards cards = new MomentCards(this);
+    /** Which tab shows under the profile: their moments, or their shared videos. */
+    private boolean showMoments = true;
+    private LinearLayout tabBody;
 
-    GroupsMemberProfile(GroupsTab t, String handle) { super(t); this.handle = handle; }
+    GroupsMemberProfile(GroupsTab t, String handle) { super(t); this.handle = handle; cards.onChanged = this::reload; }
 
     /** Makes `t` open the profile of `p` when tapped (members without a handle have none). */
     static void link(GroupsScreen s, TextView t, GroupsApi.Profile p) {
@@ -61,7 +66,11 @@ final class GroupsMemberProfile extends GroupsScreen {
         if (member.bio != null && !member.bio.trim().isEmpty()) ui.userText(c, member.bio, 14).setPadding(0, ui.dp(6), 0, ui.dp(2));
         ui.trust(c, member.trust);
 
-        if (self) return;
+        if (!self) actions(c, p, f);
+        posts(p);
+    }
+
+    private void actions(android.widget.LinearLayout c, GroupsApi.Profile p, GroupsApi.FollowState f) {
         android.widget.LinearLayout b = ui.buttons(c);
         if (f != null && Follows.canFollow(p.id, tab.myId, member.blocked)) followButton(b, c, f);
         if (GroupsTab.messagesOn && !member.blocked) ui.button(b, R.string.li_message, f == null, v -> MessagesConversation.compose(this, null, p, null));
@@ -74,6 +83,51 @@ final class GroupsMemberProfile extends GroupsScreen {
         }
         if (f != null && f.isFollowing && !member.blocked) bell(c, f);
     }
+
+    /** Moments | Videos (website docs/social/moments.md): what this member posted that I may see. */
+    private void posts(GroupsApi.Profile p) {
+        if (p.handle == null || p.handle.isEmpty()) return;
+        boolean moments = GroupsTab.momentsOn;
+        if (!moments) showMoments = false;
+        if (moments) {
+            LinearLayout seg = new LinearLayout(a);
+            seg.setPadding(0, ui.dp(4), 0, ui.dp(6));
+            android.widget.Button[] b = new android.widget.Button[2];
+            int[] labels = {R.string.so_moments, R.string.tab_videos};
+            for (int i = 0; i < 2; i++) {
+                final boolean m = i == 0;
+                b[i] = new android.widget.Button(a, null, 0, R.style.BtnGhost);
+                b[i].setAllCaps(false);
+                b[i].setText(labels[i]);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(44), 1);
+                if (i > 0) lp.setMarginStart(ui.dp(6));
+                seg.addView(b[i], lp);
+                b[i].setOnClickListener(v -> { if (showMoments != m) { showMoments = m; ui.choose(b, m ? 0 : 1); showTab(p.handle); } });
+            }
+            ui.choose(b, showMoments ? 0 : 1);
+            body.addView(seg);
+        } else ui.section(body, a.getString(R.string.tab_videos));
+        showTab(p.handle);
+    }
+
+    /** A fresh list each time, so a page that comes late lands in the list that was left. */
+    private void showTab(String handle) {
+        if (tabBody != null) body.removeView(tabBody);
+        cards.clear();
+        tabBody = ui.vertical();
+        body.addView(tabBody);
+        SocialApi api = social();
+        if (showMoments) pages(tabBody, c -> api.userMoments(handle, c), (l, m) -> cards.card(l, m, false, null), null, R.string.so_moments_none);
+        else pages(tabBody, c -> api.userVideos(handle, c), (l, v) -> {
+            VideoCell cell = VideoCell.row(a);
+            cell.bind(v);
+            l.addView(cell.view, new LinearLayout.LayoutParams(-1, -2));
+        }, null, R.string.so_no_videos);
+    }
+
+    @Override void onForeground() { cards.start(); }
+    @Override void onBackground() { cards.stop(); }
+    @Override void onClosed() { cards.release(); }
 
     /** "12 Followers   3 Following": each opens its list. */
     private void counts(android.widget.LinearLayout c, GroupsApi.FollowState f, boolean self) {

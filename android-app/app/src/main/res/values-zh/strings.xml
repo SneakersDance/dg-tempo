@@ -1319,4 +1319,5 @@
     <string name="so_nearby_empty">还没有其他人共享位置。</string>
     <string name="so_nearby_off">开启「共享我的位置」即可看到你附近的成员，他们也会看到你。</string>
     <string name="so_seen">%1$s在线</string>
+    <string name="so_more">更多</string>
 </resources>

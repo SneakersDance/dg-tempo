@@ -1329,4 +1329,5 @@
     <string name="so_nearby_empty">Ninguém mais está compartilhando a localização ainda.</string>
     <string name="so_nearby_off">Ative Compartilhar minha localização para ver membros perto de você. Eles também veem você.</string>
     <string name="so_seen">visto %1$s</string>
+    <string name="so_more">Mais</string>
 </resources>

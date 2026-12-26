@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">هنوز هیچ کس دیگری موقعیتش را به اشتراک نمی‌گذارد.</string>
     <string name="so_nearby_off">برای دیدن اعضای نزدیک خود، «اشتراک‌گذاری موقعیت من» را روشن کنید. آن‌ها هم شما را می‌بینند.</string>
     <string name="so_seen">دیده‌شده %1$s</string>
+    <string name="so_more">بیشتر</string>
 </resources>
