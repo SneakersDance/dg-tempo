@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">ఇంకా ఎవరూ తమ లొకేషన్‌ను షేర్ చేయడం లేదు.</string>
     <string name="so_nearby_off">మీ దగ్గర ఉన్న సభ్యులను చూడటానికి నా లొకేషన్ షేర్ చేయి ఆన్ చేయండి. వారు కూడా మిమ్మల్ని చూస్తారు.</string>
     <string name="so_seen">చివరిగా %1$s కనిపించారు</string>
+    <string name="so_more">మరిన్ని</string>
 </resources>

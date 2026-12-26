@@ -1319,4 +1319,5 @@
     <string name="so_nearby_empty">Belum ada orang lain yang membagikan lokasinya.</string>
     <string name="so_nearby_off">Aktifkan Bagikan lokasi saya untuk melihat anggota di dekat Anda. Mereka juga bisa melihat Anda.</string>
     <string name="so_seen">terlihat %1$s</string>
+    <string name="so_more">Lainnya</string>
 </resources>

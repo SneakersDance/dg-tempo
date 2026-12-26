@@ -447,6 +447,12 @@ final class GroupsUi {
             case "MEDIA_NOT_READY": return a.getString(R.string.cm_err_not_ready);
             case "MEDIA_CLOSED": return a.getString(R.string.cm_err_closed);
             case "UPLOADS_BLOCKED": return a.getString(R.string.cm_err_blocked);
+            case "COMMENTS_OFF": return a.getString(R.string.so_comments_off);
+            case "RESTRICTED": return a.getString(R.string.gr_err_read_only);
+            case "MOMENTS_CLOSED": return a.getString(R.string.so_err_moments_closed);
+            case "NEARBY_CLOSED": return a.getString(R.string.so_err_nearby_closed);
+            case "SHARING_OFF": return a.getString(R.string.so_err_sharing_off);
+            case "HANDLE_REQUIRED": return a.getString(R.string.so_handle_needed);
             case "INVALID":
                 if (e.detail("problem") != null) return mediaProblem(e.detail("problem"));
                 if (field == null) return a.getString(R.string.acct_err_invalid);

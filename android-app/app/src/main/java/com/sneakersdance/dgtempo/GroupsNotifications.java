@@ -30,6 +30,7 @@ final class GroupsNotifications extends GroupsScreen {
             if ("message_request".equals(n.kind) && n.conversationId != null) open(new MessagesConversation(tab, n.conversationId));
             else if (PushText.chatFor(n.kind, n.groupSlug) != null) open(new GroupsChat(tab, n.groupSlug, n.groupName));
             else if (PushText.isSocial(n.kind) && "tempo".equals(n.targetKind) && n.targetId != null) WatchActivity.open(a, n.targetId, PushText.opensComments(n.kind));
+            else if (PushText.isSocial(n.kind) && "moments".equals(n.targetKind) && n.targetId != null) open(new MomentDetail(tab, n.targetId, PushText.opensComments(n.kind)));
             else if (n.postId != null) open(new GroupsPost(tab, n.postId));
             else if (n.tempoVideoId != null) WatchActivity.open(a, n.tempoVideoId);
             else if (PushText.profileFor(n.kind, n.actor == null ? null : n.actor.handle) != null) open(new GroupsMemberProfile(tab, n.actor.handle));

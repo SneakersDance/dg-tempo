@@ -629,6 +629,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.btnMeEdit).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meAccount).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
+        findViewById(R.id.meMoments).setOnClickListener(v -> MomentsActivity.open(this));
         findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
         findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());
         findViewById(R.id.meLogout).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -766,7 +767,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsMemberProfile(groupsTab, profile));
                 return;
-            case MOMENT:                          // the bell's list until the app has Moments
+            case MOMENT:                          // a like, comment or reply on a moment, or a new one from someone I follow
+                if (new Account(this).signedIn()) MomentsActivity.openMoment(this, moment, comments);
+                return;
             default:
                 showSection(T_GROUPS);
                 if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
@@ -842,6 +845,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         new Thread(() -> {
             try {
                 org.json.JSONObject me = acct.me();
+                org.json.JSONObject site = siteFeatures(acct);
                 runOnUiThread(() -> {
                     refreshingMe = false;
                     if (isDestroyed()) return;
@@ -859,6 +863,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     ((TextView) findViewById(R.id.meHandle)).setText(sub);
                     org.json.JSONObject f = me.optJSONObject("features");
                     setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
+                    setSocialFeatures(site, me);
                     showReturnTab();
                     if (acct.session().flag(Session.HANDLE_NOTICE)) {      // once, right after sign-up
                         acct.session().setFlag(Session.HANDLE_NOTICE, false);
@@ -899,12 +904,33 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
         GroupsTab.mediaOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_media", false);
+        GroupsTab.momentsOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_moments", false);
+        GroupsTab.nearbyOn = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_nearby", false);
+        findViewById(R.id.meMoments).setVisibility(GroupsTab.momentsOn ? View.VISIBLE : View.GONE);
         boolean resumed = getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED);
         if (messagesTab != null) {
             if (messages && resumed) messagesTab.startBadge();
             else if (!messages) { messagesTab.stopBadge(); setMessageCount(0); }
         }
         if (((!groups && tab == T_GROUPS) || (!messages && tab == T_MESSAGES)) && resumed) showSection(T_SESSION);
+    }
+
+    /** /api/v1/features (momentsEnabled, nearbyEnabled), or null when it can't be read. */
+    private static org.json.JSONObject siteFeatures(Account acct) {
+        try { return acct.features(); } catch (Account.ApiError e) { return null; }
+    }
+
+    /**
+     * Moments and Nearby (website docs/social/api.md): `momentsEnabled` / `nearbyEnabled` from
+     * /features (an older site without them: off). /me's `locationSharing` is kept for the pings.
+     */
+    private void setSocialFeatures(org.json.JSONObject site, org.json.JSONObject me) {
+        android.content.SharedPreferences p = getSharedPreferences("account", MODE_PRIVATE);
+        android.content.SharedPreferences.Editor e = p.edit();
+        if (site != null) e.putBoolean("features_moments", site.optBoolean("momentsEnabled")).putBoolean("features_nearby", site.optBoolean("nearbyEnabled"));
+        e.apply();
+        if (me != null && me.has("locationSharing")) LocationShare.setOn(this, me.optBoolean("locationSharing"));
+        applyCommunityTabs();
     }
 
     /** The Messages tab's badge: unread messages plus open requests. */
@@ -922,8 +948,12 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         featuresAt = System.currentTimeMillis();
         new Thread(() -> {
             try {
-                org.json.JSONObject f = acct.me().optJSONObject("features");
-                runOnUiThread(() -> { if (!isDestroyed()) setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media")); });
+                org.json.JSONObject me = acct.me(), f = me.optJSONObject("features"), site = siteFeatures(acct);
+                runOnUiThread(() -> {
+                    if (isDestroyed()) return;
+                    setCommunityTabs(f != null && f.optBoolean("groups"), f != null && f.optBoolean("messages"), f != null && f.optBoolean("media"));
+                    setSocialFeatures(site, me);
+                });
             } catch (Account.ApiError e) {
                 featuresAt = 0;
                 runOnUiThread(() -> { if (!isDestroyed()) applyCommunityTabs(); });

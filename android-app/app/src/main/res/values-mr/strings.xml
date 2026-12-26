@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">अद्याप इतर कोणीही त्यांचे स्थान शेअर करत नाही.</string>
     <string name="so_nearby_off">तुमच्या जवळचे सदस्य पाहण्यासाठी माझे स्थान शेअर करा चालू करा. तेही तुम्हाला पाहतील.</string>
     <string name="so_seen">%1$s दिसले</string>
+    <string name="so_more">अधिक</string>
 </resources>

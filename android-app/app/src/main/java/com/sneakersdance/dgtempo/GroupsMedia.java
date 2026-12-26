@@ -43,6 +43,14 @@ final class GroupsMedia {
 
     /** All media of a post or message: one large tile, or rows of three squares. */
     static void grid(GroupsUi ui, ViewGroup parent, List<GroupsApi.Media> ms, int widthPx, Remover remover) {
+        grid(ui, parent, ms, widthPx, remover, ms == null ? 3 : ms.size() == 2 || ms.size() == 4 ? 2 : 3);
+    }
+
+    /** Moments: 1 large, 2–4 in a 2 × 2 grid, 5–9 in a 3 × 3 grid. */
+    static int momentColumns(int n) { return n <= 1 ? 1 : n <= 4 ? 2 : 3; }
+
+    /** The same, with `cols` squares a row (more than one picture). */
+    static void grid(GroupsUi ui, ViewGroup parent, List<GroupsApi.Media> ms, int widthPx, Remover remover, int cols) {
         if (ms == null || ms.isEmpty()) return;
         LinearLayout box = ui.vertical();
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(widthPx > 0 ? widthPx : -1, -2);
@@ -55,7 +63,7 @@ final class GroupsMedia {
             box.addView(tile(ui, ms, 0, remover), new LinearLayout.LayoutParams(-1, Math.max(ui.dp(120), h)));
             return;
         }
-        int cols = ms.size() == 2 || ms.size() == 4 ? 2 : 3;
+        cols = Math.max(2, cols);
         int w = widthPx > 0 ? widthPx : ui.a.getResources().getDisplayMetrics().widthPixels - ui.dp(52);
         int side = (w - ui.dp(4) * (cols - 1)) / cols;
         LinearLayout row = null;

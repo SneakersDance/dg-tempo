@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">अभी तक कोई और अपनी लोकेशन शेयर नहीं कर रहा है।</string>
     <string name="so_nearby_off">अपने आस-पास के सदस्यों को देखने के लिए मेरी लोकेशन शेयर करें चालू करें। वे भी आपको देखते हैं।</string>
     <string name="so_seen">देखा गया %1$s</string>
+    <string name="so_more">और</string>
 </resources>

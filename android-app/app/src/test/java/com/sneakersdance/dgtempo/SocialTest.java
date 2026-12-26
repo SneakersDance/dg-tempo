@@ -122,6 +122,15 @@ public class SocialTest {
         assertEquals("body", SocialApi.momentProblem(new String(big), 0, 0));
     }
 
+    @Test public void momentPictureLayout() {
+        assertEquals(1, GroupsMedia.momentColumns(1));
+        assertEquals(2, GroupsMedia.momentColumns(2));
+        assertEquals(2, GroupsMedia.momentColumns(3));
+        assertEquals(2, GroupsMedia.momentColumns(4));
+        assertEquals(3, GroupsMedia.momentColumns(5));
+        assertEquals(3, GroupsMedia.momentColumns(9));
+    }
+
     @Test public void nearby() throws Exception {
         GroupsApi.Page<SocialApi.Nearby> p = GroupsApi.Page.from(j("{\"items\":[{\"profile\":" + PROFILE + ",\"distance\":\"< 1 km\",\"km\":0,\"lastSeenAt\":\"2026-12-26T09:00:00.000Z\"},"
                 + "{\"profile\":{\"id\":\"u2\",\"handle\":\"bo\",\"name\":\"Bo\",\"bio\":null},\"distance\":\"300 km\",\"km\":300,\"lastSeenAt\":\"2026-12-20T09:00:00.000Z\"}],\"nextCursor\":\"300~u2\"}"),
