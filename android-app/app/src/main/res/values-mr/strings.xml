@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">तुमच्या जवळचे सदस्य पाहण्यासाठी माझे स्थान शेअर करा चालू करा. तेही तुम्हाला पाहतील.</string>
     <string name="so_seen">%1$s दिसले</string>
     <string name="so_more">अधिक</string>
+    <string name="vid_creator_profile">%1$s यांची प्रोफाइल</string>
 </resources>

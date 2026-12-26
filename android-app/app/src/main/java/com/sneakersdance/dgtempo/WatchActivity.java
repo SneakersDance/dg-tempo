@@ -329,7 +329,7 @@ public final class WatchActivity extends AppCompatActivity {
             who.setText(name + when + " · " + getString(VideosTab.categoryName(v)));
             who.setTextColor(0xFFE0E0E0); who.setTextSize(13);
             who.setPadding(0, dp(4), 0, dp(2));
-            if (handle != null) who.setOnClickListener(x -> openSite(WatchActivity.this, "/u/" + handle));
+            if (handle != null) who.setOnClickListener(x -> MomentsActivity.openProfile(WatchActivity.this, handle));
             info.addView(who);
             if (!v.isNull("description") && !v.optString("description").isEmpty()) {
                 TextView d = new TextView(WatchActivity.this);
@@ -631,6 +631,27 @@ public final class WatchActivity extends AppCompatActivity {
         p.rail.removeAllViews();
         JSONObject v = p.v;
         boolean ready = "ready".equals(v.optString("status"));
+        // The creator at the top, like TikTok: their picture opens their profile (Moments | Videos, Follow).
+        GroupsApi.Profile up = GroupsApi.Profile.from(v.optJSONObject("uploader"));
+        if (up != null) {
+            FrameLayout ring = new FrameLayout(this);
+            GradientDrawable border = new GradientDrawable();
+            border.setShape(GradientDrawable.OVAL);
+            border.setStroke(dp(2), 0xFFFFFFFF);
+            ring.setForeground(border);
+            View av = SocialUi.avatar(ui, up, 48);
+            ring.addView(av, new FrameLayout.LayoutParams(dp(48), dp(48)));
+            String who = up.handle != null ? "@" + up.handle : up.name;
+            ring.setContentDescription(getString(R.string.vid_creator_profile, who == null ? "" : who));
+            if (up.handle != null) {
+                ring.setOnClickListener(x -> MomentsActivity.openProfile(this, up.handle));
+                ring.setFocusable(true);
+            }
+            LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(dp(48), dp(48));
+            rl.gravity = Gravity.CENTER_HORIZONTAL;
+            rl.bottomMargin = dp(10);
+            p.rail.addView(ring, rl);
+        }
         p.like = railItem(p.rail, x -> { if (p.v != null) setLiked(p, p.v, !p.v.optBoolean("liked")); });
         p.like.setPadding(0, dp(6), 0, 0);
         // the count under the heart: who liked it (the heart itself still likes)
@@ -745,7 +766,7 @@ public final class WatchActivity extends AppCompatActivity {
         SocialComments sc = new SocialComments(this, ui, social, SocialApi.TEMPO, v.optString("id"), v.optBoolean("mine"), e.comments, e.commentsEnabled);
         sc.onCount = d -> changed(v, "comments", String.valueOf(Math.max(0, SocialApi.Engagement.of(v).comments + d)));
         sc.onEnabled = on -> changed(v, "commentsEnabled", String.valueOf(on));
-        sc.openProfile = prof -> openSite(this, "/u/" + prof.handle);
+        sc.openProfile = prof -> MomentsActivity.openProfile(this, prof.handle);
         sheet = SocialComments.sheet(sc, () -> sheet = null);
     }
 

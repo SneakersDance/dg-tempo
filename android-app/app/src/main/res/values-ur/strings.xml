@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">اپنے قریب اراکین دیکھنے کے لیے میرا مقام شیئر کریں آن کریں۔ وہ بھی آپ کو دیکھیں گے۔</string>
     <string name="so_seen">آخری بار %1$s دیکھا گیا</string>
     <string name="so_more">مزید</string>
+    <string name="vid_creator_profile">%1$s کی پروفائل</string>
 </resources>

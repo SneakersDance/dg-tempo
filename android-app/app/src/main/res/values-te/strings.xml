@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">మీ దగ్గర ఉన్న సభ్యులను చూడటానికి నా లొకేషన్ షేర్ చేయి ఆన్ చేయండి. వారు కూడా మిమ్మల్ని చూస్తారు.</string>
     <string name="so_seen">చివరిగా %1$s కనిపించారు</string>
     <string name="so_more">మరిన్ని</string>
+    <string name="vid_creator_profile">%1$s ప్రొఫైల్</string>
 </resources>

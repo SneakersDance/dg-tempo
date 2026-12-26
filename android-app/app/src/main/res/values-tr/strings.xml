@@ -1329,4 +1329,5 @@
     <string name="so_nearby_off">Yakınındaki üyeleri görmek için Konumumu paylaş seçeneğini aç. Onlar da seni görür.</string>
     <string name="so_seen">son görülme %1$s</string>
     <string name="so_more">Daha fazla</string>
+    <string name="vid_creator_profile">%1$s profili</string>
 </resources>

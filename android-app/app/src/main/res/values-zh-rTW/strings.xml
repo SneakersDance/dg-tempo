@@ -1324,4 +1324,5 @@
     <string name="so_nearby_off">開啟「分享我的位置」即可看到你附近的成員，他們也會看到你。</string>
     <string name="so_seen">%1$s上線</string>
     <string name="so_more">更多</string>
+    <string name="vid_creator_profile">%1$s 的個人檔案</string>
 </resources>
