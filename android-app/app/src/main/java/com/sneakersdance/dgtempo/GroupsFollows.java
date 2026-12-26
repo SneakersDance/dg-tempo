@@ -53,7 +53,7 @@ final class GroupsFollows extends GroupsScreen {
         GroupsApi.Profile p = m.profile;
         if (p == null) return;
         boolean hasHandle = p.handle != null && !p.handle.isEmpty();
-        LinearLayout card = hasHandle ? ui.tapCard(list, v -> open(new GroupsMemberProfile(tab, p.handle))) : ui.card(list);
+        LinearLayout card = p.key() != null ? ui.tapCard(list, v -> open(new GroupsMemberProfile(tab, p.key()))) : ui.card(list);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout text = ui.vertical();
@@ -71,12 +71,12 @@ final class GroupsFollows extends GroupsScreen {
         LinearLayout buttons = ui.vertical();
         buttons.setGravity(Gravity.END);
         card.addView(buttons, new LinearLayout.LayoutParams(-2, -2));
-        if (!me && hasHandle) {
+        if (!me && p.key() != null) {
             Button fb = ui.button(buttons, m.isFollowing ? R.string.fo_is_following : R.string.fo_follow, !m.isFollowing, null);
             fb.setOnClickListener(v -> {
-                if (!m.isFollowing) submit(fb, () -> api.follow(p.handle), st -> set(fb, m, st), e -> ui.toast(ui.followError(e)));
+                if (!m.isFollowing) submit(fb, () -> api.follow(p.key()), st -> set(fb, m, st), e -> ui.toast(ui.followError(e)));
                 else ui.confirm(ui.s(R.string.fo_unfollow_q, ui.who(p)), R.string.fo_unfollow,
-                        () -> submit(fb, () -> api.unfollow(p.handle), st -> set(fb, m, st), e -> ui.toast(ui.followError(e))));
+                        () -> submit(fb, () -> api.unfollow(p.key()), st -> set(fb, m, st), e -> ui.toast(ui.followError(e))));
             });
         }
         if (Follows.canRemove(w, own, p.id, tab.myId)) {

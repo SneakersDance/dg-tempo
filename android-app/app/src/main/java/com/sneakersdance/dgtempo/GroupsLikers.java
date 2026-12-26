@@ -32,7 +32,7 @@ final class GroupsLikers extends GroupsScreen {
         GroupsApi.Profile p = l.profile;
         if (p == null) return;
         boolean hasHandle = p.handle != null && !p.handle.isEmpty();
-        LinearLayout card = hasHandle ? ui.tapCard(list, v -> open(new GroupsMemberProfile(tab, p.handle))) : ui.card(list);
+        LinearLayout card = p.key() != null ? ui.tapCard(list, v -> open(new GroupsMemberProfile(tab, p.key()))) : ui.card(list);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         View av = SocialUi.avatar(ui, p, 40);
@@ -50,7 +50,7 @@ final class GroupsLikers extends GroupsScreen {
             TextView m = ui.muted(text, meta);
             m.setSingleLine(true); m.setEllipsize(TextUtils.TruncateAt.END);
         }
-        if (!l.isMe && hasHandle) followButton(this, card, p, l.isFollowing, on -> l.isFollowing = on);
+        if (!l.isMe && p.key() != null) followButton(this, card, p, l.isFollowing, on -> l.isFollowing = on);
     }
 
     /**
@@ -77,9 +77,9 @@ final class GroupsLikers extends GroupsScreen {
             s.tab.markStale();
         };
         fb.setOnClickListener(v -> {
-            if (!on[0]) s.submit(fb, () -> s.api.follow(p.handle), set, e -> ui.toast(ui.followError(e)));
+            if (!on[0]) s.submit(fb, () -> s.api.follow(p.key()), set, e -> ui.toast(ui.followError(e)));
             else ui.confirm(ui.s(R.string.fo_unfollow_q, ui.who(p)), R.string.fo_unfollow,
-                    () -> s.submit(fb, () -> s.api.unfollow(p.handle), set, e -> ui.toast(ui.followError(e))));
+                    () -> s.submit(fb, () -> s.api.unfollow(p.key()), set, e -> ui.toast(ui.followError(e))));
         });
         return fb;
     }

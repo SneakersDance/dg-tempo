@@ -85,7 +85,7 @@ final class GroupsNotifications extends GroupsScreen {
                     PushText.isSocial(n.kind) && PushText.opensComments(n.kind)); return;
             case MOMENT: open(new MomentDetail(tab, n.targetId, PushText.opensComments(n.kind))); return;
             case POST: open(new GroupsPost(tab, n.postId)); return;
-            case PROFILE: if (NotifTaps.actorHandle(n) != null) open(new GroupsMemberProfile(tab, n.actor.handle)); return;
+            case PROFILE: if (NotifTaps.actorHandle(n) != null) open(new GroupsMemberProfile(tab, NotifTaps.actorHandle(n))); return;
             case GROUP: open(new GroupsGroup(tab, n.groupSlug, n.groupName)); return;
             case LIKERS: open(new GroupsLikers(tab, NotifTaps.targetKind(n), n.targetId)); return;
             default:

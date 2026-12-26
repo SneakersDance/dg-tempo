@@ -24,12 +24,12 @@ final class GroupsMemberProfile extends GroupsScreen {
 
     /** Makes `t` open the profile of `p` when tapped (members without a handle have none). */
     static void link(GroupsScreen s, TextView t, GroupsApi.Profile p) {
-        if (t == null || p == null || p.handle == null || p.handle.isEmpty()) return;
+        if (t == null || p == null || p.key() == null) return;
         t.setClickable(true);
-        t.setOnClickListener(v -> s.open(new GroupsMemberProfile(s.tab, p.handle)));
+        t.setOnClickListener(v -> s.open(new GroupsMemberProfile(s.tab, p.key())));
     }
 
-    @Override CharSequence title() { return member == null || member.profile == null ? "@" + handle : member.profile.name; }
+    @Override CharSequence title() { return member == null || member.profile == null ? (handle.length() <= 20 ? "@" + handle : "") : member.profile.name; }
 
     @Override void load() {
         View sp = spinner(body);
@@ -86,7 +86,7 @@ final class GroupsMemberProfile extends GroupsScreen {
 
     /** Moments | Videos (website docs/social/moments.md): what this member posted that I may see. */
     private void posts(GroupsApi.Profile p) {
-        if (p.handle == null || p.handle.isEmpty()) return;
+        if (p.key() == null) return;
         boolean moments = GroupsTab.momentsOn;
         if (!moments) showMoments = false;
         if (moments) {
@@ -102,12 +102,12 @@ final class GroupsMemberProfile extends GroupsScreen {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(44), 1);
                 if (i > 0) lp.setMarginStart(ui.dp(6));
                 seg.addView(b[i], lp);
-                b[i].setOnClickListener(v -> { if (showMoments != m) { showMoments = m; ui.choose(b, m ? 0 : 1); showTab(p.handle); } });
+                b[i].setOnClickListener(v -> { if (showMoments != m) { showMoments = m; ui.choose(b, m ? 0 : 1); showTab(p.key()); } });
             }
             ui.choose(b, showMoments ? 0 : 1);
             body.addView(seg);
         } else ui.section(body, a.getString(R.string.tab_videos));
-        showTab(p.handle);
+        showTab(p.key());
     }
 
     /** A fresh list each time, so a page that comes late lands in the list that was left. */
@@ -145,7 +145,7 @@ final class GroupsMemberProfile extends GroupsScreen {
         TextView v = ui.text(null, t, 14, ui.cText);
         v.setPadding(0, ui.dp(6), ui.dp(18), ui.dp(6));
         v.setBackgroundResource(android.R.drawable.list_selector_background);
-        String h = member.profile.handle;
+        String h = member.profile.key();
         if (h != null && !h.isEmpty()) {
             v.setClickable(true);
             v.setOnClickListener(x -> open(new GroupsFollows(tab, h, member.profile.name, which, self)));
@@ -155,7 +155,7 @@ final class GroupsMemberProfile extends GroupsScreen {
 
     /** Follow, or Following (tap to unfollow, after asking). */
     private void followButton(android.widget.LinearLayout b, android.widget.LinearLayout card, GroupsApi.FollowState f) {
-        String h = member.profile.handle;
+        String h = member.profile.key();
         if (h == null || h.isEmpty()) return;
         android.widget.Button fb = ui.button(b, f.isFollowing ? R.string.fo_is_following : R.string.fo_follow, !f.isFollowing, null);
         fb.setOnClickListener(v -> {
@@ -167,7 +167,7 @@ final class GroupsMemberProfile extends GroupsScreen {
 
     /** The bell: notify me when they post (on by default when following). */
     private void bell(android.widget.LinearLayout c, GroupsApi.FollowState f) {
-        String h = member.profile.handle;
+        String h = member.profile.key();
         if (h == null || h.isEmpty()) return;
         android.widget.CheckBox box = ui.check(c, a.getString(R.string.fo_notify));
         box.setChecked(f.notify);

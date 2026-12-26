@@ -37,6 +37,8 @@ final class GroupsApi {
         }
         /** "Name · @handle", or the name alone. */
         String label() { return handle == null || handle.isEmpty() ? name : name + " · @" + handle; }
+        /** What /api/v1/users/{…} takes: the handle, or the user id for a member without one. */
+        String key() { return handle != null && !handle.isEmpty() ? handle : id; }
     }
 
     /** What the signed-in member may do in one group (GroupDto.me). */
