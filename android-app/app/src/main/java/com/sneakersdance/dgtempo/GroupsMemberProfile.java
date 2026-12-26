@@ -8,7 +8,8 @@ import android.widget.TextView;
 
 /**
  * A member's profile from Groups and Messages (GET /api/v1/users/{handle}): name and @handle, the
- * bio, follower / following counts (each opens its list), Follow / Following with the bell, "Follows you",
+ * swipe photos (a 9:16 pager) and details (age · 星座 · height · …, interests, professions, last active,
+ * docs/social/discover.md), the bio, follower / following counts (each opens its list), Follow / Following with the bell, "Follows you",
  * the trust facts (no ratings), and Message / Block / Unblock. Reached by tapping an author's name. No
  * follow controls on my own profile or while I block them (the counts stay). NOT_FOUND also means the member blocked me: "This profile isn't available".
  */
@@ -19,6 +20,9 @@ final class GroupsMemberProfile extends GroupsScreen {
     /** Which tab shows under the profile: their moments, or their shared videos. */
     private boolean showMoments = true;
     private LinearLayout tabBody;
+
+    /** Opened as My profile (Me tab): mine even before tab.myId is known. */
+    boolean own;
 
     GroupsMemberProfile(GroupsTab t, String handle) { super(t); this.handle = handle; cards.onChanged = this::reload; }
 
@@ -51,6 +55,7 @@ final class GroupsMemberProfile extends GroupsScreen {
     private void render() {
         GroupsApi.Profile p = member.profile;
         if (p == null) { empty(body, R.string.pr_unavailable); return; }
+        if (!member.photos.isEmpty()) ProfileUi.profilePager(ui, body, member.photos);     // swipe photos, 9:16
         android.widget.LinearLayout c = ui.card(body);
         android.widget.LinearLayout nameLine = new android.widget.LinearLayout(a);
         nameLine.setGravity(Gravity.CENTER_VERTICAL);
@@ -58,15 +63,17 @@ final class GroupsMemberProfile extends GroupsScreen {
         n.setTypeface(null, Typeface.BOLD);
         nameLine.addView(n, new android.widget.LinearLayout.LayoutParams(0, -2, 1));
         GroupsApi.FollowState f = member.follow;
-        boolean self = p.id != null && p.id.equals(tab.myId);
+        boolean self = own || (p.id != null && p.id.equals(tab.myId));
         if (f != null && f.followsYou && !self) ui.tag(nameLine, a.getString(R.string.fo_follows_you), ui.cMuted);
         c.addView(nameLine);
         if (p.handle != null) ui.muted(c, "@" + p.handle);
         if (f != null) counts(c, f, self);
         if (member.bio != null && !member.bio.trim().isEmpty()) ui.userText(c, member.bio, 14).setPadding(0, ui.dp(6), 0, ui.dp(2));
+        ProfileUi.details(ui, c, member.details);
         ui.trust(c, member.trust);
 
         if (!self) actions(c, p, f);
+        else ui.button(ui.buttons(c), R.string.pf_edit, false, v -> open(new ProfileEdit(tab)));
         posts(p);
     }
 

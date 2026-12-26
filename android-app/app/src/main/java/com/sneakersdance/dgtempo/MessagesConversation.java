@@ -412,7 +412,10 @@ final class MessagesConversation extends GroupsScreen {
      * `listing` is given (the scam warning shows then). Opens the conversation once sent: there is
      * one per pair, so this may continue an earlier one.
      */
-    static void compose(GroupsScreen s, String handle, GroupsApi.Profile to, GroupsApi.Post listing) {
+    static void compose(GroupsScreen s, String handle, GroupsApi.Profile to, GroupsApi.Post listing) { compose(s, handle, to, listing, false); }
+
+    /** `liked`: I liked them in Discover, so the conversation starts accepted (no "it's a request" note). */
+    static void compose(GroupsScreen s, String handle, GroupsApi.Profile to, GroupsApi.Post listing, boolean liked) {
         GroupsUi ui = s.ui;
         ScrollView[] hold = new ScrollView[1];
         LinearLayout box = ui.dialogBody(hold);
@@ -428,7 +431,7 @@ final class MessagesConversation extends GroupsScreen {
             ui.scamWarning(box);
         }
         EditText text = ui.field(box, R.string.msg_hint, true, GroupsApi.MESSAGE_MAX, null);
-        ui.muted(box, s.a.getString(R.string.msg_request_note));
+        if (!liked) ui.muted(box, s.a.getString(R.string.msg_request_note));
         final EditText whoF = who;
         AlertDialog d = new AlertDialog.Builder(s.a).setTitle(R.string.msg_new).setView(hold[0])
                 .setPositiveButton(R.string.gr_send, null).setNegativeButton(R.string.up_cancel, null).create();

@@ -71,6 +71,9 @@ final class GroupsTab {
     private boolean badgeOn = false;
     /** The next badge poll asks the server even if the shared answer is recent (something was just read). */
     private boolean badgeNow = false;
+    /** The first screen instead of the usual one (MomentsActivity: Following, My profile, Edit profile). */
+    java.util.function.Function<GroupsTab, GroupsScreen> start;
+
     /** Gets unread + requests for the bottom bar; null in the Groups tab. */
     java.util.function.IntConsumer onMessageCount;
 
@@ -172,7 +175,7 @@ final class GroupsTab {
         boolean in = acct.signedIn();
         signedOut.setVisibility(in ? View.GONE : View.VISIBLE);
         if (!in) { clear(); showTop(); return; }
-        if (stack.isEmpty()) push(messages ? new MessagesHome(this) : moments ? new MomentsScreen(this) : new GroupsHome(this));
+        if (stack.isEmpty()) push(start != null ? start.apply(this) : messages ? new MessagesHome(this) : moments ? new MomentsScreen(this) : new GroupsHome(this));
         else { showTop(); top().onReturn(); }
         if (myId == null) new Thread(() -> {
             try {
@@ -330,9 +333,10 @@ final class GroupsTab {
         push(new GroupsNotifications(this));
     }
 
-    /** The header's magnifying glass: Search on top (once). */
+    /** The header's magnifying glass: Search on top (once); in Messages, Discover (docs/social/discover.md). */
     void openSearch() {
         if (!acct.signedIn() || stack.isEmpty()) return;
+        if (messages) { if (!(top() instanceof DiscoverScreen)) push(new DiscoverScreen(this)); return; }
         if (top() instanceof GroupsSearch) return;
         push(new GroupsSearch(this));
     }

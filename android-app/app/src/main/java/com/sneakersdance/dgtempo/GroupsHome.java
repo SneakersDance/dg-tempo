@@ -15,11 +15,11 @@ import java.util.List;
 /**
  * Groups home: My groups (invitations first, with Accept / Decline; unread counts; pending requests),
  * Browse (search, open / invite-only, paging), Home (posts across my groups), New group, and All
- * listings (listings across every group I can read), and Following (posts, listings and shared videos
- * from the members I follow, docs/follows.md).
+ * listings (listings across every group I can read). The Following feed moved to the Me tab
+ * (FollowingFeed, 2026-12-27: it is about people, not groups).
  */
 final class GroupsHome extends GroupsScreen {
-    private static final int MINE = 0, BROWSE = 1, FEED = 2, FOLLOWING = 3;
+    private static final int MINE = 0, BROWSE = 1, FEED = 2;
     private int mode = MINE;
     private String query = "", type = null;
 
@@ -30,12 +30,12 @@ final class GroupsHome extends GroupsScreen {
     @Override void load() {
         LinearLayout top = new LinearLayout(a);
         top.setPadding(0, ui.dp(4), 0, ui.dp(6));
-        int[] names = {R.string.gr_mine, R.string.gr_browse, R.string.gr_home_feed, R.string.fo_feed};
+        int[] names = {R.string.gr_mine, R.string.gr_browse, R.string.gr_home_feed};
         Button[] seg = new Button[names.length];
         for (int i = 0; i < names.length; i++) {
             Button b = new Button(a, null, 0, R.style.BtnGhost);
             b.setText(names[i]); b.setAllCaps(false);
-            b.setMaxLines(2); b.setPadding(ui.dp(4), 0, ui.dp(4), 0);   // four in a row: long words wrap
+            b.setMaxLines(2); b.setPadding(ui.dp(4), 0, ui.dp(4), 0);   // long words wrap
             final int m = i;
             b.setOnClickListener(v -> { mode = m; reload(); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(44), 1);
@@ -48,7 +48,6 @@ final class GroupsHome extends GroupsScreen {
         LinearLayout list = ui.vertical();
         if (mode == MINE) mine(list);
         else if (mode == BROWSE) browse(list);
-        else if (mode == FOLLOWING) following(list);
         else feed(list);
         body.addView(list);
     }
@@ -201,26 +200,5 @@ final class GroupsHome extends GroupsScreen {
         list.addView(results);
         final String kind = homeKind;
         pages(results, c -> api.home(c, kind), (l, p) -> GroupsGroup.postCard(this, l, p, true), null, R.string.gr_feed_empty);
-    }
-
-    // ---------------------------------------------------------------- Following feed
-
-    private void following(LinearLayout list) {
-        pages(list, api::followingFeed, (l, item) -> {
-            if (item.isVideo()) videoRow(this, l, item.video);
-            else GroupsGroup.postCard(this, l, item.post, true);
-        }, null, R.string.fo_feed_empty);
-    }
-
-    /** A shared video as a card in a list of posts; opens WatchActivity. */
-    static void videoRow(GroupsScreen s, LinearLayout list, org.json.JSONObject v) {
-        VideoCell c = VideoCell.row(s.a);
-        c.view.setBackgroundResource(R.drawable.bg_card);           // like ui.tapCard, so it sits among the posts
-        c.view.setForeground(androidx.core.content.ContextCompat.getDrawable(s.a, android.R.drawable.list_selector_background));
-        c.view.setPadding(s.ui.dp(14), s.ui.dp(12), s.ui.dp(14), s.ui.dp(12));
-        c.bind(v);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.bottomMargin = s.ui.dp(10);
-        list.addView(c.view, lp);
     }
 }

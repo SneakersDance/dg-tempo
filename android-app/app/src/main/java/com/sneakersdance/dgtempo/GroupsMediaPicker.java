@@ -381,7 +381,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
      * conversation: the id is kept on the phone, and the statements are skipped when the server says
      * they were ticked (otherwise, e.g. ticked on the website, they are shown again).
      */
-    private void withConsent(Runnable go) {
+    void withConsent(Runnable go) {
         if (consentId == null && "message".equals(context) && conversationConsented) {
             consentId = conversationConsentId != null ? conversationConsentId : prefs().getString("conv:" + conversationId, null);
         }
@@ -440,7 +440,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
     }
 
     /** The server no longer takes this consent: ask again next time. */
-    private void forgetConsent() {
+    void forgetConsent() {
         consentId = null;
         if ("message".equals(context)) prefs().edit().remove("conv:" + conversationId).apply();
     }

@@ -466,12 +466,18 @@ final class GroupsApi {
         boolean blocked;
         /** Null from a site without follows. */
         FollowState follow;
+        /** Age, 星座, height, … (docs/social/discover.md); empty from an older site. */
+        ProfileApi.Details details = new ProfileApi.Details();
+        /** The swipe photos, by position. */
+        List<ProfileApi.Photo> photos = new ArrayList<>();
         static MemberProfile from(JSONObject o) {
             MemberProfile m = new MemberProfile();
             JSONObject p = o.optJSONObject("profile");
             m.profile = Profile.from(p); m.bio = str(p, "bio"); m.joinedAt = str(p, "joinedAt");
             m.trust = Trust.from(o.optJSONObject("trust")); m.blocked = o.optBoolean("blocked");
             m.follow = FollowState.from(o.optJSONObject("follow"));
+            m.details = ProfileApi.Details.from(o.optJSONObject("details"));
+            m.photos = ProfileApi.photos(o.optJSONArray("photos"));
             return m;
         }
     }
