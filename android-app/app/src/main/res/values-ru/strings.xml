@@ -1334,4 +1334,5 @@
     <string name="so_nearby_empty">Пока больше никто не делится местоположением.</string>
     <string name="so_nearby_off">Включите «Делиться местоположением», чтобы видеть участников рядом с вами. Они тоже будут видеть вас.</string>
     <string name="so_seen">был(а) %1$s</string>
+    <string name="so_more">Ещё</string>
 </resources>

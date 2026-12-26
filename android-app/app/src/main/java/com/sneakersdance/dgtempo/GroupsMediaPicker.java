@@ -89,6 +89,13 @@ final class GroupsMediaPicker implements UploadService.Listener {
     /** Messages: the server's id for that consent (ticked on any device). */
     String conversationConsentId;
     private String consentId;
+    /** At most this many pictures (10 on posts, 9 on moments). */
+    int maxImages = GroupsApi.MAX_IMAGES;
+
+    private int picturesLeft() { return videos() > 0 ? 0 : Math.max(0, maxImages - images()); }
+
+    /** The statements ticked for these uploads (sent with a moment), or null. */
+    String consentId() { return consentId; }
     final List<Item> items = new ArrayList<>();
     private LinearLayout root, strip;
     private TextView status;
@@ -151,7 +158,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
         if (released || root == null) return;
         strip.removeAllViews();
         for (Item it : items) strip.addView(tile(it));
-        int left = cover ? (items.isEmpty() ? 1 : 0) : GroupsApi.picturesLeft(images(), videos());
+        int left = cover ? (items.isEmpty() ? 1 : 0) : picturesLeft();
         boolean video = !cover && GroupsApi.videoFits(images(), videos());
         if (adds != null) {
             adds[0].setEnabled(left > 0); adds[1].setEnabled(left > 0);
@@ -284,7 +291,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
     }
 
     private void pickPictures() {
-        int left = cover ? 1 : GroupsApi.picturesLeft(images(), videos());
+        int left = cover ? 1 : picturesLeft();
         if (left <= 0) { ui.toast(R.string.cm_err_count); return; }
         PickVisualMediaRequest req = new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build();
@@ -293,7 +300,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
     }
 
     private void takePicture() {
-        if (cover ? !items.isEmpty() : GroupsApi.picturesLeft(images(), videos()) <= 0) { ui.toast(R.string.cm_err_count); return; }
+        if (cover ? !items.isEmpty() : picturesLeft() <= 0) { ui.toast(R.string.cm_err_count); return; }
         // The app declares CAMERA (Chalk Cage), so the camera app may only be asked once it is granted.
         if (ContextCompat.checkSelfPermission(a, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             launch(new ActivityResultContracts.RequestPermission(), Manifest.permission.CAMERA, ok -> {
@@ -341,7 +348,7 @@ final class GroupsMediaPicker implements UploadService.Listener {
 
     private void addPictures(List<Uri> uris) {
         if (uris == null || uris.isEmpty()) return;
-        int left = cover ? (items.isEmpty() ? 1 : 0) : GroupsApi.picturesLeft(images(), videos());
+        int left = cover ? (items.isEmpty() ? 1 : 0) : picturesLeft();
         if (uris.size() > left) { ui.toast(R.string.cm_err_count); uris = uris.subList(0, left); }
         if (uris.isEmpty()) return;
         final List<Uri> chosen = new ArrayList<>(uris);

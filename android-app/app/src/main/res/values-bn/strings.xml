@@ -1324,4 +1324,5 @@
     <string name="so_nearby_empty">এখনও অন্য কেউ তাঁদের অবস্থান শেয়ার করছেন না।</string>
     <string name="so_nearby_off">আপনার কাছাকাছি সদস্যদের দেখতে আমার অবস্থান শেয়ার করুন চালু করুন। তাঁরাও আপনাকে দেখতে পাবেন।</string>
     <string name="so_seen">দেখা গেছে %1$s</string>
+    <string name="so_more">আরও</string>
 </resources>

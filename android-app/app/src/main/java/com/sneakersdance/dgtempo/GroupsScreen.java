@@ -32,6 +32,9 @@ abstract class GroupsScreen {
 
     abstract CharSequence title();
 
+    /** Likes, comments, Moments and Nearby (docs/social). */
+    SocialApi social() { return new SocialApi(tab.acct); }
+
     /** Fills `body` (empty when called). */
     abstract void load();
 

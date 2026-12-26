@@ -19,6 +19,7 @@
                 <Button android:id="@+id/btnMeEdit" style="@style/BtnGhost" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/me_edit"/>
             </LinearLayout>
             <LinearLayout style="@style/Card" android:paddingTop="2dp" android:paddingBottom="2dp">
+                <TextView android:id="@+id/meMoments" style="@style/Row" android:text="@string/so_moments_row" android:visibility="gone"/>
                 <TextView android:id="@+id/meMine" style="@style/Row" android:text="@string/me_my_videos"/>
                 <TextView android:id="@+id/meSaved" style="@style/Row" android:text="@string/me_saved"/>
                 <TextView android:id="@+id/meUnlocks" style="@style/Row" android:text="@string/me_unlocks"/>
