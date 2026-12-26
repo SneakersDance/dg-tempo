@@ -590,7 +590,8 @@
     <string name="up_started">Caricamento in background. Puoi continuare a usare l\'app.</string>
     <string name="up_err_closed">La condivisione non è ancora aperta.</string>
     <string name="up_err_blocked">Il caricamento è bloccato per questo account.</string>
-    <string name="up_err_limit">Limite di caricamento raggiunto (30 minuti, 1 GB, 10 al giorno, 100 video).</string>
+    <string name="up_err_limit">Questo video è troppo lungo o troppo grande da condividere (massimo 6 ore o 30 GB).</string>
+    <string name="up_err_rate">Hai avviato molti caricamenti in poco tempo. Attendi qualche minuto e riprova.</string>
     <string name="up_err_consent">Spunta tutte e tre le dichiarazioni.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Carica solo con Wi-Fi</string>

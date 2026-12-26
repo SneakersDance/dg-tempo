@@ -590,7 +590,8 @@
     <string name="up_started">Nag-a-upload sa background. Puwede mong ituloy ang paggamit ng app.</string>
     <string name="up_err_closed">Hindi pa bukas ang pagbabahagi.</string>
     <string name="up_err_blocked">Naka-block ang pag-upload sa account na ito.</string>
-    <string name="up_err_limit">Naabot na ang limit sa pag-upload (30 minuto, 1 GB, 10 bawat araw, 100 video).</string>
+    <string name="up_err_limit">Masyadong mahaba o malaki ang video na ito para i-share (hanggang 6 na oras o 30 GB).</string>
+    <string name="up_err_rate">Marami kang sinimulang upload sa maikling oras. Maghintay ng ilang minuto at subukan ulit.</string>
     <string name="up_err_consent">Lagyan ng tsek ang tatlong pahayag.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Mag-upload sa Wi-Fi lang</string>

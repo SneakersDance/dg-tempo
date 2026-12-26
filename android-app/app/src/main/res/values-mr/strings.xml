@@ -590,7 +590,8 @@
     <string name="up_started">बॅकग्राउंडमध्ये अपलोड होत आहे. तुम्ही ॲप वापरत राहू शकता.</string>
     <string name="up_err_closed">शेअरिंग अजून सुरू झालेले नाही.</string>
     <string name="up_err_blocked">या खात्यावर अपलोड करणे बंद केले आहे.</string>
-    <string name="up_err_limit">अपलोड मर्यादा गाठली (30 मिनिटे, 1 GB, दिवसाला 10, एकूण 100 व्हिडिओ).</string>
+    <string name="up_err_limit">हा व्हिडिओ शेअर करण्यासाठी खूप लांब किंवा खूप मोठा आहे (जास्तीत जास्त ६ तास किंवा 30 GB).</string>
+    <string name="up_err_rate">तुम्ही थोड्या वेळात बरेच अपलोड सुरू केले. काही मिनिटे थांबा आणि पुन्हा प्रयत्न करा.</string>
     <string name="up_err_consent">तिन्ही विधानांवर टिक करा.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">फक्त Wi-Fi वर अपलोड करा</string>

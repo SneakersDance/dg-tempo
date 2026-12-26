@@ -590,7 +590,8 @@
     <string name="up_started">백그라운드에서 업로드하고 있습니다. 앱을 계속 사용할 수 있습니다.</string>
     <string name="up_err_closed">공유가 아직 열리지 않았습니다.</string>
     <string name="up_err_blocked">이 계정은 업로드가 차단되었습니다.</string>
-    <string name="up_err_limit">업로드 한도에 도달했습니다(30분, 1 GB, 하루 10개, 동영상 100개).</string>
+    <string name="up_err_limit">이 동영상은 너무 길거나 커서 공유할 수 없습니다(최대 6시간 또는 30GB).</string>
+    <string name="up_err_rate">짧은 시간에 너무 많은 업로드를 시작했습니다. 몇 분 후에 다시 시도하세요.</string>
     <string name="up_err_consent">세 가지 진술을 모두 선택하세요.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Wi-Fi에서만 업로드</string>

@@ -590,7 +590,8 @@
     <string name="up_started">బ్యాక్‌గ్రౌండ్‌లో అప్‌లోడ్ అవుతోంది. మీరు యాప్‌ను వాడుతూనే ఉండవచ్చు.</string>
     <string name="up_err_closed">షేరింగ్ ఇంకా ప్రారంభం కాలేదు.</string>
     <string name="up_err_blocked">ఈ ఖాతాలో అప్‌లోడ్ చేయడం బ్లాక్ చేయబడింది.</string>
-    <string name="up_err_limit">అప్‌లోడ్ పరిమితి చేరుకుంది (30 నిమిషాలు, 1 GB, రోజుకు 10, మొత్తం 100 వీడియోలు).</string>
+    <string name="up_err_limit">ఈ వీడియో షేర్ చేయడానికి చాలా పొడవుగా లేదా పెద్దగా ఉంది (గరిష్టంగా 6 గంటలు లేదా 30 GB).</string>
+    <string name="up_err_rate">మీరు తక్కువ సమయంలో చాలా అప్‌లోడ్‌లు ప్రారంభించారు. కొన్ని నిమిషాలు ఆగి మళ్లీ ప్రయత్నించండి.</string>
     <string name="up_err_consent">మూడు ప్రకటనలనూ టిక్ చేయండి.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Wi-Fi లో మాత్రమే అప్‌లోడ్ చేయండి</string>

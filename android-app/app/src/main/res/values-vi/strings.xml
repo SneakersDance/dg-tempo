@@ -590,7 +590,8 @@
     <string name="up_started">Đang tải lên trong nền. Bạn có thể tiếp tục dùng ứng dụng.</string>
     <string name="up_err_closed">Tính năng chia sẻ chưa mở.</string>
     <string name="up_err_blocked">Tài khoản này đã bị chặn tải lên.</string>
-    <string name="up_err_limit">Đã đạt giới hạn tải lên (30 phút, 1 GB, 10 video mỗi ngày, 100 video).</string>
+    <string name="up_err_limit">Video này quá dài hoặc quá lớn để chia sẻ (tối đa 6 giờ hoặc 30 GB).</string>
+    <string name="up_err_rate">Bạn đã bắt đầu nhiều lượt tải lên trong thời gian ngắn. Hãy đợi vài phút rồi thử lại.</string>
     <string name="up_err_consent">Hãy đánh dấu cả ba cam kết.</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">Chỉ tải lên qua Wi-Fi</string>

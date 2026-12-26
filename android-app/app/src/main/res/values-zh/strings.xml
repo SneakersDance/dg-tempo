@@ -590,7 +590,8 @@
     <string name="up_started">正在后台上传，你可以继续使用应用。</string>
     <string name="up_err_closed">分享功能尚未开放。</string>
     <string name="up_err_blocked">此账号已被禁止上传。</string>
-    <string name="up_err_limit">已达到上传上限（30 分钟、1 GB、每天 10 个、共 100 个视频）。</string>
+    <string name="up_err_limit">此视频太长或太大，无法分享（最长 6 小时，最大 30 GB）。</string>
+    <string name="up_err_rate">你在短时间内开始了太多上传。请稍等几分钟再试。</string>
     <string name="up_err_consent">请勾选全部三项声明。</string>
     <!-- app navigation, Videos, Me, upload progress -->
     <string name="rec_opt_wifi">仅在 Wi-Fi 下上传</string>

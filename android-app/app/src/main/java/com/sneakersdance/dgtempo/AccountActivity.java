@@ -138,7 +138,7 @@ public final class AccountActivity extends AppCompatActivity {
             case "EMAIL_NOT_VERIFIED": return c.getString(R.string.acct_err_verify);
             case "UPLOADS_CLOSED": return c.getString(R.string.up_err_closed);
             case "UPLOADS_BLOCKED": return c.getString(R.string.up_err_blocked);
-            case "LIMIT": return c.getString(R.string.up_err_limit);
+            case "LIMIT": return c.getString("rate".equals(e.detail("limit")) ? R.string.up_err_rate : R.string.up_err_limit);
             case "CONSENT_REQUIRED": return c.getString(R.string.up_err_consent);
             case "INVALID": return c.getString("handle".equals(e.detail("field")) ? R.string.acct_err_handle_format : R.string.acct_err_invalid);
             case "UNAUTHORIZED": return c.getString(R.string.acct_err_logged_out);
