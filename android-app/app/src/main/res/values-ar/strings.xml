@@ -1308,6 +1308,10 @@
     <string name="so_n_moment_like">أُعجب %1$s بلحظتك.</string>
     <string name="so_n_moment_like_one">أُعجب %1$s وشخص آخر بلحظتك.</string>
     <string name="so_n_moment_like_more">أُعجب %1$s و%2$d آخرون بلحظتك.</string>
+    <string name="fo_follow_back">تابِعه أيضًا</string>
+    <string name="so_likers">الإعجابات</string>
+    <string name="so_likers_empty">لا توجد إعجابات بعد.</string>
+    <string name="so_see_likers">اعرف من أُعجب به</string>
     <string name="so_n_followed_moment">نشر %1$s لحظة جديدة.</string>
     <string name="so_moments_row">اللحظات · 动态</string>
     <string name="so_moments">اللحظات</string>

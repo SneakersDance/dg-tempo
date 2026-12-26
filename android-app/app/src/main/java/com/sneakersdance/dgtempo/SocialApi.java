@@ -60,6 +60,23 @@ final class SocialApi {
         static boolean present(JSONObject o) { return o != null && o.has("likes"); }
     }
 
+    /** LikerDto: one member who liked a video or moment (api.md, "Notifications: who did it"). */
+    static final class Liker {
+        GroupsApi.Profile profile;
+        String likedAt;
+        /** I follow them. */
+        boolean isFollowing;
+        /** It is me: no Follow button. */
+        boolean isMe;
+        static Liker from(JSONObject o) {
+            Liker l = new Liker();
+            l.profile = GroupsApi.Profile.from(o.optJSONObject("profile"));
+            l.likedAt = str(o, "likedAt");
+            l.isFollowing = o.optBoolean("isFollowing"); l.isMe = o.optBoolean("isMe");
+            return l;
+        }
+    }
+
     /** SocialCommentDto: a comment or a reply (one level). */
     static final class Comment {
         String id, parentId, body, status, createdAt, replyCursor;
@@ -254,6 +271,11 @@ final class SocialApi {
 
     Likes like(String kind, String id, boolean on) throws Account.ApiError {
         return Likes.from(onItem(on ? "POST" : "DELETE", kind, id, "/like", null));
+    }
+
+    /** Who liked it, newest first, 30 a page. */
+    GroupsApi.Page<Liker> likers(String kind, String id, String cursor) throws Account.ApiError {
+        return GroupsApi.Page.from(onItem("GET", kind, id, withCursor("/likes", cursor), null), Liker::from);
     }
 
     Viewed view(String kind, String id) throws Account.ApiError { return Viewed.from(onItem("POST", kind, id, "/view", null)); }

@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$sさんがあなたのモーメントにいいねしました。</string>
     <string name="so_n_moment_like_one">%1$sさんと他1人があなたのモーメントにいいねしました。</string>
     <string name="so_n_moment_like_more">%1$sさんと他%2$d人があなたのモーメントにいいねしました。</string>
+    <string name="fo_follow_back">フォローバック</string>
+    <string name="so_likers">いいね</string>
+    <string name="so_likers_empty">まだいいねはありません。</string>
+    <string name="so_see_likers">いいねした人を見る</string>
     <string name="so_n_followed_moment">%1$sさんが新しいモーメントを投稿しました。</string>
     <string name="so_moments_row">モーメント · 动态</string>
     <string name="so_moments">モーメント</string>

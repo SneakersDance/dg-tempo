@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s உங்கள் தருணத்தை விரும்பினார்.</string>
     <string name="so_n_moment_like_one">%1$s மற்றும் இன்னொருவர் உங்கள் தருணத்தை விரும்பினர்.</string>
     <string name="so_n_moment_like_more">%1$s மற்றும் மேலும் %2$d பேர் உங்கள் தருணத்தை விரும்பினர்.</string>
+    <string name="fo_follow_back">திரும்பப் பின்தொடர்</string>
+    <string name="so_likers">விருப்பங்கள்</string>
+    <string name="so_likers_empty">இன்னும் விருப்பங்கள் இல்லை.</string>
+    <string name="so_see_likers">யார் விரும்பினார்கள் என்று பாருங்கள்</string>
     <string name="so_n_followed_moment">%1$s ஒரு புதிய தருணத்தைப் பதிவிட்டார்.</string>
     <string name="so_moments_row">தருணங்கள் · 动态</string>
     <string name="so_moments">தருணங்கள்</string>

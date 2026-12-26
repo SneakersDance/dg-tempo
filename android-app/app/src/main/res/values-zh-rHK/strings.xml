@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s 讚好了你的動態。</string>
     <string name="so_n_moment_like_one">%1$s 和另外 1 人讚好了你的動態。</string>
     <string name="so_n_moment_like_more">%1$s 和另外 %2$d 人讚好了你的動態。</string>
+    <string name="fo_follow_back">回追蹤</string>
+    <string name="so_likers">讚好</string>
+    <string name="so_likers_empty">暫時未有人讚好。</string>
+    <string name="so_see_likers">查看誰讚好</string>
     <string name="so_n_followed_moment">%1$s 發佈了新動態。</string>
     <string name="so_moments_row">動態</string>
     <string name="so_moments">動態</string>

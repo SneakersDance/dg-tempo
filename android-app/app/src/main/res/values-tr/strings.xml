@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s anını beğendi.</string>
     <string name="so_n_moment_like_one">%1$s ve 1 kişi daha anını beğendi.</string>
     <string name="so_n_moment_like_more">%1$s ve %2$d kişi daha anını beğendi.</string>
+    <string name="fo_follow_back">Geri takip et</string>
+    <string name="so_likers">Beğeniler</string>
+    <string name="so_likers_empty">Henüz beğeni yok.</string>
+    <string name="so_see_likers">Kimlerin beğendiğini gör</string>
     <string name="so_n_followed_moment">%1$s yeni bir an paylaştı.</string>
     <string name="so_moments_row">Anlar · 动态</string>
     <string name="so_moments">Anlar</string>

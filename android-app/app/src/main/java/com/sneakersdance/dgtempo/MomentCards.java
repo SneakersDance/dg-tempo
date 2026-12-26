@@ -53,7 +53,8 @@ final class MomentCards {
         final SocialApi.Moment m;
         final View root;
         final ViewPing ping = ViewPing.moment();
-        TextView like, comments, views;
+        TextView[] like;
+        TextView comments, views;
         FrameLayout video;
         PlayerView pv;
         Card(SocialApi.Moment m, View root) { this.m = m; this.root = root; }
@@ -110,7 +111,7 @@ final class MomentCards {
         LinearLayout row = new LinearLayout(s.a);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(0, ui.dp(4), 0, 0);
-        k.like = SocialUi.action(ui, row, "♥", m.likes, m.liked, m.liked ? R.string.so_rail_liked : R.string.so_rail_like, v -> setLiked(k, !k.m.liked));
+        k.like = SocialUi.heart(ui, row, m.likes, m.liked, v -> setLiked(k, !k.m.liked), v -> s.open(new GroupsLikers(s.tab, SocialApi.MOMENTS, m.id)));
         k.comments = SocialUi.action(ui, row, "💬", m.comments, false, R.string.so_rail_comments,
                 v -> { if (onComments != null) onComments.run(); else s.open(new MomentDetail(s.tab, m.id, true)); });
         k.views = SocialUi.action(ui, row, "👁", m.views, false, R.string.so_rail_views, null);
@@ -190,7 +191,7 @@ final class MomentCards {
     // ---------------------------------------------------------------- likes, menu
 
     private void show(Card k) {
-        SocialUi.set(ui, k.like, "♥", k.m.likes, k.m.liked, k.m.liked ? R.string.so_rail_liked : R.string.so_rail_like);
+        SocialUi.setHeart(ui, k.like, k.m.likes, k.m.liked);
         SocialUi.set(ui, k.comments, "💬", k.m.comments, false, R.string.so_rail_comments);
         SocialUi.set(ui, k.views, "👁", k.m.views, false, R.string.so_rail_views);
     }

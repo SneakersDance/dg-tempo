@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s ya so lokacinka.</string>
     <string name="so_n_moment_like_one">%1$s da wani 1 sun so lokacinka.</string>
     <string name="so_n_moment_like_more">%1$s da wasu %2$d sun so lokacinka.</string>
+    <string name="fo_follow_back">Bi shi ma</string>
+    <string name="so_likers">Masu so</string>
+    <string name="so_likers_empty">Babu wanda ya so tukuna.</string>
+    <string name="so_see_likers">Duba waɗanda suka so</string>
     <string name="so_n_followed_moment">%1$s ya wallafa sabon lokaci.</string>
     <string name="so_moments_row">Lokuta · 动态</string>
     <string name="so_moments">Lokuta</string>

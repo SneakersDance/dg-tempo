@@ -1283,6 +1283,10 @@
     <string name="so_n_moment_like">%1$s menyukai momen Anda.</string>
     <string name="so_n_moment_like_one">%1$s dan 1 orang lainnya menyukai momen Anda.</string>
     <string name="so_n_moment_like_more">%1$s dan %2$d orang lainnya menyukai momen Anda.</string>
+    <string name="fo_follow_back">Ikuti balik</string>
+    <string name="so_likers">Suka</string>
+    <string name="so_likers_empty">Belum ada yang suka.</string>
+    <string name="so_see_likers">Lihat siapa yang menyukai</string>
     <string name="so_n_followed_moment">%1$s memposting momen baru.</string>
     <string name="so_moments_row">Momen · 动态</string>
     <string name="so_moments">Momen</string>

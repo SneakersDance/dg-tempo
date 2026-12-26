@@ -603,6 +603,10 @@ final class GroupsApi {
         /** Grouped likes: how many members liked it ("Ann and 4 others"); 1 otherwise. */
         int actorCount = 1;
         Profile actor;
+        /** Notifications: who did it (api.md, 2026-12-27): up to 3 newest likers for a like, else [actor]; an older server: [actor] or []. */
+        List<Profile> recentActors = new ArrayList<>();
+        /** I already follow `actor` (Follow back shows "Following"); false on an older server. */
+        boolean followingActor;
         boolean read;
         static Notification from(JSONObject o) {
             Notification n = new Notification();
@@ -616,6 +620,10 @@ final class GroupsApi {
             n.actorCount = Math.max(1, o.optInt("actorCount", 1));
             if ("tempo".equals(n.targetKind) && n.tempoVideoId == null) n.tempoVideoId = n.targetId;
             n.read = o.optBoolean("read"); n.createdAt = str(o, "createdAt");
+            JSONArray ra = o.optJSONArray("recentActors");
+            if (ra != null) { for (int i = 0; i < ra.length(); i++) { Profile p = Profile.from(ra.optJSONObject(i)); if (p != null) n.recentActors.add(p); } }
+            else if (n.actor != null) n.recentActors.add(n.actor);
+            n.followingActor = o.optBoolean("followingActor", false);
             return n;
         }
     }

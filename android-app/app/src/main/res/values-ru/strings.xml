@@ -1298,6 +1298,10 @@
     <string name="so_n_moment_like">%1$s нравится ваш момент.</string>
     <string name="so_n_moment_like_one">%1$s и ещё 1 нравится ваш момент.</string>
     <string name="so_n_moment_like_more">%1$s и ещё %2$d нравится ваш момент.</string>
+    <string name="fo_follow_back">Подписаться в ответ</string>
+    <string name="so_likers">Лайки</string>
+    <string name="so_likers_empty">Пока нет лайков.</string>
+    <string name="so_see_likers">Посмотреть, кому понравилось</string>
     <string name="so_n_followed_moment">%1$s опубликовал(а) новый момент.</string>
     <string name="so_moments_row">Моменты · 动态</string>
     <string name="so_moments">Моменты</string>

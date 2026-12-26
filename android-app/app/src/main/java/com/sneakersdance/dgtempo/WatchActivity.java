@@ -226,7 +226,7 @@ public final class WatchActivity extends AppCompatActivity {
         final ImageView still;
         final TextView state;
         final LinearLayout info, rail;
-        TextView save, like, comments, views;
+        TextView save, like, likeCount, comments, views;
         JSONObject v;
         final DoubleTap taps = new DoubleTap(dp(48));
         float downX, downY; long downAt;
@@ -632,10 +632,14 @@ public final class WatchActivity extends AppCompatActivity {
         JSONObject v = p.v;
         boolean ready = "ready".equals(v.optString("status"));
         p.like = railItem(p.rail, x -> { if (p.v != null) setLiked(p, p.v, !p.v.optBoolean("liked")); });
+        p.like.setPadding(0, dp(6), 0, 0);
+        // the count under the heart: who liked it (the heart itself still likes)
+        p.likeCount = railItem(p.rail, x -> { if (p.v != null) MomentsActivity.openLikers(this, SocialApi.TEMPO, p.v.optString("id")); });
+        p.likeCount.setPadding(0, 0, 0, dp(6));
         p.comments = railItem(p.rail, x -> openSheet(p));
         p.views = railItem(p.rail, null);
         p.save = v.optBoolean("mine") ? null : railItem(p.rail, x -> toggleSave(p, p.v));
-        p.like.setEnabled(ready); p.comments.setEnabled(ready);
+        p.like.setEnabled(ready); p.likeCount.setEnabled(ready); p.comments.setEnabled(ready);
         showCounts(p);
         showSaved(p);
     }
@@ -652,12 +656,13 @@ public final class WatchActivity extends AppCompatActivity {
         return t;
     }
 
-    /** A big symbol over a small label. */
+    /** A big symbol over a small label (either may be left out: the ♥ and its count are two taps). */
     private void railSet(TextView t, String icon, String label, int iconColor) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         b.append(icon, new android.text.style.AbsoluteSizeSpan(30, true), 0);
         b.setSpan(new android.text.style.ForegroundColorSpan(iconColor), 0, icon.length(), 0);
-        b.append("\n");
+        if (label == null) { t.setText(b); return; }        // the heart alone: its count is a tap of its own
+        if (!icon.isEmpty()) b.append("\n");
         int at = b.length();
         b.append(label);
         b.setSpan(new android.text.style.AbsoluteSizeSpan(12, true), at, b.length(), 0);
@@ -668,8 +673,10 @@ public final class WatchActivity extends AppCompatActivity {
     private void showCounts(Page p) {
         if (p.like == null || p.v == null) return;
         SocialApi.Engagement e = SocialApi.Engagement.of(p.v);
-        railSet(p.like, "♥", Counts.brief(e.likes), e.liked ? SocialUi.RED : 0xFFFFFFFF);
+        railSet(p.like, "♥", null, e.liked ? SocialUi.RED : 0xFFFFFFFF);
         p.like.setContentDescription(ui.s(e.liked ? R.string.so_rail_liked : R.string.so_rail_like, Counts.brief(e.likes)));
+        railSet(p.likeCount, "", Counts.brief(e.likes), 0xFFFFFFFF);
+        p.likeCount.setContentDescription(getString(R.string.so_see_likers));
         railSet(p.comments, "💬", Counts.brief(e.comments), 0xFFFFFFFF);
         p.comments.setContentDescription(ui.s(R.string.so_rail_comments, Counts.brief(e.comments)));
         railSet(p.views, "👁", Counts.brief(e.views), 0xFFFFFFFF);

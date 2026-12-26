@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s ने आपका मोमेंट पसंद किया।</string>
     <string name="so_n_moment_like_one">%1$s और 1 अन्य ने आपका मोमेंट पसंद किया।</string>
     <string name="so_n_moment_like_more">%1$s और %2$d अन्य ने आपका मोमेंट पसंद किया।</string>
+    <string name="fo_follow_back">वापस फ़ॉलो करें</string>
+    <string name="so_likers">लाइक</string>
+    <string name="so_likers_empty">अभी तक कोई लाइक नहीं।</string>
+    <string name="so_see_likers">देखें किसने लाइक किया</string>
     <string name="so_n_followed_moment">%1$s ने एक नया मोमेंट पोस्ट किया।</string>
     <string name="so_moments_row">मोमेंट्स · 动态</string>
     <string name="so_moments">मोमेंट्स</string>

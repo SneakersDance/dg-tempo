@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s మీ క్షణాన్ని లైక్ చేశారు.</string>
     <string name="so_n_moment_like_one">%1$s మరియు మరొకరు మీ క్షణాన్ని లైక్ చేశారు.</string>
     <string name="so_n_moment_like_more">%1$s మరియు మరో %2$d మంది మీ క్షణాన్ని లైక్ చేశారు.</string>
+    <string name="fo_follow_back">తిరిగి ఫాలో అవ్వండి</string>
+    <string name="so_likers">లైక్‌లు</string>
+    <string name="so_likers_empty">ఇంకా లైక్‌లు లేవు.</string>
+    <string name="so_see_likers">ఎవరు లైక్ చేశారో చూడండి</string>
     <string name="so_n_followed_moment">%1$s కొత్త క్షణాన్ని పోస్ట్ చేశారు.</string>
     <string name="so_moments_row">క్షణాలు · 动态</string>
     <string name="so_moments">క్షణాలు</string>

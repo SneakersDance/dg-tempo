@@ -1288,6 +1288,10 @@
     <string name="so_n_moment_like">%1$s আপনার মোমেন্ট লাইক করেছেন।</string>
     <string name="so_n_moment_like_one">%1$s এবং আরও ১ জন আপনার মোমেন্ট লাইক করেছেন।</string>
     <string name="so_n_moment_like_more">%1$s এবং আরও %2$d জন আপনার মোমেন্ট লাইক করেছেন।</string>
+    <string name="fo_follow_back">ফিরতি ফলো করুন</string>
+    <string name="so_likers">লাইক</string>
+    <string name="so_likers_empty">এখনও কোনো লাইক নেই।</string>
+    <string name="so_see_likers">কে লাইক করেছে দেখুন</string>
     <string name="so_n_followed_moment">%1$s একটি নতুন মোমেন্ট পোস্ট করেছেন।</string>
     <string name="so_moments_row">মোমেন্টস · 动态</string>
     <string name="so_moments">মোমেন্টস</string>
