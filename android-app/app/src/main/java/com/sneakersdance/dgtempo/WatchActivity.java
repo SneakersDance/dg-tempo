@@ -82,6 +82,15 @@ public final class WatchActivity extends AppCompatActivity {
     private long resumeMs;
     /** Playback addresses by video id: {address, fetched at (elapsedRealtime)}. */
     private final Map<String, Object[]> hlsCache = new HashMap<>();
+    private SocialApi social;
+    private GroupsUi ui;
+    /** The settled page's view: sent after 3 s of playback, once per visit (docs/social/engagement.md). */
+    private final ViewPing viewPing = ViewPing.video();
+    private final android.os.Handler tick = new android.os.Handler(android.os.Looper.getMainLooper());
+    private long lastTick;
+    /** Open the comments once the first page settles (a comment notification). */
+    private boolean openComments;
+    private android.app.Dialog sheet;
 
     static void openSite(Context c, String path) {
         try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Account.BASE + path))); }
@@ -95,8 +104,10 @@ public final class WatchActivity extends AppCompatActivity {
      * Opens a video of a kept list (VideoCache key, e.g. "feed:trivia"): swiping up and down then
      * moves through that list. Null: this video only.
      */
-    static void open(Context c, JSONObject video, String listKey) {
-        Intent i = new Intent(c, WatchActivity.class).putExtra("video", video.toString());
+    static void open(Context c, JSONObject video, String listKey) { open(c, video, listKey, false); }
+
+    static void open(Context c, JSONObject video, String listKey, boolean comments) {
+        Intent i = new Intent(c, WatchActivity.class).putExtra("video", video.toString()).putExtra("comments", comments);
         if (listKey != null) {
             VideoCache.Entry e = VideoCache.get(listKey);
             int at = e == null ? -1 : WatchNav.indexOf(e.items, VideoCache.id(video), -1);
@@ -110,13 +121,16 @@ public final class WatchActivity extends AppCompatActivity {
      * Opens a shared video by id (a following_video notification or push): fetches it first
      * (GET /api/v1/tempo/videos/{id}); a video that is gone or no longer visible gives a toast.
      */
-    static void open(android.app.Activity a, String id) {
+    static void open(android.app.Activity a, String id) { open(a, id, false); }
+
+    /** The same, with its comments open (a comment or reply notification). */
+    static void open(android.app.Activity a, String id, boolean comments) {
         if (id == null || !id.matches("[A-Za-z0-9_-]{1,64}")) return;     // an id goes into the path as is
         Account acct = new Account(a);
         new Thread(() -> {
             try {
                 JSONObject v = acct.video(id);
-                a.runOnUiThread(() -> { if (!a.isDestroyed()) open(a, v); });
+                a.runOnUiThread(() -> { if (!a.isDestroyed()) open(a, v, null, comments); });
             } catch (Account.ApiError e) {
                 String msg = "NOT_FOUND".equals(e.code) ? a.getString(R.string.fo_video_gone) : AccountActivity.errorText(a, e);
                 a.runOnUiThread(() -> { if (!a.isDestroyed()) Toast.makeText(a, msg, Toast.LENGTH_LONG).show(); });
@@ -136,6 +150,9 @@ public final class WatchActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         acct = new Account(this);
+        social = new SocialApi(acct);
+        ui = new GroupsUi(this);
+        openComments = getIntent().getBooleanExtra("comments", false);
         JSONObject first;
         try { first = new JSONObject(getIntent().getStringExtra("video")); } catch (JSONException | NullPointerException e) { finish(); return; }
         listKey = getIntent().getStringExtra("list");
@@ -208,9 +225,11 @@ public final class WatchActivity extends AppCompatActivity {
         final PlayerView pv;
         final ImageView still;
         final TextView state;
-        final LinearLayout info;
-        Button save;
+        final LinearLayout info, rail;
+        TextView save, like, comments, views;
         JSONObject v;
+        final DoubleTap taps = new DoubleTap(dp(48));
+        float downX, downY; long downAt;
 
         @OptIn(markerClass = UnstableApi.class)
         Page(FrameLayout box) {
@@ -244,7 +263,45 @@ public final class WatchActivity extends AppCompatActivity {
             info.setOrientation(LinearLayout.VERTICAL);
             info.setPadding(dp(14), dp(40), dp(14), dp(16));
             info.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xCC000000, 0x00000000}));
+            info.setPaddingRelative(dp(14), dp(40), dp(76), dp(16));     // the rail is beside it, on the end side
             box.addView(info, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+            rail = new LinearLayout(WatchActivity.this);
+            rail.setOrientation(LinearLayout.VERTICAL);
+            rail.setGravity(Gravity.CENTER_HORIZONTAL);
+            FrameLayout.LayoutParams rlp = new FrameLayout.LayoutParams(dp(68), -2, Gravity.BOTTOM | Gravity.END);
+            rlp.bottomMargin = dp(20);
+            box.addView(rail, rlp);
+            pv.setOnTouchListener(this::onVideoTouch);
+        }
+
+        /**
+         * Taps on the video (not on the player's own buttons): a double tap likes it with a heart where
+         * the finger was; a single tap waits DoubleTap.TIMEOUT_MS, then does what it always did
+         * (the player's controls). Swipes still reach the feed, which takes the touch over.
+         */
+        private boolean onVideoTouch(View view, android.view.MotionEvent e) {
+            int slop = android.view.ViewConfiguration.get(WatchActivity.this).getScaledTouchSlop();
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    downX = e.getX(); downY = e.getY(); downAt = e.getEventTime();
+                    return true;
+                case android.view.MotionEvent.ACTION_UP:
+                    boolean still = Math.abs(e.getX() - downX) < slop && Math.abs(e.getY() - downY) < slop
+                            && e.getEventTime() - downAt < android.view.ViewConfiguration.getLongPressTimeout();
+                    if (!still) return true;
+                    if (taps.tap(e.getEventTime(), e.getX(), e.getY()) == DoubleTap.Result.DOUBLE) {
+                        SocialUi.heartBurst(box, e.getX(), e.getY());
+                        if (v != null && !v.optBoolean("liked")) setLiked(this, v, true);
+                    } else {
+                        pv.postDelayed(() -> { if (taps.singleDue(SystemClock.uptimeMillis())) pv.performClick(); }, DoubleTap.TIMEOUT_MS + 10);
+                    }
+                    return true;
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    taps.cancel();
+                    return true;
+                default:
+                    return true;
+            }
         }
 
         void bind(JSONObject video) {
@@ -256,6 +313,8 @@ public final class WatchActivity extends AppCompatActivity {
             if (!"ready".equals(v.optString("status"))) { state.setText(R.string.vid_not_ready); state.setVisibility(View.VISIBLE); }
             info.removeAllViews();
             save = null;
+            taps.cancel();
+            buildRail(this);
 
             TextView title = new TextView(WatchActivity.this);
             title.setText(v.optString("title")); title.setTextColor(0xFFFFFFFF); title.setTextSize(17); title.setTypeface(null, Typeface.BOLD);
@@ -290,8 +349,6 @@ public final class WatchActivity extends AppCompatActivity {
             String id = v.optString("id");
             final JSONObject mineV = v;
             if (!mine) {
-                save = action(actions, 0, x -> toggleSave(this, mineV));
-                showSaved(this);
                 action(actions, R.string.vid_report, x -> openSite(WatchActivity.this, "/tempo/" + id));
             } else {
                 action(actions, R.string.vid_edit_site, x -> { editedOnSite(); openSite(WatchActivity.this, "/tempo/" + id); });
@@ -327,6 +384,11 @@ public final class WatchActivity extends AppCompatActivity {
     /** The overlay hides while the player's controls are up and in full screen. */
     private void showOverlay(Page p) {
         boolean hide = full || (p == curPage && controls);
+        p.rail.animate().cancel();
+        p.rail.animate().alpha(hide ? 0f : 1f).setDuration(150)
+                .withStartAction(() -> { if (!hide) p.rail.setVisibility(View.VISIBLE); })
+                .withEndAction(() -> { if (hide) p.rail.setVisibility(View.GONE); })
+                .start();
         p.info.animate().cancel();
         p.info.animate().alpha(hide ? 0f : 1f).setDuration(150)
                 .withStartAction(() -> { if (!hide) p.info.setVisibility(View.VISIBLE); })
@@ -349,7 +411,8 @@ public final class WatchActivity extends AppCompatActivity {
         controls = false;
         p.pv.hideController();
         showOverlay(p);
-        if (moved) { resumeMs = 0; videoW = 0; videoH = 0; }
+        if (moved) { resumeMs = 0; videoW = 0; videoH = 0; viewPing.reset(); }
+        if (openComments) { openComments = false; openSheet(p); }
         if (started) startPlayback();
         if (listKey != null) {
             VideoCache.Entry e = VideoCache.get(listKey);
@@ -375,7 +438,22 @@ public final class WatchActivity extends AppCompatActivity {
         super.onStart();
         started = true;
         startPlayback();
+        lastTick = SystemClock.elapsedRealtime();
+        tick.removeCallbacks(ticker);
+        tick.postDelayed(ticker, 500);
     }
+
+    /** Twice a second while on screen: has the settled page played 3 s yet? */
+    private final Runnable ticker = new Runnable() {
+        @Override public void run() {
+            if (!started) return;
+            long now = SystemClock.elapsedRealtime();
+            JSONObject v = current();
+            boolean playing = player != null && player.isPlaying() && v != null && !v.optBoolean("mine");
+            if (viewPing.update(playing, now) && v != null) sendView(v);
+            tick.postDelayed(this, 500);
+        }
+    };
 
     /** Plays the current page: a fresh kept address at once, else asks /playback; an answer for a page since left is dropped. */
     private void startPlayback() {
@@ -450,6 +528,8 @@ public final class WatchActivity extends AppCompatActivity {
     @Override protected void onStop() {
         super.onStop();
         started = false;
+        tick.removeCallbacks(ticker);
+        viewPing.update(false, SystemClock.elapsedRealtime());
         gen++;
         if (player != null) {
             resumeMs = player.getCurrentPosition();         // back here: carry on from this point
@@ -537,7 +617,130 @@ public final class WatchActivity extends AppCompatActivity {
         return b;
     }
 
-    private static void showSaved(Page p) { if (p.save != null) p.save.setText(p.v.optBoolean("saved") ? R.string.vid_saved_on : R.string.vid_save); }
+    private void showSaved(Page p) {
+        if (p.save == null) return;
+        boolean on = p.v.optBoolean("saved");
+        railSet(p.save, on ? "★" : "☆", getString(on ? R.string.vid_saved_on : R.string.vid_save), on ? 0xFFFFC940 : 0xFFFFFFFF);
+        p.save.setContentDescription(getString(on ? R.string.vid_saved_on : R.string.vid_save));
+    }
+
+    // ---------------------------------------------------------------- likes, comments, views (docs/social)
+
+    /** The rail on the end side: ♥ likes, 💬 comments, 👁 views, and ☆ save for someone else's video. */
+    private void buildRail(Page p) {
+        p.rail.removeAllViews();
+        JSONObject v = p.v;
+        boolean ready = "ready".equals(v.optString("status"));
+        p.like = railItem(p.rail, x -> { if (p.v != null) setLiked(p, p.v, !p.v.optBoolean("liked")); });
+        p.comments = railItem(p.rail, x -> openSheet(p));
+        p.views = railItem(p.rail, null);
+        p.save = v.optBoolean("mine") ? null : railItem(p.rail, x -> toggleSave(p, p.v));
+        p.like.setEnabled(ready); p.comments.setEnabled(ready);
+        showCounts(p);
+        showSaved(p);
+    }
+
+    private TextView railItem(LinearLayout rail, View.OnClickListener l) {
+        TextView t = new TextView(this);
+        t.setGravity(Gravity.CENTER);
+        t.setTextColor(0xFFFFFFFF);
+        t.setShadowLayer(6, 0, 0, 0xCC000000);
+        t.setPadding(0, dp(6), 0, dp(6));
+        if (l != null) { t.setOnClickListener(l); t.setBackgroundResource(android.R.drawable.list_selector_background); }
+        else t.setFocusable(true);
+        rail.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        return t;
+    }
+
+    /** A big symbol over a small label. */
+    private void railSet(TextView t, String icon, String label, int iconColor) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        b.append(icon, new android.text.style.AbsoluteSizeSpan(30, true), 0);
+        b.setSpan(new android.text.style.ForegroundColorSpan(iconColor), 0, icon.length(), 0);
+        b.append("\n");
+        int at = b.length();
+        b.append(label);
+        b.setSpan(new android.text.style.AbsoluteSizeSpan(12, true), at, b.length(), 0);
+        b.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), at, b.length(), 0);
+        t.setText(b);
+    }
+
+    private void showCounts(Page p) {
+        if (p.like == null || p.v == null) return;
+        SocialApi.Engagement e = SocialApi.Engagement.of(p.v);
+        railSet(p.like, "♥", Counts.brief(e.likes), e.liked ? SocialUi.RED : 0xFFFFFFFF);
+        p.like.setContentDescription(ui.s(e.liked ? R.string.so_rail_liked : R.string.so_rail_like, Counts.brief(e.likes)));
+        railSet(p.comments, "💬", Counts.brief(e.comments), 0xFFFFFFFF);
+        p.comments.setContentDescription(ui.s(R.string.so_rail_comments, Counts.brief(e.comments)));
+        railSet(p.views, "👁", Counts.brief(e.views), 0xFFFFFFFF);
+        p.views.setContentDescription(ui.s(R.string.so_rail_views, Counts.brief(e.views)));
+    }
+
+    private static void put(JSONObject o, String k, Object v) { try { o.put(k, v); } catch (JSONException ignored) {} }
+
+    /** The video's counts changed: this page, and every kept list (the grids' ♥ and 👁). */
+    private void changed(JSONObject v, String... kv) {
+        for (int i = 0; i < kv.length; i += 2) put(v, kv[i], kv[i + 1].equals("true") ? Boolean.TRUE : kv[i + 1].equals("false") ? Boolean.FALSE : (Object) Integer.valueOf(kv[i + 1]));
+        String id = v.optString("id");
+        JSONObject now = VideoCache.copy(v);
+        VideoCache.patch(id, x -> {
+            for (String k : new String[]{"likes", "liked", "comments", "views", "commentsEnabled"}) if (now.has(k)) put(x, k, now.opt(k));
+        });
+        Page p = pageOf(v);
+        if (p != null) showCounts(p);
+    }
+
+    private Page pageOf(JSONObject v) {
+        for (int i = 0; i < rv.getChildCount(); i++) {
+            RecyclerView.ViewHolder h = rv.getChildViewHolder(rv.getChildAt(i));
+            if (h instanceof Page && ((Page) h).v == v) return (Page) h;
+        }
+        return null;
+    }
+
+    /** Optimistic: the heart turns at once; the server's count follows, a refusal turns it back. */
+    private void setLiked(Page p, JSONObject v, boolean on) {
+        SocialApi.Engagement e = SocialApi.Engagement.of(v);
+        if (e.liked == on) return;
+        String id = v.optString("id");
+        changed(v, "liked", String.valueOf(on), "likes", String.valueOf(Math.max(0, e.likes + (on ? 1 : -1))));
+        new Thread(() -> {
+            try {
+                SocialApi.Likes l = social.like(SocialApi.TEMPO, id, on);
+                runOnUiThread(() -> { if (!isDestroyed()) changed(v, "liked", String.valueOf(l.liked), "likes", String.valueOf(l.likes)); });
+            } catch (Account.ApiError err) {
+                String msg = SocialUi.error(ui, err);
+                runOnUiThread(() -> {
+                    if (isDestroyed()) return;
+                    changed(v, "liked", String.valueOf(e.liked), "likes", String.valueOf(e.likes));
+                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+                });
+            }
+        }, "like").start();
+    }
+
+    /** After 3 s of playback; the server decides whether it counts (once a day per member). */
+    private void sendView(JSONObject v) {
+        String id = v.optString("id");
+        new Thread(() -> {
+            try {
+                SocialApi.Viewed r = social.view(SocialApi.TEMPO, id);
+                if (r.counted) runOnUiThread(() -> { if (!isDestroyed()) changed(v, "views", String.valueOf(r.views)); });
+            } catch (Account.ApiError ignored) {}               // best effort
+        }, "view").start();
+    }
+
+    /** 💬: the comments over the bottom of the video. */
+    private void openSheet(Page p) {
+        if (p == null || p.v == null || (sheet != null && sheet.isShowing())) return;
+        JSONObject v = p.v;
+        SocialApi.Engagement e = SocialApi.Engagement.of(v);
+        SocialComments sc = new SocialComments(this, ui, social, SocialApi.TEMPO, v.optString("id"), v.optBoolean("mine"), e.comments, e.commentsEnabled);
+        sc.onCount = d -> changed(v, "comments", String.valueOf(Math.max(0, SocialApi.Engagement.of(v).comments + d)));
+        sc.onEnabled = on -> changed(v, "commentsEnabled", String.valueOf(on));
+        sc.openProfile = prof -> openSite(this, "/u/" + prof.handle);
+        sheet = SocialComments.sheet(sc, () -> sheet = null);
+    }
 
     /** Title, visibility and the rest are changed on the website: the app's copies of Mine and the feed are refreshed on next show. */
     private static void editedOnSite() { VideoCache.markStale(VideoCache.MINE); VideoCache.markStale(VideoCache.FEED); }

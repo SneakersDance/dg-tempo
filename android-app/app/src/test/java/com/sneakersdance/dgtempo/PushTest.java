@@ -241,4 +241,40 @@ public class PushTest {
         assertEquals(65, p.title.length());
         assertEquals(240, p.text.length());
     }
+
+    @Test public void videoCommentOpensTheVideoWithItsComments() {
+        PushText p = PushText.from(data("type", "notification", "kind", "video_comment", "actorName", "Ann", "actorHandle", "ann",
+                "targetKind", "tempo", "targetId", "v1", "commentId", "c1"), S);
+        assertNotNull(p);
+        assertEquals("Ann · @ann commented on your video.", p.text);
+        assertEquals(PushText.Route.VIDEO, p.route());
+        assertEquals("v1", p.extras().get(PushText.X_VIDEO));
+        assertEquals("1", p.extras().get(PushText.X_COMMENTS));
+    }
+
+    @Test public void socialKindAsTheType() {
+        PushText p = PushText.from(data("type", "moment_like", "actorName", "Ann", "actorCount", "5", "targetKind", "moments", "targetId", "m1"), S);
+        assertNotNull("api.md: data.type uses the kind names", p);
+        assertEquals("Ann and 4 others liked your moment.", p.text);
+        assertEquals(PushText.Route.MOMENT, p.route());
+        assertEquals("m1", p.extras().get(PushText.X_MOMENT));
+        assertNull("a like opens the moment, not its comments", p.extras().get(PushText.X_COMMENTS));
+        assertEquals("l:m1", p.tag);
+    }
+
+    @Test public void groupedLikeSentences() {
+        assertEquals("Ann liked your video.", PushText.notificationText("video_like", "Ann", "", 1, S));
+        assertEquals("Ann and 1 other liked your video.", PushText.notificationText("video_like", "Ann", "", 2, S));
+        assertEquals("Ann and 9 others liked your video.", PushText.notificationText("video_like", "Ann", "", 10, S));
+        assertEquals("Ann posted a new moment.", PushText.notificationText("followed_moment", "Ann", "g", S));
+        assertEquals("Ann replied to your comment.", PushText.notificationText("comment_reply", "Ann", "g", S));
+    }
+
+    @Test public void replyOnAMomentAndBadTargets() {
+        PushText p = PushText.from(data("type", "notification", "kind", "comment_reply", "targetKind", "moments", "targetId", "m9"), S);
+        assertEquals(PushText.Route.MOMENT, p.route());
+        assertEquals("1", p.extras().get(PushText.X_COMMENTS));
+        assertNull("no target: nothing to open", PushText.from(data("type", "notification", "kind", "video_like"), S));
+        assertNull("an id goes into a path", PushText.from(data("type", "video_like", "targetKind", "tempo", "targetId", "../x"), S));
+    }
 }
