@@ -21,6 +21,7 @@
     <string name="src_now_mic">منبع صدا: میکروفون</string>
     <string name="src_now_phone">منبع صدا: صدای گوشی (آنچه گوشی پخش می‌کند)</string>
     <string name="src_now_none">در حال گوش دادن نیست</string>
+    <string name="src_now_mic_idle">میکروفون: فقط هنگام اجرای بازی روشن است</string>
     <string name="src_hint">صدای گوشی با رفتن به یک برنامهٔ ویدیویی هم کار می‌کند؛ سیستم Android برای ضبط صفحه/صدا اجازه می‌خواهد. میکروفون نمی‌تواند بیس بلندگوی خود گوشی را بشنود.</string>
 
     <string name="step2">مرحلهٔ 2 · چه چیزی دستگاه‌هایتان را به کار می‌اندازد؟</string>

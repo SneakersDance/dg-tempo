@@ -21,6 +21,7 @@
     <string name="src_now_mic">Nakikinig gamit ang: mikropono</string>
     <string name="src_now_phone">Nakikinig gamit ang: audio ng phone (ang pinapatugtog ng phone)</string>
     <string name="src_now_none">Hindi nakikinig</string>
+    <string name="src_now_mic_idle">Mikropono: naka-on lang habang tumatakbo ang laro</string>
     <string name="src_hint">Tuloy ang audio ng phone kahit lumipat ka sa video app; hihingi ang Android ng pahintulot na i-capture ang screen/audio. Hindi naririnig ng mikropono ang bass mula sa sariling speaker ng phone.</string>
 
     <string name="step2">Hakbang 2 · Ano ang magpapagana sa mga device mo?</string>

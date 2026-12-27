@@ -21,6 +21,7 @@
     <string name="src_now_mic">শোনার উৎস: মাইক্রোফোন</string>
     <string name="src_now_phone">শোনার উৎস: ফোনের অডিও (ফোনে যা বাজছে)</string>
     <string name="src_now_none">এখন কিছু শোনা হচ্ছে না</string>
+    <string name="src_now_mic_idle">মাইক্রোফোন: শুধু খেলা চলার সময় চালু</string>
     <string name="src_hint">আপনি ভিডিও অ্যাপে চলে গেলেও ফোনের অডিও কাজ করতে থাকে; Android স্ক্রিন/অডিও ক্যাপচারের অনুমতি চাইবে। ফোনের নিজের স্পিকারের বেস মাইক্রোফোন শুনতে পায় না।</string>
 
     <string name="step2">ধাপ 2 · আপনার ডিভাইস কী দিয়ে চলবে?</string>

@@ -21,6 +21,7 @@
     <string name="src_now_mic">Ouvindo com: microfone</string>
     <string name="src_now_phone">Ouvindo com: áudio do celular (o que o celular toca)</string>
     <string name="src_now_none">Sem ouvir</string>
+    <string name="src_now_mic_idle">Microfone: ligado só enquanto o jogo está em andamento</string>
     <string name="src_hint">O áudio do celular continua funcionando quando você muda para um app de vídeo; o Android vai pedir permissão para capturar a tela e o áudio. O microfone não consegue ouvir os graves do alto-falante do próprio celular.</string>
 
     <string name="step2">Passo 2 · O que comanda seus aparelhos?</string>

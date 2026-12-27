@@ -21,6 +21,7 @@
     <string name="src_now_mic">الاستماع عبر: الميكروفون</string>
     <string name="src_now_phone">الاستماع عبر: صوت الهاتف (ما يشغّله الهاتف)</string>
     <string name="src_now_none">لا يوجد استماع</string>
+    <string name="src_now_mic_idle">الميكروفون: يعمل فقط أثناء اللعبة</string>
     <string name="src_hint">يستمر التقاط صوت الهاتف عند الانتقال إلى تطبيق فيديو؛ سيطلب Android السماح بالتقاط الشاشة والصوت. لا يستطيع الميكروفون سماع الباص الصادر من مكبّر صوت الهاتف نفسه.</string>
 
     <string name="step2">الخطوة 2 · ما الذي يحرّك أجهزتك؟</string>

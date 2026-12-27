@@ -21,6 +21,7 @@
     <string name="src_now_mic">सुनने का ज़रिया: माइक्रोफ़ोन</string>
     <string name="src_now_phone">सुनने का ज़रिया: फ़ोन का ऑडियो (जो फ़ोन पर बज रहा है)</string>
     <string name="src_now_none">अभी कुछ नहीं सुना जा रहा</string>
+    <string name="src_now_mic_idle">माइक्रोफ़ोन: सिर्फ़ गेम चलने के दौरान चालू</string>
     <string name="src_hint">वीडियो ऐप पर जाने के बाद भी फ़ोन का ऑडियो काम करता रहता है; Android स्क्रीन/ऑडियो कैप्चर की अनुमति माँगेगा। माइक्रोफ़ोन फ़ोन के अपने स्पीकर का बेस नहीं सुन सकता।</string>
 
     <string name="step2">चरण 2 · आपके डिवाइस किससे चलेंगे?</string>

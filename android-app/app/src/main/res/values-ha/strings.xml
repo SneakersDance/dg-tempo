@@ -21,6 +21,7 @@
     <string name="src_now_mic">Ana saurare ta: makirufo</string>
     <string name="src_now_phone">Ana saurare ta: sautin waya (abin da wayar ke kunnawa)</string>
     <string name="src_now_none">Ba a saurare</string>
+    <string name="src_now_mic_idle">Makirufo: yana kunne ne kawai yayin da wasa ke gudana</string>
     <string name="src_hint">Sautin waya yana ci gaba da aiki idan ka koma manhajar bidiyo; Android za ta nemi izinin ɗaukar allo/sauti. Makirufo ba ya iya jin bass na lasifikar wayar kanta.</string>
 
     <string name="step2">Mataki na 2 · Me zai tafiyar da na’urorinka?</string>

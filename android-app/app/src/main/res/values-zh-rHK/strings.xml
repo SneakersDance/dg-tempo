@@ -21,6 +21,7 @@
     <string name="src_now_mic">正在收聽：咪高峰</string>
     <string name="src_now_phone">正在收聽：手機音訊（手機播放的聲音）</string>
     <string name="src_now_none">沒有收聽</string>
+    <string name="src_now_mic_idle">咪高峰：只在遊戲進行時開啟</string>
     <string name="src_hint">轉到影片應用程式後，手機音訊仍會繼續運作；Android 會詢問是否允許擷取螢幕/音訊。咪高峰收不到手機本身喇叭的低音。</string>
 
     <string name="step2">第 2 步 · 用甚麼來驅動裝置？</string>

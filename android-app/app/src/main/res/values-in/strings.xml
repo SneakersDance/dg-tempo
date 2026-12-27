@@ -21,6 +21,7 @@
     <string name="src_now_mic">Mendengarkan lewat: mikrofon</string>
     <string name="src_now_phone">Mendengarkan lewat: audio ponsel (yang diputar ponsel)</string>
     <string name="src_now_none">Tidak mendengarkan</string>
+    <string name="src_now_mic_idle">Mikrofon: hanya aktif saat permainan berjalan</string>
     <string name="src_hint">Audio ponsel tetap bekerja saat kamu pindah ke aplikasi video; Android akan meminta izin merekam layar/audio. Mikrofon tidak bisa mendengar bass dari speaker ponsel itu sendiri.</string>
 
     <string name="step2">Langkah 2 · Apa yang menggerakkan perangkatmu?</string>

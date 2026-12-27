@@ -21,6 +21,7 @@
     <string name="src_now_mic">Hört zu über: Mikrofon</string>
     <string name="src_now_phone">Hört zu über: Handy-Ton (was das Handy abspielt)</string>
     <string name="src_now_none">Hört nicht zu</string>
+    <string name="src_now_mic_idle">Mikrofon: nur an, während das Spiel läuft</string>
     <string name="src_hint">Der Handy-Ton funktioniert weiter, wenn du zu einer Video-App wechselst; Android fragt nach der Erlaubnis für die Bildschirm-/Audioaufnahme. Das Mikrofon kann den Bass des handyeigenen Lautsprechers nicht hören.</string>
 
     <string name="step2">Schritt 2 · Was steuert deine Geräte?</string>
