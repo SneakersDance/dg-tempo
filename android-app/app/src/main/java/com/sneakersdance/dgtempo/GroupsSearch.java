@@ -36,15 +36,24 @@ final class GroupsSearch extends GroupsScreen {
     /** The sections of the last answer; null until one came (then every chip shows). */
     private GroupsApi.SearchResult sections;
 
-    GroupsSearch(GroupsTab t) { super(t); }
+    /** Members only, no chips (the Messages tab's magnifier, 2026-12-27: find someone to talk to). */
+    private final boolean membersOnly;
 
-    @Override CharSequence title() { return a.getString(R.string.gr_search); }
+    GroupsSearch(GroupsTab t) { this(t, false); }
+
+    GroupsSearch(GroupsTab t, boolean membersOnly) {
+        super(t);
+        this.membersOnly = membersOnly;
+        if (membersOnly) type = SearchQuery.MEMBERS;
+    }
+
+    @Override CharSequence title() { return a.getString(membersOnly ? R.string.gr_members : R.string.gr_search); }
 
     @Override View make() {
         LinearLayout root = ui.vertical();
         LinearLayout top = ui.vertical();
         top.setPadding(ui.dp(12), ui.dp(4), ui.dp(12), 0);
-        field = ui.field(top, R.string.se_hint, false, SearchQuery.MAX_CHARS, null);
+        field = ui.field(top, membersOnly ? R.string.dc_search_hint : R.string.se_hint, false, SearchQuery.MAX_CHARS, null);
         field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         field.setOnEditorActionListener((v, id, ev) -> {
             if (id != EditorInfo.IME_ACTION_SEARCH) return false;
@@ -88,6 +97,7 @@ final class GroupsSearch extends GroupsScreen {
     /** All, then each section the last answer says is open. */
     private void chips() {
         chipRow.removeAllViews();
+        if (membersOnly) return;
         List<String> types = SearchQuery.shown(sections);
         String[] v = types.toArray(new String[0]), l = new String[v.length];
         for (int i = 0; i < v.length; i++) l[i] = label(v[i]);
@@ -150,6 +160,7 @@ final class GroupsSearch extends GroupsScreen {
         boolean changed = sections == null || r.membersOn != sections.membersOn || r.groupsOn != sections.groupsOn
                 || r.postsOn != sections.postsOn || r.listingsOn != sections.listingsOn;
         sections = r;
+        if (membersOnly) return;
         if (!r.on(type)) { type = SearchQuery.ALL; chips(); h.post(this::go); return; }
         if (changed) chips();
     }

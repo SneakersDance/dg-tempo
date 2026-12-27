@@ -341,12 +341,11 @@ final class GroupsTab {
         push(new GroupsNotifications(this));
     }
 
-    /** The header's magnifying glass: Search on top (once); in Messages, Discover (docs/social/discover.md). */
+    /** The header's magnifying glass: Search on top (once); in Messages, members only (Discover has its own tab). */
     void openSearch() {
         if (!acct.signedIn() || stack.isEmpty()) return;
-        if (messages) { if (!(top() instanceof DiscoverScreen)) push(new DiscoverScreen(this)); return; }
         if (top() instanceof GroupsSearch) return;
-        push(new GroupsSearch(this));
+        push(new GroupsSearch(this, messages));
     }
 
     private void openMessageSettings() {
