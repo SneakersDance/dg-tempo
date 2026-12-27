@@ -1410,4 +1410,8 @@
     <string name="dc_within_km">%1$dkm 이내</string>
     <string name="dc_distance_note">거리 필터는 위치를 공유하는 동안(주변)만 적용돼요.</string>
     <string name="dc_no_members">회원을 찾을 수 없어요.</string>
+    <string name="dc_setup_title">프로필을 설정하세요</string>
+    <string name="dc_setup_body">사진을 최대 6장과 몇 가지 정보를 추가하면 다른 멤버가 여기서 당신을 발견할 수 있어요.</string>
+    <string name="dc_empty_grow">아직 보여줄 프로필이 없어요. 가입하는 사람이 늘어나면 스와이프로 그들을 발견하고 대화할 수 있어요. 그동안 내 프로필을 설정해 두세요.</string>
+    <string name="dc_signed_out">로그인하고 다른 멤버를 발견하고, 프로필을 스와이프하고, 대화를 시작하세요.</string>
 </resources>

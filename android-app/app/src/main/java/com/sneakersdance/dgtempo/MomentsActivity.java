@@ -17,6 +17,7 @@ public final class MomentsActivity extends AppCompatActivity {
     private GroupsTab tab;
     private String openMoment, openProfile, openLikers, likersKind;
     private boolean openComments;
+    private String gWhat, gId, gName;
 
     static void open(Activity a) { a.startActivity(new Intent(a, MomentsActivity.class)); }
 
@@ -33,7 +34,16 @@ public final class MomentsActivity extends AppCompatActivity {
     }
 
     /** Me tab: a screen of its own, without the Moments feed below it (back closes it). */
-    static final String FOLLOWING = "following", MY_PROFILE = "me", EDIT_PROFILE = "edit";
+    static final String FOLLOWING = "following", MY_PROFILE = "me", EDIT_PROFILE = "edit", GROUPS = "groups";
+
+    /**
+     * Groups (2026-12-27: moved from the bottom bar to the Me tab, like Moments), optionally with a
+     * pushed screen on top: `what` = "post" | "chat" | "conversation" | "notifications", `id` its id.
+     */
+    static void openGroups(Activity a, String what, String id, String name) {
+        a.startActivity(new Intent(a, MomentsActivity.class).putExtra("start", GROUPS)
+                .putExtra("gWhat", what).putExtra("gId", id).putExtra("gName", name));
+    }
 
     /** `which`: FOLLOWING, EDIT_PROFILE, or MY_PROFILE with my handle (or user id) in `key`. */
     static void openStart(Activity a, String which, String key) {
@@ -53,8 +63,13 @@ public final class MomentsActivity extends AppCompatActivity {
         host.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.bg));
         setContentView(host);
         Ime.fit(getWindow(), host);                   // system bars, and the keyboard below the composer
-        tab = new GroupsTab(this, host, false, true);
         String start = getIntent().getStringExtra("start"), key = getIntent().getStringExtra("key");
+        if (GROUPS.equals(start)) {
+            tab = new GroupsTab(this, host);
+            tab.standalone = true;
+            tab.setBell(!GroupsTab.messagesOn);      // the bell's home when Messages is off
+            gWhat = getIntent().getStringExtra("gWhat"); gId = getIntent().getStringExtra("gId"); gName = getIntent().getStringExtra("gName");
+        } else tab = new GroupsTab(this, host, false, true);
         if (FOLLOWING.equals(start)) tab.start = FollowingFeed::new;
         else if (EDIT_PROFILE.equals(start)) tab.start = ProfileEdit::new;
         else if (MY_PROFILE.equals(start) && key != null) tab.start = t -> { GroupsMemberProfile m = new GroupsMemberProfile(t, key); m.own = true; return m; };
@@ -74,6 +89,13 @@ public final class MomentsActivity extends AppCompatActivity {
         if (openMoment != null) { tab.openFromPush(new MomentDetail(tab, openMoment, openComments)); openMoment = null; }
         if (openProfile != null) { tab.openFromPush(new GroupsMemberProfile(tab, openProfile)); openProfile = null; }
         if (openLikers != null) { tab.openFromPush(new GroupsLikers(tab, likersKind, openLikers)); openLikers = null; }
+        if (gWhat != null) {
+            if ("post".equals(gWhat) && gId != null) tab.openFromPush(new GroupsPost(tab, gId));
+            else if ("chat".equals(gWhat) && gId != null) tab.openFromPush(new GroupsChat(tab, gId, gName));
+            else if ("conversation".equals(gWhat) && gId != null) tab.openFromPush(new MessagesConversation(tab, gId));
+            else if ("notifications".equals(gWhat)) tab.openFromPush(new GroupsNotifications(tab));
+            gWhat = null;
+        }
     }
 
     @Override protected void onPause() {

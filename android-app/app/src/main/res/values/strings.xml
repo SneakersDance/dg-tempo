@@ -1418,4 +1418,8 @@
     <string name="dc_within_km">Within %1$d km</string>
     <string name="dc_distance_note">Distance only applies while you share your location (Nearby).</string>
     <string name="dc_no_members">No members found.</string>
+    <string name="dc_setup_title">Set up your profile</string>
+    <string name="dc_setup_body">Add up to 6 photos and a few details so other members can discover you here.</string>
+    <string name="dc_empty_grow">No profiles to show yet. As more people sign up, you’ll be able to swipe to discover them and talk to them. Meanwhile, set up your own profile.</string>
+    <string name="dc_signed_out">Log in to discover other members, swipe through their profiles and start talking.</string>
 </resources>

@@ -1410,4 +1410,8 @@
     <string name="dc_within_km">Dalam %1$d km</string>
     <string name="dc_distance_note">Jarak hanya berlaku saat Anda membagikan lokasi (Sekitar).</string>
     <string name="dc_no_members">Anggota tidak ditemukan.</string>
+    <string name="dc_setup_title">Siapkan profil Anda</string>
+    <string name="dc_setup_body">Tambahkan hingga 6 foto dan beberapa detail agar anggota lain bisa menemukan Anda di sini.</string>
+    <string name="dc_empty_grow">Belum ada profil untuk ditampilkan. Seiring makin banyak orang mendaftar, Anda bisa menggeser untuk menemukan mereka dan mengobrol. Sementara itu, siapkan profil Anda sendiri.</string>
+    <string name="dc_signed_out">Masuk untuk menemukan anggota lain, menggeser profil mereka, dan mulai mengobrol.</string>
 </resources>

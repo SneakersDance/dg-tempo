@@ -1410,4 +1410,8 @@
     <string name="dc_within_km">%1$d km 以内</string>
     <string name="dc_distance_note">距離の条件は、位置情報を共有している（近くの人）間だけ有効です。</string>
     <string name="dc_no_members">メンバーが見つかりません。</string>
+    <string name="dc_setup_title">プロフィールを設定しましょう</string>
+    <string name="dc_setup_body">写真を最大 6 枚と少しの情報を追加すると、ほかのメンバーがここであなたを見つけられます。</string>
+    <string name="dc_empty_grow">まだ表示できるプロフィールがありません。登録する人が増えると、スワイプして見つけて話せるようになります。その間に自分のプロフィールを設定しましょう。</string>
+    <string name="dc_signed_out">ログインすると、ほかのメンバーを見つけ、プロフィールをスワイプして話しかけられます。</string>
 </resources>

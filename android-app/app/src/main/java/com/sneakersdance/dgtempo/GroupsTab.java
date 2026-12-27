@@ -71,6 +71,10 @@ final class GroupsTab {
     private boolean badgeOn = false;
     /** The next badge poll asks the server even if the shared answer is recent (something was just read). */
     private boolean badgeNow = false;
+    /** The Discover tab (2026-12-27: where Groups was on the bottom bar): starts at Discover, no header search. */
+    final boolean discover;
+    /** Its own activity (Groups opened from the Me tab): back on the first screen closes it. */
+    boolean standalone;
     /** The first screen instead of the usual one (MomentsActivity: Following, My profile, Edit profile). */
     java.util.function.Function<GroupsTab, GroupsScreen> start;
 
@@ -81,10 +85,13 @@ final class GroupsTab {
 
     GroupsTab(Activity a, FrameLayout host, boolean messages) { this(a, host, messages, false); }
 
-    GroupsTab(Activity a, FrameLayout host, boolean messages, boolean moments) {
+    GroupsTab(Activity a, FrameLayout host, boolean messages, boolean moments) { this(a, host, messages, moments, false); }
+
+    GroupsTab(Activity a, FrameLayout host, boolean messages, boolean moments, boolean discover) {
         this.a = a;
         this.messages = messages;
         this.moments = moments && !messages;
+        this.discover = discover && !messages && !moments;
         if (messages) messagesTab = new java.lang.ref.WeakReference<>(this);
         acct = new Account(a);
         api = new GroupsApi(acct);
@@ -101,7 +108,7 @@ final class GroupsTab {
         back.setColorFilter(ui.cText);
         back.setBackgroundResource(android.R.drawable.list_selector_background);
         back.setContentDescription(a.getString(R.string.vid_back));
-        back.setOnClickListener(v -> { if (!back() && this.moments) a.finish(); });
+        back.setOnClickListener(v -> { if (!back() && (this.moments || standalone)) a.finish(); });
         head.addView(back, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
         title = new TextView(a);
         title.setTextSize(19); title.setTypeface(null, Typeface.BOLD); title.setTextColor(ui.cText);
@@ -118,6 +125,7 @@ final class GroupsTab {
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44));
         slp.setMarginEnd(ui.dp(4));
         head.addView(searchBtn, slp);
+        if (this.discover) searchBtn.setVisibility(View.GONE);     // Discover has its own member search
 
         FrameLayout bell = new FrameLayout(a);
         ImageButton bellBtn = new ImageButton(a);
@@ -158,7 +166,7 @@ final class GroupsTab {
 
         signedOut = ui.vertical();
         signedOut.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), 0);
-        ui.text(signedOut, a.getString(messages ? R.string.msg_signed_out : R.string.gr_signed_out), 14, ui.cText);
+        ui.text(signedOut, a.getString(messages ? R.string.msg_signed_out : this.discover ? R.string.dc_signed_out : R.string.gr_signed_out), 14, ui.cText);
         ui.wide(signedOut, R.string.me_login, true, v -> MainActivity.openAccount(a));
         content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
     }
@@ -175,7 +183,7 @@ final class GroupsTab {
         boolean in = acct.signedIn();
         signedOut.setVisibility(in ? View.GONE : View.VISIBLE);
         if (!in) { clear(); showTop(); return; }
-        if (stack.isEmpty()) push(start != null ? start.apply(this) : messages ? new MessagesHome(this) : moments ? new MomentsScreen(this) : new GroupsHome(this));
+        if (stack.isEmpty()) push(start != null ? start.apply(this) : messages ? new MessagesHome(this) : moments ? new MomentsScreen(this) : discover ? new DiscoverScreen(this) : new GroupsHome(this));
         else { showTop(); top().onReturn(); }
         if (myId == null) new Thread(() -> {
             try {
@@ -305,7 +313,7 @@ final class GroupsTab {
         }
         if (stack.isEmpty()) {
             content.addView(signedOut, new FrameLayout.LayoutParams(-1, -1));
-            title.setText(messages ? R.string.tab_messages : moments ? R.string.so_moments : R.string.tab_groups);
+            title.setText(messages ? R.string.tab_messages : moments ? R.string.so_moments : discover ? R.string.dc_title : R.string.tab_groups);
             back.setVisibility(View.GONE);
             return;
         }
@@ -314,7 +322,7 @@ final class GroupsTab {
         if (v.getParent() != null) ((android.view.ViewGroup) v.getParent()).removeView(v);
         content.addView(v, new FrameLayout.LayoutParams(-1, -1));
         title.setText(s.title());
-        back.setVisibility(stack.size() > 1 || moments ? View.VISIBLE : View.GONE);   // Moments is its own screen: back leaves it
+        back.setVisibility(stack.size() > 1 || moments || standalone ? View.VISIBLE : View.GONE);   // Moments is its own screen: back leaves it
     }
 
     /** The screen's title changed (e.g. the group loaded). */

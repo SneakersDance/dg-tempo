@@ -1415,4 +1415,8 @@
     <string name="dc_within_km">تا %1$d کیلومتر</string>
     <string name="dc_distance_note">فاصله فقط وقتی اعمال می‌شود که موقعیت مکانی‌تان را هم‌رسانی کنید (نزدیک).</string>
     <string name="dc_no_members">عضوی پیدا نشد.</string>
+    <string name="dc_setup_title">پروفایلت را کامل کن</string>
+    <string name="dc_setup_body">تا ۶ عکس و چند جزئیات اضافه کن تا اعضای دیگر بتوانند اینجا تو را پیدا کنند.</string>
+    <string name="dc_empty_grow">هنوز پروفایلی برای نمایش نیست. با ثبت‌نام افراد بیشتر، می‌توانی با کشیدن کارت‌ها آن‌ها را پیدا کنی و با آن‌ها گفتگو کنی. تا آن موقع پروفایل خودت را کامل کن.</string>
+    <string name="dc_signed_out">وارد شو تا اعضای دیگر را پیدا کنی، پروفایل‌هایشان را ورق بزنی و گفتگو را شروع کنی.</string>
 </resources>

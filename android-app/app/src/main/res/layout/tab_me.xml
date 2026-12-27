@@ -22,6 +22,7 @@
                 <TextView android:id="@+id/meProfile" style="@style/Row" android:text="@string/pf_my_profile"/>
                 <TextView android:id="@+id/meFollowing" style="@style/Row" android:text="@string/fo_feed"/>
                 <TextView android:id="@+id/meMoments" style="@style/Row" android:text="@string/so_moments_row" android:visibility="gone"/>
+                <TextView android:id="@+id/meGroups" style="@style/Row" android:text="@string/tab_groups" android:visibility="gone"/>
                 <TextView android:id="@+id/meMine" style="@style/Row" android:text="@string/me_my_videos"/>
                 <TextView android:id="@+id/meSaved" style="@style/Row" android:text="@string/me_saved"/>
                 <TextView android:id="@+id/meUnlocks" style="@style/Row" android:text="@string/me_unlocks"/>

@@ -52,7 +52,9 @@ final class DiscoverScreen extends GroupsScreen {
     private FrameLayout stack;
     private LinearLayout message, controls, liked, resultsList;
     private TextView messageText;
-    private Button messageFilters;
+    private Button messageFilters, messageEdit;
+    /** "Set up your profile" (no swipe photos yet), above the deck. */
+    private LinearLayout setup;
     private ScrollView results;
     private EditText search;
     private TextView undoBtn, likeBtn, passBtn;
@@ -82,6 +84,18 @@ final class DiscoverScreen extends GroupsScreen {
         ((LinearLayout.LayoutParams) filters.getLayoutParams()).setMarginEnd(0);
         root.addView(top);
 
+        // Guide newcomers to their own profile first (2026-12-27): without photos nobody sees them here.
+        setup = ui.vertical();
+        setup.setBackgroundResource(R.drawable.bg_card);
+        setup.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        ui.text(setup, a.getString(R.string.dc_setup_title), 15, ui.cText).setTypeface(null, android.graphics.Typeface.BOLD);
+        ui.muted(setup, a.getString(R.string.dc_setup_body));
+        ui.wide(setup, R.string.pf_edit, true, v -> editProfile());
+        setup.setVisibility(View.GONE);
+        LinearLayout.LayoutParams sup = new LinearLayout.LayoutParams(-1, -2);
+        sup.topMargin = ui.dp(10);
+        root.addView(setup, sup);
+
         FrameLayout area = new FrameLayout(a);
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, 0, 1);
         alp.topMargin = ui.dp(10);
@@ -95,6 +109,7 @@ final class DiscoverScreen extends GroupsScreen {
         message.setPadding(ui.dp(24), 0, ui.dp(24), 0);
         messageText = ui.text(message, "", 15, ui.cMuted);
         messageText.setGravity(Gravity.CENTER_HORIZONTAL);
+        messageEdit = ui.wide(message, R.string.pf_edit, true, v -> editProfile());
         messageFilters = ui.wide(message, R.string.dc_filters, false, v -> filters());
         message.setVisibility(View.GONE);
         area.addView(message, new FrameLayout.LayoutParams(-1, -1));
@@ -157,7 +172,6 @@ final class DiscoverScreen extends GroupsScreen {
     }
 
     /** Back from a profile or a conversation: the deck stays as it was. */
-    @Override void onReturn() { stale = false; }
 
     @Override void onClosed() { h.removeCallbacksAndMessages(null); }
 
@@ -171,7 +185,18 @@ final class DiscoverScreen extends GroupsScreen {
         hideLiked();
         showCards();
         fetch();
+        checkSetup();
     }
+
+    /** Shows the setup card while I have no swipe photos. */
+    private void checkSetup() {
+        ProfileApi p = papi;
+        run(p::mine, m -> setup.setVisibility(m.photos == null || m.photos.isEmpty() ? View.VISIBLE : View.GONE), e -> {});
+    }
+
+    private void editProfile() { tab.push(new ProfileEdit(tab)); }
+
+    @Override void onReturn() { stale = false; if (papi != null) checkSetup(); }
 
     private void fetch() {
         if (fetching || !more || closed) return;
@@ -219,13 +244,14 @@ final class DiscoverScreen extends GroupsScreen {
         if (searching) { message.setVisibility(View.GONE); return; }
         if (closed) showMessage(a.getString(R.string.dc_closed), false);
         else if (!has && fetching) showMessage("…", false);
-        else if (!has) showMessage(a.getString(R.string.dc_empty), true);
+        else if (!has) showMessage(a.getString(R.string.dc_empty_grow), true);
         else message.setVisibility(View.GONE);
     }
 
     private void showMessage(CharSequence s, boolean withFilters) {
         messageText.setText(s);
         messageFilters.setVisibility(withFilters ? View.VISIBLE : View.GONE);
+        messageEdit.setVisibility(withFilters ? View.VISIBLE : View.GONE);   // the empty deck: set up your own profile meanwhile
         message.setVisibility(View.VISIBLE);
     }
 

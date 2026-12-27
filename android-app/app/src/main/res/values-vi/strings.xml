@@ -1410,4 +1410,8 @@
     <string name="dc_within_km">Trong vòng %1$d km</string>
     <string name="dc_distance_note">Khoảng cách chỉ áp dụng khi bạn chia sẻ vị trí (Gần đây).</string>
     <string name="dc_no_members">Không tìm thấy thành viên.</string>
+    <string name="dc_setup_title">Thiết lập hồ sơ của bạn</string>
+    <string name="dc_setup_body">Thêm tối đa 6 ảnh và vài thông tin để các thành viên khác có thể khám phá bạn ở đây.</string>
+    <string name="dc_empty_grow">Chưa có hồ sơ nào để hiển thị. Khi có thêm người đăng ký, bạn sẽ có thể vuốt để khám phá và trò chuyện với họ. Trong lúc chờ, hãy thiết lập hồ sơ của bạn.</string>
+    <string name="dc_signed_out">Đăng nhập để khám phá các thành viên khác, vuốt xem hồ sơ và bắt đầu trò chuyện.</string>
 </resources>

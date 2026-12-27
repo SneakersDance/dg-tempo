@@ -1420,4 +1420,8 @@
     <string name="dc_within_km">Jusqu’à %1$d km</string>
     <string name="dc_distance_note">La distance ne compte que si tu partages ta position (À proximité).</string>
     <string name="dc_no_members">Aucun membre trouvé.</string>
+    <string name="dc_setup_title">Complétez votre profil</string>
+    <string name="dc_setup_body">Ajoutez jusqu’à 6 photos et quelques infos pour que les autres membres puissent vous découvrir ici.</string>
+    <string name="dc_empty_grow">Aucun profil à afficher pour l’instant. À mesure que d’autres personnes s’inscrivent, vous pourrez balayer pour les découvrir et leur parler. En attendant, complétez votre propre profil.</string>
+    <string name="dc_signed_out">Connectez-vous pour découvrir d’autres membres, faire défiler leurs profils et commencer à discuter.</string>
 </resources>

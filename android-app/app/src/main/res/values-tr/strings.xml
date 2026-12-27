@@ -1415,4 +1415,8 @@
     <string name="dc_within_km">%1$d km içinde</string>
     <string name="dc_distance_note">Mesafe yalnızca konumunu paylaşırken (Yakındakiler) geçerlidir.</string>
     <string name="dc_no_members">Üye bulunamadı.</string>
+    <string name="dc_setup_title">Profilini oluştur</string>
+    <string name="dc_setup_body">Diğer üyelerin seni burada keşfedebilmesi için 6’ya kadar fotoğraf ve birkaç bilgi ekle.</string>
+    <string name="dc_empty_grow">Henüz gösterilecek profil yok. Daha çok kişi kaydoldukça kaydırarak onları keşfedebilir ve konuşabilirsin. Bu arada kendi profilini oluştur.</string>
+    <string name="dc_signed_out">Diğer üyeleri keşfetmek, profillerini kaydırmak ve sohbete başlamak için giriş yap.</string>
 </resources>

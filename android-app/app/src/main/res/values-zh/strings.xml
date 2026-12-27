@@ -1410,4 +1410,8 @@
     <string name="dc_within_km">%1$d 公里以内</string>
     <string name="dc_distance_note">只有在你共享位置（附近的人）时，距离筛选才生效。</string>
     <string name="dc_no_members">没有找到会员。</string>
+    <string name="dc_setup_title">完善你的资料</string>
+    <string name="dc_setup_body">添加最多 6 张照片和一些信息，让其他会员能在这里发现你。</string>
+    <string name="dc_empty_grow">暂时还没有可显示的资料。随着更多人注册，你就能滑动发现他们并与他们聊天。在此之前，先完善你自己的资料吧。</string>
+    <string name="dc_signed_out">登录后即可发现其他会员、滑动浏览他们的资料并开始聊天。</string>
 </resources>

@@ -1435,4 +1435,8 @@
     <string name="dc_within_km">ضمن %1$d كم</string>
     <string name="dc_distance_note">لا تُحتسب المسافة إلا أثناء مشاركة موقعك (بالقرب منك).</string>
     <string name="dc_no_members">لم يتم العثور على أعضاء.</string>
+    <string name="dc_setup_title">أعدّ ملفك الشخصي</string>
+    <string name="dc_setup_body">أضف حتى 6 صور وبعض التفاصيل ليتمكن الأعضاء الآخرون من اكتشافك هنا.</string>
+    <string name="dc_empty_grow">لا توجد ملفات لعرضها بعد. مع تسجيل المزيد من الأشخاص، ستتمكن من التمرير لاكتشافهم والتحدث معهم. في الأثناء، أعدّ ملفك الشخصي.</string>
+    <string name="dc_signed_out">سجّل الدخول لاكتشاف أعضاء آخرين وتصفح ملفاتهم وبدء الحديث.</string>
 </resources>

@@ -1415,4 +1415,8 @@
     <string name="dc_within_km">Ndani ya km %1$d</string>
     <string name="dc_distance_note">Umbali unatumika tu unaposhiriki mahali ulipo (Karibu).</string>
     <string name="dc_no_members">Hakuna wanachama waliopatikana.</string>
+    <string name="dc_setup_title">Andaa wasifu wako</string>
+    <string name="dc_setup_body">Ongeza hadi picha 6 na maelezo machache ili wanachama wengine wakugundue hapa.</string>
+    <string name="dc_empty_grow">Bado hakuna wasifu wa kuonyesha. Watu wengi zaidi wanapojiunga, utaweza kutelezesha ili kuwagundua na kuzungumza nao. Kwa sasa, andaa wasifu wako.</string>
+    <string name="dc_signed_out">Ingia ili kugundua wanachama wengine, kutelezesha wasifu wao na kuanza kuzungumza.</string>
 </resources>
