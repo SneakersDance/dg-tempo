@@ -1428,4 +1428,5 @@
     <string name="upd_failed">Ba a iya sauke sabuntawar ba. Sake gwadawa daga baya.</string>
     <string name="upd_bad">Abin da aka sauke ba sabon DG Tempo ba ne. Sake gwadawa daga baya.</string>
     <string name="upd_allow">Ba da izinin shigarwa daga DG Tempo, sannan ka dawo don kammala sabuntawar.</string>
+    <string name="dc_empty_filtered">Babu wanda ya dace da waɗannan matattara. Ana ɓoye membobin da ke wajen kewayon shekarunka; waɗanda ba su da ranar haihuwa suna bayyana bayan waɗanda suka dace.</string>
 </resources>

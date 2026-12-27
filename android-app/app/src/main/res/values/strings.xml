@@ -1431,4 +1431,5 @@
     <string name="upd_failed">Couldn’t download the update. Try again later.</string>
     <string name="upd_bad">The download isn’t a newer DG Tempo. Try again later.</string>
     <string name="upd_allow">Allow installs from DG Tempo, then come back to finish the update.</string>
+    <string name="dc_empty_filtered">No one matches these filters. Members outside your age range are hidden; anyone without a birthday shows after the matches.</string>
 </resources>

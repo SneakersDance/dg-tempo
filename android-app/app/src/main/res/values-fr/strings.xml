@@ -1433,4 +1433,5 @@
     <string name="upd_failed">Impossible de télécharger la mise à jour. Réessayez plus tard.</string>
     <string name="upd_bad">Le fichier téléchargé n’est pas un DG Tempo plus récent. Réessayez plus tard.</string>
     <string name="upd_allow">Autorisez les installations depuis DG Tempo, puis revenez pour terminer la mise à jour.</string>
+    <string name="dc_empty_filtered">Personne ne correspond à ces filtres. Les membres hors de votre tranche d’âge sont masqués ; ceux sans date de naissance apparaissent après les correspondances.</string>
 </resources>

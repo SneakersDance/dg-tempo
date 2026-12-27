@@ -1428,4 +1428,5 @@
     <string name="upd_failed">Das Update konnte nicht geladen werden. Versuch es später noch einmal.</string>
     <string name="upd_bad">Der Download ist kein neueres DG Tempo. Versuch es später noch einmal.</string>
     <string name="upd_allow">Erlaube Installationen von DG Tempo und komm dann zurück, um das Update abzuschließen.</string>
+    <string name="dc_empty_filtered">Niemand passt zu diesen Filtern. Mitglieder außerhalb deiner Altersspanne sind ausgeblendet; wer keinen Geburtstag angegeben hat, kommt nach den Treffern.</string>
 </resources>

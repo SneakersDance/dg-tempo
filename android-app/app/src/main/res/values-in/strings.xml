@@ -1423,4 +1423,5 @@
     <string name="upd_failed">Tidak dapat mengunduh pembaruan. Coba lagi nanti.</string>
     <string name="upd_bad">Unduhan ini bukan DG Tempo yang lebih baru. Coba lagi nanti.</string>
     <string name="upd_allow">Izinkan pemasangan dari DG Tempo, lalu kembali untuk menyelesaikan pembaruan.</string>
+    <string name="dc_empty_filtered">Tidak ada yang cocok dengan filter ini. Anggota di luar rentang usia Anda disembunyikan; yang belum mengisi tanggal lahir muncul setelah yang cocok.</string>
 </resources>

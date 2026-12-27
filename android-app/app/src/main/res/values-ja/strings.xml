@@ -1423,4 +1423,5 @@
     <string name="upd_failed">アップデートをダウンロードできませんでした。後でもう一度お試しください。</string>
     <string name="upd_bad">ダウンロードしたファイルは新しい DG Tempo ではありません。後でもう一度お試しください。</string>
     <string name="upd_allow">DG Tempo からのインストールを許可してから、戻って更新を完了してください。</string>
+    <string name="dc_empty_filtered">この条件に合うメンバーはいません。年齢範囲外のメンバーは表示されず、誕生日未設定のメンバーは該当者の後に表示されます。</string>
 </resources>
