@@ -438,7 +438,7 @@
     <string name="cam_nokey">请重新扫描二维码以查看摄像头。</string>
     <string name="update_none">已是最新版本</string>
     <string name="update_available">新版本 %s 可用，去下载</string>
-    <string name="gest_title">跟做手势</string>
+    <string name="gest_title">跳指定动作</string>
     <string name="gest_switch">姿势不对就电击</string>
     <string name="x_gest">在时间用完前做出显示的姿势。没做到就按设定时长电击；电击期间再没做到会继续加时，最多 60 秒。同时开启跳舞模式时要不停跳舞：没做到的姿势会一直保留，直到被识别。左右做反也算对。会关闭视频跟跳。某个姿势累计电击满跳过时间，就会跳过，直到重新启动。</string>
     <string name="gest_library">姿势库</string>
