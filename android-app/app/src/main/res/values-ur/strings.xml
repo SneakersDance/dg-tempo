@@ -21,6 +21,7 @@
     <string name="src_now_mic">آڈیو کا ذریعہ: مائیکروفون</string>
     <string name="src_now_phone">آڈیو کا ذریعہ: فون آڈیو (جو فون چلا رہا ہے)</string>
     <string name="src_now_none">کچھ نہیں سنا جا رہا</string>
+    <string name="src_now_mic_idle">مائیکروفون: صرف کھیل کے دوران آن</string>
     <string name="src_hint">کسی ویڈیو ایپ پر جانے کے بعد بھی فون آڈیو کام کرتی رہتی ہے؛ Android اسکرین/آڈیو کیپچر کی اجازت مانگے گا۔ مائیکروفون فون کے اپنے اسپیکر کی بیس نہیں سن سکتا۔</string>
 
     <string name="step2">مرحلہ 2 · آپ کے آلات کس سے چلیں گے؟</string>

@@ -91,6 +91,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     public volatile boolean armed = false;
     public volatile boolean audioRunning = false;
     public volatile String audioSource = "none";      // "mic" | "phone" | "none"
+    /** The microphone is the chosen source; it is open only while the music game runs (see syncMic). */
+    public volatile boolean micChosen = true;
     public volatile boolean muted = false;             // input muted: detector fed silence, nothing fires
     public MotionSensors motionSensors;                // gyro mode input
     public volatile double tiltF = 0, moveF = 0;       // normalised 0..1 factors (gyro mode)
@@ -783,6 +785,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         if (mode == 2) startCage(); else { stopCage(); if (mode != 3) setScreenHold(false); }
         if (mode != 3) { boolean was; synchronized (triviaLock) { was = trivia.running(); trivia.stop(System.nanoTime() / 1e9); } if (was) triviaEvents(); }
         applyTriviaLights();
+        syncMic();
         log(mode == 1 ? "gyro mode: tilt + movement drive the output" : mode == 2 ? "Chalk Cage mode" : mode == 3 ? "Multiple Choice Trivia mode" : "music mode");
         UiListener l = ui;
         if (l != null) main.post(l::onDevices);
@@ -1253,19 +1256,22 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         } else if (ACTION_QUIT.equals(action)) {
             quit();
         } else if (ACTION_PHONE_AUDIO.equals(action)) {
+            micChosen = false;
             startForegroundCompat(true);
             startPhoneAudio(intent.getIntExtra(EXTRA_CODE, 0), intent.getParcelableExtra(EXTRA_DATA));
         } else if (ACTION_MIC.equals(action)) {
             stopAudio();
             stopProjection();                 // ends the screen/audio capture session (status-bar chip goes away)
             startForegroundCompat(false);
-            startMic();
+            micChosen = true;
+            syncMic();
+            postDevices();
         } else {
             // (re)start from the activity: never drop the media-projection type while a capture is running,
             // otherwise Android 14+ kills the phone-audio capture every time the screen is recreated
             startForegroundCompat(projection != null);
             acquireWakeLock();
-            if (!audioRunning && !"phone".equals(audioSource) && projection == null && sched == null) startMic();
+            syncMic();                        // the mic opens only once the music game starts
             boolean first = sched == null;
             startScheduler();
             if (first) main.postDelayed(() -> restoreRemembered(true), 800);   // last session's devices: wait for them in the background
@@ -1344,7 +1350,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     private String audioLabel() {
-        return "phone".equals(audioSource) ? "phone audio" : "mic".equals(audioSource) ? "mic" : "no audio";
+        return "phone".equals(audioSource) ? "phone audio" : "mic".equals(audioSource) ? "mic" : micWaiting() ? "mic off" : "no audio";
     }
 
     private Notification buildNotification() {
@@ -1355,7 +1361,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         lastNotifText = notifText();
         return new NotificationCompat.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(Lang.str(this, R.string.notif_title))
+                .setContentTitle(Lang.str(this, audioRunning ? R.string.notif_title : R.string.app_name))
                 .setContentText(lastNotifText)
                 .setContentIntent(pOpen)
                 .addAction(0, Lang.str(this, R.string.notif_stop), pStop)
@@ -1416,6 +1422,22 @@ public final class BeatService extends Service implements BleDevice.Listener, an
     }
 
     // ---- audio: microphone or phone playback capture ------------------------------------------
+
+    /**
+     * Open the microphone only while the music game runs: armed in music mode, not for a test pulse, and only
+     * when the mic (not phone audio) is the chosen source. Closed again on Stop, on another mode and on quit,
+     * so Android's "using the microphone" indicator shows only during a game.
+     */
+    private void syncMic() { synchronized (micLock) { syncMicLocked(); } }
+    private final Object micLock = new Object();
+    private void syncMicLocked() {
+        boolean want = micChosen && armed && !testArmed && settings.mode == 0 && projection == null;
+        if (want && !audioRunning) { startMic(); updateNotification(); }
+        else if (!want && "mic".equals(audioSource)) { stopAudio(); log("mic closed"); postDevices(); updateNotification(); }
+    }
+
+    /** Mic chosen but closed until the music game starts (for the source line on the screen). */
+    public boolean micWaiting() { return micChosen && !"mic".equals(audioSource) && projection == null; }
 
     private void startMic() {
         if (audioRunning) return;
@@ -1479,7 +1501,8 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                 String why = Build.VERSION.SDK_INT >= 35 ? " (Android 15 ends capture when the phone locks or the status-bar chip is tapped)" : "";
                 if (settings.micFallback) {
                     log("phone audio capture stopped" + why + " - switching to microphone (fallback is ON)");
-                    startMic();
+                    micChosen = true;
+                    syncMic();
                 } else {
                     log("phone audio capture stopped" + why + " - NOT listening now; open the app to share again");
                     stopOutput("phone audio stopped");
@@ -1629,7 +1652,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     /** Phone audio unavailable: mic only if the user allowed it, otherwise stay silent and stop output. */
     private void fallback() {
-        if (settings.micFallback) { startMic(); return; }
+        if (settings.micFallback) { micChosen = true; syncMic(); postDevices(); return; }
         if (!audioRunning) { stopOutput("no audio source"); postDevices(); }
         log("mic fallback is OFF - not listening. Tap MICROPHONE to use the mic on purpose.");
     }
@@ -1645,6 +1668,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         rec.startRecording();
         audioRunning = true;
         audioSource = source;
+        detector.lastAudio = System.nanoTime() / 1e9;   // a fresh start is not "no audio for 2 s"
         silentSince = -1; silentWarned = false;
         synchronized (tracker) { tracker.reset(); }
         log(msg);
@@ -2091,6 +2115,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         armed = true;
         armedAt = System.nanoTime() / 1e9;
         log(">> ARMED");
+        syncMic();
         updateNotification();
     }
 
@@ -2103,6 +2128,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         testArmed = false;
         for (BleDevice d : devices.values()) d.testUntil = 0;
         log("!! STOP: " + reason);
+        syncMic();
         updateNotification();
     }
 

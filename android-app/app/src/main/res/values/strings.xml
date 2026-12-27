@@ -21,6 +21,7 @@
     <string name="src_now_mic">Listening with: microphone</string>
     <string name="src_now_phone">Listening with: phone audio (what the phone plays)</string>
     <string name="src_now_none">Not listening</string>
+    <string name="src_now_mic_idle">Microphone: on only while the game runs</string>
     <string name="src_hint">Phone audio keeps working when you switch to a video app; Android will ask to allow screen/audio capture. The microphone cannot hear the bass of the phone\'s own speaker.</string>
 
     <string name="step2">Step 2 · What drives your devices?</string>

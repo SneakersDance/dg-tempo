@@ -21,6 +21,7 @@
     <string name="src_now_mic">Écoute via : micro</string>
     <string name="src_now_phone">Écoute via : son du téléphone (ce que le téléphone lit)</string>
     <string name="src_now_none">Aucune écoute</string>
+    <string name="src_now_mic_idle">Micro : activé uniquement pendant la partie</string>
     <string name="src_hint">Le son du téléphone continue de fonctionner quand tu passes à une appli vidéo ; Android te demandera d’autoriser la capture de l’écran et du son. Le micro ne peut pas entendre les basses du haut-parleur du téléphone lui-même.</string>
 
     <string name="step2">Étape 2 · Qu’est-ce qui pilote tes appareils ?</string>

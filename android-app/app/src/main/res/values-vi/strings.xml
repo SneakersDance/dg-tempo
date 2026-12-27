@@ -21,6 +21,7 @@
     <string name="src_now_mic">Đang nghe bằng: micro</string>
     <string name="src_now_phone">Đang nghe bằng: âm thanh điện thoại (những gì máy đang phát)</string>
     <string name="src_now_none">Không nghe</string>
+    <string name="src_now_mic_idle">Micrô: chỉ bật khi trò chơi đang chạy</string>
     <string name="src_hint">Âm thanh điện thoại vẫn hoạt động khi bạn chuyển sang ứng dụng video; Android sẽ hỏi quyền ghi màn hình/âm thanh. Micro không nghe được tiếng bass từ loa của chính điện thoại.</string>
 
     <string name="step2">Bước 2 · Điều gì điều khiển thiết bị?</string>

@@ -21,6 +21,7 @@
     <string name="src_now_mic">Источник: микрофон</string>
     <string name="src_now_phone">Источник: звук телефона (то, что он воспроизводит)</string>
     <string name="src_now_none">Не слушает</string>
+    <string name="src_now_mic_idle">Микрофон: включён только во время игры</string>
     <string name="src_hint">Звук телефона продолжает работать, когда вы переходите в приложение с видео; Android попросит разрешить запись экрана и звука. Микрофон не слышит басов из динамика самого телефона.</string>
 
     <string name="step2">Шаг 2 · Что управляет устройствами?</string>

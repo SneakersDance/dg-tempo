@@ -21,6 +21,7 @@
     <string name="src_now_mic">入力：マイク</string>
     <string name="src_now_phone">入力：スマホ内部音声（端末が再生している音）</string>
     <string name="src_now_none">入力なし</string>
+    <string name="src_now_mic_idle">マイク：ゲーム中だけオン</string>
     <string name="src_hint">「スマホ内部音声」は動画アプリに切り替えても動き続けます。画面／音声キャプチャの許可を求められます。マイクではスマホ内蔵スピーカーの低音は拾えません。</string>
 
     <string name="step2">ステップ 2 · 何でデバイスを動かしますか？</string>

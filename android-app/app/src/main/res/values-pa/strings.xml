@@ -21,6 +21,7 @@
     <string name="src_now_mic">ਸੁਣਨ ਦਾ ਸਰੋਤ: ਮਾਈਕ੍ਰੋਫ਼ੋਨ</string>
     <string name="src_now_phone">ਸੁਣਨ ਦਾ ਸਰੋਤ: ਫ਼ੋਨ ਦਾ ਆਡੀਓ (ਜੋ ਫ਼ੋਨ ’ਤੇ ਵੱਜ ਰਿਹਾ ਹੈ)</string>
     <string name="src_now_none">ਹੁਣ ਕੁਝ ਨਹੀਂ ਸੁਣਿਆ ਜਾ ਰਿਹਾ</string>
+    <string name="src_now_mic_idle">ਮਾਈਕ੍ਰੋਫ਼ੋਨ: ਸਿਰਫ਼ ਖੇਡ ਚੱਲਣ ਦੌਰਾਨ ਚਾਲੂ</string>
     <string name="src_hint">ਵੀਡੀਓ ਐਪ ’ਤੇ ਜਾਣ ਮਗਰੋਂ ਵੀ ਫ਼ੋਨ ਦਾ ਆਡੀਓ ਕੰਮ ਕਰਦਾ ਰਹਿੰਦਾ ਹੈ; Android ਸਕ੍ਰੀਨ/ਆਡੀਓ ਕੈਪਚਰ ਦੀ ਇਜਾਜ਼ਤ ਮੰਗੇਗਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਫ਼ੋਨ ਦੇ ਆਪਣੇ ਸਪੀਕਰ ਦਾ ਬੇਸ ਨਹੀਂ ਸੁਣ ਸਕਦਾ।</string>
 
     <string name="step2">ਕਦਮ 2 · ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਕਿਸ ਨਾਲ ਚੱਲਣਗੇ?</string>

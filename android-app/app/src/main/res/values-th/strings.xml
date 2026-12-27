@@ -21,6 +21,7 @@
     <string name="src_now_mic">กำลังฟังจาก: ไมโครโฟน</string>
     <string name="src_now_phone">กำลังฟังจาก: เสียงจากมือถือ (เสียงที่มือถือเล่นอยู่)</string>
     <string name="src_now_none">ไม่ได้ฟังอยู่</string>
+    <string name="src_now_mic_idle">ไมโครโฟน: เปิดเฉพาะตอนที่เกมกำลังเล่น</string>
     <string name="src_hint">เสียงจากมือถือยังทำงานต่อเมื่อคุณสลับไปแอปวิดีโอ โดย Android จะขออนุญาตบันทึกหน้าจอ/เสียง ส่วนไมโครโฟนไม่ได้ยินเสียงเบสจากลำโพงของมือถือเอง</string>
 
     <string name="step2">ขั้นที่ 2 · ให้อะไรขับเคลื่อนอุปกรณ์?</string>

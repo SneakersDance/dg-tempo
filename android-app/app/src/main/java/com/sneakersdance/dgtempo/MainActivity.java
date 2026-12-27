@@ -100,6 +100,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private boolean meUnverified = false;                       // the last /me said the email is not verified
     private final Session.Listener sessionListener = c -> runOnUiThread(this::onSessionChanged);
     static final int REQ_TRIVIA_CAMERA = 6;
+    private static final int REQ_MIC = 8;                  // asked at the first Start in music mode, not at launch
     private TexturePlayer cageVideo;                            // one player, re-parented between the card and full screen
     private android.widget.FrameLayout cageVideoBox, fullVideoBox;
     private boolean videoUserPaused = false;
@@ -280,6 +281,11 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                         .show();
                 return;
             }
+            if (!svc.armed && svc.settings.mode == 0 && svc.micChosen
+                    && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                return;
+            }
             svc.toggleArm();
         });
         findViewById(R.id.btnPip).setOnClickListener(v -> enterPip(true));
@@ -423,7 +429,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void reofferPhoneAudio() {
         if (svc == null || !svc.phoneAudioLost) return;
         svc.phoneAudioLost = false;
-        if (svc.audioRunning) return;                 // user already switched to the microphone
+        if (svc.micChosen) return;                    // user already switched to the microphone
         note(getString(R.string.phone_audio_reoffer));
         requestPhoneAudio();
     }
@@ -562,8 +568,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     private String[] neededPermissions() {
-        List<String> p = new ArrayList<>();
-        p.add(Manifest.permission.RECORD_AUDIO);
+        List<String> p = new ArrayList<>();               // no microphone here: asked when the music game starts
         if (Build.VERSION.SDK_INT >= 31) {
             p.add(Manifest.permission.BLUETOOTH_SCAN);
             p.add(Manifest.permission.BLUETOOTH_CONNECT);
@@ -596,11 +601,17 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             else note("camera permission denied: Chalk Cage needs the camera");
             return;
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            startAndBind();
-        } else {
-            tvState.setText(R.string.perm_mic_needed);
+        if (code == REQ_MIC) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                note(getString(R.string.perm_mic_needed));
+                return;
+            }
+            // the service claims the microphone type only once it is granted: refresh it, then start the game
+            ContextCompat.startForegroundService(this, new Intent(this, BeatService.class).setAction(BeatService.ACTION_START));
+            if (svc != null && !svc.armed) svc.toggleArm();
+            return;
         }
+        startAndBind();
     }
 
     private void startAndBind() {
@@ -2922,7 +2933,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (svc == null) return;
         if (hasVideo()) loadVideo();                                    // picks up the in-app copy once it exists
         tvSource.setText("phone".equals(svc.audioSource) ? R.string.src_now_phone
-                : "mic".equals(svc.audioSource) ? R.string.src_now_mic : R.string.src_now_none);
+                : "mic".equals(svc.audioSource) ? R.string.src_now_mic : svc.micWaiting() ? R.string.src_now_mic_idle : R.string.src_now_none);
         keepScreenOnWhilePhoneAudio();
         if (!controlKey().equals(controlShown)) buildControl();
         Button scan = findViewById(R.id.btnScan);
@@ -3065,7 +3076,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         }
         if (svc.triviaMode()) triviaPage.refresh();
         tvState.setText(state + " · " + getString(svc.cageMode() ? R.string.sec_cage : svc.triviaMode() ? R.string.tr_name : svc.gyroMode() ? R.string.sec_motion
-                : "phone".equals(svc.audioSource) ? R.string.src_now_phone : "mic".equals(svc.audioSource) ? R.string.src_now_mic : R.string.src_now_none));
+                : "phone".equals(svc.audioSource) ? R.string.src_now_phone : "mic".equals(svc.audioSource) ? R.string.src_now_mic : svc.micWaiting() ? R.string.src_now_mic_idle : R.string.src_now_none));
         updateChips(on);
         String bar = tr.barKnown() ? Lang.str(this, R.string.bar_n, tr.downbeatPhase() + 1) : getString(R.string.bar_unknown);
         tvStatus.setText(Lang.str(this, R.string.status_fmt, state, devs, bar, svc.bursts)

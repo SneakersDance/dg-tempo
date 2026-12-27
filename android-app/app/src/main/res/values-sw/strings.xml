@@ -21,6 +21,7 @@
     <string name="src_now_mic">Inasikiliza kupitia: maikrofoni</string>
     <string name="src_now_phone">Inasikiliza kupitia: sauti ya simu (kinachochezwa na simu)</string>
     <string name="src_now_none">Haisikilizi</string>
+    <string name="src_now_mic_idle">Maikrofoni: imewashwa tu wakati mchezo unaendelea</string>
     <string name="src_hint">Sauti ya simu huendelea kufanya kazi unapohamia kwenye programu ya video; Android itakuomba uruhusu kunasa skrini/sauti. Maikrofoni haiwezi kusikia besi ya spika ya simu yenyewe.</string>
 
     <string name="step2">Hatua ya 2 · Nini kitaendesha vifaa vyako?</string>

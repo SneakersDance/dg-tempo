@@ -21,6 +21,7 @@
     <string name="src_now_mic">Dinlenen kaynak: mikrofon</string>
     <string name="src_now_phone">Dinlenen kaynak: telefon sesi (telefonun çaldığı)</string>
     <string name="src_now_none">Dinlemiyor</string>
+    <string name="src_now_mic_idle">Mikrofon: yalnızca oyun sürerken açık</string>
     <string name="src_hint">Bir video uygulamasına geçtiğinde telefon sesi çalışmaya devam eder; Android ekran/ses kaydına izin vermeni ister. Mikrofon, telefonun kendi hoparlöründen çıkan bası duyamaz.</string>
 
     <string name="step2">Adım 2 · Cihazlarını ne yönetsin?</string>

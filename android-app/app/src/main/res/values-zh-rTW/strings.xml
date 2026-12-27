@@ -21,6 +21,7 @@
     <string name="src_now_mic">正在聆聽：麥克風</string>
     <string name="src_now_phone">正在聆聽：手機音訊（手機播放的聲音）</string>
     <string name="src_now_none">未聆聽</string>
+    <string name="src_now_mic_idle">麥克風：僅在遊戲進行時開啟</string>
     <string name="src_hint">切換到影片 App 後，手機音訊仍會繼續運作；Android 會詢問是否允許擷取螢幕/音訊。麥克風收不到手機本身喇叭的低音。</string>
 
     <string name="step2">步驟 2 · 用什麼來驅動裝置？</string>

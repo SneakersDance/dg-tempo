@@ -21,6 +21,7 @@
     <string name="src_now_mic">正在监听：麦克风</string>
     <string name="src_now_phone">正在监听：手机内部音频（本机播放的声音）</string>
     <string name="src_now_none">未监听</string>
+    <string name="src_now_mic_idle">麦克风：仅在游戏进行时开启</string>
     <string name="src_hint">切换到视频 App 后，“手机内部音频”仍会持续工作；系统会请求允许录屏/录音。麦克风听不到手机自带扬声器的低音。</string>
 
     <string name="step2">第 2 步 · 用什么来驱动设备？</string>

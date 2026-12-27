@@ -21,6 +21,7 @@
     <string name="src_now_mic">ऐकण्याचा स्रोत: मायक्रोफोन</string>
     <string name="src_now_phone">ऐकण्याचा स्रोत: फोनचा ऑडिओ (फोनवर जे वाजतंय ते)</string>
     <string name="src_now_none">सध्या काहीही ऐकलं जात नाही</string>
+    <string name="src_now_mic_idle">मायक्रोफोन: फक्त खेळ सुरू असतानाच चालू</string>
     <string name="src_hint">तुम्ही व्हिडिओ अ‍ॅपवर गेलात तरी फोनचा ऑडिओ काम करत राहतो; Android स्क्रीन/ऑडिओ कॅप्चरची परवानगी मागेल. मायक्रोफोनला फोनच्या स्वतःच्या स्पीकरचा बेस ऐकू येत नाही.</string>
 
     <string name="step2">पायरी 2 · तुमची डिव्हाइस कशावर चालतील?</string>

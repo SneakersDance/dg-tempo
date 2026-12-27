@@ -21,6 +21,7 @@
     <string name="src_now_mic">Escuchando con: micrófono</string>
     <string name="src_now_phone">Escuchando con: audio del teléfono (lo que reproduce el teléfono)</string>
     <string name="src_now_none">Sin escuchar</string>
+    <string name="src_now_mic_idle">Micrófono: encendido solo mientras el juego está en marcha</string>
     <string name="src_hint">El audio del teléfono sigue funcionando cuando cambias a una app de video; Android te pedirá permiso para capturar la pantalla y el audio. El micrófono no puede oír los graves del propio altavoz del teléfono.</string>
 
     <string name="step2">Paso 2 · ¿Qué mueve tus dispositivos?</string>

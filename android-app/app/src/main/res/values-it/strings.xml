@@ -21,6 +21,7 @@
     <string name="src_now_mic">In ascolto con: microfono</string>
     <string name="src_now_phone">In ascolto con: audio del telefono (ciò che il telefono riproduce)</string>
     <string name="src_now_none">Non in ascolto</string>
+    <string name="src_now_mic_idle">Microfono: acceso solo durante il gioco</string>
     <string name="src_hint">L’audio del telefono continua a funzionare quando passi a un’app video; Android ti chiederà di consentire la cattura di schermo e audio. Il microfono non può sentire i bassi dell’altoparlante del telefono stesso.</string>
 
     <string name="step2">Passo 2 · Cosa guida i tuoi dispositivi?</string>

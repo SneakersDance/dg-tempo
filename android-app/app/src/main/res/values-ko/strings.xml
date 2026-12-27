@@ -21,6 +21,7 @@
     <string name="src_now_mic">듣는 중: 마이크</string>
     <string name="src_now_phone">듣는 중: 휴대폰 오디오(휴대폰에서 재생되는 소리)</string>
     <string name="src_now_none">듣고 있지 않음</string>
+    <string name="src_now_mic_idle">마이크: 게임이 진행되는 동안에만 켜짐</string>
     <string name="src_hint">영상 앱으로 전환해도 휴대폰 오디오는 계속 작동합니다. Android에서 화면/오디오 캡처 허용 여부를 묻습니다. 마이크로는 휴대폰 자체 스피커의 저음을 들을 수 없습니다.</string>
 
     <string name="step2">2단계 · 무엇으로 기기를 움직일까요?</string>
