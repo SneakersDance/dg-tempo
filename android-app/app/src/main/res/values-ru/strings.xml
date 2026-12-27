@@ -1425,4 +1425,8 @@
     <string name="dc_within_km">До %1$d км</string>
     <string name="dc_distance_note">Расстояние учитывается, только пока вы делитесь местоположением (Рядом).</string>
     <string name="dc_no_members">Участники не найдены.</string>
+    <string name="dc_setup_title">Заполните профиль</string>
+    <string name="dc_setup_body">Добавьте до 6 фото и пару деталей, чтобы другие участники могли найти вас здесь.</string>
+    <string name="dc_empty_grow">Пока некого показать. Когда зарегистрируется больше людей, вы сможете листать, находить их и общаться. А пока заполните свой профиль.</string>
+    <string name="dc_signed_out">Войдите, чтобы находить других участников, листать их профили и начинать общение.</string>
 </resources>

@@ -621,7 +621,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void setupTabs(boolean fresh) {
         if (fresh) tab = T_SESSION;
         videosTab = new VideosTab(this, findViewById(R.id.pageVideos));
-        groupsTab = new GroupsTab(this, findViewById(R.id.pageGroups));
+        groupsTab = new GroupsTab(this, findViewById(R.id.pageGroups), false, false, true);   // the Discover tab (where Groups was)
         messagesTab = new GroupsTab(this, findViewById(R.id.pageMessages), true);
         messagesBadge = CountBadge.on(findViewById(R.id.tabMessages), C_DANGER, C_BG);
         messagesTab.onMessageCount = this::setMessageCount;
@@ -636,6 +636,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         findViewById(R.id.meAccount).setOnClickListener(v -> openAccount(this));
         findViewById(R.id.meMine).setOnClickListener(v -> { videosTab.preselect(VideosTab.MINE); showSection(T_VIDEOS); });
         findViewById(R.id.meMoments).setOnClickListener(v -> MomentsActivity.open(this));
+        findViewById(R.id.meGroups).setOnClickListener(v -> MomentsActivity.openGroups(this, null, null, null));
         findViewById(R.id.meSaved).setOnClickListener(v -> { videosTab.preselect(VideosTab.SAVED); showSection(T_VIDEOS); });
         findViewById(R.id.meUnlocks).setOnClickListener(v -> showUnlocks());
         findViewById(R.id.meLogout).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -757,19 +758,16 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             case CONVERSATION:
                 showSection(T_MESSAGES);
                 if (tab == T_MESSAGES) { messagesTab.openFromPush(new MessagesConversation(messagesTab, conv)); return; }
-                showSection(T_GROUPS);            // Messages switched off on this phone: the bell's way in
-                if (tab == T_GROUPS) groupsTab.openFromPush(new MessagesConversation(groupsTab, conv));
+                if (new Account(this).signedIn()) MomentsActivity.openGroups(this, "conversation", conv, null);   // Messages off on this phone
                 return;
             case POST:
-                showSection(T_GROUPS);
-                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsPost(groupsTab, post));
+                if (new Account(this).signedIn()) MomentsActivity.openGroups(this, "post", post, null);
                 return;
             case VIDEO:                           // someone I follow shared a video, or a like or comment on mine
                 if (new Account(this).signedIn()) WatchActivity.open(this, video, comments);
                 return;
             case CHAT:                            // mentioned in a group chat, or a message of mine removed there
-                showSection(T_GROUPS);
-                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsChat(groupsTab, chat, chatName));
+                if (new Account(this).signedIn()) MomentsActivity.openGroups(this, "chat", chat, chatName);
                 return;
             case PROFILE:                         // someone followed me: their profile, whichever tabs are on
                 if (new Account(this).signedIn()) MomentsActivity.openProfile(this, profile);
@@ -782,8 +780,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                     showSection(T_MESSAGES);
                     if (tab == T_MESSAGES) { messagesTab.openFromPush(new GroupsNotifications(messagesTab)); return; }
                 }
-                showSection(T_GROUPS);
-                if (tab == T_GROUPS) groupsTab.openFromPush(new GroupsNotifications(groupsTab));
+                if (new Account(this).signedIn()) MomentsActivity.openGroups(this, "notifications", null, null);
         }
     }
 
@@ -930,7 +927,9 @@ public final class MainActivity extends AppCompatActivity implements BeatService
 
     private void applyCommunityTabs() {
         boolean groups = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_groups", false);
-        findViewById(R.id.tabGroups).setVisibility(groups ? View.VISIBLE : View.GONE);
+        findViewById(R.id.meGroups).setVisibility(groups ? View.VISIBLE : View.GONE);           // Groups: a row on Me, like Moments
+        boolean discover = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_discover", true);
+        findViewById(R.id.tabGroups).setVisibility(discover ? View.VISIBLE : View.GONE);        // that slot is now Discover
         boolean messages = new Account(this).signedIn() && getSharedPreferences("account", MODE_PRIVATE).getBoolean("features_messages", false);
         findViewById(R.id.tabMessages).setVisibility(messages ? View.VISIBLE : View.GONE);
         GroupsTab.messagesOn = messages;
@@ -946,7 +945,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
             if (messages && resumed) messagesTab.startBadge();
             else if (!messages) { messagesTab.stopBadge(); setMessageCount(0); }
         }
-        if (((!groups && tab == T_GROUPS) || (!messages && tab == T_MESSAGES)) && resumed) showSection(T_SESSION);
+        if (((!discover && tab == T_GROUPS) || (!messages && tab == T_MESSAGES)) && resumed) showSection(T_SESSION);
     }
 
     /** /api/v1/features (momentsEnabled, nearbyEnabled), or null when it can't be read. */
@@ -961,7 +960,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     private void setSocialFeatures(org.json.JSONObject site, org.json.JSONObject me) {
         android.content.SharedPreferences p = getSharedPreferences("account", MODE_PRIVATE);
         android.content.SharedPreferences.Editor e = p.edit();
-        if (site != null) e.putBoolean("features_moments", site.optBoolean("momentsEnabled")).putBoolean("features_nearby", site.optBoolean("nearbyEnabled"));
+        if (site != null) e.putBoolean("features_moments", site.optBoolean("momentsEnabled")).putBoolean("features_nearby", site.optBoolean("nearbyEnabled"))
+                .putBoolean("features_discover", site.optBoolean("discover", true));
         e.apply();
         if (me != null && me.has("locationSharing")) LocationShare.setOn(this, me.optBoolean("locationSharing"));
         applyCommunityTabs();

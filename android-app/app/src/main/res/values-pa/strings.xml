@@ -1415,4 +1415,8 @@
     <string name="dc_within_km">%1$d ਕਿਮੀ ਦੇ ਅੰਦਰ</string>
     <string name="dc_distance_note">ਦੂਰੀ ਸਿਰਫ਼ ਉਦੋਂ ਲਾਗੂ ਹੁੰਦੀ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰ ਰਹੇ ਹੋ (ਨੇੜੇ)।</string>
     <string name="dc_no_members">ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ ਮਿਲਿਆ।</string>
+    <string name="dc_setup_title">ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਤਿਆਰ ਕਰੋ</string>
+    <string name="dc_setup_body">6 ਤੱਕ ਫੋਟੋਆਂ ਅਤੇ ਕੁਝ ਜਾਣਕਾਰੀ ਜੋੜੋ ਤਾਂ ਜੋ ਹੋਰ ਮੈਂਬਰ ਤੁਹਾਨੂੰ ਇੱਥੇ ਲੱਭ ਸਕਣ।</string>
+    <string name="dc_empty_grow">ਅਜੇ ਦਿਖਾਉਣ ਲਈ ਕੋਈ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ। ਜਿਵੇਂ-ਜਿਵੇਂ ਹੋਰ ਲੋਕ ਜੁੜਨਗੇ, ਤੁਸੀਂ ਸਵਾਈਪ ਕਰਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਲੱਭ ਸਕੋਗੇ ਅਤੇ ਗੱਲ ਕਰ ਸਕੋਗੇ। ਤਦ ਤੱਕ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਤਿਆਰ ਕਰੋ।</string>
+    <string name="dc_signed_out">ਹੋਰ ਮੈਂਬਰਾਂ ਨੂੰ ਲੱਭਣ, ਉਨ੍ਹਾਂ ਦੀਆਂ ਪ੍ਰੋਫਾਈਲਾਂ ਸਵਾਈਪ ਕਰਨ ਅਤੇ ਗੱਲ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਲੌਗ ਇਨ ਕਰੋ।</string>
 </resources>

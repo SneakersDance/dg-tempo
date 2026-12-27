@@ -420,42 +420,79 @@ final class ProfileEdit extends GroupsScreen {
         drawGrid();
     }
 
-    /** The Photo Picker (pictures only), then the crop, the statements and the upload. */
+    /**
+     * The Photo Picker (pictures only), up to all the free slots at once (2026-12-27: picking one by
+     * one was tedious). One picture: the drag-to-position crop. Several: each is cut to 9:16 around
+     * its centre. Then the statements once and the uploads.
+     */
     private void pick() {
-        if (mine.photos.size() + sending.size() >= ProfileFacts.MAX_PHOTOS) { ui.toast(R.string.pf_err_photos_full); return; }
+        int room = ProfileFacts.MAX_PHOTOS - mine.photos.size() - sending.size();
+        if (room <= 0) { ui.toast(R.string.pf_err_photos_full); return; }
         if (!(a instanceof ComponentActivity)) return;
+        PickVisualMediaRequest req = new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build();
+        String key = "profile_photo_" + System.nanoTime();
+        if (room == 1) {        // the multi-picker needs at least 2
+            @SuppressWarnings("unchecked") ActivityResultLauncher<PickVisualMediaRequest>[] l = new ActivityResultLauncher[1];
+            l[0] = ((ComponentActivity) a).getActivityResultRegistry().register(key,
+                    new ActivityResultContracts.PickVisualMedia(), uri -> { l[0].unregister(); if (uri != null && alive) picked(java.util.Collections.singletonList(uri)); });
+            try { l[0].launch(req); } catch (android.content.ActivityNotFoundException e) { l[0].unregister(); ui.toast(R.string.cm_err_file); }
+            return;
+        }
         @SuppressWarnings("unchecked") ActivityResultLauncher<PickVisualMediaRequest>[] l = new ActivityResultLauncher[1];
-        l[0] = ((ComponentActivity) a).getActivityResultRegistry().register("profile_photo_" + System.nanoTime(),
-                new ActivityResultContracts.PickVisualMedia(), uri -> { l[0].unregister(); if (uri != null && alive) picked(uri); });
-        try {
-            l[0].launch(new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
-        } catch (android.content.ActivityNotFoundException e) { l[0].unregister(); ui.toast(R.string.cm_err_file); }
+        l[0] = ((ComponentActivity) a).getActivityResultRegistry().register(key,
+                new ActivityResultContracts.PickMultipleVisualMedia(room), uris -> { l[0].unregister(); if (uris != null && !uris.isEmpty() && alive) picked(uris); });
+        try { l[0].launch(req); } catch (android.content.ActivityNotFoundException e) { l[0].unregister(); ui.toast(R.string.cm_err_file); }
     }
 
-    private void picked(Uri uri) {
+    private void picked(List<Uri> uris) {
         android.content.ContentResolver cr = a.getContentResolver();
+        int room = ProfileFacts.MAX_PHOTOS - mine.photos.size() - sending.size();
+        List<Uri> take = uris.subList(0, Math.min(uris.size(), Math.max(0, room)));
+        if (take.isEmpty()) { ui.toast(R.string.pf_err_photos_full); return; }
         new Thread(() -> {
-            Bitmap b;
-            try { b = GroupsMediaPicker.decode(cr, uri, 2048); }
-            catch (Exception | OutOfMemoryError e) { b = null; }
-            final Bitmap got = b;
+            List<Bitmap> got = new ArrayList<>();
+            Bitmap single = null;
+            boolean failed = false;
+            for (Uri uri : take) {
+                try {
+                    Bitmap b = GroupsMediaPicker.decode(cr, uri, 2048);
+                    if (b == null) { failed = true; continue; }
+                    if (take.size() == 1) { single = b; continue; }
+                    Bitmap cut = PhotoCrop.cut(b, 0.5f, 0.5f);
+                    if (cut != b) b.recycle();
+                    got.add(cut);
+                } catch (Exception | OutOfMemoryError e) { failed = true; }
+            }
+            final Bitmap one = single; final boolean bad = failed;
             a.runOnUiThread(() -> {
                 if (!alive || a.isDestroyed()) return;
-                if (got == null) { ui.toast(R.string.cm_err_file); return; }
-                PhotoCrop.show(ui, got, this::withStatements);
+                if (bad) ui.toast(R.string.cm_err_file);
+                if (one != null) { PhotoCrop.show(ui, one, cut -> withStatements(java.util.Collections.singletonList(cut))); return; }
+                if (!got.isEmpty()) withStatements(got);
             });
         }, "profile-photo-decode").start();
     }
 
-    private void withStatements(Bitmap cut) {
+    private void withStatements(List<Bitmap> cuts) {
         if (statements == null) statements = new GroupsMediaPicker(this, "post", null, null, a.getString(R.string.pf_photos));
-        statements.withConsent(() -> upload(cut, statements.consentId()));
+        statements.withConsent(() -> uploadAll(new ArrayList<>(cuts), statements.consentId()));
     }
 
-    private void upload(Bitmap cut, String consentId) {
-        if (consentId == null) return;
-        sending.add(cut);
+    /** One after another, so the photos keep the order they were picked in. */
+    private void uploadAll(List<Bitmap> cuts, String consentId) {
+        if (consentId == null || cuts.isEmpty()) return;
+        sending.addAll(cuts);
         drawGrid();
+        uploadNext(cuts, consentId);
+    }
+
+    private void uploadNext(List<Bitmap> cuts, String consentId) {
+        if (cuts.isEmpty() || !alive) return;
+        upload(cuts.remove(0), consentId, () -> uploadNext(cuts, consentId));
+    }
+
+    private void upload(Bitmap cut, String consentId, Runnable then) {
+        if (consentId == null) return;
         GroupsApi gapi = api;
         ProfileApi p = papi;
         new Thread(() -> {
@@ -476,8 +513,11 @@ final class ProfileEdit extends GroupsScreen {
                 if (!alive || a.isDestroyed()) return;
                 sending.remove(cut);
                 if (e != null && "CONSENT_REQUIRED".equals(e.code) && statements != null) statements.forgetConsent();
-                if (ps != null) photosChanged(ps);
-                else { drawGrid(); ui.toast(bad ? a.getString(R.string.cm_err_file) : error(ui, e)); }
+                if (ps != null) { photosChanged(ps); then.run(); }
+                else {     // stop here: the rest would most likely fail the same way
+                    sending.clear();
+                    drawGrid(); ui.toast(bad ? a.getString(R.string.cm_err_file) : error(ui, e));
+                }
             });
         }, "profile-photo-upload").start();
     }

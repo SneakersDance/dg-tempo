@@ -1415,4 +1415,8 @@
     <string name="dc_within_km">%1$d किमी के अंदर</string>
     <string name="dc_distance_note">दूरी सिर्फ़ तभी लागू होती है जब आप अपनी लोकेशन शेयर कर रहे हों (आस-पास)।</string>
     <string name="dc_no_members">कोई सदस्य नहीं मिला।</string>
+    <string name="dc_setup_title">अपनी प्रोफ़ाइल तैयार करें</string>
+    <string name="dc_setup_body">6 तक फ़ोटो और कुछ जानकारी जोड़ें ताकि दूसरे सदस्य आपको यहाँ खोज सकें।</string>
+    <string name="dc_empty_grow">अभी दिखाने के लिए कोई प्रोफ़ाइल नहीं है। जैसे-जैसे और लोग जुड़ेंगे, आप स्वाइप करके उन्हें खोज पाएँगे और उनसे बात कर पाएँगे। तब तक अपनी प्रोफ़ाइल तैयार कर लें।</string>
+    <string name="dc_signed_out">दूसरे सदस्यों को खोजने, उनकी प्रोफ़ाइल स्वाइप करने और बातचीत शुरू करने के लिए लॉग इन करें।</string>
 </resources>

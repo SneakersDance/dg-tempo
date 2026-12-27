@@ -304,11 +304,12 @@
     <include layout="@layout/tab_me" android:id="@+id/pageMe" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
 </LinearLayout>
 
-<!-- the app's sections: Session, Videos, Groups, Messages, Me -->
+<!-- the app's sections: Session, Videos, Discover, Messages, Me -->
 <LinearLayout android:id="@+id/tabBar" android:layout_width="match_parent" android:layout_height="60dp" android:orientation="horizontal" android:baselineAligned="false" android:background="@color/panel">
     <LinearLayout android:id="@+id/tabSession" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_session"/><TextView style="@style/TabText" android:text="@string/tab_session"/></LinearLayout>
     <LinearLayout android:id="@+id/tabVideos" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_videos"/><TextView style="@style/TabText" android:text="@string/tab_videos"/></LinearLayout>
-    <LinearLayout android:id="@+id/tabGroups" style="@style/TabItem" android:visibility="gone"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_groups"/><TextView style="@style/TabText" android:text="@string/tab_groups"/></LinearLayout>
+    <!-- Discover (swipe profiles) sits where Groups was; Groups is a row on Me (2026-12-27). Ids kept. -->
+    <LinearLayout android:id="@+id/tabGroups" style="@style/TabItem" android:visibility="gone"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_discover"/><TextView style="@style/TabText" android:text="@string/dc_title"/></LinearLayout>
     <LinearLayout android:id="@+id/tabMessages" style="@style/TabItem" android:visibility="gone"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_messages"/><TextView style="@style/TabText" android:text="@string/tab_messages"/></LinearLayout>
     <LinearLayout android:id="@+id/tabMe" style="@style/TabItem"><ImageView style="@style/TabIcon" android:src="@drawable/ic_tab_me"/><TextView style="@style/TabText" android:text="@string/tab_me"/></LinearLayout>
 </LinearLayout>

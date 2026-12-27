@@ -1420,4 +1420,8 @@
     <string name="dc_within_km">Até %1$d km</string>
     <string name="dc_distance_note">A distância só vale enquanto você compartilha sua localização (Por perto).</string>
     <string name="dc_no_members">Nenhum membro encontrado.</string>
+    <string name="dc_setup_title">Configure seu perfil</string>
+    <string name="dc_setup_body">Adicione até 6 fotos e alguns detalhes para que outros membros possam descobrir você aqui.</string>
+    <string name="dc_empty_grow">Ainda não há perfis para mostrar. À medida que mais pessoas se cadastrarem, você poderá deslizar para descobri-las e conversar. Enquanto isso, configure seu próprio perfil.</string>
+    <string name="dc_signed_out">Entre para descobrir outros membros, deslizar pelos perfis e começar a conversar.</string>
 </resources>
