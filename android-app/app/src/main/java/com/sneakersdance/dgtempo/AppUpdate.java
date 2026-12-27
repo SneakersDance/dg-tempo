@@ -85,8 +85,10 @@ final class AppUpdate {
                 .show();
         Handler ui = new Handler(Looper.getMainLooper());
         File f = new File(new File(a.getCacheDir(), "update"), "dg-tempo.apk");
+        String from = myVersion(a);
+        String token = Session.get(a).token();
         new Thread(() -> {
-            int res = download(f, cancelled, (done, total) -> ui.post(() -> {
+            int res = download(f, from, token, cancelled, (done, total) -> ui.post(() -> {
                 if (total <= 0) { pct.setText(mb(done)); return; }
                 bar.setIndeterminate(false);
                 int p = (int) (done * 100 / total);
@@ -108,16 +110,27 @@ final class AppUpdate {
     private static final int OK = 0, FAILED = 1, CANCELLED = 2, BAD = 3;
     interface Progress { void on(long done, long total); }
 
-    private static int download(File f, boolean[] cancelled, Progress p) {
+    /** This build's version name, sent with the download so the website counts "updated from". */
+    private static String myVersion(Context c) {
+        try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (Exception e) { return null; }
+    }
+
+    /**
+     * The website counts each download in its analytics as an in-app update: ?from= is this version, the
+     * bearer token (when signed in) says who. Android drops the Authorization header on the redirect to the Blob host.
+     */
+    private static int download(File f, String from, String token, boolean[] cancelled, Progress p) {
         HttpURLConnection c = null;
         File dir = f.getParentFile();
         if (dir != null) dir.mkdirs();
         try {
-            c = (HttpURLConnection) new URL(APK).openConnection();
+            String url = APK + (from == null ? "" : "?from=" + java.net.URLEncoder.encode(from, "UTF-8"));
+            c = (HttpURLConnection) new URL(url).openConnection();
             c.setConnectTimeout(10_000); c.setReadTimeout(30_000);
             c.setUseCaches(false);
             c.setInstanceFollowRedirects(true);                    // latest.apk → the Blob file, https to https
             c.setRequestProperty("User-Agent", "DGTempo");
+            if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
             if (c.getResponseCode() != 200) return FAILED;
             long total = c.getContentLengthLong(), done = 0, shown = -1;
             try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(f)) {
