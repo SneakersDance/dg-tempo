@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">Diğer üyelerin seni burada keşfedebilmesi için 6’ya kadar fotoğraf ve birkaç bilgi ekle.</string>
     <string name="dc_empty_grow">Henüz gösterilecek profil yok. Daha çok kişi kaydoldukça kaydırarak onları keşfedebilir ve konuşabilirsin. Bu arada kendi profilini oluştur.</string>
     <string name="dc_signed_out">Diğer üyeleri keşfetmek, profillerini kaydırmak ve sohbete başlamak için giriş yap.</string>
+    <string name="upd_title">Güncelleme var</string>
+    <string name="upd_body">DG Tempo %1$s çıktı (sizde %2$s var). Şimdi güncellensin mi? Burada indirilir, ardından Android kurulumu onaylamanızı ister.</string>
+    <string name="upd_now">Güncelle</string>
+    <string name="upd_skip">Bu sürümü atla</string>
+    <string name="upd_downloading">Güncelleme indiriliyor…</string>
+    <string name="upd_stop_first">Güncellemeden önce oturumu durdurun: kurulum uygulamayı kapatır.</string>
+    <string name="upd_failed">Güncelleme indirilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="upd_bad">İndirilen dosya daha yeni bir DG Tempo değil. Daha sonra tekrar deneyin.</string>
+    <string name="upd_allow">DG Tempo’dan yüklemeye izin verin, ardından güncellemeyi bitirmek için geri dönün.</string>
 </resources>

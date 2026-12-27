@@ -136,6 +136,31 @@ final class LocationShare {
         d.show();
     }
 
+    /**
+     * The "Share my location" checkbox with its help text, in `box` (Discover's Filters since
+     * 2026-12-27). `changed` gets the new state after a successful switch.
+     */
+    static void addSwitch(GroupsScreen s, android.widget.LinearLayout box, Consumer<Boolean> changed) {
+        Activity a = s.a;
+        android.widget.CheckBox cb = s.ui.check(box, a.getString(R.string.so_share_location));
+        if (cb.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams)
+            ((android.view.ViewGroup.MarginLayoutParams) cb.getLayoutParams()).topMargin = s.ui.dp(16);
+        cb.setChecked(isOn(a));
+        s.ui.muted(box, a.getString(R.string.so_share_location_help));
+        boolean[] quiet = {false}, state = {isOn(a)};
+        Consumer<Boolean> show = on -> {
+            quiet[0] = true; cb.setChecked(on); quiet[0] = false; cb.setEnabled(true);
+            if (on != state[0]) { state[0] = on; if (changed != null) changed.accept(on); }
+        };
+        cb.setOnCheckedChangeListener((v, on) -> {
+            if (quiet[0]) return;
+            cb.setEnabled(false);
+            if (on) turnOn(s, show); else turnOff(s, show);
+        });
+        SocialApi api = s.social();
+        s.run(api::sharing, st -> { setOn(a, st.on); state[0] = st.on; quiet[0] = true; cb.setChecked(st.on); quiet[0] = false; }, e -> {});
+    }
+
     /** Off at once: no more pings; the history stays for the admins. */
     static void turnOff(GroupsScreen s, Consumer<Boolean> result) {
         SocialApi api = s.social();

@@ -1422,4 +1422,13 @@
     <string name="dc_setup_body">Add up to 6 photos and a few details so other members can discover you here.</string>
     <string name="dc_empty_grow">No profiles to show yet. As more people sign up, you’ll be able to swipe to discover them and talk to them. Meanwhile, set up your own profile.</string>
     <string name="dc_signed_out">Log in to discover other members, swipe through their profiles and start talking.</string>
+    <string name="upd_title">Update available</string>
+    <string name="upd_body">DG Tempo %1$s is out (you have %2$s). Update now? It downloads here and Android asks you to confirm the install.</string>
+    <string name="upd_now">Update</string>
+    <string name="upd_skip">Skip this version</string>
+    <string name="upd_downloading">Downloading the update…</string>
+    <string name="upd_stop_first">Stop the session before updating: installing closes the app.</string>
+    <string name="upd_failed">Couldn’t download the update. Try again later.</string>
+    <string name="upd_bad">The download isn’t a newer DG Tempo. Try again later.</string>
+    <string name="upd_allow">Allow installs from DG Tempo, then come back to finish the update.</string>
 </resources>

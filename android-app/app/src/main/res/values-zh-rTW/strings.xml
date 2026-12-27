@@ -1414,4 +1414,13 @@
     <string name="dc_setup_body">加入最多 6 張照片和一些資訊，讓其他會員能在這裡發現你。</string>
     <string name="dc_empty_grow">目前還沒有可顯示的檔案。隨著更多人註冊，你就能滑動發現他們並和他們聊天。在此之前，先完善你自己的檔案吧。</string>
     <string name="dc_signed_out">登入後即可發現其他會員、滑動瀏覽他們的檔案並開始聊天。</string>
+    <string name="upd_title">有新版本</string>
+    <string name="upd_body">DG Tempo %1$s 已推出（你的是 %2$s）。現在更新嗎？會在應用程式內下載，然後由 Android 請你確認安裝。</string>
+    <string name="upd_now">更新</string>
+    <string name="upd_skip">略過此版本</string>
+    <string name="upd_downloading">正在下載更新…</string>
+    <string name="upd_stop_first">請先停止本次工作階段再更新：安裝會關閉應用程式。</string>
+    <string name="upd_failed">無法下載更新，請稍後再試。</string>
+    <string name="upd_bad">下載的檔案不是較新版本的 DG Tempo，請稍後再試。</string>
+    <string name="upd_allow">請允許 DG Tempo 安裝應用程式，然後返回完成更新。</string>
 </resources>

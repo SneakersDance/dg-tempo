@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pictures taken with the camera for a group post or message (GroupsMediaPicker) -->
+<!-- Pictures taken with the camera for a group post or message (GroupsMediaPicker), and the
+     downloaded update handed to the installer (AppUpdate) -->
 <paths>
     <cache-path name="camera" path="camera/" />
+    <cache-path name="update" path="update/" />
 </paths>

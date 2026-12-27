@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">Ƙara hotuna har 6 da wasu bayanai don sauran mambobi su gano ka a nan.</string>
     <string name="dc_empty_grow">Babu bayanan da za a nuna tukuna. Yayin da ƙarin mutane ke shiga, za ka iya zamewa don gano su ka yi magana da su. Kafin nan, shirya naka bayanan.</string>
     <string name="dc_signed_out">Shiga don gano sauran mambobi, zamewa cikin bayanansu da fara magana.</string>
+    <string name="upd_title">Akwai sabuntawa</string>
+    <string name="upd_body">DG Tempo %1$s ya fito (kana da %2$s). Sabunta yanzu? Za a sauke shi a nan, sannan Android za ta tambaye ka ka tabbatar da shigarwa.</string>
+    <string name="upd_now">Sabunta</string>
+    <string name="upd_skip">Tsallake wannan sigar</string>
+    <string name="upd_downloading">Ana sauke sabuntawa…</string>
+    <string name="upd_stop_first">Dakatar da zaman kafin sabuntawa: shigarwa tana rufe manhajar.</string>
+    <string name="upd_failed">Ba a iya sauke sabuntawar ba. Sake gwadawa daga baya.</string>
+    <string name="upd_bad">Abin da aka sauke ba sabon DG Tempo ba ne. Sake gwadawa daga baya.</string>
+    <string name="upd_allow">Ba da izinin shigarwa daga DG Tempo, sannan ka dawo don kammala sabuntawar.</string>
 </resources>

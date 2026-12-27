@@ -16,7 +16,6 @@ final class MessagesSettings extends GroupsScreen {
 
     @Override void load() {
         Push.addSwitch(ui, body);
-        if (GroupsTab.nearbyOn) location();
         LinearLayout prefs = ui.vertical();
         body.addView(prefs);
         View sp = spinner(prefs);
@@ -39,23 +38,6 @@ final class MessagesSettings extends GroupsScreen {
                             () -> act(() -> api.unblock(b.profile.id), null)));
             }
         }, e -> failed(blocked, e));
-    }
-
-    /** "Share my location" (Nearby): the explainer and the permission before it turns on. */
-    private void location() {
-        ui.section(body, a.getString(R.string.so_nearby));
-        android.widget.CheckBox box = ui.check(body, a.getString(R.string.so_share_location));
-        box.setChecked(LocationShare.isOn(a));
-        ui.muted(body, a.getString(R.string.so_share_location_help));
-        boolean[] quiet = {false};
-        java.util.function.Consumer<Boolean> show = on -> { quiet[0] = true; box.setChecked(on); quiet[0] = false; box.setEnabled(true); };
-        box.setOnCheckedChangeListener((v, on) -> {
-            if (quiet[0]) return;
-            box.setEnabled(false);
-            if (on) LocationShare.turnOn(this, show); else LocationShare.turnOff(this, show);
-        });
-        SocialApi api = social();
-        run(api::sharing, st -> { LocationShare.setOn(a, st.on); show.accept(st.on); }, e -> {});
     }
 
     private void prefs(LinearLayout box, GroupsApi.MessagePrefs p) {

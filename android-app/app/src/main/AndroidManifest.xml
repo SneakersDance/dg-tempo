@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- update check on the Settings page, and the second screen's server on the local network (ML Kit's manifest asks for this permission too) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- in-app updates (AppUpdate): hands our own downloaded APK to Android's installer, which asks the member -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
