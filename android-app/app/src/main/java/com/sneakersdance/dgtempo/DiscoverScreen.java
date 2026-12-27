@@ -196,7 +196,18 @@ final class DiscoverScreen extends GroupsScreen {
 
     private void editProfile() { tab.push(new ProfileEdit(tab)); }
 
-    @Override void onReturn() { stale = false; if (papi != null) checkSetup(); }
+    /**
+     * Back on the tab (or the app back in front): an empty deck asks again (2026-12-27). It used to
+     * stay empty until the app restarted, so someone who opened Discover while nobody was eligible
+     * kept seeing no one after members joined.
+     */
+    @Override void onReturn() {
+        stale = false;
+        if (papi == null) return;
+        if (deck.isEmpty() && !fetching && !closed && !animating) load(); else checkSetup();
+    }
+
+    @Override void onForeground() { if (papi != null && deck.isEmpty() && !fetching && !closed && !animating) load(); }
 
     private void fetch() {
         if (fetching || !more || closed) return;
