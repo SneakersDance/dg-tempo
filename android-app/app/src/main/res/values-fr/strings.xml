@@ -1424,4 +1424,13 @@
     <string name="dc_setup_body">Ajoutez jusqu’à 6 photos et quelques infos pour que les autres membres puissent vous découvrir ici.</string>
     <string name="dc_empty_grow">Aucun profil à afficher pour l’instant. À mesure que d’autres personnes s’inscrivent, vous pourrez balayer pour les découvrir et leur parler. En attendant, complétez votre propre profil.</string>
     <string name="dc_signed_out">Connectez-vous pour découvrir d’autres membres, faire défiler leurs profils et commencer à discuter.</string>
+    <string name="upd_title">Mise à jour disponible</string>
+    <string name="upd_body">DG Tempo %1$s est sorti (vous avez %2$s). Mettre à jour maintenant ? Le téléchargement se fait ici, puis Android vous demande de confirmer l’installation.</string>
+    <string name="upd_now">Mettre à jour</string>
+    <string name="upd_skip">Ignorer cette version</string>
+    <string name="upd_downloading">Téléchargement de la mise à jour…</string>
+    <string name="upd_stop_first">Arrêtez la session avant la mise à jour : l’installation ferme l’app.</string>
+    <string name="upd_failed">Impossible de télécharger la mise à jour. Réessayez plus tard.</string>
+    <string name="upd_bad">Le fichier téléchargé n’est pas un DG Tempo plus récent. Réessayez plus tard.</string>
+    <string name="upd_allow">Autorisez les installations depuis DG Tempo, puis revenez pour terminer la mise à jour.</string>
 </resources>

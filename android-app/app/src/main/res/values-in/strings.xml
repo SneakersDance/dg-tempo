@@ -1414,4 +1414,13 @@
     <string name="dc_setup_body">Tambahkan hingga 6 foto dan beberapa detail agar anggota lain bisa menemukan Anda di sini.</string>
     <string name="dc_empty_grow">Belum ada profil untuk ditampilkan. Seiring makin banyak orang mendaftar, Anda bisa menggeser untuk menemukan mereka dan mengobrol. Sementara itu, siapkan profil Anda sendiri.</string>
     <string name="dc_signed_out">Masuk untuk menemukan anggota lain, menggeser profil mereka, dan mulai mengobrol.</string>
+    <string name="upd_title">Pembaruan tersedia</string>
+    <string name="upd_body">DG Tempo %1$s sudah rilis (Anda punya %2$s). Perbarui sekarang? Diunduh di sini, lalu Android meminta Anda mengonfirmasi pemasangan.</string>
+    <string name="upd_now">Perbarui</string>
+    <string name="upd_skip">Lewati versi ini</string>
+    <string name="upd_downloading">Mengunduh pembaruan…</string>
+    <string name="upd_stop_first">Hentikan sesi sebelum memperbarui: pemasangan menutup aplikasi.</string>
+    <string name="upd_failed">Tidak dapat mengunduh pembaruan. Coba lagi nanti.</string>
+    <string name="upd_bad">Unduhan ini bukan DG Tempo yang lebih baru. Coba lagi nanti.</string>
+    <string name="upd_allow">Izinkan pemasangan dari DG Tempo, lalu kembali untuk menyelesaikan pembaruan.</string>
 </resources>

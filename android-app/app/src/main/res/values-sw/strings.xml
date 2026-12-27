@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">Ongeza hadi picha 6 na maelezo machache ili wanachama wengine wakugundue hapa.</string>
     <string name="dc_empty_grow">Bado hakuna wasifu wa kuonyesha. Watu wengi zaidi wanapojiunga, utaweza kutelezesha ili kuwagundua na kuzungumza nao. Kwa sasa, andaa wasifu wako.</string>
     <string name="dc_signed_out">Ingia ili kugundua wanachama wengine, kutelezesha wasifu wao na kuanza kuzungumza.</string>
+    <string name="upd_title">Sasisho linapatikana</string>
+    <string name="upd_body">DG Tempo %1$s imetoka (una %2$s). Sasisha sasa? Itapakuliwa hapa, kisha Android itakuomba uthibitishe usakinishaji.</string>
+    <string name="upd_now">Sasisha</string>
+    <string name="upd_skip">Ruka toleo hili</string>
+    <string name="upd_downloading">Inapakua sasisho…</string>
+    <string name="upd_stop_first">Simamisha kipindi kabla ya kusasisha: kusakinisha hufunga programu.</string>
+    <string name="upd_failed">Imeshindwa kupakua sasisho. Jaribu tena baadaye.</string>
+    <string name="upd_bad">Faili iliyopakuliwa si DG Tempo mpya zaidi. Jaribu tena baadaye.</string>
+    <string name="upd_allow">Ruhusu usakinishaji kutoka DG Tempo, kisha urudi kukamilisha sasisho.</string>
 </resources>

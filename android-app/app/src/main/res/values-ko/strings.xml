@@ -1414,4 +1414,13 @@
     <string name="dc_setup_body">사진을 최대 6장과 몇 가지 정보를 추가하면 다른 멤버가 여기서 당신을 발견할 수 있어요.</string>
     <string name="dc_empty_grow">아직 보여줄 프로필이 없어요. 가입하는 사람이 늘어나면 스와이프로 그들을 발견하고 대화할 수 있어요. 그동안 내 프로필을 설정해 두세요.</string>
     <string name="dc_signed_out">로그인하고 다른 멤버를 발견하고, 프로필을 스와이프하고, 대화를 시작하세요.</string>
+    <string name="upd_title">업데이트 가능</string>
+    <string name="upd_body">DG Tempo %1$s 버전이 나왔습니다(현재 %2$s). 지금 업데이트할까요? 앱에서 다운로드한 뒤 Android가 설치 확인을 요청합니다.</string>
+    <string name="upd_now">업데이트</string>
+    <string name="upd_skip">이 버전 건너뛰기</string>
+    <string name="upd_downloading">업데이트 다운로드 중…</string>
+    <string name="upd_stop_first">업데이트 전에 세션을 중지하세요. 설치하면 앱이 닫힙니다.</string>
+    <string name="upd_failed">업데이트를 다운로드하지 못했습니다. 나중에 다시 시도하세요.</string>
+    <string name="upd_bad">다운로드한 파일이 더 새로운 DG Tempo가 아닙니다. 나중에 다시 시도하세요.</string>
+    <string name="upd_allow">DG Tempo의 설치를 허용한 뒤 돌아와서 업데이트를 마치세요.</string>
 </resources>

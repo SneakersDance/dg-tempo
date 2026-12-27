@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">تا ۶ عکس و چند جزئیات اضافه کن تا اعضای دیگر بتوانند اینجا تو را پیدا کنند.</string>
     <string name="dc_empty_grow">هنوز پروفایلی برای نمایش نیست. با ثبت‌نام افراد بیشتر، می‌توانی با کشیدن کارت‌ها آن‌ها را پیدا کنی و با آن‌ها گفتگو کنی. تا آن موقع پروفایل خودت را کامل کن.</string>
     <string name="dc_signed_out">وارد شو تا اعضای دیگر را پیدا کنی، پروفایل‌هایشان را ورق بزنی و گفتگو را شروع کنی.</string>
+    <string name="upd_title">به‌روزرسانی موجود است</string>
+    <string name="upd_body">DG Tempo %1$s منتشر شد (نسخهٔ شما %2$s). الان به‌روزرسانی شود؟ همین‌جا دانلود می‌شود و Android برای نصب از شما تأیید می‌گیرد.</string>
+    <string name="upd_now">به‌روزرسانی</string>
+    <string name="upd_skip">رد کردن این نسخه</string>
+    <string name="upd_downloading">در حال دانلود به‌روزرسانی…</string>
+    <string name="upd_stop_first">پیش از به‌روزرسانی جلسه را متوقف کنید: نصب، برنامه را می‌بندد.</string>
+    <string name="upd_failed">دانلود به‌روزرسانی ممکن نشد. بعداً دوباره امتحان کنید.</string>
+    <string name="upd_bad">فایل دانلودشده نسخهٔ جدیدتری از DG Tempo نیست. بعداً دوباره امتحان کنید.</string>
+    <string name="upd_allow">نصب از DG Tempo را مجاز کنید، سپس برای تکمیل به‌روزرسانی برگردید.</string>
 </resources>

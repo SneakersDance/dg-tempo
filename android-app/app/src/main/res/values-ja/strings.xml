@@ -1414,4 +1414,13 @@
     <string name="dc_setup_body">写真を最大 6 枚と少しの情報を追加すると、ほかのメンバーがここであなたを見つけられます。</string>
     <string name="dc_empty_grow">まだ表示できるプロフィールがありません。登録する人が増えると、スワイプして見つけて話せるようになります。その間に自分のプロフィールを設定しましょう。</string>
     <string name="dc_signed_out">ログインすると、ほかのメンバーを見つけ、プロフィールをスワイプして話しかけられます。</string>
+    <string name="upd_title">アップデートがあります</string>
+    <string name="upd_body">DG Tempo %1$s が公開されました（現在 %2$s）。今すぐ更新しますか？ アプリ内でダウンロードし、インストールは Android が確認します。</string>
+    <string name="upd_now">更新する</string>
+    <string name="upd_skip">このバージョンをスキップ</string>
+    <string name="upd_downloading">アップデートをダウンロード中…</string>
+    <string name="upd_stop_first">更新する前にセッションを停止してください。インストールするとアプリが閉じます。</string>
+    <string name="upd_failed">アップデートをダウンロードできませんでした。後でもう一度お試しください。</string>
+    <string name="upd_bad">ダウンロードしたファイルは新しい DG Tempo ではありません。後でもう一度お試しください。</string>
+    <string name="upd_allow">DG Tempo からのインストールを許可してから、戻って更新を完了してください。</string>
 </resources>

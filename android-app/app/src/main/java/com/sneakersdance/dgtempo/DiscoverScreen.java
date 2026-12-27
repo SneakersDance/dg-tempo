@@ -84,7 +84,7 @@ final class DiscoverScreen extends GroupsScreen {
         ((LinearLayout.LayoutParams) filters.getLayoutParams()).setMarginEnd(0);
         root.addView(top);
 
-        // Guide newcomers to their own profile first (2026-12-27): without photos nobody sees them here.
+        // Guide newcomers to their own profile first (2026-12-27): photos make their card worth a right swipe.
         setup = ui.vertical();
         setup.setBackgroundResource(R.drawable.bg_card);
         setup.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
@@ -270,6 +270,7 @@ final class DiscoverScreen extends GroupsScreen {
         pager.setBackground(null);
         pager.set(c.photos);
         card.addView(pager, new FrameLayout.LayoutParams(-1, -1));
+        if (c.photos == null || c.photos.isEmpty()) noPhotos(card, c.profile);   // everyone is in the deck, photos or not
 
         View shade = new View(a);
         shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xE6000000, 0x00000000}));
@@ -310,6 +311,33 @@ final class DiscoverScreen extends GroupsScreen {
         card.setContentDescription(name);
         if (top) drag(card, pager, info, c, like, nope);
         return card;
+    }
+
+    /** No pictures yet: an initial and the @handle, big, in the middle; a tap anywhere opens the profile. */
+    private void noPhotos(FrameLayout card, GroupsApi.Profile p) {
+        LinearLayout mid = ui.vertical();
+        mid.setGravity(Gravity.CENTER);
+        String handle = p.handle == null ? "" : p.handle;
+        String first = p.name != null && !p.name.isEmpty() ? p.name : handle;
+        TextView initial = new TextView(a);
+        initial.setText(first.isEmpty() ? "?" : first.substring(0, first.offsetByCodePoints(0, 1)).toUpperCase(java.util.Locale.ROOT));
+        initial.setTextSize(40); initial.setTypeface(null, Typeface.BOLD); initial.setTextColor(0xFFD4D4D8);
+        initial.setGravity(Gravity.CENTER);
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL); circle.setColor(0xFF27272A);
+        initial.setBackground(circle);
+        mid.addView(initial, new LinearLayout.LayoutParams(ui.dp(96), ui.dp(96)));
+        if (!handle.isEmpty()) {
+            TextView h = new TextView(a);
+            h.setText("@" + handle);
+            h.setTextSize(22); h.setTypeface(null, Typeface.BOLD); h.setTextColor(Color.WHITE);
+            h.setGravity(Gravity.CENTER);
+            h.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), 0);
+            mid.addView(h);
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER);
+        lp.bottomMargin = ui.dp(120);                       // clear of the name and details at the bottom
+        card.addView(mid, lp);
     }
 
     private TextView stamp(FrameLayout card, int text, int color, float rot, int gravity) {
@@ -359,7 +387,7 @@ final class DiscoverScreen extends GroupsScreen {
                         float dx = e.getRawX() - x0, vx = 0;
                         if (vt != null) { vt.addMovement(e); vt.computeCurrentVelocity(1000); vx = vt.getXVelocity(); vt.recycle(); vt = null; }
                         if (!dragging) {
-                            if (e.getY() >= info.getTop()) profile(c); else pager.tap(e.getX());
+                            if (e.getY() >= info.getTop() || c.photos == null || c.photos.isEmpty()) profile(c); else pager.tap(e.getX());
                             v.performClick();
                             return true;
                         }
@@ -489,7 +517,11 @@ final class DiscoverScreen extends GroupsScreen {
         Runnable[] draw = new Runnable[1];
         draw[0] = () -> { chipBox.removeAllViews(); ui.chips(chipBox, values, labels, String.valueOf(km[0]), v -> { km[0] = Integer.parseInt(v); draw[0].run(); }); };
         draw[0].run();
-        if (!LocationShare.isOn(a)) ui.muted(box, a.getString(R.string.dc_distance_note)).setPadding(0, ui.dp(8), 0, 0);
+        TextView note = ui.muted(box, a.getString(R.string.dc_distance_note));
+        note.setPadding(0, ui.dp(8), 0, 0);
+        note.setVisibility(LocationShare.isOn(a) ? View.GONE : View.VISIBLE);
+        // "Share my location" lives here (2026-12-27, was in Messages settings): it decides "nearest first".
+        if (GroupsTab.nearbyOn) LocationShare.addSwitch(this, box, on -> { note.setVisibility(on ? View.GONE : View.VISIBLE); reload(); });
         new AlertDialog.Builder(a).setTitle(R.string.dc_filters).setView(hold[0])
                 .setPositiveButton(R.string.li_filter_apply, (d, w) -> {
                     int min = Math.min(lo.getValue(), hi.getValue()), max = Math.max(lo.getValue(), hi.getValue());

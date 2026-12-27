@@ -1429,4 +1429,13 @@
     <string name="dc_setup_body">Добавьте до 6 фото и пару деталей, чтобы другие участники могли найти вас здесь.</string>
     <string name="dc_empty_grow">Пока некого показать. Когда зарегистрируется больше людей, вы сможете листать, находить их и общаться. А пока заполните свой профиль.</string>
     <string name="dc_signed_out">Войдите, чтобы находить других участников, листать их профили и начинать общение.</string>
+    <string name="upd_title">Доступно обновление</string>
+    <string name="upd_body">Вышел DG Tempo %1$s (у вас %2$s). Обновить сейчас? Файл скачается здесь, а Android попросит подтвердить установку.</string>
+    <string name="upd_now">Обновить</string>
+    <string name="upd_skip">Пропустить эту версию</string>
+    <string name="upd_downloading">Загрузка обновления…</string>
+    <string name="upd_stop_first">Остановите сеанс перед обновлением: установка закрывает приложение.</string>
+    <string name="upd_failed">Не удалось скачать обновление. Попробуйте позже.</string>
+    <string name="upd_bad">Скачанный файл — не более новая версия DG Tempo. Попробуйте позже.</string>
+    <string name="upd_allow">Разрешите установку из DG Tempo и вернитесь, чтобы завершить обновление.</string>
 </resources>

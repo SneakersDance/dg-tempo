@@ -1424,4 +1424,13 @@
     <string name="dc_setup_body">Añade hasta 6 fotos y algunos datos para que otros miembros puedan descubrirte aquí.</string>
     <string name="dc_empty_grow">Todavía no hay perfiles que mostrar. A medida que se registre más gente, podrás deslizar para descubrirlos y hablar con ellos. Mientras tanto, configura tu propio perfil.</string>
     <string name="dc_signed_out">Inicia sesión para descubrir a otros miembros, deslizar por sus perfiles y empezar a hablar.</string>
+    <string name="upd_title">Actualización disponible</string>
+    <string name="upd_body">Ya está DG Tempo %1$s (tienes %2$s). ¿Actualizar ahora? Se descarga aquí y Android te pide confirmar la instalación.</string>
+    <string name="upd_now">Actualizar</string>
+    <string name="upd_skip">Omitir esta versión</string>
+    <string name="upd_downloading">Descargando la actualización…</string>
+    <string name="upd_stop_first">Detén la sesión antes de actualizar: la instalación cierra la app.</string>
+    <string name="upd_failed">No se pudo descargar la actualización. Inténtalo más tarde.</string>
+    <string name="upd_bad">La descarga no es un DG Tempo más nuevo. Inténtalo más tarde.</string>
+    <string name="upd_allow">Permite las instalaciones desde DG Tempo y vuelve para terminar la actualización.</string>
 </resources>

@@ -1414,4 +1414,13 @@
     <string name="dc_setup_body">Thêm tối đa 6 ảnh và vài thông tin để các thành viên khác có thể khám phá bạn ở đây.</string>
     <string name="dc_empty_grow">Chưa có hồ sơ nào để hiển thị. Khi có thêm người đăng ký, bạn sẽ có thể vuốt để khám phá và trò chuyện với họ. Trong lúc chờ, hãy thiết lập hồ sơ của bạn.</string>
     <string name="dc_signed_out">Đăng nhập để khám phá các thành viên khác, vuốt xem hồ sơ và bắt đầu trò chuyện.</string>
+    <string name="upd_title">Có bản cập nhật</string>
+    <string name="upd_body">DG Tempo %1$s đã ra (bạn đang dùng %2$s). Cập nhật ngay? Tệp tải về ngay tại đây và Android sẽ hỏi bạn xác nhận cài đặt.</string>
+    <string name="upd_now">Cập nhật</string>
+    <string name="upd_skip">Bỏ qua phiên bản này</string>
+    <string name="upd_downloading">Đang tải bản cập nhật…</string>
+    <string name="upd_stop_first">Hãy dừng phiên trước khi cập nhật: cài đặt sẽ đóng ứng dụng.</string>
+    <string name="upd_failed">Không tải được bản cập nhật. Hãy thử lại sau.</string>
+    <string name="upd_bad">Tệp đã tải không phải DG Tempo mới hơn. Hãy thử lại sau.</string>
+    <string name="upd_allow">Hãy cho phép cài đặt từ DG Tempo, rồi quay lại để hoàn tất cập nhật.</string>
 </resources>

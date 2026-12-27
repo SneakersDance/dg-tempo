@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">Füge bis zu 6 Fotos und ein paar Angaben hinzu, damit andere Mitglieder dich hier entdecken können.</string>
     <string name="dc_empty_grow">Noch keine Profile zum Anzeigen. Sobald sich mehr Leute anmelden, kannst du wischen, um sie zu entdecken und mit ihnen zu schreiben. Richte in der Zwischenzeit dein eigenes Profil ein.</string>
     <string name="dc_signed_out">Melde dich an, um andere Mitglieder zu entdecken, durch ihre Profile zu wischen und ins Gespräch zu kommen.</string>
+    <string name="upd_title">Update verfügbar</string>
+    <string name="upd_body">DG Tempo %1$s ist da (du hast %2$s). Jetzt aktualisieren? Der Download läuft hier, dann fragt Android, ob installiert werden soll.</string>
+    <string name="upd_now">Aktualisieren</string>
+    <string name="upd_skip">Diese Version überspringen</string>
+    <string name="upd_downloading">Update wird geladen…</string>
+    <string name="upd_stop_first">Stoppe die Session vor dem Update: Die Installation schließt die App.</string>
+    <string name="upd_failed">Das Update konnte nicht geladen werden. Versuch es später noch einmal.</string>
+    <string name="upd_bad">Der Download ist kein neueres DG Tempo. Versuch es später noch einmal.</string>
+    <string name="upd_allow">Erlaube Installationen von DG Tempo und komm dann zurück, um das Update abzuschließen.</string>
 </resources>

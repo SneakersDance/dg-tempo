@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">Magdagdag ng hanggang 6 na larawan at ilang detalye para matuklasan ka ng ibang miyembro dito.</string>
     <string name="dc_empty_grow">Wala pang profile na maipapakita. Habang dumarami ang nagsa-sign up, makakapag-swipe ka para matuklasan sila at makausap. Samantala, ayusin muna ang sarili mong profile.</string>
     <string name="dc_signed_out">Mag-log in para matuklasan ang ibang miyembro, mag-swipe sa kanilang mga profile at magsimulang mag-usap.</string>
+    <string name="upd_title">May update</string>
+    <string name="upd_body">Labas na ang DG Tempo %1$s (%2$s ang nasa iyo). Mag-update ngayon? Dito ito mada-download at hihingin ng Android na kumpirmahin mo ang pag-install.</string>
+    <string name="upd_now">I-update</string>
+    <string name="upd_skip">Laktawan ang bersyong ito</string>
+    <string name="upd_downloading">Dina-download ang update…</string>
+    <string name="upd_stop_first">Ihinto muna ang session bago mag-update: isinasara ng pag-install ang app.</string>
+    <string name="upd_failed">Hindi ma-download ang update. Subukan ulit mamaya.</string>
+    <string name="upd_bad">Hindi mas bagong DG Tempo ang na-download. Subukan ulit mamaya.</string>
+    <string name="upd_allow">Payagan ang pag-install mula sa DG Tempo, saka bumalik para tapusin ang update.</string>
 </resources>

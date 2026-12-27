@@ -316,7 +316,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         } catch (Exception ignored) {}
         showPage(page);
         // The 18+ / Terms screen first, then the microphone prompt (so the two never stack).
-        LaunchAgreement.ask(this, () -> { Analytics.apply(this); requestPermissionsThenStart(); });
+        LaunchAgreement.ask(this, () -> { Analytics.apply(this); requestPermissionsThenStart(); launchUpdateCheck(); });
     }
 
     private void setupLanguageSpinner() {
@@ -415,6 +415,8 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         refreshPipParams();
         reportSelfWindow();
         reofferPhoneAudio();
+        AppUpdate.resume(this);                  // back from "Allow from this source"
+        if (updatePromptDue && !updateBusy()) { updatePromptDue = false; AppUpdate.prompt(this, latest, myVersion, this::updateBusy); }
     }
 
     /** The system ended the phone-audio share (Android 15: every screen lock): ask for it again right away. */
@@ -1061,10 +1063,32 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         if (old) {
             b.setText(Lang.str(this, R.string.update_available, latest));
             b.setOnClickListener(v -> {
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.SITE))); }
-                catch (android.content.ActivityNotFoundException e) { note(UpdateCheck.SITE); }
+                AppUpdate.start(this, this::updateBusy);       // downloads in the app, then Android's installer
             });
         }
+    }
+
+    private static boolean launchChecked;          // once per app start
+    private boolean updatePromptDue;               // the modal waits for onResume (a permission prompt was up) and for STOP
+
+    /** Installing closes the app: no update while a session is armed. */
+    private boolean updateBusy() { return svc != null && svc.armed; }
+
+    /** On launch: ask the site for the newest version and offer it in a modal (AppUpdate). */
+    private void launchUpdateCheck() {
+        if (launchChecked || AppUpdate.isDevBuild(myVersion)) return;
+        launchChecked = true;
+        new Thread(() -> {
+            String v = UpdateCheck.fetch();
+            runOnUiThread(() -> {
+                if (v == null || isDestroyed()) return;
+                latest = v; latestAt = android.os.SystemClock.elapsedRealtime();
+                if (!AppUpdate.shouldPrompt(this, v, myVersion)) return;
+                boolean resumed = getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED);
+                if (resumed && !updateBusy()) AppUpdate.prompt(this, v, myVersion, this::updateBusy);
+                else updatePromptDue = true;
+            });
+        }, "update-launch").start();
     }
 
     private void checkUpdate() {

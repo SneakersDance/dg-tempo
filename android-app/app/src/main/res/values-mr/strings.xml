@@ -1419,4 +1419,13 @@
     <string name="dc_setup_body">इतर सदस्य तुम्हाला येथे शोधू शकतील म्हणून 6 पर्यंत फोटो आणि काही माहिती जोडा.</string>
     <string name="dc_empty_grow">अजून दाखवण्यासाठी प्रोफाइल नाहीत. जसजसे अधिक लोक सामील होतील, तसतसे तुम्ही स्वाइप करून त्यांना शोधू आणि त्यांच्याशी बोलू शकाल. तोपर्यंत तुमचे प्रोफाइल तयार करा.</string>
     <string name="dc_signed_out">इतर सदस्य शोधण्यासाठी, त्यांची प्रोफाइल स्वाइप करण्यासाठी आणि बोलणे सुरू करण्यासाठी लॉग इन करा.</string>
+    <string name="upd_title">अपडेट उपलब्ध आहे</string>
+    <string name="upd_body">DG Tempo %1$s आले आहे (तुमच्याकडे %2$s आहे). आत्ता अपडेट करायचे? इथेच डाउनलोड होईल आणि Android इंस्टॉलची खात्री विचारेल.</string>
+    <string name="upd_now">अपडेट करा</string>
+    <string name="upd_skip">ही आवृत्ती वगळा</string>
+    <string name="upd_downloading">अपडेट डाउनलोड होत आहे…</string>
+    <string name="upd_stop_first">अपडेटपूर्वी सेशन थांबवा: इंस्टॉल केल्यावर अ‍ॅप बंद होते.</string>
+    <string name="upd_failed">अपडेट डाउनलोड करता आले नाही. नंतर पुन्हा प्रयत्न करा.</string>
+    <string name="upd_bad">डाउनलोड केलेली फाइल नवीन DG Tempo नाही. नंतर पुन्हा प्रयत्न करा.</string>
+    <string name="upd_allow">DG Tempo कडून इंस्टॉलला परवानगी द्या, मग अपडेट पूर्ण करण्यासाठी परत या.</string>
 </resources>
