@@ -438,7 +438,7 @@
     <string name="cam_nokey">請再掃一次 QR 碼嚟睇相機。</string>
     <string name="update_none">已是最新版本</string>
     <string name="update_available">新版本 %s 可用，前往下載</string>
-    <string name="gest_title">跟住做姿勢</string>
+    <string name="gest_title">跳指定動作</string>
     <string name="gest_switch">姿勢唔啱就電擊</string>
     <string name="x_gest">喺夠鐘之前做到顯示嘅姿勢。做唔到就按設定時長電擊；電擊期間再做唔到會繼續加時，最多 60 秒。同時開咗跳舞模式就要不停跳舞：做唔到嘅姿勢會一直留喺度，直到認到為止。左右調轉都算啱。會關閉影片跟跳。某個姿勢累計電擊滿略過時間，就會略過，直到重新啟動。</string>
     <string name="gest_library">姿勢庫</string>
