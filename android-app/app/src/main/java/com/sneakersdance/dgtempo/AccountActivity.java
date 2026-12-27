@@ -70,7 +70,9 @@ public final class AccountActivity extends AppCompatActivity {
 
     private EditText field(int hint, int type, String value) {
         EditText e = new EditText(this);
-        e.setHint(hint); e.setInputType(type); e.setSingleLine(type != (InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE));
+        e.setHint(hint);
+        e.setSingleLine(type != (InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE));
+        e.setInputType(type); // after setSingleLine, which would otherwise replace the password dots with plain text
         e.setTextColor(ContextCompat.getColor(this, R.color.text)); e.setHintTextColor(ContextCompat.getColor(this, R.color.dim));
         if (value != null) e.setText(value);
         root.addView(e);
