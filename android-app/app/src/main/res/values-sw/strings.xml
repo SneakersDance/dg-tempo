@@ -1428,4 +1428,5 @@
     <string name="upd_failed">Imeshindwa kupakua sasisho. Jaribu tena baadaye.</string>
     <string name="upd_bad">Faili iliyopakuliwa si DG Tempo mpya zaidi. Jaribu tena baadaye.</string>
     <string name="upd_allow">Ruhusu usakinishaji kutoka DG Tempo, kisha urudi kukamilisha sasisho.</string>
+    <string name="dc_empty_filtered">Hakuna anayelingana na vichujio hivi. Wanachama nje ya kiwango chako cha umri wamefichwa; wasio na siku ya kuzaliwa huonekana baada ya wanaolingana.</string>
 </resources>

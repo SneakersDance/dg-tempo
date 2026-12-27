@@ -52,7 +52,7 @@ final class DiscoverScreen extends GroupsScreen {
     private FrameLayout stack;
     private LinearLayout message, controls, liked, resultsList;
     private TextView messageText;
-    private Button messageFilters, messageEdit;
+    private Button messageFilters, messageEdit, messageClear;
     /** "Set up your profile" (no swipe photos yet), above the deck. */
     private LinearLayout setup;
     private ScrollView results;
@@ -66,6 +66,12 @@ final class DiscoverScreen extends GroupsScreen {
     DiscoverScreen(GroupsTab t) { super(t); }
 
     @Override CharSequence title() { return a.getString(R.string.dc_title); }
+
+    /** An age range, or a distance while I share my location (the server ignores it otherwise). */
+    private boolean filtersSet() {
+        SharedPreferences p = prefs();
+        return p.getInt("ageMin", 0) > 0 || p.getInt("ageMax", 0) > 0 || (p.getInt("maxKm", 0) > 0 && LocationShare.isOn(a));
+    }
 
     private SharedPreferences prefs() { return a.getSharedPreferences("discover", android.app.Activity.MODE_PRIVATE); }
 
@@ -111,6 +117,7 @@ final class DiscoverScreen extends GroupsScreen {
         messageText.setGravity(Gravity.CENTER_HORIZONTAL);
         messageEdit = ui.wide(message, R.string.pf_edit, true, v -> editProfile());
         messageFilters = ui.wide(message, R.string.dc_filters, false, v -> filters());
+        messageClear = ui.wide(message, R.string.pf_clear, false, v -> { prefs().edit().clear().apply(); reload(); });
         message.setVisibility(View.GONE);
         area.addView(message, new FrameLayout.LayoutParams(-1, -1));
 
@@ -255,6 +262,11 @@ final class DiscoverScreen extends GroupsScreen {
         if (searching) { message.setVisibility(View.GONE); return; }
         if (closed) showMessage(a.getString(R.string.dc_closed), false);
         else if (!has && fetching) showMessage("…", false);
+        else if (!has && filtersSet()) {                    // the filters emptied it: say so, offer Clear
+            showMessage(a.getString(R.string.dc_empty_filtered), false);
+            messageFilters.setVisibility(View.VISIBLE);
+            messageClear.setVisibility(View.VISIBLE);
+        }
         else if (!has) showMessage(a.getString(R.string.dc_empty_grow), true);
         else message.setVisibility(View.GONE);
     }
@@ -263,6 +275,7 @@ final class DiscoverScreen extends GroupsScreen {
         messageText.setText(s);
         messageFilters.setVisibility(withFilters ? View.VISIBLE : View.GONE);
         messageEdit.setVisibility(withFilters ? View.VISIBLE : View.GONE);   // the empty deck: set up your own profile meanwhile
+        messageClear.setVisibility(View.GONE);
         message.setVisibility(View.VISIBLE);
     }
 

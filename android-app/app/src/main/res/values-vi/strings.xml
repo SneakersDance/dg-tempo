@@ -1423,4 +1423,5 @@
     <string name="upd_failed">Không tải được bản cập nhật. Hãy thử lại sau.</string>
     <string name="upd_bad">Tệp đã tải không phải DG Tempo mới hơn. Hãy thử lại sau.</string>
     <string name="upd_allow">Hãy cho phép cài đặt từ DG Tempo, rồi quay lại để hoàn tất cập nhật.</string>
+    <string name="dc_empty_filtered">Không ai khớp với bộ lọc này. Thành viên ngoài khoảng tuổi bạn chọn sẽ bị ẩn; người chưa nhập ngày sinh hiện sau những người khớp.</string>
 </resources>

@@ -1423,4 +1423,5 @@
     <string name="upd_failed">无法下载更新，请稍后再试。</string>
     <string name="upd_bad">下载的文件不是更新版本的 DG Tempo，请稍后再试。</string>
     <string name="upd_allow">请允许 DG Tempo 安装应用，然后返回完成更新。</string>
+    <string name="dc_empty_filtered">没有人符合这些筛选条件。年龄范围外的成员会被隐藏；未填写生日的成员排在符合条件的成员之后。</string>
 </resources>

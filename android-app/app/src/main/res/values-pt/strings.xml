@@ -1433,4 +1433,5 @@
     <string name="upd_failed">Não foi possível baixar a atualização. Tente mais tarde.</string>
     <string name="upd_bad">O arquivo baixado não é um DG Tempo mais novo. Tente mais tarde.</string>
     <string name="upd_allow">Permita instalações do DG Tempo e volte para concluir a atualização.</string>
+    <string name="dc_empty_filtered">Ninguém corresponde a estes filtros. Membros fora da sua faixa de idade ficam ocultos; quem não informou o aniversário aparece depois das correspondências.</string>
 </resources>

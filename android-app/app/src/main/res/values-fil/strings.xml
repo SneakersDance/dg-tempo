@@ -1428,4 +1428,5 @@
     <string name="upd_failed">Hindi ma-download ang update. Subukan ulit mamaya.</string>
     <string name="upd_bad">Hindi mas bagong DG Tempo ang na-download. Subukan ulit mamaya.</string>
     <string name="upd_allow">Payagan ang pag-install mula sa DG Tempo, saka bumalik para tapusin ang update.</string>
+    <string name="dc_empty_filtered">Walang tugma sa mga filter na ito. Nakatago ang mga miyembrong labas sa age range mo; ang walang birthday ay lumalabas pagkatapos ng mga tugma.</string>
 </resources>

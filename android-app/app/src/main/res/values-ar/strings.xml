@@ -1448,4 +1448,5 @@
     <string name="upd_failed">تعذّر تنزيل التحديث. حاول لاحقًا.</string>
     <string name="upd_bad">الملف الذي تم تنزيله ليس إصدارًا أحدث من DG Tempo. حاول لاحقًا.</string>
     <string name="upd_allow">اسمح بالتثبيت من DG Tempo، ثم عُد لإكمال التحديث.</string>
+    <string name="dc_empty_filtered">لا أحد يطابق هذه الفلاتر. يُخفى الأعضاء خارج نطاق العمر الذي اخترته، ويظهر من لم يُدخل تاريخ ميلاده بعد المطابقين.</string>
 </resources>

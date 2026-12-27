@@ -1428,4 +1428,5 @@
     <string name="upd_failed">Güncelleme indirilemedi. Daha sonra tekrar deneyin.</string>
     <string name="upd_bad">İndirilen dosya daha yeni bir DG Tempo değil. Daha sonra tekrar deneyin.</string>
     <string name="upd_allow">DG Tempo’dan yüklemeye izin verin, ardından güncellemeyi bitirmek için geri dönün.</string>
+    <string name="dc_empty_filtered">Bu filtrelere uyan kimse yok. Yaş aralığınızın dışındaki üyeler gizlenir; doğum günü girmeyenler eşleşenlerden sonra gösterilir.</string>
 </resources>
