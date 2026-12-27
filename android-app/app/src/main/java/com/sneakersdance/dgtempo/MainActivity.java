@@ -133,7 +133,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         LocationShare.register(getApplication());     // "Share my location" pings while the app is open (never in the background)
         Analytics.apply(this);                        // GA4 app stream: everyone who agreed at first launch
         setContentView(R.layout.activity_main);
-        Ime.fit(getWindow(), findViewById(R.id.mainRoot)); // system bars, and the keyboard below composers
+        Ime.fit(getWindow(), findViewById(R.id.mainRoot), findViewById(R.id.tabBar)); // system bars, the keyboard below composers; tab bar hidden while typing
         tvStatus = findViewById(R.id.tvStatus);
         tvState = findViewById(R.id.tvState);
         tvBpm = findViewById(R.id.tvBpm);
