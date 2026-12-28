@@ -295,7 +295,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
         btnMic = findViewById(R.id.btnMic);
         btnPhoneAudio.setOnClickListener(v -> requestPhoneAudio());
         btnMic.setOnClickListener(v ->
-                ContextCompat.startForegroundService(this, new Intent(this, BeatService.class).setAction(BeatService.ACTION_MIC)));
+                startService(new Intent(this, BeatService.class).setAction(BeatService.ACTION_MIC)));   // the service goes foreground only while armed
         setupLanguageSpinner();
         findViewById(R.id.btnReset).setOnClickListener(v -> {
             if (svc == null) return;
@@ -607,7 +607,7 @@ public final class MainActivity extends AppCompatActivity implements BeatService
                 return;
             }
             // the service claims the microphone type only once it is granted: refresh it, then start the game
-            ContextCompat.startForegroundService(this, new Intent(this, BeatService.class).setAction(BeatService.ACTION_START));
+            startService(new Intent(this, BeatService.class).setAction(BeatService.ACTION_START));
             if (svc != null && !svc.armed) svc.toggleArm();
             return;
         }
@@ -615,8 +615,10 @@ public final class MainActivity extends AppCompatActivity implements BeatService
     }
 
     private void startAndBind() {
+        // A plain start: the service shows its notification (goes foreground) only while armed, capturing
+        // phone audio or sharing the second screen, so an idle app leaves no "Stopped" notification behind.
         Intent i = new Intent(this, BeatService.class).setAction(BeatService.ACTION_START);
-        ContextCompat.startForegroundService(this, i);
+        try { startService(i); } catch (IllegalStateException e) { /* app already in the background: the bind below creates it */ }
         bindService(new Intent(this, BeatService.class), conn, Context.BIND_AUTO_CREATE);
     }
 
