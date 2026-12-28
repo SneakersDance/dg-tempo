@@ -1350,6 +1350,7 @@
     <string name="pf_clear">清除</string>
     <string name="pf_err_under_18">你必须年满 18 岁。</string>
     <string name="pf_err_birthday">这个生日无效。</string>
+    <string name="pf_err_bio">个人简介最多 %1$d 个字。</string>
     <string name="pf_height">身高</string>
     <string name="pf_weight">体重</string>
     <string name="pf_cm">厘米</string>

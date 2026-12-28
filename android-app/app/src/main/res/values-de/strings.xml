@@ -1355,6 +1355,7 @@
     <string name="pf_clear">Löschen</string>
     <string name="pf_err_under_18">Du musst mindestens 18 Jahre alt sein.</string>
     <string name="pf_err_birthday">Dieser Geburtstag ist ungültig.</string>
+    <string name="pf_err_bio">Deine Bio darf höchstens %1$d Zeichen lang sein.</string>
     <string name="pf_height">Größe</string>
     <string name="pf_weight">Gewicht</string>
     <string name="pf_cm">cm</string>

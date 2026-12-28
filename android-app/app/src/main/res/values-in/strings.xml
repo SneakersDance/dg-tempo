@@ -1350,6 +1350,7 @@
     <string name="pf_clear">Hapus</string>
     <string name="pf_err_under_18">Anda harus berusia minimal 18 tahun.</string>
     <string name="pf_err_birthday">Tanggal lahir itu tidak valid.</string>
+    <string name="pf_err_bio">Bio kamu maksimal %1$d karakter.</string>
     <string name="pf_height">Tinggi</string>
     <string name="pf_weight">Berat</string>
     <string name="pf_cm">cm</string>

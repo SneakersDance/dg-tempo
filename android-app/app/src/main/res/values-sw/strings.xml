@@ -1355,6 +1355,7 @@
     <string name="pf_clear">Futa</string>
     <string name="pf_err_under_18">Lazima uwe na umri wa angalau miaka 18.</string>
     <string name="pf_err_birthday">Tarehe hiyo ya kuzaliwa si sahihi.</string>
+    <string name="pf_err_bio">Wasifu wako unaweza kuwa na herufi hadi %1$d.</string>
     <string name="pf_height">Urefu</string>
     <string name="pf_weight">Uzito</string>
     <string name="pf_cm">sm</string>

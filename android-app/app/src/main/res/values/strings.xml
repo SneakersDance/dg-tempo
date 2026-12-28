@@ -1358,6 +1358,7 @@
     <string name="pf_clear">Clear</string>
     <string name="pf_err_under_18">You must be at least 18.</string>
     <string name="pf_err_birthday">That birthday isn’t valid.</string>
+    <string name="pf_err_bio">Your bio can be up to %1$d characters.</string>
     <string name="pf_height">Height</string>
     <string name="pf_weight">Weight</string>
     <string name="pf_cm">cm</string>

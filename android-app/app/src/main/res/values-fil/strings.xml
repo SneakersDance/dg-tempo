@@ -1355,6 +1355,7 @@
     <string name="pf_clear">I-clear</string>
     <string name="pf_err_under_18">Dapat hindi bababa sa 18 taong gulang ka.</string>
     <string name="pf_err_birthday">Hindi valid ang kaarawang iyan.</string>
+    <string name="pf_err_bio">Hanggang %1$d character lang ang bio mo.</string>
     <string name="pf_height">Taas</string>
     <string name="pf_weight">Timbang</string>
     <string name="pf_cm">cm</string>

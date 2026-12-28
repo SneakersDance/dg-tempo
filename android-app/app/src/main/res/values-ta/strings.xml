@@ -1355,6 +1355,7 @@
     <string name="pf_clear">அழி</string>
     <string name="pf_err_under_18">உங்களுக்குக் குறைந்தது 18 வயது இருக்க வேண்டும்.</string>
     <string name="pf_err_birthday">இந்தப் பிறந்தநாள் சரியானதல்ல.</string>
+    <string name="pf_err_bio">உங்கள் சுயவிவரம் அதிகபட்சம் %1$d எழுத்துகள் வரை இருக்கலாம்.</string>
     <string name="pf_height">உயரம்</string>
     <string name="pf_weight">எடை</string>
     <string name="pf_cm">செ.மீ</string>

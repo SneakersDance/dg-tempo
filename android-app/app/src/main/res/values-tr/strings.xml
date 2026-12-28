@@ -1355,6 +1355,7 @@
     <string name="pf_clear">Temizle</string>
     <string name="pf_err_under_18">En az 18 yaşında olmalısın.</string>
     <string name="pf_err_birthday">Bu doğum tarihi geçerli değil.</string>
+    <string name="pf_err_bio">Biyografin en fazla %1$d karakter olabilir.</string>
     <string name="pf_height">Boy</string>
     <string name="pf_weight">Kilo</string>
     <string name="pf_cm">cm</string>

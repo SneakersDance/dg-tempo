@@ -1350,6 +1350,7 @@
     <string name="pf_clear">ล้าง</string>
     <string name="pf_err_under_18">คุณต้องมีอายุอย่างน้อย 18 ปี</string>
     <string name="pf_err_birthday">วันเกิดนี้ไม่ถูกต้อง</string>
+    <string name="pf_err_bio">คำแนะนำตัวยาวได้สูงสุด %1$d ตัวอักษร</string>
     <string name="pf_height">ส่วนสูง</string>
     <string name="pf_weight">น้ำหนัก</string>
     <string name="pf_cm">ซม.</string>
