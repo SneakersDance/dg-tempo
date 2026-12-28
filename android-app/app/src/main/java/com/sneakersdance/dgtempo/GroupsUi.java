@@ -164,6 +164,20 @@ final class GroupsUi {
         return e;
     }
 
+    /** The website's bio limit (BIO_MAX), counted like the server: an emoji is one character. */
+    static final int BIO_MAX = 300;
+
+    /** Caps a field at {@code max} characters as people count them (code points: an emoji is one). */
+    static InputFilter charLimit(int max) {
+        return (src, start, end, dest, dStart, dEnd) -> {
+            int keep = max - (Character.codePointCount(dest, 0, dest.length()) - Character.codePointCount(dest, dStart, dEnd));
+            int adding = Character.codePointCount(src, start, end);
+            if (adding <= keep) return null;
+            if (keep <= 0) return "";
+            return src.subSequence(start, Character.offsetByCodePoints(src, start, keep));
+        };
+    }
+
     CheckBox check(ViewGroup parent, CharSequence label) {
         CheckBox c = new CheckBox(a);
         c.setText(label); c.setTextColor(cText);

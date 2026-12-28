@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
+import android.text.InputFilter;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.Gravity;
@@ -84,7 +85,8 @@ final class ProfileEdit extends GroupsScreen {
         ui.muted(c, a.getString(R.string.acct_name));
         EditText name = ui.field(c, R.string.acct_name, false, 50, mine.profile == null ? "" : mine.profile.name);
         ui.muted(c, a.getString(R.string.acct_bio)).setPadding(0, ui.dp(8), 0, 0);
-        EditText bio = ui.field(c, R.string.acct_bio, true, 500, mine.bio);
+        EditText bio = ui.field(c, R.string.acct_bio, true, 0, mine.bio);
+        bio.setFilters(new InputFilter[]{GroupsUi.charLimit(GroupsUi.BIO_MAX)});
 
         LinearLayout d = ui.card(body);
         ui.muted(d, a.getString(R.string.pf_birthday));
@@ -315,6 +317,7 @@ final class ProfileEdit extends GroupsScreen {
     static String error(GroupsUi ui, Account.ApiError e) {
         if ("VALIDATION".equals(e.code) || "INVALID".equals(e.code)) {
             String f = e.detail("field");
+            if ("bio".equals(f)) return ui.a.getString(R.string.pf_err_bio, GroupsUi.BIO_MAX);
             if ("birthday".equals(f)) return ui.a.getString("under_18".equals(e.detail("reason")) ? R.string.pf_err_under_18 : R.string.pf_err_birthday);
             if ("heightCm".equals(f)) return ui.a.getString(R.string.pf_err_height);
             if ("weightKg".equals(f)) return ui.a.getString(R.string.pf_err_weight);

@@ -1355,6 +1355,7 @@
     <string name="pf_clear">صاف کریں</string>
     <string name="pf_err_under_18">آپ کی عمر کم از کم 18 سال ہونی چاہیے۔</string>
     <string name="pf_err_birthday">یہ تاریخ پیدائش درست نہیں۔</string>
+    <string name="pf_err_bio">آپ کا تعارف زیادہ سے زیادہ %1$d حروف کا ہو سکتا ہے۔</string>
     <string name="pf_height">قد</string>
     <string name="pf_weight">وزن</string>
     <string name="pf_cm">سینٹی میٹر</string>

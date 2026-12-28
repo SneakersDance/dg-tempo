@@ -1350,6 +1350,7 @@
     <string name="pf_clear">지우기</string>
     <string name="pf_err_under_18">만 18세 이상이어야 해요.</string>
     <string name="pf_err_birthday">올바른 생일이 아니에요.</string>
+    <string name="pf_err_bio">소개는 최대 %1$d자까지 쓸 수 있어요.</string>
     <string name="pf_height">키</string>
     <string name="pf_weight">몸무게</string>
     <string name="pf_cm">cm</string>

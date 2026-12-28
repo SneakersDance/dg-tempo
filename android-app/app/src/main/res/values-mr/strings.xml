@@ -1355,6 +1355,7 @@
     <string name="pf_clear">साफ करा</string>
     <string name="pf_err_under_18">तुमचे वय किमान 18 असावे.</string>
     <string name="pf_err_birthday">हा वाढदिवस वैध नाही.</string>
+    <string name="pf_err_bio">तुमचा बायो जास्तीत जास्त %1$d अक्षरांचा असू शकतो.</string>
     <string name="pf_height">उंची</string>
     <string name="pf_weight">वजन</string>
     <string name="pf_cm">सेमी</string>

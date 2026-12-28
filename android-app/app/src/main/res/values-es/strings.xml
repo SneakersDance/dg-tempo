@@ -1360,6 +1360,7 @@
     <string name="pf_clear">Borrar</string>
     <string name="pf_err_under_18">Debes tener al menos 18 años.</string>
     <string name="pf_err_birthday">Esa fecha de nacimiento no es válida.</string>
+    <string name="pf_err_bio">Tu biografía puede tener hasta %1$d caracteres.</string>
     <string name="pf_height">Altura</string>
     <string name="pf_weight">Peso</string>
     <string name="pf_cm">cm</string>

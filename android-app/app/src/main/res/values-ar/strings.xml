@@ -1375,6 +1375,7 @@
     <string name="pf_clear">مسح</string>
     <string name="pf_err_under_18">يجب أن يكون عمرك 18 عامًا على الأقل.</string>
     <string name="pf_err_birthday">تاريخ الميلاد هذا غير صالح.</string>
+    <string name="pf_err_bio">يمكن أن تصل نبذتك إلى %1$d حرفًا.</string>
     <string name="pf_height">الطول</string>
     <string name="pf_weight">الوزن</string>
     <string name="pf_cm">سم</string>

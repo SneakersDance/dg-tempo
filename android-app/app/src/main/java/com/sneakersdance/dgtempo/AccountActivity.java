@@ -227,6 +227,7 @@ public final class AccountActivity extends AppCompatActivity {
         watchHandle(handle, handleNote, chips, current);
         EditText bio = field(R.string.acct_bio, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE,
                 p == null || p.isNull("bio") ? "" : p.optString("bio"));
+        bio.setFilters(new android.text.InputFilter[]{GroupsUi.charLimit(GroupsUi.BIO_MAX)});
         button(R.string.acct_save, true, v -> async(() -> acct.updateProfile(name.getText().toString().trim(),
                 handle.getText().toString().trim(), bio.getText().toString().trim()),
                 () -> Toast.makeText(this, R.string.acct_saved, Toast.LENGTH_SHORT).show(),

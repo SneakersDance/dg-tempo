@@ -1355,6 +1355,7 @@
     <string name="pf_clear">پاک کردن</string>
     <string name="pf_err_under_18">باید دست‌کم ۱۸ سال داشته باشید.</string>
     <string name="pf_err_birthday">این تاریخ تولد معتبر نیست.</string>
+    <string name="pf_err_bio">بیوگرافی شما حداکثر می‌تواند %1$d نویسه باشد.</string>
     <string name="pf_height">قد</string>
     <string name="pf_weight">وزن</string>
     <string name="pf_cm">سانتی‌متر</string>
