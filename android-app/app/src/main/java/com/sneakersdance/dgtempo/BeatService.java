@@ -1259,18 +1259,20 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             micChosen = false;
             startForegroundCompat(true);
             startPhoneAudio(intent.getIntExtra(EXTRA_CODE, 0), intent.getParcelableExtra(EXTRA_DATA));
+            syncForeground();                 // capture refused: no notification left behind
         } else if (ACTION_MIC.equals(action)) {
             stopAudio();
             stopProjection();                 // ends the screen/audio capture session (status-bar chip goes away)
-            startForegroundCompat(false);
+            if (foregroundStarted) startForegroundCompat(false);   // drop the media-projection type
             micChosen = true;
             syncMic();
+            syncForeground();
             postDevices();
         } else {
             // (re)start from the activity: never drop the media-projection type while a capture is running,
             // otherwise Android 14+ kills the phone-audio capture every time the screen is recreated
-            startForegroundCompat(projection != null);
-            acquireWakeLock();
+            if (foregroundStarted) startForegroundCompat(projection != null);   // refresh the types (e.g. mic just granted)
+            syncForeground();
             syncMic();                        // the mic opens only once the music game starts
             boolean first = sched == null;
             startScheduler();
@@ -1377,6 +1379,24 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         getSystemService(NotificationManager.class).notify(NOTIF_ID, buildNotification());
     }
 
+    /**
+     * The notification (a foreground service) and the wake lock only while something runs: armed, a
+     * phone-audio capture or the second screen. Idle, there is no "Stopped" notification; the app starts
+     * the service with startService and it promotes itself here (always from the app's own screen).
+     */
+    private final Object fgLock = new Object();
+    void syncForeground() {
+        synchronized (fgLock) {
+            boolean need = armed || projection != null || mirrorOn();
+            if (need) { if (!foregroundStarted) startForegroundCompat(projection != null); acquireWakeLock(); }
+            else if (!need && foregroundStarted) {
+                foregroundStarted = false;
+                try { stopForeground(STOP_FOREGROUND_REMOVE); } catch (Exception ignored) {}
+                if (wakeLock != null) { wakeLock.release(); wakeLock = null; }
+            }
+        }
+    }
+
     private void acquireWakeLock() {
         if (wakeLock != null) return;
         PowerManager pm = getSystemService(PowerManager.class);
@@ -1386,6 +1406,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
 
     public void quit() {
         quitInternal();
+        foregroundStarted = false;            // nothing may post the notification again after this
         try { stopForeground(STOP_FOREGROUND_REMOVE); } catch (Exception ignored) {}
         stopSelf();
     }
@@ -1507,6 +1528,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
                     log("phone audio capture stopped" + why + " - NOT listening now; open the app to share again");
                     stopOutput("phone audio stopped");
                 }
+                syncForeground();
                 postDevices();
             }
         };
@@ -1723,6 +1745,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             try { p.stop(); } catch (Exception ignored) {}
             log("phone audio capture stopped");
         }
+        syncForeground();
     }
 
     /** 0..1 how close this device is to firing (1 = firing now). Used by the picture-in-picture readout. */
@@ -1861,6 +1884,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
             mirrorUrl = null;
             log("second screen: off");
         }
+        syncForeground();
     }
 
     private void mirrorClose() { if (mirror != null) mirror.stop(); mirror = null; mirrorAddr = null; mirrorUrl = null; }
@@ -2115,6 +2139,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         armed = true;
         armedAt = System.nanoTime() / 1e9;
         log(">> ARMED");
+        syncForeground();
         syncMic();
         updateNotification();
     }
@@ -2129,7 +2154,7 @@ public final class BeatService extends Service implements BleDevice.Listener, an
         for (BleDevice d : devices.values()) d.testUntil = 0;
         log("!! STOP: " + reason);
         syncMic();
-        updateNotification();
+        syncForeground();
     }
 
     public void toggleArm() { if (armed) stopOutput("user"); else arm(); }

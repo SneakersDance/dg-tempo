@@ -1355,6 +1355,7 @@
     <string name="pf_clear">క్లియర్ చేయి</string>
     <string name="pf_err_under_18">మీకు కనీసం 18 ఏళ్లు ఉండాలి.</string>
     <string name="pf_err_birthday">ఈ పుట్టినరోజు చెల్లదు.</string>
+    <string name="pf_err_bio">మీ బయో గరిష్ఠంగా %1$d అక్షరాల వరకు ఉండవచ్చు.</string>
     <string name="pf_height">ఎత్తు</string>
     <string name="pf_weight">బరువు</string>
     <string name="pf_cm">సెం.మీ</string>

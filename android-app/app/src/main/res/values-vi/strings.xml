@@ -1350,6 +1350,7 @@
     <string name="pf_clear">Xóa</string>
     <string name="pf_err_under_18">Bạn phải từ 18 tuổi trở lên.</string>
     <string name="pf_err_birthday">Ngày sinh này không hợp lệ.</string>
+    <string name="pf_err_bio">Phần giới thiệu tối đa %1$d ký tự.</string>
     <string name="pf_height">Chiều cao</string>
     <string name="pf_weight">Cân nặng</string>
     <string name="pf_cm">cm</string>

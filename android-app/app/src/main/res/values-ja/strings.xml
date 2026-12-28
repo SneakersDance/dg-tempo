@@ -1350,6 +1350,7 @@
     <string name="pf_clear">クリア</string>
     <string name="pf_err_under_18">18歳以上である必要があります。</string>
     <string name="pf_err_birthday">その誕生日は無効です。</string>
+    <string name="pf_err_bio">自己紹介は%1$d文字までです。</string>
     <string name="pf_height">身長</string>
     <string name="pf_weight">体重</string>
     <string name="pf_cm">cm</string>

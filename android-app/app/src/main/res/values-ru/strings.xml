@@ -1365,6 +1365,7 @@
     <string name="pf_clear">Очистить</string>
     <string name="pf_err_under_18">Вам должно быть не меньше 18 лет.</string>
     <string name="pf_err_birthday">Эта дата рождения недействительна.</string>
+    <string name="pf_err_bio">Описание может быть не длиннее %1$d символов.</string>
     <string name="pf_height">Рост</string>
     <string name="pf_weight">Вес</string>
     <string name="pf_cm">см</string>

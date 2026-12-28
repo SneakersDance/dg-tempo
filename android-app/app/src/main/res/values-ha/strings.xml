@@ -1355,6 +1355,7 @@
     <string name="pf_clear">Share</string>
     <string name="pf_err_under_18">Dole ne shekarunka su kai aƙalla 18.</string>
     <string name="pf_err_birthday">Wannan ranar haihuwa ba ta da inganci.</string>
+    <string name="pf_err_bio">Bayanin ka zai iya kai haruffa %1$d kawai.</string>
     <string name="pf_height">Tsayi</string>
     <string name="pf_weight">Nauyi</string>
     <string name="pf_cm">sm</string>
